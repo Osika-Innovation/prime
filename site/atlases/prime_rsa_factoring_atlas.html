@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RSA &amp; Factoring Geometry — PRIME Geometric Visual Atlas Subcategory</title>
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --bg-alt: #f0ece2;
+    --card: #ffffff;
+    --card-border: #ddd6c7;
+    --ink: #1a1f24;
+    --ink-soft: #4c5661;
+    --ink-muted: #707b87;
+    --accent: #0f6e64;
+    --accent-soft: #e4f3f0;
+    --gold: #b8811c;
+    --gold-soft: #fbf3e1;
+    --coral: #c4473a;
+    --coral-soft: #fbeae8;
+    --indigo: #3949ab;
+    --indigo-soft: #eaedfb;
+    --canvas-bg: #fdfcf9;
+    --canvas-bg2: #f4f0e6;
+    --canvas-grid: rgba(120, 108, 86, 0.14);
+    --shadow: 0 8px 28px rgba(20, 28, 36, 0.06);
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1218;
+    --bg-alt: #121b24;
+    --card: #141f29;
+    --card-border: #253646;
+    --ink: #e8eef4;
+    --ink-soft: #b2c0ce;
+    --ink-muted: #7f91a3;
+    --accent: #4ad9c2;
+    --accent-soft: rgba(74, 217, 194, 0.12);
+    --gold: #f0b952;
+    --gold-soft: rgba(240, 185, 82, 0.12);
+    --coral: #ff796b;
+    --coral-soft: rgba(255, 121, 107, 0.12);
+    --indigo: #8fa2ff;
+    --indigo-soft: rgba(143, 162, 255, 0.14);
+    --canvas-bg: #0b141d;
+    --canvas-bg2: #101b27;
+    --canvas-grid: rgba(120, 180, 210, 0.11);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 24px;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .topbar-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .topbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .nav-pill, .theme-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-pill:hover, .theme-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .layout {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 42px;
+    padding: 36px 28px 96px;
+  }
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 18px 64px; }
+    .toc { position: static !important; max-height: none !important; }
+  }
+
+  .toc {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding: 18px 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+  .toc a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    margin-bottom: 2px;
+    transition: all 0.14s ease;
+  }
+  .toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  .toc-subbox { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--card-border); }
+  .toc-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 34px 36px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.12;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { font-size: 18.5px; color: var(--ink-soft); margin: 0 0 22px; max-width: 68ch; }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  @media (max-width: 720px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--card-border);
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .stat-val { font-family: var(--mono); font-size: 21px; font-weight: 800; color: var(--accent); }
+  .stat-lbl { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 36px;
+  }
+  @media (max-width: 820px) { .mission-grid { grid-template-columns: 1fr; } }
+  .mission-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .mission-card.pursuing { border-top-color: var(--indigo); }
+  .mission-card.wall { border-top-color: var(--coral); }
+  .mission-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .mission-card .mission-label { color: var(--accent); }
+  .mission-card.pursuing .mission-label { color: var(--indigo); }
+  .mission-card.wall .mission-label { color: var(--coral); }
+  .mission-card ul { margin: 0; padding-left: 17px; }
+  .mission-card li { margin-bottom: 6px; color: var(--ink-soft); }
+  .mission-card strong { color: var(--ink); }
+
+  section.chapter { margin-bottom: 48px; padding-top: 6px; }
+  .chapter-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 { font-size: 27px; line-height: 1.25; margin: 0 0 14px; letter-spacing: -0.015em; }
+  h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; margin: 22px 0 8px; color: var(--ink); }
+  p { margin: 0 0 14px; color: var(--ink); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--bg-alt);
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+  }
+
+  .figure-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 22px 0 24px;
+    overflow: hidden;
+  }
+  .figure-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 18px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .figure-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+  .figure-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; }
+  .pill-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-soft);
+    transition: all 0.14s ease;
+  }
+  .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="dark"] .pill-btn.active { color: #071216; }
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+  }
+  input[type="range"] { accent-color: var(--accent); width: 112px; cursor: pointer; }
+  .canvas-stage { background: var(--canvas-bg); position: relative; width: 100%; }
+  canvas.viz { display: block; width: 100%; height: auto; }
+  .figure-caption {
+    padding: 13px 18px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--card-border);
+    background: var(--card);
+  }
+  .figure-caption strong { color: var(--ink); }
+
+  .callout {
+    margin: 18px 0;
+    padding: 15px 18px;
+    border-radius: 11px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  .callout.sentinel { border-left-color: var(--coral); background: var(--coral-soft); }
+  .callout.gold { border-left-color: var(--gold); background: var(--gold-soft); }
+  .callout-title {
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .callout .callout-title { color: var(--accent); }
+  .callout.sentinel .callout-title { color: var(--coral); }
+  .callout.gold .callout-title { color: var(--gold); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 13.5px; line-height: 1.48; }
+  th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+  th {
+    background: var(--bg-alt);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.proved { background: var(--accent-soft); color: var(--accent); }
+  .tag.measured { background: var(--indigo-soft); color: var(--indigo); }
+  .tag.null { background: var(--coral-soft); color: var(--coral); }
+  .tag.open { background: var(--gold-soft); color: var(--gold); }
+
+  .eq-block {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg-alt);
+    border: 1px solid var(--card-border);
+    font-family: var(--mono);
+    font-size: 13.5px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--card-border);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span>PRIME Geometric Atlas</span>
+    <span class="topbar-badge">Subcategory &middot; RSA &amp; Factoring Geometry</span>
+  </div>
+  <div class="topbar-actions">
+    <a class="nav-pill" href="prime_geometric_atlas.html">&larr; Main Geometric Atlas</a>
+    <a class="nav-pill" href="prime_crypto_mining_atlas.html">Crypto Mining Atlas</a>
+    <a class="nav-pill" href="index.html">Handbook v2.0</a>
+    <button class="theme-btn" id="themeToggle" type="button">Dark Observatory</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">RSA &amp; Factoring Atlas</div>
+    <a href="#ch1">1. Additive (+) vs. Prime-Log (&middot;) Seam</a>
+    <a href="#ch2">2. 2-Adic Tree vs. &radic;N Cut</a>
+    <a href="#ch3">3. SAT Multiplier vs. QS + GF(2)</a>
+    <a href="#ch4">4. Schnorr Lattice Smoothness Drop</a>
+    <a href="#ch5">5. Weak-RSA Doors (Coppersmith &amp; co.)</a>
+    <a href="#ch6">6. Three Locks: SHA vs. 3-COL vs. RSA</a>
+    <a href="#ch7">7. OpenAI Math 12-Preprint Audit</a>
+    <a href="#ch8">8. Epistemic Ledger &amp; Receipts</a>
+    <a href="#ch9">9. Gauss Orbit &amp; L(1, &chi;) Jump</a>
+    <a href="#ch10">10. ECM &amp; Curved GNFS Lift</a>
+    <a href="#ch11">11. Gate-8 Oscillators &amp; LWE</a>
+    <a href="#ch12">12. Airy-Comb Cavity &amp; LWE Homotopy</a>
+    <a href="#ch13">13. End-to-End GNFS, Cl(&minus;4N) &amp; LWE Budget</a>
+
+    <div class="toc-subbox">
+      <div class="toc-title">Sibling Atlases</div>
+      <a href="prime_geometric_atlas.html">&larr; The Geometry of PRIME</a>
+      <a href="prime_crypto_mining_atlas.html">Crypto Mining (SHA-256) &rarr;</a>
+      <a href="index.html">PRIME Handbook v2.0</a>
+    </div>
+
+    <div class="toc-meta">
+      <strong>Verified Synthetic Anchors:</strong><br/>
+      Lean 4: <code>30/30</code> pub thms (<code>10+8+6+6</code>, <code>0 sorry</code>, <code>0 Classical.choice</code>)<br/>
+      Diffo: <code>210/210</code> live <code>.olean</code> (<code>20/20</code> mutants)<br/>
+      Mini-GNFS: <code>8/8</code> (<code>20..32b</code>) | Cl(&minus;4N): <code>8/8</code><br/>
+      Airy F=16384: <code>100% QS</code> | ECM vs p&minus;1: <code>3/3</code> vs <code>0/3</code><br/>
+      L(1,&chi;) Jump: <code>1.32%</code> mean err<br/>
+      Scope: <code>Synthetic Offline Only</code><br/>
+      RSA-2048 / LWE Broken: <code>False</code>
+    </div>
+  </nav>
+
+  <main>
+    <article class="hero">
+      <div class="kicker">PRIME Geometric Atlas &middot; Number-Theoretic Subcategory</div>
+      <h1>The Geometry of RSA &amp; Prime Factorization</h1>
+      <p class="subtitle">
+        A first-principles visual map of <strong>N = p &middot; q</strong> across the seam between
+        the <strong>additive carry line (+)</strong> and the <strong>multiplicative prime-log / 2-adic space (&middot;)</strong> &mdash;
+        backed by pure-<code>Init</code> Lean 4 proofs, live synthetic benchmarks (<code>16..1024</code> bits),
+        and an honest audit of the December 11&ndash;12, 2026 <code>openai/math</code> preprints.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val">10 / 10</div>
+          <div class="stat-lbl">Pure-Init Lean 4 Thms (v4.29.1 &amp; v4.31.0, 0 sorry)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">64b vs 32b</div>
+          <div class="stat-lbl">QS+GF(2) 10/10 vs Bit-Blasted SAT Cliff (36b cap)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">2<sup>k&minus;1</sup></div>
+          <div class="stat-lbl">Exact 2-Adic Hensel Branches vs 1 Global &radic;N Pair</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">54 / 54</div>
+          <div class="stat-lbl">Live .olean Diffo Parity (0 disc, 5/5 mutants killed)</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="mission-label">Verified Bridges (Offline)</div>
+        <ul>
+          <li><strong>Native Algebra Beats SAT:</strong> <code>QS + GF(2)</code> factors <code>10/10</code> synthetic semiprimes through <code>64</code> bits in <code>1.57s</code> total; bit-blasted SAT stalls at <code>36</code> bits.</li>
+          <li><strong>Weak-Key Doors:</strong> <code>Coppersmith 256b</code>, <code>Wiener 512/1024b</code>, <code>Pollard p&minus;1 512b</code> &amp; <code>Batch-GCD 16&times;512b</code> hit <code>100%</code> with <code>0</code> FP on clean controls.</li>
+        </ul>
+      </div>
+      <div class="mission-card pursuing">
+        <div class="mission-label">Dual-Geometry Lens</div>
+        <ul>
+          <li><strong>Same Seam, Cleaner Group:</strong> Just as SHA-256 zips <code>XOR</code> with <code>MAJ/carry</code>, RSA locks the <strong>additive Archimedean line</strong> against the <strong>prime-log &amp; 2-adic tree</strong>.</li>
+          <li><strong>ABC / Schanuel / Leopoldt:</strong> December 2026 preprints illuminate rigidity across <code>+</code> &amp; <code>&middot;</code> without yielding a classical break.</li>
+        </ul>
+      </div>
+      <div class="mission-card wall">
+        <div class="mission-label">Honest Walls &amp; Guardrails</div>
+        <ul>
+          <li><strong>Clean RSA-2048 Intact:</strong> <code>GNFS</code> remains <code>L_N[1/3]</code> even under full <code>ERH</code>; Schnorr <code>LLL</code> hits <code>0.0%</code> smoothness at <code>28..52</code> bits.</li>
+          <li><strong>Strict Ethics:</strong> Self-generated synthetic semiprimes only (<code>live_keys_touched = False</code>, <code>p_vs_np_claim = "NONE"</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-num">Chapter 01 &middot; First Principles</div>
+      <h2>The Fundamental Seam: Additive Carry Line (+) vs. Prime-Log Space (&middot;)</h2>
+      <p>
+        Factoring a balanced semiprime <code>N = p &middot; q</code> looks simple until you notice that
+        <strong>two incompatible geometries govern it simultaneously</strong>:
+      </p>
+      <ul>
+        <li><strong>Geometry A &mdash; The Additive / Archimedean Line (<code>+</code>, base-2 bits):</strong> Size is clear (<code>p, q &le; &radic;N</code>), and addition is trivial. Multiplication <code>p &middot; q = N</code>, however, creates dense carry cascades across every bit column &mdash; the exact same carry-zipper that traps bit-blasted SHA-256 SAT solvers.</li>
+        <li><strong>Geometry B &mdash; The Multiplicative Prime-Exponent Lattice (<code>&middot;</code>):</strong> Multiplication turns into pure vector addition <code>e(ab) = e(a) + e(b)</code>, and <code>N</code> is a 2-sparse vector. Here, however, simple additions like <code>a + b = c</code> (or <code>x&sup2; &minus; N</code>) shatter into seemingly unrelated prime factorizations &mdash; the rigidity quantified by the <code>ABC</code> conjecture (<code>3 + 5&sup3; = 2&sup7;</code>, radical <code>2 &middot; 3 &middot; 5 = 30 &lt; 128</code>, Lean Theorem <code>abc_radical_and_3adic_concrete_anchors</code>).</li>
+      </ul>
+      <div class="eq-block">x&sup2; &minus; y&sup2; &equiv; 0 (mod N) &nbsp;&rArr;&nbsp; (x &minus; y)(x + y) &equiv; 0 (mod N) &nbsp;&rArr;&nbsp; gcd(x &minus; y, N) &isin; {p, q}</div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 1 &middot; Dual Coordinate View: Additive Line (+) vs. Multiplicative Prime-Log Space (&middot;)</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-seam="abc">ABC Triple (3 + 125 = 128)</button>
+            <button class="pill-btn" type="button" data-seam="qs">QS Bridge (x&sup2; &minus; N = smooth)</button>
+            <button class="pill-btn" type="button" data-seam="rsa">Balanced RSA (N = p &middot; q)</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="seamCanvas" class="viz" width="840" height="300"></canvas></div>
+        <div class="figure-caption" id="seamCaption">
+          <strong>Toggle modes above:</strong> Left plots ordinary additive distance on <code>&#8477;</code> (Archimedean size). Right plots prime-exponent coordinates (<code>&middot;</code>). Factoring bridges the two spaces because additive closeness (<code>x &approx; &radic;N</code>) makes <code>x&sup2; &minus; N</code> small enough to factor smoothly in prime-log space.
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-num">Chapter 02 &middot; Local vs. Global Obstruction</div>
+      <h2>The 2-Adic Ultrametric Tree vs. The Global Archimedean Cut</h2>
+      <p>
+        Working modulo <code>2<sup>k</sup></code> (the 2-adic metric echoed in OpenAI Math Card <code>10</code>, where <code>1</code> and <code>730 = 1 + 3&sup6;</code> sit at 3-adic distance <code>1/729</code>),
+        multiplication lifts cleanly from least significant bit upward: if <code>p, q</code> are odd, then
+        <code>(p + a &middot; 2<sup>k</sup>)(q + b &middot; 2<sup>k</sup>) &equiv; pq + (a + b) &middot; 2<sup>k</sup> (mod 2<sup>k+1</sup>)</code>
+        (proved with zero <code>Classical.choice</code> in <code>hensel_2adic_lift_mod_2M</code>).
+      </p>
+      <p>
+        Because every local mod-<code>2<sup>k</sup></code> patch has <strong>exactly 2 valid lifts</strong>,
+        the ordered tree doubles at every single bit depth (<code>2<sup>k&minus;1</sup></code> branches) with <em>zero local discrepancy</em> (<code>&Delta;<sub>charts</sub> = 0</code>).
+        Only the global Archimedean cut (<code>p, q &le; &radic;N</code> and <code>pq = N</code>) discards the <code>2<sup>k&minus;1</sup> &minus; 1</code> ghost branches at once.
+        Our synthetic audit (<code>exp2_hensel_2adic_tree</code>) verified this exact doubling across <code>12</code>, <code>16</code>, and <code>20</code> bits (reaching <code>32</code>, <code>128</code>, and <code>512</code> ordered leaves vs. exactly <code>1</code> true pair).
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 2 &middot; Exact 2-Adic Hensel Doubling Tree (<code>p&middot;q &equiv; N mod 2<sup>k</sup></code>)</div>
+          <div class="figure-controls">
+            <span class="slider-wrap">Bit depth k: <input id="henselSlider" type="range" min="1" max="8" value="6" /> <strong id="henselVal">6</strong></span>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="henselCanvas" class="viz" width="840" height="320"></canvas></div>
+        <div class="figure-caption" id="henselCaption">
+          <strong>Slide bit depth k = 1..8:</strong> Every node splits into 2 valid mod-<code>2<sup>k+1</sup></code> extensions (teal = true factor lineage on <code>N = 22331 = 137 &times; 163</code>, coral/muted = local ghosts). At <code>k = 8</code>, <code>128</code> ordered 2-adic branches look locally valid; only the global <code>&radic;N</code> cut isolates <code>(137, 163)</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-num">Chapter 03 &middot; Verified Scaling Experiment (Exp 1)</div>
+      <h2>Bit-Blasted SAT Multiplier vs. Native Quadratic Sieve + Layer-1 <code>GF(2)</code></h2>
+      <p>
+        We tested the exact same representation-class lesson that drove our SHA-256 and <code>3-COL</code> work:
+        compiling <code>p &middot; q = N</code> into raw CNF bits (using 3-to-2 CSA adders and deterministic <code>CaDiCaL</code> capped at <code>12,000</code> conflicts)
+        versus switching into native multiplicative smooth relations (Quadratic Sieve) followed by exact bitmask <code>GF(2)</code> nullspace elimination
+        (soundness proved in <code>gf2_even_exponents_prod_is_square</code> and <code>congruence_of_squares_nontrivial_factor</code>).
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 3 &middot; Measured Bit-Length Ceiling: SAT Carry-Zipper vs. Native QS + GF(2) (<code>16..64b</code>)</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-exp1="status">Outcome &amp; Size</button>
+            <button class="pill-btn" type="button" data-exp1="relations">QS Relations vs |FB|</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="qsCanvas" class="viz" width="840" height="310"></canvas></div>
+        <div class="figure-caption">
+          <strong>Exact receipt values (<code>c371510d...</code>, <code>1.573s</code> total runtime):</strong> Bit-blasted SAT solves <code>16..32</code> bits cleanly (<code>192..768</code> vars, <code>940..4,052</code> clauses) and hits <code>CONFLICT_LIMIT</code> at <code>36</code> bits (<code>972</code> vars, <code>5,170</code> clauses). Native <code>QS + GF(2)</code> sails <strong>10/10 (100%)</strong> all the way to <code>64</code> bits (<code>|FB| = 225</code>, <code>239</code> smooth relations, nullity <code>23</code>).
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Bits</th><th>Synthetic N</th><th>SAT Multiplier (12k cap)</th><th>QS |FB|</th><th>QS Relations / Nullity</th><th>QS Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>16</code></td><td><code>31897</code></td><td><span class="tag proved">SAT</span> (<code>192v / 940c</code>)</td><td><code>9</code></td><td><code>16 / 8</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>24</code></td><td><code>10896631</code></td><td><span class="tag proved">SAT</span> (<code>432v / 2,224c</code>)</td><td><code>18</code></td><td><code>32 / 16</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>32</code></td><td><code>1706521151</code></td><td><span class="tag proved">SAT</span> (<code>768v / 4,052c</code>)</td><td><code>22</code></td><td><code>36 / 16</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>36</code></td><td><code>28621172527</code></td><td><span class="tag null">CONFLICT_LIMIT</span> (<code>972v / 5,170c</code>)</td><td><code>31</code></td><td><code>45 / 16</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>48</code></td><td><code>187201488414827</code></td><td><em>Skipped (past SAT cliff)</em></td><td><code>86</code></td><td><code>100 / 17</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>56</code></td><td><code>37055172555062383</code></td><td><em>Skipped (past SAT cliff)</em></td><td><code>127</code></td><td><code>141 / 20</code></td><td><span class="tag proved">EXACT</span></td></tr>
+            <tr><td><code>64</code></td><td><code>9490163699645397283</code></td><td><em>Skipped (past SAT cliff)</em></td><td><code>225</code></td><td><code>239 / 23</code></td><td><span class="tag proved">EXACT</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-num">Chapter 04 &middot; Lattice Smoothness Wall (Exp 3)</div>
+      <h2>Schnorr&rsquo;s Prime-Log Lattice (<code>LLL</code> CVP): Why Smoothness Collapses</h2>
+      <p>
+        A recurring internet claim asserts that embedding <code>log p<sub>1</sub>, &hellip;, log p<sub>d</sub>, log N</code> into a Euclidean lattice
+        and running <code>LLL</code> &ldquo;breaks RSA in polynomial time.&rdquo; We ran <strong>exact arbitrary-precision integer <code>LLL</code></strong>
+        (<code>sympy.polys.matrices.DomainMatrix.lll()</code>, zero float drift, 16 randomized prime-diagonal scalings per bit-length)
+        and tested whether the decoded integer pairs <code>(u, v)</code> leave <code>|u &minus; v&middot;N|</code> <code>B</code>-smooth.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Bits</th><th>Lattice Dim</th><th>Smoothness Base |FB|</th><th>Unique Vectors Tested</th><th>Smooth Hits</th><th>Smooth Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>20</code></td><td><code>9</code></td><td><code>48</code></td><td><code>87</code></td><td><code>3</code></td><td><code>3.45%</code></td></tr>
+            <tr><td><code>28</code></td><td><code>11</code></td><td><code>60</code></td><td><code>120</code></td><td><code>0</code></td><td><code>0.00%</code></td></tr>
+            <tr><td><code>36</code></td><td><code>13</code></td><td><code>72</code></td><td><code>145</code></td><td><code>0</code></td><td><code>0.00%</code></td></tr>
+            <tr><td><code>44</code></td><td><code>15</code></td><td><code>84</code></td><td><code>199</code></td><td><code>0</code></td><td><code>0.00%</code></td></tr>
+            <tr><td><code>52</code></td><td><code>17</code></td><td><code>96</code></td><td><code>240</code></td><td><code>0</code></td><td><code>0.00%</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout sentinel">
+        <div class="callout-title">Same Rigidity As Toy secp256k1 (#260 / #264 / #398)</div>
+        Even by <code>28</code> bits, exact <code>LLL</code> short vectors stop landing on smooth residues inside a practical factor base.
+        To keep smoothness alive on large <code>N</code>, you need either exponentially closer vectors (<code>SVP/CVP</code> hardness) or
+        low-degree relations among prime logarithms &mdash; precisely the relations resisted by <code>Schanuel</code> and <code>ABC</code> rigidity.
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-num">Chapter 05 &middot; Defensive Implementation Audit (Exp 4)</div>
+      <h2>When the Seam Leaks: Coppersmith, Wiener, Pollard <code>p&minus;1</code> &amp; Batch-GCD</h2>
+      <p>
+        Just as <code>@princechaddha</code>&rsquo;s December 2026 Bitcoin scan recovered 133 historical keys solely from <strong>reused ECDSA nonces</strong>
+        (not from breaking <code>secp256k1</code>), RSA falls instantly the moment an implementation leaks structure across the <code>+ &harr; &middot;</code> seam.
+        In <strong>Coppersmith / Howgrave&ndash;Graham</strong> recovery, <code>LLL</code> shrinks a modular polynomial <code>g(x)</code> carrying root <code>x<sub>0</sub> mod p&sup2;</code>
+        until <code>|g(x<sub>0</sub>)| &lt; p&sup2;</code>, forcing <code>g(x<sub>0</sub>) = 0</code> identically over <code>&#8484;</code> (proved constructively in
+        <code>coppersmith_howgrave_graham_integer_lift_exact</code>, zero <code>Classical.choice</code>).
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 4 &middot; Coppersmith / Howgrave&ndash;Graham Norm-Shrinking Threshold (<code>m=2, t=2</code>, <code>X &lt; N<sup>1/5</sup></code>)</div>
+          <div class="figure-controls">
+            <span class="slider-wrap">Unknown LSBs of p: <input id="copSlider" type="range" min="16" max="108" value="44" /> <strong id="copVal">44</strong>b</span>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="copCanvas" class="viz" width="840" height="270"></canvas></div>
+        <div class="figure-caption" id="copCaption">
+          <strong>Synthetic 256-bit RSA (<code>p</code> = 128 bits):</strong> With <code>m=2, t=2</code> (5&times;5 exact <code>&#8484;</code> LLL), the determinant bound crosses <code>p&sup2; = N</code> at <strong><code>51.2</code> unknown bits</strong> (<code>60%</code> MSBs leaked). At <code>44</code> unknown bits (measured), <code>g(x<sub>0</sub>)</code> lifts cleanly over <code>&#8484;</code> and recovers <code>p</code>; at <code>100</code> unknown bits (clean control), it fails safely.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Weak-Key Door (Synthetic Offline)</th><th>Size</th><th>Weak Condition</th><th>Weak Key</th><th>Clean Control</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Coppersmith / Howgrave&ndash;Graham</strong></td><td><code>256b</code></td><td><code>44b</code> unknown (<code>65.6%</code> MSBs leaked)</td><td><span class="tag proved">RECOVERED</span></td><td><span class="tag measured">SAFE</span> (<code>100b</code> unknown)</td></tr>
+            <tr><td><strong>Wiener Continued Fractions</strong></td><td><code>512b</code></td><td><code>d = 85b &lt; N<sup>1/4</sup>/3</code></td><td><span class="tag proved">RECOVERED</span></td><td><span class="tag measured">SAFE</span> (<code>e = 65537</code>)</td></tr>
+            <tr><td><strong>Wiener Continued Fractions</strong></td><td><code>1024b</code></td><td><code>d = 170b &lt; N<sup>1/4</sup>/3</code></td><td><span class="tag proved">RECOVERED</span></td><td><span class="tag measured">SAFE</span> (<code>e = 65537</code>)</td></tr>
+            <tr><td><strong>Pollard <code>p&minus;1</code></strong></td><td><code>512b</code></td><td><code>800</code>-smooth <code>p&minus;1</code> (<code>B = 2000</code>)</td><td><span class="tag proved">RECOVERED</span></td><td><span class="tag measured">SAFE</span> (random prime)</td></tr>
+            <tr><td><strong>Batch-GCD Shared Prime</strong></td><td><code>16 &times; 512b</code></td><td>Indices <code>[3, 11]</code> share <code>256b</code> prime</td><td><span class="tag proved">2 / 16 EXACT</span></td><td><span class="tag measured">0 / 14 FP</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-num">Chapter 06 &middot; Unified Taxonomy</div>
+      <h2>Three Locks Compared: <code>SHA-256</code> vs. <code>3-COL</code> vs. <code>RSA / ECDLP</code></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Target</th><th>Complexity Class</th><th>Incompatible Seam</th><th>Local-to-Global Trap</th><th>Best Classical Scaling</th><th>Quantum</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong><code>SHA-256</code> PoW</strong></td><td>Search in <code>NP</code> (<code>NP-complete</code> circuit)</td><td><code>XOR</code> (<code>51%&ndash;55%</code>) &times; <code>MAJ/CH/carry</code> (<code>45%&ndash;49%</code>)</td><td>Full 32-bit avalanche snowball at <code>R &ge; 6</code></td><td><code>O(2<sup>LZ</sup>)</code> (no gradient funnel)</td><td>Grover <code>O(2<sup>LZ/2</sup>)</code></td></tr>
+            <tr><td><strong><code>3-COL</code> / <code>3-SAT</code></strong></td><td><code>NP-complete</code></td><td>Local <code>2-SAT</code> &times; global <code>S<sub>3</sub></code> twist</td><td><code>95%</code> frozen <code>viol=1</code> knots; <code>M(C<sub>k</sub>)</code> IPS blowup</td><td>Exponential worst-case (<code>L<sub>3col</sub></code> open)</td><td>Grover (no known exp. speedup)</td></tr>
+            <tr><td><strong><code>RSA</code> / <code>ECDLP</code></strong></td><td><code>NP &cap; coNP</code> (<code>BQP</code>)</td><td>Additive line (<code>+</code>) &times; Prime-log / 2-adic tree (<code>&middot;</code>)</td><td><code>2<sup>k&minus;1</sup></code> 2-adic ghosts; smoothness &amp; SVP gaps</td><td><code>L<sub>N</sub>[1/3]</code> (<code>GNFS</code>) / <code>O(&radic;n)</code> (<code>ECDLP</code>)</td><td>Shor / Hallgren <strong><code>poly(log N)</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter" id="ch7">
+      <div class="chapter-num">Chapter 07 &middot; Literature Audit (Dec 11&ndash;12, 2026)</div>
+      <h2>Honest Audit: The 12 <code>openai/math</code> Preprints Shared by <code>@k1rallik</code></h2>
+      <div class="callout gold">
+        <div class="callout-title">Strict Provenance Tag: UNREFEREED_AI_RELEASE_PARTIAL_LEAN</div>
+        Per our <code>#481</code>/<code>#484</code> repo standard, all 12 December 11&ndash;12, 2026 <code>github.com/openai/math</code> preprints are
+        external unrefereed AI releases with partial/scoped formalizations. Even if every single conjecture holds unconditionally,
+        <strong>none classically breaks clean 2048-bit RSA or 256-bit <code>secp256k1</code></strong>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Conjecture</th><th>Relation to Factoring / PRIME Geometry</th><th>Breaks RSA-2048?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>01</code></td><td><strong>Extended Riemann Hypothesis (<code>ERH</code>)</strong></td><td>Removes conditional caveats from deterministic primality, class-group, and <code>QS/GNFS</code> runtime bounds.</td><td><span class="tag null">NO</span> (<code>GNFS</code> stays <code>L<sub>N</sub>[1/3]</code>)</td></tr>
+            <tr><td><code>02</code></td><td><strong><code>ABC</code> Conjecture</strong></td><td>Bounds how far <code>c</code> in <code>a+b=c</code> outruns <code>rad(abc)</code> (<code>3+125=128</code>, <code>rad=30</code>) &mdash; formalizes <code>+ &harr; &middot;</code> smoothness rigidity.</td><td><span class="tag null">NO</span> (explains hardness)</td></tr>
+            <tr><td><code>03</code></td><td><strong>Schanuel&rsquo;s Conjecture</strong></td><td>Uses <strong>matrix-multiplication asymptotic-spectrum geometry</strong> (twin to Atlas Ch 4 chart discovery &amp; <code>#481</code>) to rule out algebraic log relations.</td><td><span class="tag null">NO</span> (blocks log shortcuts)</td></tr>
+            <tr><td><code>04</code></td><td><strong>Odd Zeta Values</strong></td><td>Algebraic independence of <code>&pi;, &zeta;(3), &zeta;(5), &hellip;</code> &mdash; structural transcendence.</td><td><span class="tag null">NO</span></td></tr>
+            <tr><td><code>05&ndash;07</code></td><td><strong>Vojta, Bombieri&ndash;Lang &amp; Zilber&ndash;Pink</strong></td><td>Bounds arithmetic height and exceptional rational/intersection points on high-genus/Shimura spaces.</td><td><span class="tag null">NO</span></td></tr>
+            <tr><td><code>08&ndash;09</code></td><td><strong>Four Exponentials &amp; Zagier</strong></td><td>Corollaries / MZV dimension counts (<code>d<sub>w</sub> = d<sub>w&minus;2</sub> + d<sub>w&minus;3</sub></code>).</td><td><span class="tag null">NO</span></td></tr>
+            <tr><td><code>10</code></td><td><strong><code>p</code>-adic Schanuel</strong></td><td>Transcendence in the ultrametric <code>p</code>-adic tree (<code>|1 &minus; 730|<sub>3</sub> = 1/729</code>) &mdash; same tree as Chapter 2&rsquo;s <code>2<sup>k&minus;1</sup></code> lift.</td><td><span class="tag null">NO</span></td></tr>
+            <tr><td><code>11&ndash;12</code></td><td><strong>Leopoldt &amp; Gross&ndash;Kuzmin</strong></td><td>Full rank of <code>p</code>-adic unit logarithm lattices (<code>r<sub>1</sub>+r<sub>2</sub>&minus;1</code>). Computing real-quadratic unit groups in <code>&#8474;(&radic;N)</code> factors <code>N</code> in <code>BQP</code> (Hallgren), not classical <code>P</code>.</td><td><span class="tag null">NO</span> (classical)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="chapter" id="ch8">
+      <div class="chapter-num">Chapter 08 &middot; Epistemic Integrity Ledger</div>
+      <h2>Proved, Measured, Falsified &amp; Open</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Artifact / Claim</th><th>Status</th><th>Exact Anchor</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>PrimeRsaFactoringGeometrySoundness.lean</code></strong></td>
+              <td><span class="tag proved">LEAN 4 PROVED</span></td>
+              <td><code>10/10</code> public theorems (<code>0 sorry</code>, <code>0 Classical.choice</code>, <code>0 ofReduceBool</code>, <code>0 warnings</code> on <code>v4.29.1</code> &amp; <code>v4.31.0</code>; <code>2</code> ZERO-axiom).</td>
+            </tr>
+            <tr>
+              <td><strong>Live Compiled <code>.olean</code> Diffo Audit</strong></td>
+              <td><span class="tag proved">DIFFO VERIFIED</span></td>
+              <td><code>54/54</code> exact probes (<code>0</code> discrepancies) + <code>5/5</code> real planted mutant kills (<code>prime_rsa_factoring_geometry_receipt.json</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Synthetic Factoring Lab (<code>16..1024b</code>)</strong></td>
+              <td><span class="tag measured">MEASURED OFFLINE</span></td>
+              <td>Deterministic receipt <code>science_sha256 = c371510d6b195b518d8d16dcf52980b2340d7dcffc9594f91e65ac93789b9595</code> (<code>1.573s</code> / <code>1.563s</code> dual-run identical, <code>0</code> timeouts).</td>
+            </tr>
+            <tr>
+              <td><strong>&ldquo;LLL Breaks RSA / AI Broke Bitcoin&rdquo; Claims</strong></td>
+              <td><span class="tag null">REFUTED / NULL</span></td>
+              <td>Schnorr <code>LLL</code> drops to <code>0.00%</code> smooth hits at <code>28..52b</code>; <code>@princechaddha</code> found <code>0</code> Debian RNG matches and only historical reused-nonce bugs.</td>
+            </tr>
+            <tr>
+              <td><strong>Dec 2026 <code>openai/math</code> Preprints (12 papers)</strong></td>
+              <td><span class="tag open">UNREFEREED</span></td>
+              <td>Tagged <code>UNREFEREED_AI_RELEASE_PARTIAL_LEAN</code>; none provides a classical break of clean <code>RSA-2048</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Clean <code>RSA-2048</code> / <code>P vs NP</code> / Live Keys</strong></td>
+              <td><span class="tag open">INTACT / NONE</span></td>
+              <td><code>rsa_2048_classically_broken = False</code>, <code>live_keys_touched = False</code>, <code>p_vs_np_claim = "NONE"</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>PrimeFactoringDeepObservatorySoundness.lean</code></strong></td>
+              <td><span class="tag proved">LEAN 4 PROVED</span></td>
+              <td><code>8/8</code> public theorems (Gauss ambiguous splitting, Brahmagupta invariant, CRT 4-roots, cubic GNFS homomorphism, adelic <code>gcd(vN+1,N)=1</code>, zero-axiom guardrails; <code>0 sorry</code>, <code>0 Classical.choice</code>, <code>0 warnings</code> on <code>v4.29.1</code> &amp; <code>v4.31.0</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 2 Deep Observatory &amp; Gate-8 Twin</strong></td>
+              <td><span class="tag measured">MEASURED OFFLINE</span></td>
+              <td>Receipt <code>science_sha256 = 811f0a4d45b1e14b534bd39aaf774db6088a05acb7f46c0b899f9ab00b8e843d</code> (dual-run identical, <code>56/56</code> live <code>.olean</code> diffo, <code>5/5</code> mutants, <code>lwe_pqc_broken = False</code>, <code>quantum_scaling_claim = "NONE"</code>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>PrimeCavityHomotopySoundness.lean</code></strong></td>
+              <td><span class="tag proved">LEAN 4 PROVED</span></td>
+              <td><code>6/6</code> public theorems (Airy monotone isolation, root unit transmission, reflectivity non-negativity, LWE linear row preconditioning, noiseless zero residual, zero-axiom guardrails; <code>0 sorry</code>, <code>0 Classical.choice</code>, <code>0 warnings</code> on <code>v4.29.1</code> &amp; <code>v4.31.0</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 3 Airy-Comb Cavity &amp; LWE Homotopy</strong></td>
+              <td><span class="tag measured">MEASURED OFFLINE</span></td>
+              <td>Receipt <code>science_sha256 = baabbcacdcb21f2d5de02016ed4c92ba36dd5f67efe9ea4bd25d77e2cc94c437</code> (dual-run identical, <code>50/50</code> live <code>.olean</code> diffo, <code>5/5</code> mutants, Airy <code>F=16384</code> hits <code>672/672 (100% QS)</code>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>PrimeGnfsClassGroupLweSoundness.lean</code></strong></td>
+              <td><span class="tag proved">LEAN 4 PROVED</span></td>
+              <td><code>6/6</code> public theorems (quadratic-ring sqrt norm, GNFS congruence of squares, Gauss <code>T<sub>k</sub></code> &amp; <code>S</code> <code>SL<sub>2</sub>(&#8484;)</code> discriminant invariance, LWE error-budget triangle bound, zero-axiom guardrails; <code>0 sorry</code>, <code>0 Classical.choice</code>, <code>0 warnings</code> on <code>v4.29.1</code> &amp; <code>v4.31.0</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 4 End-to-End GNFS, Cl(&minus;4N) &amp; LWE Budget</strong></td>
+              <td><span class="tag measured">MEASURED OFFLINE</span></td>
+              <td>Receipt <code>science_sha256 = 1db3494994140c7700f0d4066936c4d1d22c1d47789ed2ae51b770bd89e61a62</code> (dual-run identical, <code>50/50</code> live <code>.olean</code> diffo, <code>5/5</code> mutants, cubic Mini-GNFS <code>8/8</code> exact <code>&#8484;[&alpha;]</code> sqrt, Cl(&minus;4N) <code>8/8</code>, LWE <code>&tau;=2</code> max err <code>= 2</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch9">
+      <div class="chapter-num">Chapter 09 &middot; Quadratic Forms &amp; Spectral Class Numbers</div>
+      <h2>Gauss&rsquo;s Quadratic-Form Orbit, <code>SQUFOF</code>, &amp; Shanks&rsquo;s <code>L(1, &chi;)</code> Spectral Jump</h2>
+      <p>
+        Every semiprime <code>N = p &middot; q</code> hides periodic structure inside its binary quadratic forms.
+        In the real-quadratic continued fraction of <code>&radic;N</code>, the orbit walks blindly through reduced forms until hitting an <strong>ambiguous midpoint</strong> (<code>Q<sub>k+1</sub> = Q<sub>k</sub></code> or <code>P<sub>k+1</sub> = P<sub>k</sub></code>), which splits <code>N</code> immediately.
+        Across <code>16b</code>, <code>20b</code>, and <code>24b</code> synthetic semiprimes, every orbit splits <code>N</code> cleanly &mdash; yet local arithmetic gradients (<code>log<sub>2</sub> Q<sub>k</sub></code>, mod-2 Legendre sums, and R&eacute;dei triple-linking proxies) show <strong>near-zero correlation</strong> with distance to the midpoint (<code>|r| &le; 0.076</code>), explaining why classical walks feel flat.
+        Meanwhile, Shanks&rsquo;s <code>SQUFOF</code> achieves <strong><code>15/15</code> exact splits</strong> through <code>56</code> bits, and the small-prime Euler product <code>L(1, &chi;<sub>&minus;4N</sub>)</code> (primes <code>r &le; 500</code>, zero knowledge of <code>p, q</code>) predicts the exact imaginary class number <code>h(&minus;4N)</code> to <strong><code>1.32%</code> mean relative error</strong>!
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 5 &middot; Real-Quadratic Orbit X-Ray (20b) vs. Shanks L(1, &chi;<sub>&minus;4N</sub>) Spectral Jump (16..24b)</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-gauss="orbit">Real-Quadratic Orbit Q<sub>k</sub>(t)</button>
+            <button class="pill-btn" type="button" data-gauss="l1">Shanks L(1, &chi;) Spectral Jump</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="gaussCanvas" class="viz" width="900" height="320"></canvas></div>
+        <div class="figure-caption" id="gaussCaption"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric / Bit Length</th>
+              <th><code>SQUFOF</code> Exact</th>
+              <th>Mean Steps / <code>N<sup>1/4</sup></code></th>
+              <th>Orbit Corr (<code>log<sub>2</sub>Q</code> / Mod-2 / R&eacute;dei)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>16b</code> orbit (<code>N=38243</code>, amb=31)</td><td>Exact split</td><td>&mdash;</td><td><code>+0.0085</code> / <code>+0.0433</code> / <code>+0.0757</code></td></tr>
+            <tr><td><code>20b</code> orbit (<code>N=723253</code>, amb=364)</td><td>Exact split</td><td>&mdash;</td><td><code>&minus;0.0350</code> / <code>+0.0244</code> / <code>&minus;0.0019</code></td></tr>
+            <tr><td><code>24b</code> orbit (<code>N=13505369</code>, amb=1468)</td><td>Exact split (<code>SQUFOF 3/3</code>)</td><td><code>36.0</code> steps (<code>0.672</code>)</td><td><code>+0.0051</code> / <code>+0.0448</code> / <code>&minus;0.0113</code></td></tr>
+            <tr><td><code>32b / 40b</code> <code>SQUFOF</code></td><td><code>3/3</code> &amp; <code>3/3</code></td><td><code>338.3</code> (<code>1.740</code>) / <code>727.0</code> (<code>0.945</code>)</td><td>&mdash;</td></tr>
+            <tr><td><code>48b / 56b</code> <code>SQUFOF</code></td><td><code>3/3</code> &amp; <code>3/3</code></td><td><code>22,810.3</code> (<code>6.492</code>) / <code>30,981.0</code> (<code>2.204</code>)</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch10">
+      <div class="chapter-num">Chapter 10 &middot; Curved Geometry &amp; Lifting</div>
+      <h2>Lenstra&rsquo;s <code>ECM</code> &amp; Curved <code>GNFS</code> Norm Shrinkage (<code>N<sup>1/2</sup> &rarr; N<sup>1/3</sup></code>)</h2>
+      <p>
+        Two geometric escapes break out of rigid flat arithmetic.
+        First, <strong>Lenstra&rsquo;s Elliptic Curve Method (<code>ECM</code>)</strong> replaces the single rigid group <code>(&#8484;/N&#8484;)<sup>&times;</sup></code> with a family of projective Montgomery curves so the hidden group order slides across the Hasse interval until hitting a smooth order. On adversarial unbalanced <code>64b</code> semiprimes where <code>p</code> is a <code>24b</code> safe prime (<code>p&minus;1 = 2r</code>, <code>r &gt; B<sub>1</sub> = 5000</code>), <code>Pollard p&minus;1</code> fails <strong><code>0/3</code></strong> while <code>ECM</code> recovers <strong><code>3/3</code></strong> in <code>2.33</code> curves mean!
+      </p>
+      <p>
+        Second, lifting <code>N</code> into a <strong>degree-3 base-<code>m</code> <code>GNFS</code> polynomial</strong> (<code>f(m) = N</code>, homomorphism proven in Lean 4 theorem <code>gnfs_algebraic_homomorphism_exact</code>) shrinks rational candidate norms from <code>N<sup>1/2</sup></code> down toward <code>N<sup>1/3</sup></code>. Over identical <code>1,200</code>-candidate boxes (<code>B = 150</code>), rational norm savings grow linearly from <strong><code>11.39b</code></strong> (<code>32b</code>) to <strong><code>16.68b</code></strong> (<code>64b</code>), lifting <code>64b</code> smooth hits from <code>0.33</code> (flat <code>QS</code>) to <strong><code>13.00</code></strong>.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 6 &middot; Flat QS vs. Curved Cubic GNFS Norm Shrinkage &amp; ECM vs. Pollard p&minus;1</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-gnfs="norm">Flat QS vs. Curved GNFS (32..64b)</button>
+            <button class="pill-btn" type="button" data-gnfs="ecm">ECM vs. Pollard p&minus;1 (Non-Smooth 64b)</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="gnfsCanvas" class="viz" width="900" height="320"></canvas></div>
+        <div class="figure-caption" id="gnfsCaption"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch11">
+      <div class="chapter-num">Chapter 11 &middot; Gate-8 Digital Twin</div>
+      <h2>Coupled Oscillators, Learned Feedback, &amp; Synthetic <code>LWE</code> Phase Landscapes</h2>
+      <p>
+        To test whether coupled phase oscillators and nonlinear analog regenerative feedback actually help on factoring smoothness and lattice geometry (Gate&nbsp;8 of <em>The Golden Pot</em>), we run two strictly matched, offline digital-twin benchmarks:
+      </p>
+      <ul>
+        <li><strong>Prime-Resonator Smooth Sieve (<code>28..44b</code>, budget <code>K=400</code>, window <code>25,000</code>):</strong> Exact prime-root cosine superposition (<code>COUPLED_OSCILLATOR_PHASE_LOCK</code>) yields <strong><code>55</code> smooth hits (<code>3.67&times;</code> vs. random null <code>15</code>, shuffled control <code>17</code>)</strong>, and online <code>tanh</code> regenerative feedback lifts it further to <strong><code>59</code> (<code>3.93&times;</code>)</strong>. Yet discrete <code>QS</code> log-sieve hits <strong><code>672</code> (<code>44.80&times;</code>)</strong>: broad cosine crests spill weight onto non-roots, proving why high-finesse sharp resonance spikes matter!</li>
+        <li><strong>Synthetic Toy <code>LWE</code> Phase Landscape (<code>q = 97</code>, <code>n = 6..12</code>, <code>24</code> restarts, <code>80</code> steps):</strong> Damped continuous oscillators settle to <code>0/10</code> everywhere inside the glassy periodic cosine landscape <code>1 &minus; cos(2&pi;(Au &minus; b)/q)</code>. Adding <strong>violation-coupled Morse saddle-melting heat + online <code>tanh</code> feedback + 1-flip polish</strong> rescues <code>n = 6</code> to <strong><code>5/10</code></strong> (<code>5&times;</code> random null <code>1/10</code>) and <code>n = 8</code> to <strong><code>2/10</code></strong> before hitting the high-frequency glass cliff at <code>n &ge; 10</code> (<code>0/10</code>), while exact integer Kannan-embedding <strong><code>LLL</code> solves <code>40/40 (100%)</code></strong>.</li>
+      </ul>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 7 &middot; Gate-8 Matched Benchmarks: Prime-Resonator Sieve vs. Toy LWE Phase Landscape</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-gate8="smooth">Prime-Resonator Smooth Sieve (28..44b)</button>
+            <button class="pill-btn" type="button" data-gate8="lwe">Synthetic LWE Landscape (n = 6..12)</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="gate8Canvas" class="viz" width="900" height="320"></canvas></div>
+        <div class="figure-caption" id="gate8Caption"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch12">
+      <div class="chapter-num">Chapter 12 &middot; Cavity Finesse &amp; Preconditioning Tradeoffs</div>
+      <h2>High-Finesse Fabry&ndash;P&eacute;rot Airy-Comb Sieve &amp; <code>LWE</code> Homotopy</h2>
+      <p>
+        Chapter 11 uncovered two sharp engineering questions: (1) can sharpening broad prime cosines into high-finesse <strong>Fabry&ndash;P&eacute;rot Airy-comb spikes</strong> <code>1 / (1 + F sin&sup2;(&pi;(t &minus; r)/p))</code> close the <code>3.93&times; &rarr; 44.80&times;</code> gap against discrete <code>QS</code> &mdash; and how sensitive are those spikes to real hardware phase jitter (like <code>POT</code>&rsquo;s measured <code>1.22&deg;</code>)? (2) Can smooth-to-sharp frequency homotopy or shallow pairwise row shortening break through toy <code>LWE</code>&rsquo;s periodic glass cliff?
+      </p>
+      <ul>
+        <li><strong>Airy-Comb Closes 100% of the Gap (<code>F=1 &rarr; 16,384</code>):</strong> Smooth hits climb monotonically from <code>67</code> (<code>F=1</code>, <code>9.97%</code> of <code>QS</code>) &rarr; <code>453</code> (<code>F=256</code>, <code>67.41%</code>) &rarr; <code>622</code> (<code>F=1,024</code>, <code>92.56%</code>) &rarr; <code>667</code> (<code>F=4,096</code>, <code>99.26%</code>) &rarr; <strong><code>672</code> (<code>F=16,384</code>, <code>100.00%</code> exact match to <code>QS</code>!)</strong>, while shuffling the root phases at <code>F=4,096</code> collapses to <strong><code>8</code> (<code>0.53&times;</code> random)</strong>.</li>
+        <li><strong>Real Phase-Jitter Crossover:</strong> Under <code>POT</code>-level static phase jitter (<code>1.22&deg;</code>), <code>F=4,096</code> holds <strong><code>583</code> (<code>86.76%</code> of <code>QS</code>)</strong>. At <code>3.0&deg;</code> jitter, however, <strong><code>F=256</code> (<code>334</code> hits) beats <code>F=4,096</code> (<code>284</code> hits)</strong> &mdash; over-sharpening a resonator beyond its phase-stability budget hurts recall!</li>
+        <li><strong><code>LWE</code> Homotopy &amp; Error-Amplification Tradeoff (<code>q=97, n=6..12</code>):</strong> Shallow pairwise row shortening slashes mean L2 row norms dramatically (e.g., <code>n=6</code>: <code>67.98 &rarr; 39.71 &rarr; 13.50</code>; <code>n=12</code>: <code>96.28 &rarr; 65.92 &rarr; 25.91</code>). <strong><code>1</code>-pass shallow preconditioning wins among all wave arms</strong> (<code>7/10</code> at <code>n=6</code>, <code>2/10</code> at <code>n=8</code>, beating raw Morse <code>6/10</code> &amp; <code>0/10</code>). Pushing to <code>2</code> passes drops back to <code>4/10</code> &amp; <code>0/10</code> because row subtractions amplify secret error <code>e<sub>i</sub> &plusmn; e<sub>j</sub></code> faster than they smooth the landscape, and pure frequency homotopy on raw rows gets only <code>3/10</code> at <code>n=6</code> &mdash; while exact integer Kannan-embedding <code>LLL</code> solves <strong><code>40/40 (100%)</code></strong>.</li>
+      </ul>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 8 &middot; Fabry&ndash;P&eacute;rot Airy-Comb Finesse Sweep + Jitter vs. LWE Homotopy &amp; Preconditioning</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-ch12="airy">Airy-Comb Finesse &amp; Jitter Crossover</button>
+            <button class="pill-btn" type="button" data-ch12="lwe">LWE Homotopy &amp; Shallow Preconditioning</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="cavityHomotopyCanvas" class="viz" width="900" height="320"></canvas></div>
+        <div class="figure-caption" id="ch12Caption"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch13">
+      <div class="chapter-num">Chapter 13 &middot; Full End-to-End Factoring &amp; Error-Budget Pareto</div>
+      <h2>Cubic <code>Mini-GNFS</code>, <code>L(1, &chi;)</code>-Guided <code>Cl(&minus;4N)</code>, &amp; Error-Budgeted <code>LWE</code></h2>
+      <p>
+        Phase 4 closes the loop from geometric theory to <strong>complete end-to-end factorizations</strong> and a definitive two-hemisphere <code>LWE</code> Pareto audit:
+      </p>
+      <ul>
+        <li><strong>End-to-End Monic Cubic <code>Mini-GNFS</code> (<code>20..32b</code>, <code>8/8</code> exact):</strong> Full pipeline &mdash; irreducible monic cubic selection, rational + algebraic first-degree factor bases, <code>10</code> Adleman quadratic characters, 2D coprime sieving, bitmask <code>GF(2)</code> nullspace, and <strong>exact <code>&#8484;[&alpha;]</code> cubic square root via <code>p</code>-adic Newton&ndash;Hensel lifting</strong> (only <code>3&ndash;5</code> doubling steps to exact <code>&beta;&sup2; = &gamma;</code> over <code>&#8484;</code>!). Recovers every synthetic prime factor through <code>32b</code> (e.g., <code>40,151</code> and <code>50,261</code>).</li>
+        <li><strong>Shanks <code>L(1, &chi;<sub>&minus;4N</sub>)</code>-Guided <code>Cl(&minus;4N)</code> Ambiguous-Form Factoring (<code>20..32b</code>, <code>8/8</code> exact):</strong> Jumping straight to <code>g<sup>round(h_euler)</sup></code> (using primes <code>r &le; 2,000</code>, zero knowledge of <code>p, q</code>) and running BSGS finds an exact order-2 Gauss ambiguous form in <strong><code>1.04&times;&ndash;2.06&times;</code> fewer operations than blind <code>N<sup>1/4</sup></code></strong> (<code>7</code> splits via <code>b=0</code>, plus <code>20b-1</code> hitting <code>[909, 4, 909]</code> with <code>a = c</code>!).</li>
+        <li><strong>Error-Budgeted Two-Hemisphere <code>LWE</code> Pareto Frontier (<code>q=97, n=6..12</code>):</strong> Strict coefficient tracking proves <code>||c<sub>i</sub>||<sub>1</sub> &le; 2</code> caps global <code>max(|C e|) = 2</code> across all <code>40</code> instances (Lean theorem <code>lwe_error_budget_triangle_bound</code>), while unbudgeted 2-pass hits <code>2.6&ndash;2.7</code> and local 5-row <code>LLL</code> blocks hit <code>2.9&ndash;3.5</code>. Crucially, <strong>every local/shallow-preconditioned continuous wave arm stalls at <code>3&ndash;6/10 (n=6)</code>, <code>0&ndash;1/10 (n=8)</code>, and <code>0/10 (n&ge;10)</code></strong>, whereas exact global Kannan-embedding <code>LLL</code> solves <strong><code>40/40 (100%)</code></strong> &mdash; proving modular <code>LWE</code> needs global basis reduction (Hemisphere&nbsp;B) rather than local wave tweaks.</li>
+      </ul>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 9 &middot; End-to-End Cubic Mini-GNFS / Cl(&minus;4N) Speedup &amp; LWE Error-Budget Frontier</div>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-ch13="factoring">Mini-GNFS Hensel &amp; Cl(&minus;4N) Speedup</button>
+            <button class="pill-btn" type="button" data-ch13="lwe">LWE Error-Budget Pareto (n = 6..12)</button>
+          </div>
+        </div>
+        <div class="canvas-stage"><canvas id="gnfsL1LweCanvas" class="viz" width="900" height="320"></canvas></div>
+        <div class="figure-caption" id="ch13Caption"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Instance</th>
+              <th>Cubic <code>Mini-GNFS</code> (<code>rels/cols</code>, Hensel)</th>
+              <th><code>Cl(&minus;4N)</code> Form &amp; Speedup vs. <code>N<sup>1/4</sup></code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>20b-0 / 20b-1</code></td><td><code>81/65</code> (3 steps, <code>547</code>) &middot; <code>80/64</code> (3 steps, <code>521</code>)</td><td><code>[577,0,911]</code> (<code>1.04&times;</code>) &middot; <code>[909,4,909]</code> (<code>1.16&times;</code>)</td></tr>
+            <tr><td><code>24b-0 / 24b-1</code></td><td><code>82/66</code> (3 steps, <code>2459</code>) &middot; <code>85/69</code> (4 steps, <code>2557</code>)</td><td><code>[3557,0,3881]</code> (<code>2.03&times;</code>) &middot; <code>[3271,0,3907]</code> (<code>2.06&times;</code>)</td></tr>
+            <tr><td><code>28b-0 / 28b-1</code></td><td><code>118/102</code> (4 steps, <code>8923</code>) &middot; <code>134/118</code> (4 steps, <code>8849</code>)</td><td><code>[9539,0,11953]</code> (<code>1.59&times;</code>) &middot; <code>[12911,0,15017]</code> (<code>2.00&times;</code>)</td></tr>
+            <tr><td><code>32b-0 / 32b-1</code></td><td><code>136/120</code> (5 steps, <code>40151</code>) &middot; <code>146/130</code> (4 steps, <code>50261</code>)</td><td><code>[52189,0,55259]</code> (<code>1.56&times;</code>) &middot; <code>[43889,0,55057]</code> (<code>1.63&times;</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>PRIME RSA &amp; Factoring Geometry Visual Atlas</strong> &mdash; Subcategory Companion to <a href="prime_geometric_atlas.html">PRIME Geometric Atlas</a> &amp; <a href="prime_crypto_mining_atlas.html">Crypto Mining Atlas</a>.
+      Offline self-contained HTML, zero external dependencies, deterministic HiDPI canvases, strictly synthetic offline benchmarks only.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  function isDark() { return rootEl.getAttribute("data-theme") === "dark"; }
+  function pal() {
+    return isDark()
+      ? { bg1: "#0c151e", bg2: "#12212e", grid: "rgba(120,180,210,0.12)", ink: "#e8eef4", muted: "#8ea0b2", accent: "#4ad9c2", gold: "#f0b952", coral: "#ff796b", indigo: "#8fa2ff", card: "#182734" }
+      : { bg1: "#fdfcf9", bg2: "#f3eee3", grid: "rgba(120,108,86,0.14)", ink: "#1a1f24", muted: "#67727e", accent: "#0f6e64", gold: "#b8811c", coral: "#c4473a", indigo: "#3949ab", card: "#ffffff" };
+  }
+
+  function setupCanvas(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas._bw === undefined) {
+      canvas._bw = parseInt(canvas.getAttribute("width"), 10) || 840;
+      canvas._bh = parseInt(canvas.getAttribute("height"), 10) || 300;
+    }
+    var w = canvas._bw, h = canvas._bh;
+    var tw = Math.round(w * dpr), th = Math.round(h * dpr);
+    if (canvas.width !== tw || canvas.height !== th || canvas._dpr !== dpr) {
+      canvas._dpr = dpr;
+      canvas.width = tw;
+      canvas.height = th;
+      canvas.style.aspectRatio = w + " / " + h;
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function clearBg(ctx, w, h, p) {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, p.bg1);
+    g.addColorStop(1, p.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // -------------------------------------------------------------------------
+  // Canvas 1: Additive Line (+) vs Multiplicative Prime-Log Space (.)
+  // -------------------------------------------------------------------------
+  var seamMode = "abc";
+  var seamCanvas = document.getElementById("seamCanvas");
+  var seamBtns = document.querySelectorAll("button[data-seam]");
+  var seamCaption = document.getElementById("seamCaption");
+
+  function drawSeam() {
+    var s = setupCanvas(seamCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+
+    ctx.strokeStyle = p.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 24);
+    ctx.lineTo(w / 2, h - 24);
+    ctx.stroke();
+
+    // Left title
+    ctx.font = "700 13px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = p.coral;
+    ctx.textAlign = "center";
+    ctx.fillText("ADDITIVE / ARCHIMEDEAN LINE  (+ , |x|_\u221e)", w * 0.25, 32);
+
+    ctx.fillStyle = p.accent;
+    ctx.fillText("MULTIPLICATIVE PRIME-LOG SPACE  (\u00b7 , e_p)", w * 0.75, 32);
+
+    // Draw Left line
+    var lx0 = 48, lx1 = w / 2 - 42, ly = 165;
+    ctx.strokeStyle = p.muted;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx0, ly); ctx.lineTo(lx1, ly); ctx.stroke();
+
+    if (seamMode === "abc") {
+      // Bar segments 3 + 125 = 128
+      var scale = (lx1 - lx0) / 135;
+      ctx.fillStyle = p.gold;
+      ctx.fillRect(lx0, ly - 24, 3 * scale + 6, 18);
+      ctx.fillStyle = p.indigo;
+      ctx.fillRect(lx0 + 3 * scale + 8, ly - 24, 125 * scale - 4, 18);
+      ctx.fillStyle = p.coral;
+      ctx.fillRect(lx0, ly + 8, 128 * scale + 4, 16);
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillStyle = p.ink;
+      ctx.fillText("3 + 125 = 128  (size ~ 128)", w * 0.25, 224);
+      ctx.fillStyle = p.muted;
+      ctx.fillText("rad(3\u00b7125\u00b7128) = 2\u00b73\u00b75 = 30 < 128", w * 0.25, 246);
+
+      // Right prime bars: (2^7, 3^1, 5^3)
+      var primes = [{ n: "p = 2", e: 7, c: p.accent }, { n: "p = 3", e: 1, c: p.gold }, { n: "p = 5", e: 3, c: p.indigo }];
+      primes.forEach(function (pr, idx) {
+        var bx = w / 2 + 72 + idx * 104, by = 225, bh = pr.e * 20;
+        ctx.fillStyle = pr.c;
+        ctx.fillRect(bx, by - bh, 54, bh);
+        ctx.fillStyle = p.ink;
+        ctx.font = "700 12px ui-monospace, monospace";
+        ctx.fillText(pr.n, bx + 27, by + 20);
+        ctx.fillText("exp=" + pr.e, bx + 27, by - bh - 8);
+      });
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillText("11 prime copies compressed onto 3 axes", w * 0.75, 272);
+      seamCaption.innerHTML = "<strong>ABC Triple (3 + 5&sup3; = 2&sup7;):</strong> Simple addition mixes pure prime powers across the seam. Only 3 distinct primes (<code>2, 3, 5</code>) generate <code>3 &times; 125 &times; 128</code>, giving radical <code>30 &lt; 128</code> &mdash; the exact tension bounded by the <code>ABC</code> conjecture.";
+    } else if (seamMode === "qs") {
+      var mx = (lx0 + lx1) * 0.5;
+      ctx.fillStyle = p.coral;
+      ctx.beginPath(); ctx.arc(mx - 65, ly, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.accent;
+      ctx.beginPath(); ctx.arc(mx - 42, ly, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(mx - 42, ly - 18, 22, 10);
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillStyle = p.ink;
+      ctx.fillText("\u221aN", mx - 65, ly + 26);
+      ctx.fillText("x = \u230a\u221aN\u230b+j", mx + 5, ly + 26);
+      ctx.fillStyle = p.muted;
+      ctx.fillText("Additive smallness: x\u00b2 - N \u226a N", w * 0.25, 232);
+
+      // Right: GF(2) parity grid
+      var labels = ["x\u2081\u00b2-N", "x\u2082\u00b2-N", "x\u2083\u00b2-N", "XOR = 0"];
+      var mat = [[1, 0, 1, 0], [0, 1, 1, 1], [1, 1, 0, 1], [0, 0, 0, 0]];
+      for (var r = 0; r < 4; r++) {
+        var ry = 78 + r * 42;
+        ctx.fillStyle = r === 3 ? p.accent : p.ink;
+        ctx.textAlign = "right";
+        ctx.font = "700 12px ui-monospace, monospace";
+        ctx.fillText(labels[r], w / 2 + 128, ry + 18);
+        ctx.textAlign = "center";
+        for (var c = 0; c < 4; c++) {
+          var cx = w / 2 + 146 + c * 52;
+          ctx.fillStyle = (r === 3) ? p.accent : (mat[r][c] ? p.indigo : p.card);
+          ctx.strokeStyle = p.muted;
+          ctx.lineWidth = 1;
+          ctx.fillRect(cx, ry, 40, 28);
+          ctx.strokeRect(cx, ry, 40, 28);
+          ctx.fillStyle = (r === 3 || mat[r][c]) ? "#fff" : p.muted;
+          ctx.fillText(String(mat[r][c]), cx + 20, ry + 18);
+        }
+      }
+      ctx.fillStyle = p.muted;
+      ctx.fillText("Even exponent sum \u21d2 exact square y\u00b2", w * 0.75, 266);
+      seamCaption.innerHTML = "<strong>Quadratic Sieve + Layer-1 GF(2):</strong> Choosing <code>x</code> just above <code>&radic;N</code> biases <code>x&sup2; &minus; N</code> to be small (left), boosting prime-factor smoothness so <code>GF(2)</code> linear algebra finds an all-even subset (right) giving <code>x&sup2; &equiv; y&sup2; (mod N)</code>.";
+    } else {
+      ctx.fillStyle = p.gold;
+      ctx.fillRect(lx0 + 20, ly - 14, 90, 28);
+      ctx.fillStyle = p.indigo;
+      ctx.fillRect(lx0 + 116, ly - 14, 96, 28);
+      ctx.fillStyle = p.ink;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("p \u2248 \u221aN", lx0 + 65, ly + 4);
+      ctx.fillText("q \u2248 \u221aN", lx0 + 164, ly + 4);
+      ctx.fillStyle = p.muted;
+      ctx.fillText("Carry zipper hides p, q in N = p\u00b7q", w * 0.25, 232);
+
+      // Right: 2-sparse giant prime axes
+      ctx.fillStyle = p.muted;
+      ctx.fillText("2-sparse in an astronomically huge prime basis:", w * 0.75, 102);
+      ctx.fillStyle = p.card;
+      ctx.strokeStyle = p.accent;
+      ctx.lineWidth = 2;
+      ctx.fillRect(w / 2 + 80, 128, 260, 74);
+      ctx.strokeRect(w / 2 + 80, 128, 260, 74);
+      ctx.fillStyle = p.accent;
+      ctx.font = "700 14px ui-monospace, monospace";
+      ctx.fillText("e(N) = 1\u00b7e_p + 1\u00b7e_q", w * 0.75, 160);
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.fillText("p, q ~ 2^1024  (unseen basis axes)", w * 0.75, 184);
+      seamCaption.innerHTML = "<strong>Balanced RSA (N = p &middot; q):</strong> In the prime-log lattice, <code>N</code> is trivially 2-sparse &mdash; just one copy of <code>p</code> and one copy of <code>q</code> &mdash; but both axes lie around <code>2<sup>1024</sup></code>, completely invisible to local additive carries.";
+    }
+  }
+
+  seamBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      seamMode = btn.getAttribute("data-seam");
+      seamBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawSeam();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 2: 2-Adic Hensel Tree (N = 22331 = 137 * 163)
+  // -------------------------------------------------------------------------
+  var henselSlider = document.getElementById("henselSlider");
+  var henselVal = document.getElementById("henselVal");
+  var henselCanvas = document.getElementById("henselCanvas");
+  var henselCaption = document.getElementById("henselCaption");
+
+  function drawHensel() {
+    var kMax = parseInt(henselSlider.value, 10) || 6;
+    henselVal.textContent = String(kMax);
+    var s = setupCanvas(henselCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+
+    var nVal = 22331, pTrue = 137, qTrue = 163;
+    var levels = [[{ a: 1, b: 1, ok: true }]];
+    for (var k = 1; k < kMax; k++) {
+      var prev = levels[k - 1];
+      var m = 1 << k, m2 = 1 << (k + 1), target = nVal % m2;
+      var nxt = [];
+      for (var i = 0; i < prev.length; i++) {
+        var nd = prev[i];
+        for (var da = 0; da <= 1; da++) {
+          for (var db = 0; db <= 1; db++) {
+            var np = nd.a + da * m, nq = nd.b + db * m;
+            if (((np * nq) % m2) === target) {
+              var isTrue = ((np === (pTrue % m2)) && (nq === (qTrue % m2))) || ((np === (qTrue % m2)) && (nq === (pTrue % m2)));
+              nxt.push({ a: np, b: nq, ok: isTrue, parent: i });
+            }
+          }
+        }
+      }
+      levels.push(nxt);
+    }
+
+    var padX = 48, padY = 44, usableH = h - padY * 2 - 22;
+    var rowStep = kMax > 1 ? usableH / (kMax - 1) : 0;
+
+    // Edges
+    for (var lv = 1; lv < levels.length; lv++) {
+      var y0 = padY + (lv - 1) * rowStep;
+      var y1 = padY + lv * rowStep;
+      var prevArr = levels[lv - 1];
+      var curArr = levels[lv];
+      for (var j = 0; j < curArr.length; j++) {
+        var node = curArr[j];
+        var x0 = padX + ((node.parent + 0.5) / prevArr.length) * (w - padX * 2);
+        var x1 = padX + ((j + 0.5) / curArr.length) * (w - padX * 2);
+        ctx.strokeStyle = node.ok ? p.accent : p.grid;
+        ctx.lineWidth = node.ok ? 2.4 : (curArr.length > 64 ? 0.6 : 1.0);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+    }
+
+    // Nodes & labels
+    for (var lv2 = 0; lv2 < levels.length; lv2++) {
+      var yy = padY + lv2 * rowStep;
+      var arr = levels[lv2];
+      var r = arr.length > 64 ? 1.8 : (arr.length > 16 ? 3.0 : 4.5);
+      for (var q = 0; q < arr.length; q++) {
+        var xx = padX + ((q + 0.5) / arr.length) * (w - padX * 2);
+        ctx.fillStyle = arr[q].ok ? p.accent : p.coral;
+        ctx.globalAlpha = arr[q].ok ? 1.0 : (arr.length > 32 ? 0.45 : 0.72);
+        ctx.beginPath(); ctx.arc(xx, yy, arr[q].ok ? Math.max(r, 4.2) : r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1.0;
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillStyle = p.muted;
+      ctx.textAlign = "left";
+      ctx.fillText("k=" + (lv2 + 1) + "  (" + arr.length + ")", 8, yy + 4);
+    }
+
+    ctx.textAlign = "center";
+    ctx.font = "700 12.5px ui-monospace, monospace";
+    ctx.fillStyle = p.ink;
+    var leaves = levels[levels.length - 1].length;
+    ctx.fillText("Ordered 2-adic branches mod 2^" + kMax + " = " + (1 << kMax) + " :  " + leaves + "  (= 2^" + (kMax - 1) + " exact)   |   True global factors: (137, 163)", w / 2, h - 16);
+    henselCaption.innerHTML = "<strong>At depth k = " + kMax + " (mod " + (1 << kMax) + "):</strong> Exactly <code>" + leaves + " = 2<sup>" + (kMax - 1) + "</sup></code> ordered pairs satisfy <code>p&middot;q &equiv; 22331 (mod " + (1 << kMax) + ")</code> locally. Teal highlights the true factor lineage <code>(137, 163)</code>; all other <code>" + (leaves - 2 >= 0 ? (leaves - 2) : 0) + "</code> nodes are locally valid ghosts until the global <code>&radic;N</code> cut eliminates them.";
+  }
+  henselSlider.addEventListener("input", drawHensel);
+
+  // -------------------------------------------------------------------------
+  // Canvas 3: Measured Exp 1 Data (SAT Multiplier vs QS + GF(2))
+  // -------------------------------------------------------------------------
+  var exp1Mode = "status";
+  var qsCanvas = document.getElementById("qsCanvas");
+  var exp1Btns = document.querySelectorAll("button[data-exp1]");
+  var exp1Rows = [
+    { b: 16, sat: true, satC: 940, fb: 9, rels: 16, qs: true },
+    { b: 20, sat: true, satC: 1514, fb: 13, rels: 27, qs: true },
+    { b: 24, sat: true, satC: 2224, fb: 18, rels: 32, qs: true },
+    { b: 28, sat: true, satC: 3070, fb: 26, rels: 40, qs: true },
+    { b: 32, sat: true, satC: 4052, fb: 22, rels: 36, qs: true },
+    { b: 36, sat: false, satC: 5170, fb: 31, rels: 45, qs: true },
+    { b: 40, sat: null, satC: 0, fb: 40, rels: 54, qs: true },
+    { b: 48, sat: null, satC: 0, fb: 86, rels: 100, qs: true },
+    { b: 56, sat: null, satC: 0, fb: 127, rels: 141, qs: true },
+    { b: 64, sat: null, satC: 0, fb: 225, rels: 239, qs: true }
+  ];
+
+  function drawQs() {
+    var s = setupCanvas(qsCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+
+    var padL = 72, padR = 36, padT = 48, padB = 52;
+    var gw = w - padL - padR, gh = h - padT - padB;
+    var colW = gw / exp1Rows.length;
+
+    ctx.font = "700 13px -apple-system, sans-serif";
+    ctx.fillStyle = p.ink;
+    ctx.textAlign = "left";
+    ctx.fillText(exp1Mode === "status" ? "SAT Multiplier Clause Size & Cliff (12k cap) vs QS+GF(2) Solve" : "Quadratic Sieve Factor Base |FB| vs Smooth Relations Collected", padL, 28);
+
+    ctx.strokeStyle = p.grid;
+    ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + (g / 4) * gh;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+    }
+
+    var maxY = exp1Mode === "status" ? 5600 : 260;
+    ctx.font = "600 11px ui-monospace, monospace";
+    ctx.fillStyle = p.muted;
+    ctx.textAlign = "right";
+    for (var g2 = 0; g2 <= 4; g2++) {
+      var val = Math.round(maxY * (1 - g2 / 4));
+      ctx.fillText(String(val), padL - 10, padT + (g2 / 4) * gh + 4);
+    }
+
+    exp1Rows.forEach(function (r, idx) {
+      var cx = padL + idx * colW + colW * 0.5;
+      var bw = Math.min(26, colW * 0.34);
+      if (exp1Mode === "status") {
+        if (r.sat !== null) {
+          var sh = (r.satC / maxY) * gh;
+          ctx.fillStyle = r.sat ? p.indigo : p.coral;
+          ctx.fillRect(cx - bw - 2, padT + gh - sh, bw, sh);
+          ctx.textAlign = "center";
+          ctx.fillStyle = r.sat ? p.indigo : p.coral;
+          ctx.fillText(r.sat ? "SAT" : "CAP", cx - bw / 2 - 2, padT + gh - sh - 6);
+        }
+        var qh = gh * 0.08 + (idx / (exp1Rows.length - 1)) * gh * 0.72;
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(cx + 2, padT + gh - qh, bw, qh);
+        ctx.textAlign = "center";
+        ctx.fillStyle = p.accent;
+        ctx.fillText("OK", cx + bw / 2 + 2, padT + gh - qh - 6);
+      } else {
+        var fh = (r.fb / maxY) * gh;
+        var rh = (r.rels / maxY) * gh;
+        ctx.fillStyle = p.gold;
+        ctx.fillRect(cx - bw - 2, padT + gh - fh, bw, fh);
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(cx + 2, padT + gh - rh, bw, rh);
+        ctx.textAlign = "center";
+        ctx.fillStyle = p.accent;
+        ctx.fillText(String(r.rels), cx + bw / 2 + 2, padT + gh - rh - 6);
+      }
+      ctx.fillStyle = p.ink;
+      ctx.textAlign = "center";
+      ctx.fillText(r.b + "b", cx, padT + gh + 20);
+    });
+
+    ctx.textAlign = "right";
+    ctx.font = "600 11.5px -apple-system, sans-serif";
+    ctx.fillStyle = p.ink;
+    if (exp1Mode === "status") {
+      ctx.fillText("Indigo: SAT solved (clauses)  |  Coral: SAT CONFLICT_LIMIT  |  Teal: QS+GF(2) EXACT (rank bar)", w - padR, h - 10);
+    } else {
+      ctx.fillText("Gold: Factor Base |FB|  |  Teal: Smooth Relations Collected (exceeds |FB| \u21d2 guaranteed GF(2) dependency)", w - padR, h - 10);
+    }
+  }
+
+  exp1Btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      exp1Mode = btn.getAttribute("data-exp1");
+      exp1Btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawQs();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 4: Coppersmith Howgrave-Graham Threshold (256-bit N, m=2, t=2)
+  // -------------------------------------------------------------------------
+  var copSlider = document.getElementById("copSlider");
+  var copVal = document.getElementById("copVal");
+  var copCanvas = document.getElementById("copCanvas");
+  var copCaption = document.getElementById("copCaption");
+
+  function drawCop() {
+    var unk = parseInt(copSlider.value, 10) || 44;
+    copVal.textContent = String(unk);
+    var s = setupCanvas(copCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+
+    // Log2 scale of det^(1/5) = (3/5)*256 + 2*unk vs p^2 = 256 bits
+    var padL = 78, padR = 36, padT = 46, padB = 46;
+    var gw = w - padL - padR, gh = h - padT - padB;
+    var yMin = 150, yMax = 380;
+    function xOf(u) { return padL + ((u - 16) / (108 - 16)) * gw; }
+    function yOf(v) { return padT + gh - ((v - yMin) / (yMax - yMin)) * gh; }
+
+    ctx.strokeStyle = p.grid;
+    ctx.lineWidth = 1;
+    [160, 200, 256, 300, 360].forEach(function (yv) {
+      var py = yOf(yv);
+      ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillStyle = p.muted;
+      ctx.textAlign = "right";
+      ctx.fillText(yv + "b", padL - 10, py + 4);
+    });
+
+    // Safe threshold line y = 256 (p^2 = N)
+    var thrY = yOf(256);
+    ctx.strokeStyle = p.coral;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(padL, thrY); ctx.lineTo(w - padR, thrY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign = "left";
+    ctx.fillStyle = p.coral;
+    ctx.font = "700 11.5px ui-monospace, monospace";
+    ctx.fillText("Howgrave-Graham ceiling: log2(p\u00b2) = 256b  (cutoff X \u2248 51.2b)", padL + 8, thrY - 8);
+
+    // Lattice norm curve log2(det^(1/5)) = 153.6 + 2*u
+    ctx.strokeStyle = p.accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (var u = 16; u <= 108; u += 2) {
+      var lv = 153.6 + 2.0 * u;
+      if (u === 16) ctx.moveTo(xOf(u), yOf(lv));
+      else ctx.lineTo(xOf(u), yOf(lv));
+    }
+    ctx.stroke();
+
+    // Current marker
+    var curLv = 153.6 + 2.0 * unk;
+    var ok = unk < 51.2;
+    ctx.fillStyle = ok ? p.accent : p.coral;
+    ctx.beginPath(); ctx.arc(xOf(unk), yOf(curLv), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.textAlign = unk > 80 ? "right" : "left";
+    ctx.fillText(unk + "b \u2192 " + curLv.toFixed(1) + "b (" + (ok ? "LIFTS TO Z" : "EXCEEDS p\u00b2") + ")", xOf(unk) + (unk > 80 ? -12 : 12), yOf(curLv) + 4);
+
+    // Mark measured points 44b and 100b
+    [[44, "exp4 weak (OK)"], [100, "exp4 ctrl (SAFE)"]].forEach(function (pt) {
+      var ux = pt[0], ly = 153.6 + 2.0 * ux;
+      ctx.strokeStyle = p.gold;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(xOf(ux), yOf(ly), 10, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = p.gold;
+      ctx.textAlign = "center";
+      ctx.font = "600 10.5px ui-monospace, monospace";
+      ctx.fillText(pt[1], xOf(ux), Math.min(h - 22, yOf(ly) + 22));
+    });
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = p.ink;
+    ctx.font = "600 12px -apple-system, sans-serif";
+    ctx.fillText("Unknown LSBs of 128-bit prime p  (MSB leaked = " + (128 - unk) + " / 128 bits = " + (((128 - unk) / 128) * 100).toFixed(1) + "%)", w / 2, h - 10);
+
+    copCaption.innerHTML = ok
+      ? "<strong>At " + unk + " unknown bits (" + (((128 - unk) / 128) * 100).toFixed(1) + "% MSBs leaked):</strong> The scaled lattice satisfies <code>log<sub>2</sub>(det<sup>1/5</sup>) = " + curLv.toFixed(1) + " &lt; 256</code>, so <code>LLL</code> forces <code>|g(x<sub>0</sub>)| &lt; p&sup2; &rArr; g(x<sub>0</sub>) = 0</code> over <code>&#8484;</code> &mdash; recovering <code>p</code> deterministically."
+      : "<strong>At " + unk + " unknown bits (" + (((128 - unk) / 128) * 100).toFixed(1) + "% MSBs leaked):</strong> The norm bound reaches <code>" + curLv.toFixed(1) + " &ge; 256</code>; modular multiples of <code>p&sup2;</code> can no longer be ruled out, so the clean control stays safe.";
+  }
+  copSlider.addEventListener("input", drawCop);
+
+  function renderAll() { drawSeam(); drawHensel(); drawQs(); drawCop(); drawGauss(); drawGnfs(); drawGate8(); drawCavityHomotopy(); drawGnfsL1Lwe(); }
+
+  // -------------------------------------------------------------------------
+  // Canvas 5: Gauss Real-Quadratic Orbit (20b) & Shanks L(1, chi) Spectral Jump
+  // -------------------------------------------------------------------------
+  var gaussMode = "orbit";
+  var gaussCanvas = document.getElementById("gaussCanvas");
+  var gaussBtns = document.querySelectorAll("button[data-gauss]");
+  var gaussCaption = document.getElementById("gaussCaption");
+
+  var ORBIT_20B = [
+    [0,9.557,0],[9,8.353,0],[19,10.44,0],[28,8.304,0],[37,9.872,0],[47,9.313,0],[56,9.069,0],[65,9.011,0],
+    [75,10.213,0],[84,4.755,0],[93,8.82,0],[103,6.34,0],[112,9.349,0],[121,9.435,0],[131,6.82,0],[140,6.755,0],
+    [149,8.464,0],[159,9.99,0],[168,10.417,0],[177,6.524,0],[187,8.574,0],[196,9.386,0],[205,8.629,0],[215,8.683,0],
+    [224,9.66,0],[233,9.137,0],[243,9.236,0],[252,10.447,0],[261,10.317,0],[271,10.378,0],[280,8.898,0],[289,8.718,0],
+    [299,9.86,0],[308,10.465,0],[317,8.88,0],[327,8.629,0],[336,9.866,0],[345,10.061,0],[355,9.839,0],[364,7.044,1]
+  ];
+  var L1_ROWS = [
+    { lbl: "16b-0", hex: 340, heu: 346.35, err: 1.87 },
+    { lbl: "16b-1", hex: 90, heu: 91.15, err: 1.28 },
+    { lbl: "16b-2", hex: 50, heu: 50.13, err: 0.25 },
+    { lbl: "20b-0", hex: 730, heu: 744.12, err: 1.93 },
+    { lbl: "20b-1", hex: 666, heu: 645.53, err: 3.07 },
+    { lbl: "20b-2", hex: 428, heu: 430.12, err: 0.50 },
+    { lbl: "24b-0", hex: 1468, heu: 1474.13, err: 0.42 },
+    { lbl: "24b-1", hex: 1464, heu: 1485.08, err: 1.44 },
+    { lbl: "24b-2", hex: 3416, heu: 3376.62, err: 1.15 }
+  ];
+
+  function drawGauss() {
+    var s = setupCanvas(gaussCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+    var padL = 62, padR = 28, padT = 36, padB = 48;
+    var gw = w - padL - padR, gh = h - padT - padB;
+
+    if (gaussMode === "orbit") {
+      var yMin = 4.0, yMax = 11.2;
+      function xo(st) { return padL + (st / 364.0) * gw; }
+      function yo(lv) { return padT + gh - ((lv - yMin) / (yMax - yMin)) * gh; }
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [4, 6, 8, 10].forEach(function (yv) {
+        ctx.beginPath(); ctx.moveTo(padL, yo(yv)); ctx.lineTo(w - padR, yo(yv)); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText("2^" + yv, padL - 8, yo(yv) + 4);
+      });
+      ctx.strokeStyle = p.indigo; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ORBIT_20B.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(xo(pt[0]), yo(pt[1]));
+        else ctx.lineTo(xo(pt[0]), yo(pt[1]));
+      });
+      ctx.stroke();
+      ORBIT_20B.forEach(function (pt) {
+        var isAmb = pt[2] === 1;
+        ctx.fillStyle = isAmb ? p.coral : p.accent;
+        ctx.beginPath(); ctx.arc(xo(pt[0]), yo(pt[1]), isAmb ? 7 : 3, 0, Math.PI * 2); ctx.fill();
+      });
+      var lastPt = ORBIT_20B[ORBIT_20B.length - 1];
+      ctx.fillStyle = p.coral; ctx.textAlign = "right"; ctx.font = "700 11.5px ui-monospace, monospace";
+      ctx.fillText("Ambiguous midpoint (step 364) \u2192 splits N=723253!", xo(lastPt[0]) - 10, yo(lastPt[1]) + 18);
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Continued-fraction step k of \u221a723253  (40-point measured trace; zero local trend: r = \u22120.035)", w / 2, h - 12);
+      gaussCaption.innerHTML = "<strong>Measured 20-bit Orbit (<code>N = 723,253</code>):</strong> <code>log<sub>2</sub> Q<sub>k</sub></code> oscillates flatly (<code>r = &minus;0.035</code>) until hitting the exact ambiguous midpoint at step <code>364</code> where <code>gcd</code> splits <code>N</code> instantly.";
+    } else {
+      var maxV = 3800.0;
+      var slot = gw / L1_ROWS.length;
+      var bw = Math.min(24, slot * 0.34);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 1000, 2000, 3000].forEach(function (yv) {
+        var py = padT + gh - (yv / maxV) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(String(yv), padL - 8, py + 4);
+      });
+      L1_ROWS.forEach(function (r, idx) {
+        var cx = padL + slot * (idx + 0.5);
+        var h1 = (r.hex / maxV) * gh;
+        var h2 = (r.heu / maxV) * gh;
+        ctx.fillStyle = p.indigo;
+        ctx.fillRect(cx - bw - 1, padT + gh - h1, bw, h1);
+        ctx.fillStyle = p.gold;
+        ctx.fillRect(cx + 1, padT + gh - h2, bw, h2);
+        ctx.fillStyle = p.accent; ctx.textAlign = "center"; ctx.font = "700 10px ui-monospace, monospace";
+        ctx.fillText(r.err.toFixed(1) + "%", cx, padT + gh - Math.max(h1, h2) - 5);
+        ctx.fillStyle = p.ink;
+        ctx.fillText(r.lbl, cx, padT + gh + 18);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Indigo: Exact class number h(\u22124N)   |   Gold: Small-prime Euler L(1, \u03c7) (r \u2264 500)   |   Mean rel. error = 1.32%", w / 2, h - 10);
+      gaussCaption.innerHTML = "<strong>Shanks <code>L(1, &chi;<sub>&minus;4N</sub>)</code> Spectral Jump:</strong> Using only small primes <code>r &le; 500</code> (never knowing <code>p, q</code>), the Euler product lands within <strong><code>1.32%</code></strong> mean error of exact <code>h(&minus;4N)</code> across all <code>9</code> instances.";
+    }
+  }
+  gaussBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      gaussMode = btn.getAttribute("data-gauss");
+      gaussBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawGauss();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 6: Flat QS vs. Curved Cubic GNFS Norm & ECM vs. Pollard p-1
+  // -------------------------------------------------------------------------
+  var gnfsMode = "norm";
+  var gnfsCanvas = document.getElementById("gnfsCanvas");
+  var gnfsBtns = document.querySelectorAll("button[data-gnfs]");
+  var gnfsCaption = document.getElementById("gnfsCaption");
+
+  var GNFS_ROWS = [
+    { b: 32, qs: 25.939, rat: 14.554, alg: 19.92, sav: 11.385, qsHit: 14.33, ratHit: 290.67 },
+    { b: 40, qs: 29.731, rat: 17.089, alg: 24.652, sav: 12.642, qsHit: 7.0, ratHit: 162.0 },
+    { b: 48, qs: 33.666, rat: 19.713, alg: 26.095, sav: 13.954, qsHit: 0.67, ratHit: 88.33 },
+    { b: 56, qs: 37.864, rat: 22.511, alg: 30.341, sav: 15.353, qsHit: 0.0, ratHit: 33.33 },
+    { b: 64, qs: 41.856, rat: 25.172, alg: 31.053, sav: 16.684, qsHit: 0.33, ratHit: 13.0 }
+  ];
+  var ECM_ROWS = [
+    { lbl: "Balanced 32b", pm1: 3, ecm: 3, curves: 1.0 },
+    { lbl: "Balanced 40b", pm1: 3, ecm: 3, curves: 1.0 },
+    { lbl: "Balanced 48b", pm1: 2, ecm: 3, curves: 1.33 },
+    { lbl: "Non-Smooth p\u22121 64b", pm1: 0, ecm: 3, curves: 2.33 }
+  ];
+
+  function drawGnfs() {
+    var s = setupCanvas(gnfsCanvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+    var padL = 62, padR = 32, padT = 36, padB = 48;
+    var gw = w - padL - padR, gh = h - padT - padB;
+
+    if (gnfsMode === "norm") {
+      var yMin = 10, yMax = 45;
+      function xn(b) { return padL + ((b - 32) / 32.0) * gw; }
+      function yn(v) { return padT + gh - ((v - yMin) / (yMax - yMin)) * gh; }
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [15, 25, 35, 45].forEach(function (yv) {
+        ctx.beginPath(); ctx.moveTo(padL, yn(yv)); ctx.lineTo(w - padR, yn(yv)); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv + "b", padL - 8, yn(yv) + 4);
+      });
+      function plotSeries(key, col, label, offY) {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.8; ctx.beginPath();
+        GNFS_ROWS.forEach(function (r, idx) {
+          if (idx === 0) ctx.moveTo(xn(r.b), yn(r[key]));
+          else ctx.lineTo(xn(r.b), yn(r[key]));
+        });
+        ctx.stroke();
+        GNFS_ROWS.forEach(function (r) {
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(xn(r.b), yn(r[key]), 5, 0, Math.PI * 2); ctx.fill();
+        });
+        var last = GNFS_ROWS[GNFS_ROWS.length - 1];
+        ctx.fillStyle = col; ctx.textAlign = "right"; ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillText(label + " (" + last[key].toFixed(1) + "b)", xn(last.b) - 8, yn(last[key]) + offY);
+      }
+      plotSeries("qs", p.coral, "Flat QS x\u00b2\u2212N", -10);
+      plotSeries("alg", p.indigo, "GNFS Alg F(a,b)", -10);
+      plotSeries("rat", p.accent, "GNFS Rat |a\u2212bm|", 18);
+      GNFS_ROWS.forEach(function (r) {
+        ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 11px ui-monospace, monospace";
+        ctx.fillText(r.b + "b (\u2212" + r.sav.toFixed(1) + "b)", xn(r.b), padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Measured median log\u2082 norm across 1,200 candidates (cubic base-m lift saves 11.4b \u2192 16.7b)", w / 2, h - 10);
+      gnfsCaption.innerHTML = "<strong>Curved Lift Norm Shrinkage:</strong> Lifting <code>N</code> into a cubic number field bends the slope from <code>~1/2</code> (<code>QS</code>) toward <code>~1/3</code> (<code>GNFS</code> rational), boosting <code>64b</code> smooth hits from <code>0.33</code> to <strong><code>13.00</code></strong> per <code>1,200</code> trials.";
+    } else {
+      var slot = gw / ECM_ROWS.length;
+      var bw = 38;
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 1, 2, 3].forEach(function (yv) {
+        var py = padT + gh - (yv / 3.2) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv + "/3", padL - 8, py + 4);
+      });
+      ECM_ROWS.forEach(function (r, idx) {
+        var cx = padL + slot * (idx + 0.5);
+        var hp = (r.pm1 / 3.2) * gh;
+        var he = (r.ecm / 3.2) * gh;
+        ctx.fillStyle = r.pm1 === 0 ? p.coral : p.gold;
+        ctx.fillRect(cx - bw - 4, padT + gh - hp, bw, Math.max(2, hp));
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(cx + 4, padT + gh - he, bw, he);
+        ctx.textAlign = "center"; ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillStyle = r.pm1 === 0 ? p.coral : p.gold;
+        ctx.fillText(r.pm1 + "/3", cx - bw / 2 - 4, padT + gh - hp - 6);
+        ctx.fillStyle = p.accent;
+        ctx.fillText(r.ecm + "/3 (" + r.curves.toFixed(1) + "c)", cx + bw / 2 + 4, padT + gh - he - 6);
+        ctx.fillStyle = p.ink;
+        ctx.fillText(r.lbl, cx, padT + gh + 20);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Left bar: Pollard p\u22121 (B\u2081=5000)   |   Right bar: Montgomery ECM (B\u2081=5000, mean curves shown)", w / 2, h - 10);
+      gnfsCaption.innerHTML = "<strong>Why Curves Beat One Rigid Group:</strong> When <code>p&minus;1 = 2r</code> contains a large prime factor <code>r &gt; 5,000</code>, <code>Pollard p&minus;1</code> hits <strong><code>0/3</code></strong> while <code>ECM</code> jumps onto a curve with smooth order and hits <strong><code>3/3</code></strong> (mean <code>2.33</code> curves).";
+    }
+  }
+  gnfsBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      gnfsMode = btn.getAttribute("data-gnfs");
+      gnfsBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawGnfs();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 7: Gate-8 Prime-Resonator Sieve & Synthetic Toy LWE Landscape
+  // -------------------------------------------------------------------------
+  var gate8Mode = "smooth";
+  var gate8Canvas = document.getElementById("gate8Canvas");
+  var gate8Btns = document.querySelectorAll("button[data-gate8]");
+  var gate8Caption = document.getElementById("gate8Caption");
+
+  var SMOOTH_ARMS = [
+    { lbl: "Random Null", hits: 15, enr: "1.00\u00d7", col: "muted" },
+    { lbl: "Shuffled Phase", hits: 17, enr: "1.13\u00d7", col: "coral" },
+    { lbl: "Coupled Osc", hits: 55, enr: "3.67\u00d7", col: "indigo" },
+    { lbl: "Feedback Osc", hits: 59, enr: "3.93\u00d7", col: "gold" },
+    { lbl: "Classic QS Sieve", hits: 672, enr: "44.80\u00d7", col: "accent" }
+  ];
+  var LWE_ROWS = [
+    { n: 6, rnd: 1, osc: 0, morse: 5, lll: 10 },
+    { n: 8, rnd: 0, osc: 0, morse: 2, lll: 10 },
+    { n: 10, rnd: 0, osc: 0, morse: 0, lll: 10 },
+    { n: 12, rnd: 0, osc: 0, morse: 0, lll: 10 }
+  ];
+
+  function drawGate8() {
+    var s = setupCanvas(gate8Canvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+    var padL = 62, padR = 32, padT = 36, padB = 48;
+    var gw = w - padL - padR, gh = h - padT - padB;
+
+    if (gate8Mode === "smooth") {
+      // Log10 scale so 15, 55, 59, and 672 are all clearly legible together
+      var yMax = 3.0;
+      var slot = gw / SMOOTH_ARMS.length;
+      var bw = Math.min(72, slot * 0.56);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [10, 30, 100, 300, 1000].forEach(function (yv) {
+        var py = padT + gh - (Math.log10(yv) / yMax) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(String(yv), padL - 8, py + 4);
+      });
+      SMOOTH_ARMS.forEach(function (a, idx) {
+        var cx = padL + slot * (idx + 0.5);
+        var bh = (Math.log10(Math.max(1, a.hits)) / yMax) * gh;
+        ctx.fillStyle = p[a.col];
+        ctx.fillRect(cx - bw / 2, padT + gh - bh, bw, bh);
+        ctx.textAlign = "center"; ctx.font = "700 11.5px ui-monospace, monospace";
+        ctx.fillText(a.hits + " (" + a.enr + ")", cx, padT + gh - bh - 7);
+        ctx.fillStyle = p.ink;
+        ctx.fillText(a.lbl, cx, padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Aggregate B=150 smooth hits (log scale, 9 instances across 28..44b, K=400 budget each)", w / 2, h - 10);
+      gate8Caption.innerHTML = "<strong>Sharp Spikes vs. Broad Cosines:</strong> Coupled oscillators (<code>3.67&times;</code>) and <code>tanh</code> feedback (<code>3.93&times;</code>) clearly beat random/shuffled controls &mdash; confirming real prime-root resonance &mdash; while discrete sharp <code>QS</code> spikes hit <strong><code>44.80&times;</code></strong> (<code>672</code> vs <code>59</code>).";
+    } else {
+      var slot2 = gw / LWE_ROWS.length;
+      var bw2 = 24;
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 2, 4, 6, 8, 10].forEach(function (yv) {
+        var py = padT + gh - (yv / 10.6) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv + "/10", padL - 8, py + 4);
+      });
+      LWE_ROWS.forEach(function (r, idx) {
+        var cx = padL + slot2 * (idx + 0.5);
+        var vals = [
+          { v: r.rnd, c: p.muted },
+          { v: r.osc, c: p.coral },
+          { v: r.morse, c: p.gold },
+          { v: r.lll, c: p.accent }
+        ];
+        vals.forEach(function (it, j) {
+          var bx = cx - (2 * bw2 + 6) + j * (bw2 + 4);
+          var bh = (it.v / 10.6) * gh;
+          ctx.fillStyle = it.c;
+          ctx.fillRect(bx, padT + gh - bh, bw2, Math.max(2, bh));
+          ctx.textAlign = "center"; ctx.font = "700 10px ui-monospace, monospace";
+          ctx.fillText(String(it.v), bx + bw2 / 2, padT + gh - bh - 5);
+        });
+        ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "700 11.5px ui-monospace, monospace";
+        ctx.fillText("n=" + r.n + " (m=" + (2 * r.n + 2) + ")", cx, padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Grey: Random  |  Coral: Damped Osc  |  Gold: Morse+tanh Feedback  |  Teal: Exact Kannan LLL", w / 2, h - 10);
+      gate8Caption.innerHTML = "<strong>Toy LWE (<code>q = 97</code>) Glass Cliff:</strong> Morse melting + online <code>tanh</code> feedback lifts pure oscillators from <code>0/10 &rarr; 5/10</code> at <code>n = 6</code> and <code>2/10</code> at <code>n = 8</code>, then stalls in periodic glass at <code>n &ge; 10</code> while exact <code>LLL</code> solves <strong><code>40/40</code></strong>.";
+    }
+  }
+  gate8Btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      gate8Mode = btn.getAttribute("data-gate8");
+      gate8Btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawGate8();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 8: Fabry-Perot Airy-Comb Finesse/Jitter & LWE Homotopy/Precond
+  // -------------------------------------------------------------------------
+  var ch12Mode = "airy";
+  var ch12Canvas = document.getElementById("cavityHomotopyCanvas");
+  var ch12Btns = document.querySelectorAll("button[data-ch12]");
+  var ch12Caption = document.getElementById("ch12Caption");
+
+  var AIRY_SWEEP = [
+    { F: 1, hits: 67 }, { F: 4, hits: 83 }, { F: 16, hits: 143 }, { F: 64, hits: 254 },
+    { F: 256, hits: 453 }, { F: 1024, hits: 622 }, { F: 4096, hits: 667 }, { F: 16384, hits: 672 }
+  ];
+  var AIRY_JITTER = [
+    { F: 16, sig: 0.5, hits: 141 }, { F: 16, sig: 1.22, hits: 141 }, { F: 16, sig: 3.0, hits: 138 },
+    { F: 256, sig: 0.5, hits: 449 }, { F: 256, sig: 1.22, hits: 432 }, { F: 256, sig: 3.0, hits: 334 },
+    { F: 4096, sig: 0.5, hits: 664 }, { F: 4096, sig: 1.22, hits: 583 }, { F: 4096, sig: 3.0, hits: 284 }
+  ];
+  var CH12_LWE = [
+    { n: 6, raw: 6, hom: 3, p1: 7, p2: 4, lll: 10, nr: "68.0\u219239.7\u219213.5" },
+    { n: 8, raw: 0, hom: 0, p1: 2, p2: 0, lll: 10, nr: "79.9\u219249.6\u219219.9" },
+    { n: 10, raw: 0, hom: 0, p1: 0, p2: 0, lll: 10, nr: "86.0\u219257.2\u219225.3" },
+    { n: 12, raw: 0, hom: 0, p1: 0, p2: 0, lll: 10, nr: "96.3\u219265.9\u219225.9" }
+  ];
+
+  function drawCavityHomotopy() {
+    var s = setupCanvas(ch12Canvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+    var padL = 62, padR = 32, padT = 36, padB = 48;
+    var gw = w - padL - padR, gh = h - padT - padB;
+
+    if (ch12Mode === "airy") {
+      var xMax = Math.log10(16384);
+      function xa(F) { return padL + (Math.log10(F) / xMax) * gw; }
+      function ya(hits) { return padT + gh - (hits / 720.0) * gh; }
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 150, 300, 450, 600, 672].forEach(function (yv) {
+        ctx.beginPath(); ctx.moveTo(padL, ya(yv)); ctx.lineTo(w - padR, ya(yv)); ctx.stroke();
+        ctx.fillStyle = yv === 672 ? p.accent : p.muted;
+        ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv === 672 ? "QS 672" : String(yv), padL - 8, ya(yv) + 4);
+      });
+      // QS ceiling dashed line
+      ctx.strokeStyle = p.accent; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, ya(672)); ctx.lineTo(w - padR, ya(672)); ctx.stroke();
+      ctx.setLineDash([]);
+      // Ideal 0.0 deg Airy curve
+      ctx.strokeStyle = p.indigo; ctx.lineWidth = 2.8; ctx.beginPath();
+      AIRY_SWEEP.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(xa(pt.F), ya(pt.hits));
+        else ctx.lineTo(xa(pt.F), ya(pt.hits));
+      });
+      ctx.stroke();
+      AIRY_SWEEP.forEach(function (pt) {
+        ctx.fillStyle = p.indigo;
+        ctx.beginPath(); ctx.arc(xa(pt.F), ya(pt.hits), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 10px ui-monospace, monospace";
+        ctx.fillText(String(pt.F), xa(pt.F), padT + gh + 18);
+      });
+      // Plot jitter points (0.5, 1.22 POT, 3.0 deg)
+      AIRY_JITTER.forEach(function (jp) {
+        var col = jp.sig === 0.5 ? p.accent : (jp.sig === 1.22 ? p.gold : p.coral);
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(xa(jp.F), ya(jp.hits), jp.sig === 1.22 ? 6 : 5, 0, Math.PI * 2); ctx.fill();
+      });
+      // Annotate crossover at F=4096 vs 256 for 3.0 deg
+      ctx.fillStyle = p.gold; ctx.textAlign = "right"; ctx.font = "700 10.5px ui-monospace, monospace";
+      ctx.fillText("1.22\u00b0 POT: 583", xa(4096) - 9, ya(583) + 4);
+      ctx.fillStyle = p.coral;
+      ctx.fillText("3.0\u00b0: 284 (<334 @ F=256!)", xa(4096) - 9, ya(284) + 4);
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Airy finesse parameter F (log scale)  |  Indigo: 0\u00b0  |  Gold: 1.22\u00b0 (POT)  |  Coral: 3.0\u00b0 jitter", w / 2, h - 10);
+      ch12Caption.innerHTML = "<strong>Airy-Comb Peak Isolation &amp; Jitter Crossover:</strong> Ideal <code>F = 16,384</code> hits <strong><code>672/672 (100% QS)</code></strong> while shuffled roots collapse to <code>8</code>. At <code>3.0&deg;</code> jitter, moderate <code>F = 256</code> (<code>334</code>) beats over-sharpened <code>F = 4,096</code> (<code>284</code>).";
+    } else {
+      var slot = gw / CH12_LWE.length;
+      var bw = 20;
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 2, 4, 6, 8, 10].forEach(function (yv) {
+        var py = padT + gh - (yv / 10.6) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv + "/10", padL - 8, py + 4);
+      });
+      CH12_LWE.forEach(function (r, idx) {
+        var cx = padL + slot * (idx + 0.5);
+        var vals = [
+          { v: r.raw, c: p.muted },
+          { v: r.hom, c: p.indigo },
+          { v: r.p1, c: p.gold },
+          { v: r.p2, c: p.coral },
+          { v: r.lll, c: p.accent }
+        ];
+        vals.forEach(function (it, j) {
+          var bx = cx - (2.5 * bw + 6) + j * (bw + 3);
+          var bh = (it.v / 10.6) * gh;
+          ctx.fillStyle = it.c;
+          ctx.fillRect(bx, padT + gh - bh, bw, Math.max(2, bh));
+          ctx.textAlign = "center"; ctx.font = "700 9.5px ui-monospace, monospace";
+          ctx.fillText(String(it.v), bx + bw / 2, padT + gh - bh - 5);
+        });
+        ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillText("n=" + r.n + " (" + r.nr + ")", cx, padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Grey: Raw Morse | Indigo: Pure Homotopy | Gold: 1-Pass Shallow | Coral: 2-Pass | Teal: Exact LLL", w / 2, h - 10);
+      ch12Caption.innerHTML = "<strong>Error-Amplification Tradeoff:</strong> <code>1</code>-pass shallow preconditioning wins among wave arms (<code>7/10</code> at <code>n=6</code>, <code>2/10</code> at <code>n=8</code>); <code>2</code> passes shrink norms further yet amplify secret error <code>e<sub>i</sub> &plusmn; e<sub>j</sub></code> (<code>4/10, 0/10</code>). Exact <code>LLL</code> stays <strong><code>40/40</code></strong>.";
+    }
+  }
+  ch12Btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      ch12Mode = btn.getAttribute("data-ch12");
+      ch12Btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawCavityHomotopy();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Canvas 9: End-to-End Cubic Mini-GNFS / Cl(-4N) & LWE Error-Budget Frontier
+  // -------------------------------------------------------------------------
+  var ch13Mode = "factoring";
+  var ch13Canvas = document.getElementById("gnfsL1LweCanvas");
+  var ch13Btns = document.querySelectorAll("button[data-ch13]");
+  var ch13Caption = document.getElementById("ch13Caption");
+
+  var CL_ROWS = [
+    { lbl: "20b-0", ops: 26, nq: 26.93, spd: 1.04 },
+    { lbl: "20b-1", ops: 26, nq: 30.15, spd: 1.16 },
+    { lbl: "24b-0", ops: 30, nq: 60.95, spd: 2.03 },
+    { lbl: "24b-1", ops: 29, nq: 59.79, spd: 2.06 },
+    { lbl: "28b-0", ops: 65, nq: 103.33, spd: 1.59 },
+    { lbl: "28b-1", ops: 59, nq: 118.0, spd: 2.00 },
+    { lbl: "32b-0", ops: 149, nq: 231.74, spd: 1.56 },
+    { lbl: "32b-1", ops: 136, nq: 221.71, spd: 1.63 }
+  ];
+  var CH13_LWE = [
+    { lbl: "Raw Morse", err: 1.00, n6: 6, n8: 1, col: "muted" },
+    { lbl: "\u03c4\u22642 Budget", err: 1.78, n6: 3, n8: 0, col: "indigo" },
+    { lbl: "\u03c4\u22643 Dual", err: 1.85, n6: 3, n8: 1, col: "gold" },
+    { lbl: "Unbudg. 2p", err: 2.65, n6: 5, n8: 1, col: "coral" },
+    { lbl: "Local-5 LLL", err: 3.23, n6: 5, n8: 1, col: "coral" },
+    { lbl: "Global LLL", err: 1.00, n6: 10, n8: 10, col: "accent" }
+  ];
+
+  function drawGnfsL1Lwe() {
+    var s = setupCanvas(ch13Canvas), ctx = s.ctx, w = s.w, h = s.h, p = pal();
+    clearBg(ctx, w, h, p);
+    var padL = 62, padR = 32, padT = 36, padB = 48;
+    var gw = w - padL - padR, gh = h - padT - padB;
+
+    if (ch13Mode === "factoring") {
+      var maxY = 260.0;
+      var slot = gw / CL_ROWS.length;
+      var bw = Math.min(26, slot * 0.34);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 60, 120, 180, 240].forEach(function (yv) {
+        var py = padT + gh - (yv / maxY) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(String(yv), padL - 8, py + 4);
+      });
+      CL_ROWS.forEach(function (r, idx) {
+        var cx = padL + slot * (idx + 0.5);
+        var hn = (r.nq / maxY) * gh;
+        var ho = (r.ops / maxY) * gh;
+        ctx.fillStyle = p.muted;
+        ctx.fillRect(cx - bw - 1, padT + gh - hn, bw, hn);
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(cx + 1, padT + gh - ho, bw, ho);
+        ctx.fillStyle = p.gold; ctx.textAlign = "center"; ctx.font = "700 10px ui-monospace, monospace";
+        ctx.fillText(r.spd.toFixed(2) + "\u00d7", cx, padT + gh - Math.max(hn, ho) - 6);
+        ctx.fillStyle = p.ink;
+        ctx.fillText(r.lbl, cx, padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Grey: Blind N^(1/4)   |   Teal: L(1,\u03c7)-Guided Cl(\u22124N) BSGS Ops   |   Mini-GNFS exact: 8/8 (3\u20135 Hensel steps)", w / 2, h - 10);
+      ch13Caption.innerHTML = "<strong>Two Full End-to-End Factoring Engines (<code>20..32b</code>):</strong> Monic cubic <code>Mini-GNFS</code> recovers <strong><code>8/8</code></strong> exact <code>&#8484;[&alpha;]</code> square roots in <code>3&ndash;5</code> Hensel steps; <code>L(1,&chi;)</code>-guided <code>Cl(&minus;4N)</code> splits <strong><code>8/8</code></strong> in <code>1.04&times;&ndash;2.06&times;</code> fewer ops than blind <code>N<sup>1/4</sup></code>.";
+    } else {
+      var slot2 = gw / CH13_LWE.length;
+      var bw2 = Math.min(26, slot2 * 0.28);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 2, 4, 6, 8, 10].forEach(function (yv) {
+        var py = padT + gh - (yv / 10.6) * gh;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = "600 11px ui-monospace, monospace"; ctx.textAlign = "right";
+        ctx.fillText(yv + "/10", padL - 8, py + 4);
+      });
+      CH13_LWE.forEach(function (r, idx) {
+        var cx = padL + slot2 * (idx + 0.5);
+        var h6 = (r.n6 / 10.6) * gh;
+        var h8 = (r.n8 / 10.6) * gh;
+        ctx.fillStyle = p[r.col];
+        ctx.fillRect(cx - bw2 - 2, padT + gh - h6, bw2, Math.max(2, h6));
+        ctx.globalAlpha = 0.65;
+        ctx.fillRect(cx + 2, padT + gh - h8, bw2, Math.max(2, h8));
+        ctx.globalAlpha = 1.0;
+        ctx.textAlign = "center"; ctx.font = "700 10px ui-monospace, monospace"; ctx.fillStyle = p.ink;
+        ctx.fillText("e\u2248" + r.err.toFixed(1), cx, padT + gh - Math.max(h6, h8) - 6);
+        ctx.fillText(r.lbl, cx, padT + gh + 19);
+      });
+      ctx.fillStyle = p.ink; ctx.textAlign = "center"; ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("Solid bar: n=6 solved/10   |   Faded bar: n=8 solved/10   |   n\u226510: all waves 0/10 vs Global LLL 10/10", w / 2, h - 10);
+      ch13Caption.innerHTML = "<strong>Error-Budget Verdict (<code>q=97</code>):</strong> Strict <code>||c||<sub>1</sub>&le;2</code> caps global <code>max(|Ce|) = 2</code>, yet local/shallow preconditioning alone cannot cross the modular wrap past <code>n = 8</code>. Only global reduction (Hemisphere&nbsp;B <code>LLL</code>) solves <strong><code>40/40</code></strong>.";
+    }
+  }
+  ch13Btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      ch13Mode = btn.getAttribute("data-ch13");
+      ch13Btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      drawGnfsL1Lwe();
+    });
+  });
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    rootEl.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "Paper Monograph" : "Dark Observatory";
+    renderAll();
+  });
+  window.addEventListener("resize", renderAll);
+  renderAll();
+})();
+</script>
+</body>
+</html>

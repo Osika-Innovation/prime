@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>{{TITLE}} · PRIME</title>
+  <link rel="stylesheet" href="{{BASE}}assets/style.css">
+  <script src="{{BASE}}assets/app.js" defer></script>
+</head>
+<body data-root="{{BASE}}" class="{{BODY_CLASS}}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation"><span aria-hidden="true">☰</span></button>
+    <a class="brand" href="{{BASE}}index.html" aria-label="PRIME — Recursive Representation Intelligence home">
+      <svg class="brand-mark" width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="14.5" stroke="currentColor" stroke-width="1.5"/>
+        <polygon points="18,6 28.4,24 7.6,24" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span><strong>PRIME</strong><span class="brand-subtitle">Representation Intelligence</span></span>
+    </a>
+    <div class="search-wrap">
+      <label class="search-label" for="site-search">
+        <span class="visually-hidden">Search PRIME docs</span>
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+        <input id="site-search" type="search" placeholder="Search genes, intertwiners, Lean theorems…" autocomplete="off" aria-controls="search-panel" aria-expanded="false">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <section id="search-panel" class="search-panel" aria-label="Search results" hidden>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <ul id="search-results"></ul>
+      </section>
+    </div>
+    <nav class="header-links" aria-label="Sister projects">
+      <a class="repo-link" href="https://osika-innovation.github.io/kin/" target="_blank" rel="noopener">KIN OS <span aria-hidden="true">↗</span></a>
+      <a class="repo-link" href="https://osika-innovation.github.io/replicator/" target="_blank" rel="noopener">Replicator <span aria-hidden="true">↗</span></a>
+      <a class="repo-link" href="https://osika-innovation.github.io/karma/" target="_blank" rel="noopener">Karma Math <span aria-hidden="true">↗</span></a>
+      <a class="repo-link" href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <div class="page-layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <nav>{{SIDEBAR}}</nav>
+      <div class="sidebar-note">
+        <span class="eyebrow">Single Source of Truth</span>
+        <p>Compiled directly from canonical PRIME Markdown &amp; verified Lean 4 sources.</p>
+        <a href="{{BASE}}llms.txt">Agent reading map (llms.txt) <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <div class="content-column">
+      <main id="main-content" tabindex="-1">
+        <div class="page-meta">{{META}}</div>
+        <article>{{CONTENT}}</article>
+        {{GUIDE_NAV}}
+      </main>
+      <footer class="page-footer">
+        <p>PRIME · Independent Research &amp; Intelligence Project · Sister programmes: <a href="https://osika-innovation.github.io/kin/" target="_blank" rel="noopener">KIN</a> · <a href="https://osika-innovation.github.io/replicator/" target="_blank" rel="noopener">Replicator</a> · <a href="https://osika-innovation.github.io/karma/" target="_blank" rel="noopener">Karma</a></p>
+        <a href="{{RAW_URL}}">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+
+    <aside class="page-toc" aria-label="On this page">
+      <div>
+        <span class="eyebrow">On this page</span>
+        {{TOC}}
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

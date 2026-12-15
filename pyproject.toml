@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osika-prime"
+version = "0.1.0"
+description = "PRIME — Validity-guarded representation discovery, executable algebraic genes, universal geometry compilation, and capability-jailed self-improvement."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+]
+keywords = ["representation-learning", "intertwiners", "koopman", "jepa", "lean4", "sandboxing"]
+
+[project.urls]
+Homepage = "https://osika-innovation.github.io/prime/"
+Repository = "https://github.com/Osika-Innovation/prime"
+Kin = "https://osika-innovation.github.io/kin/"
+Replicator = "https://osika-innovation.github.io/replicator/"
+Karma = "https://osika-innovation.github.io/karma/"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prime*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,109 @@
+{
+  "site_title": "PRIME · Recursive Representation Intelligence",
+  "site_subtitle": "Executable algebraic genes & universal geometry compiler",
+  "site_url": "https://osika-innovation.github.io/prime/",
+  "repo_url": "https://github.com/Osika-Innovation/prime",
+  "sister_sites": {
+    "kin": "https://osika-innovation.github.io/kin/",
+    "replicator": "https://osika-innovation.github.io/replicator/",
+    "karma": "https://osika-innovation.github.io/karma/"
+  },
+  "landing": {
+    "id": "index",
+    "title": "PRIME — Recursive Representation Discovery & Executable Intelligence",
+    "description": "Validity-guarded observable intertwining, executable algebraic genes, pure-Init Lean 4 Universal Geometry Compiler, and capability-jailed Zone A self-improvement.",
+    "source": "site/pages/index.html",
+    "url": "index.html",
+    "group": "Start Here"
+  },
+  "documents": [
+    {
+      "id": "quickstart",
+      "title": "Overview & Quickstart",
+      "group": "Start Here",
+      "status": "Canonical",
+      "source": "README.md",
+      "url": "guides/quickstart.html",
+      "description": "What PRIME is, 60-second standalone Python + Lean 4 quickstart, four irreducible primitives, and epistemic guardrails.",
+      "connects": ["architecture", "theorems-and-lean", "ecosystem-and-interfaces"]
+    },
+    {
+      "id": "architecture",
+      "title": "Four-Primitive Architecture",
+      "group": "Core Kernel",
+      "status": "Canonical",
+      "source": "docs/ARCHITECTURE.md",
+      "url": "guides/architecture.html",
+      "description": "PATCH, GENE, GATE, and PINCER: why executable algebraic genes beat prose RAG on unseen compositions (-83.3% frontier tokens, 13.45x sibling speedup).",
+      "connects": ["quickstart", "theorems-and-lean", "ecosystem-and-interfaces"]
+    },
+    {
+      "id": "theorems-and-lean",
+      "title": "Theorems I–X & Pure-Init Lean 4",
+      "group": "Core Kernel",
+      "status": "Verified · Lean 4",
+      "source": "docs/THEOREMS_AND_LEAN.md",
+      "url": "guides/theorems-and-lean.html",
+      "description": "Twelve zero-Mathlib Lean 4 modules covering observable intertwining, the Five-Pillar Discoverability Law, cyclotomic E8 charts, and the Universal Geometry Compiler.",
+      "connects": ["architecture", "ecosystem-and-interfaces"]
+    },
+    {
+      "id": "ecosystem-and-interfaces",
+      "title": "Four-Repo Ecosystem & Runtime Contracts",
+      "group": "Ecosystem & Operations",
+      "status": "Canonical",
+      "source": "docs/ECOSYSTEM_AND_INTERFACES.md",
+      "url": "guides/ecosystem-and-interfaces.html",
+      "description": "One canonical source per capability across PRIME, KIN, Replicator, and Karma; acyclic dependency DAG and :8770 / PRIME_ROOT runtime contracts.",
+      "connects": ["architecture", "publishing-boundaries"]
+    },
+    {
+      "id": "publishing-boundaries",
+      "title": "Publication Boundaries & CI Gates",
+      "group": "Ecosystem & Operations",
+      "status": "Active",
+      "source": "docs/PUBLISHING_BOUNDARIES.md",
+      "url": "guides/publishing-boundaries.html",
+      "description": "Allowlist-only _site/ generation, zero-leak secret/path/disclosure auditing, and internal link verification.",
+      "connects": ["quickstart", "ecosystem-and-interfaces"]
+    }
+  ],
+  "atlases": [
+    {
+      "id": "plato-atlas",
+      "title": "Project Plato Research Atlas (Phases I–XII)",
+      "url": "atlases/prime_plato_research_atlas.html",
+      "description": "Interactive mathematical atlas covering Theorems I–X, the Five-Pillar Discoverability Law, Icosian E8 charts, and blind geometry compilation."
+    },
+    {
+      "id": "geometric-atlas",
+      "title": "PRIME Geometric Atlas (Ch. 1–22)",
+      "url": "atlases/prime_geometric_atlas.html",
+      "description": "Interactive 22-chapter visual exploration of observable intertwining, spherical JEPA selectors, boundary adapters, and abstention cones."
+    },
+    {
+      "id": "architecture-explorer",
+      "title": "PRIME Architecture Explorer v2",
+      "url": "atlases/architecture_explorer_v2.html",
+      "description": "Interactive diagram and benchmark explorer for the 4-primitive kernel, Bank-1/Bank-2 memory split, and Zone A SiblingFoundry."
+    },
+    {
+      "id": "topological-observer",
+      "title": "Topological Observer Lab",
+      "url": "atlases/prime_topological_observer.html",
+      "description": "Interactive holonomy and boundary-invariant observer demonstration."
+    },
+    {
+      "id": "crypto-mining-bounds",
+      "title": "Hash & Carry Barrier Atlas",
+      "url": "atlases/prime_crypto_mining_atlas.html",
+      "description": "Empirical & algebraic boundary audit documenting why ripple-carry SHA-256 resists continuous wave relaxation past R >= 7."
+    },
+    {
+      "id": "rsa-factoring-bounds",
+      "title": "Integer Lattice & Factoring Barrier Atlas",
+      "url": "atlases/prime_rsa_factoring_atlas.html",
+      "description": "Honest complexity-relocation audit across algebraic number fields and bounded tensor networks."
+    }
+  ]
+}

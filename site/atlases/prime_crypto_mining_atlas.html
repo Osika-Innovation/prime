@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crypto Mining Geometry — PRIME Geometric Visual Atlas Subcategory</title>
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --bg-alt: #f0ece2;
+    --card: #ffffff;
+    --card-border: #ddd6c7;
+    --ink: #1a1f24;
+    --ink-soft: #4c5661;
+    --ink-muted: #707b87;
+    --accent: #0f6e64;
+    --accent-soft: #e4f3f0;
+    --gold: #b8811c;
+    --gold-soft: #fbf3e1;
+    --coral: #c4473a;
+    --coral-soft: #fbeae8;
+    --indigo: #3949ab;
+    --indigo-soft: #eaedfb;
+    --canvas-bg: #fdfcf9;
+    --canvas-bg2: #f4f0e6;
+    --canvas-grid: rgba(120, 108, 86, 0.14);
+    --shadow: 0 8px 28px rgba(20, 28, 36, 0.06);
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1218;
+    --bg-alt: #121b24;
+    --card: #141f29;
+    --card-border: #253646;
+    --ink: #e8eef4;
+    --ink-soft: #b2c0ce;
+    --ink-muted: #7f91a3;
+    --accent: #4ad9c2;
+    --accent-soft: rgba(74, 217, 194, 0.12);
+    --gold: #f0b952;
+    --gold-soft: rgba(240, 185, 82, 0.12);
+    --coral: #ff796b;
+    --coral-soft: rgba(255, 121, 107, 0.12);
+    --indigo: #8fa2ff;
+    --indigo-soft: rgba(143, 162, 255, 0.14);
+    --canvas-bg: #0b141d;
+    --canvas-bg2: #101b27;
+    --canvas-grid: rgba(120, 180, 210, 0.11);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 24px;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .topbar-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-pill, .theme-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-pill:hover, .theme-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .layout {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 42px;
+    padding: 36px 28px 96px;
+  }
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 18px 64px; }
+    .toc { position: static !important; max-height: none !important; }
+  }
+
+  .toc {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding: 18px 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+  .toc a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 6px 9px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc a:hover, .toc a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .toc-subbox {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-border);
+  }
+  .toc-meta {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  main { max-width: 900px; min-width: 0; }
+
+  .hero {
+    padding: 34px 36px 32px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 34px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--indigo), var(--coral));
+  }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.16;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    line-height: 1.55;
+  }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 680px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: var(--sans);
+  }
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* Mission Control 3-Column Banner */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 38px;
+  }
+  @media (max-width: 820px) { .mission-grid { grid-template-columns: 1fr; } }
+  .mission-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .mission-card.pursuing { border-top-color: var(--indigo); }
+  .mission-card.wall { border-top-color: var(--coral); }
+  .mission-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .mission-card .mission-label { color: var(--accent); }
+  .mission-card.pursuing .mission-label { color: var(--indigo); }
+  .mission-card.wall .mission-label { color: var(--coral); }
+  .mission-card ul { margin: 0; padding-left: 17px; }
+  .mission-card li { margin-bottom: 6px; color: var(--ink-soft); }
+  .mission-card strong { color: var(--ink); }
+
+  section.chapter {
+    margin-bottom: 48px;
+    padding-top: 6px;
+  }
+  .chapter-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-size: 27px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 8px;
+    color: var(--ink);
+  }
+  p { margin: 0 0 14px; color: var(--ink); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--bg-alt);
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+  }
+
+  .figure-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 22px 0 24px;
+    overflow: hidden;
+  }
+  .figure-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 18px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .figure-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .figure-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .pill-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-soft);
+    transition: all 0.14s ease;
+  }
+  .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  [data-theme="dark"] .pill-btn.active { color: #071216; }
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+  }
+  input[type="range"] {
+    accent-color: var(--accent);
+    width: 112px;
+    cursor: pointer;
+  }
+  select.ctrl-select {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .canvas-stage {
+    background: var(--canvas-bg);
+    position: relative;
+    width: 100%;
+  }
+  canvas.viz {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .figure-caption {
+    padding: 13px 18px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--card-border);
+    background: var(--card);
+  }
+  .figure-caption strong { color: var(--ink); }
+
+  .callout {
+    margin: 18px 0;
+    padding: 15px 18px;
+    border-radius: 11px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  .callout.sentinel {
+    border-left-color: var(--coral);
+    background: var(--coral-soft);
+  }
+  .callout.gold {
+    border-left-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .callout .callout-title { color: var(--accent); }
+  .callout.sentinel .callout-title { color: var(--coral); }
+  .callout.gold .callout-title { color: var(--gold); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-alt);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.proved { background: var(--accent-soft); color: var(--accent); }
+  .tag.measured { background: var(--indigo-soft); color: var(--indigo); }
+  .tag.null { background: var(--coral-soft); color: var(--coral); }
+  .tag.open { background: var(--gold-soft); color: var(--gold); }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 22px;
+  }
+  @media (max-width: 720px) { .card-grid { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .mini-card h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--card-border);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span>PRIME Geometric Atlas</span>
+    <span class="topbar-badge">Subcategory &middot; Crypto Mining Effort</span>
+  </div>
+  <div class="topbar-actions">
+    <a class="nav-pill" href="prime_geometric_atlas.html">&larr; Main Geometric Atlas</a>
+    <a class="nav-pill" href="prime_rsa_factoring_atlas.html">RSA &amp; Factoring Atlas</a>
+    <a class="nav-pill" href="architecture_explorer_v2.html">Architecture Explorer</a>
+    <a class="nav-pill" href="index.html">Handbook v2.0</a>
+    <button class="theme-btn" id="themeToggle" type="button">Dark Observatory</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Crypto Mining Atlas</div>
+    <a href="#ch1">1. Attacking Zero-Info Mining</a>
+    <a href="#ch2">2. Causal Cone &amp; Horizon (R=1..64)</a>
+    <a href="#ch3">3. Higher-D Carry-Save Projection</a>
+    <a href="#ch4">4. Non-Reciprocal Curl (M=J+2A)</a>
+    <a href="#ch5">5. Recursive Symbol Invention</a>
+    <a href="#ch6">6. The 4 Hard Walls Under Attack</a>
+    <a href="#ch7">7. Algos, Falsifications &amp; Ledger</a>
+
+    <div class="toc-subbox">
+      <div class="toc-title">Parent &amp; Sibling Atlases</div>
+      <a href="prime_geometric_atlas.html">&larr; The Geometry of PRIME</a>
+      <a href="prime_rsa_factoring_atlas.html">RSA &amp; Factoring Geometry &rarr;</a>
+      <a href="index.html">PRIME Handbook v2.0</a>
+    </div>
+
+    <div class="toc-meta">
+      <strong>Verified Anchors:</strong><br/>
+      EML Lean: <code>44</code> mods (<code>690</code> pub / <code>1,475</code> tot, <code>0 sorry</code>)<br/>
+      SHA Lean: <code>72/72</code> (<code>#483</code> Thms 68&ndash;72)<br/>
+      Pytest: <code>444/444</code> (30 Gen XV&ndash;XLIV)<br/>
+      Claims: <code>P vs NP = NONE</code><br/>
+      Full-64 Break: <code>False</code>
+    </div>
+  </nav>
+
+  <main>
+    <article class="hero">
+      <div class="kicker">PRIME Geometric Atlas &middot; Crypto Mining Subcategory</div>
+      <h1>The Geometry of Crypto Mining</h1>
+      <p class="subtitle">
+        How PRIME attacks the conventional <strong>blind zero-information trial assumption</strong> by lifting fresh block headers into
+        <strong>higher-dimensional projection planes</strong>, driving saddles with <strong>non-reciprocal curl</strong>, and compiling failed traces into
+        <strong>reusable symbols</strong> &mdash; while keeping every wall and failure cleanly visible against <code>hashlib</code>.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val">192 &rarr; 122</div>
+          <div class="stat-lbl">Exact Full-64 SHA-256d Round Fold (1.574&times;, Lean Thm 69)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">O(1)</div>
+          <div class="stat-lbl">Exact Word Inversion at R=4, LZ=32 (4.29B Space, Thm 70)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">R = 5..16</div>
+          <div class="stat-lbl">Active Single-Cone Fresh-Header RSI Frontier</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">4 Walls</div>
+          <div class="stat-lbl">Carry, W18/19, Crossing cr &ge; n, Legendre / &sect;15 Bit</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Live Status Board: Latest Breaks vs Pursuing vs Walls -->
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="mission-label">1 &middot; Latest Verified Breaks</div>
+        <ul>
+          <li><strong>R=6 Horizon Broken (#494 Gen XLV):</strong> Zero-hash Round-3 carry-free Bayes chord jumps break <code>R<sub>crit</sub>=6</code> on 24 unseen Bitcoin headers (<code>0</code> FP): <code>H[0] MSB</code> <strong><code>1.670&times;</code></strong> guided / <strong><code>1.082&times;</code></strong> cost-accounted net vs. <code>SHUFFLE 0.532&times;</code> (<strong><code>3.140&times;, z=+4.59&sigma;</code></strong>); <code>H[0] LSB 1.972&times;</code> (net <code>1.302&times;</code>); <code>H[4] MSB 1.943&times;</code> vs. <code>0.261&times;</code> (<strong><code>7.453&times;, z=+5.87&sigma;</code></strong>).</li>
+          <li><strong>R=5 Carry-Flow &amp; R=6 Blind Chords (#489/#492):</strong> Carry-Flow LSB&rarr;MSB BP hits <code>48/48</code> (<code>R=4</code> up to <code>4.29B&times;</code>); M5 Metal curl reaches <code>1,524 MH/s</code> (<code>R=6</code>) &amp; <code>123&ndash;234 MH/s</code> (<code>R=64</code>); Gen XLV kills naive <code>0.22<sup>R&minus;5</sup></code> surrogate on white noise (<code>0.151</code> vs. <code>0.158</code>) and shows <code>0</code> chords at <code>R=7 H[0], 8, 64</code>.</li>
+          <li><strong>Full-64 Exact Fold (#483) &amp; Wave-17 MitM (#253):</strong> Midstate + 3 free rounds + trailing <code>H7=0</code> cut work <code>192 &rarr; 122</code> rds (<code>0</code> FN); MitM cut gives <code>128&times;</code> through <code>R = 16</code>.</li>
+          <li><strong>kHeavyHash Chamber (GAP-A):</strong> 1 fixed passive linear chamber + 3-term &chi; pin step executes bit-exact SHA3/kHeavyHash.</li>
+        </ul>
+      </div>
+      <div class="mission-card pursuing">
+        <div class="mission-label">2 &middot; Currently Pursuing</div>
+        <ul>
+          <li><strong>Fresh-Header PRIME RSI Loop:</strong> Feed unseen synthetic Bitcoin Block-2 headers at <code>R = 5, 6, 8, 12, 16</code> and measure trials-to-hit vs. blind search.</li>
+          <li><strong>Carry-Save + Curl M = J + 2A:</strong> Unfold degree-32 modular addition into orthogonal <code>(Sum, Carry)</code> planes with target-in-operator <code>T<sub>header,target</sub>(Y)</code>.</li>
+          <li><strong>Failed-Trial Symbol Invention:</strong> Promote neutral-bit masks &amp; carry-chords that transfer across fresh unseen headers.</li>
+          <li><strong>Blinded 4-Arm Discipline:</strong> <code>TRUE</code> vs. <code>SHUFFLED</code> vs. <code>DARK</code> vs. <code>RANDOM</code> under <code>0</code> FP <code>hashlib</code> gating.</li>
+        </ul>
+      </div>
+      <div class="mission-card wall">
+        <div class="mission-label">3 &middot; Hard Walls Under Attack</div>
+        <ul>
+          <li><strong>Wall 1 (Carry Glass &amp; Saddle):</strong> Symmetric potential traps at <code>x = 1/2</code> (<code>DeepDream max_R = 0</code>; <code>model_b_geom z = 0.085</code>).</li>
+          <li><strong>Wall 2 (W18/W19 Re-Injection):</strong> Schedule expansion re-injects nonce in <code>47/64</code> rounds, freezing <code>87,685</code> COI vars at <code>R=64</code>.</li>
+          <li><strong>Wall 3 (Crossing Lemma Floor):</strong> <code>e &ge; 4n &rArr; cr &ge; n</code> + <code>&plusmn;2</code> Pl&uuml;cker defects block free-fermion collapse.</li>
+          <li><strong>Wall 4 (Legendre / &sect;15 Bit Wall):</strong> Macro blocks pay <code>2<sup>g+1</sup>&minus;g&minus;2</code> bits; &sect;15 half-rank forces <code>b &ge; 20</code> bits &amp; ghosts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 1                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-num">Chapter 01 &middot; Challenging the Blind-Trial Premise</div>
+      <h2>Why Conventional Mining Wastes Every Failed Hash &mdash; And PRIME&rsquo;s Counter-Architecture</h2>
+      <p>
+        Standard proof-of-work assumes you must draw independent random nonces <code>n<sub>1</sub>, n<sub>2</sub>, &hellip;</code> because evaluating
+        <code>SHA256d(header, n<sub>k</sub>)</code> gives zero gradient pointing toward <code>n<sub>k+1</sub></code>. Previous geometric experiments in
+        <code>karma-is-all-you-need</code> and <code>replicator</code> showed that searching directly in 32-bit nonce Hamming space hits an immediate wall at round <code>R = 2</code>
+        (<code>AUC = 0.50</code>, <code>model_b_geom z = 0.085</code>).
+      </p>
+      <p>
+        PRIME&rsquo;s fresh-header task flips the object: instead of evaluating the target difficulty threshold <em>after</em> hashing forward, we follow
+        <code>breaking_ahriman.html</code> (&sect;3) and encode both the <strong>header</strong> and the <strong><code>&lt; target</code> basin</strong> as clamped boundary conditions
+        of an operator <code>Y = T<sub>header,target</sub>(Y)</code> over a <strong>higher-dimensional interior trace</strong>, while recycling every failed trial trace to invent compact symbols.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 1.1 &middot; Blind Conventional Mining vs. PRIME Fresh-Header Guided Loop</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn" data-flow="blind">Blind Random Trials</button>
+            <button type="button" class="pill-btn active" data-flow="prime">PRIME Projected + Symbol Loop</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="miningFlowCanvas" class="viz" width="840" height="305"></canvas>
+        </div>
+        <div class="figure-caption" id="flowCaption">
+          <strong>PRIME Guided Loop:</strong> Fresh unseen headers enter a lifted <code>(Sum, Carry)</code> interior space clamped by header + target boundaries. Residuals from failed trials feed symbol invention (<code>EXPAND &rarr; RESOLVE &rarr; CONTRACT</code>) to bias the next candidate, strictly metered and verified by an immutable <code>hashlib</code> oracle (<code>0</code> false positives).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 2                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-num">Chapter 02 &middot; Causal Cone &amp; Round Horizon</div>
+      <h2>The Anatomy of Bitcoin Block 2: Why <code>R = 5..16</code> Is the Clean Attack Window</h2>
+      <p>
+        In Bitcoin&rsquo;s second SHA-256 block, the 32-bit <code>nonce</code> sits inside schedule word <code>W[3]</code>. That structure creates four sharply separated computational regimes verified bit-exact against Bitcoin Genesis Block #0 (<code>#483</code>, Lean Theorems 68&ndash;72):
+        rounds <code>0..2</code> contain <strong>zero</strong> nonce gates, round <code>R = 4</code> breaks <code>LZ = 32</code> in <strong><code>O(1)</code></strong> via one modular subtraction,
+        rounds <code>5..16</code> carry a <strong>single clean causal cone</strong> (where Wave-17&rsquo;s middle cut achieves <code>128&times;</code> candidate reduction), and at round <code>t = 18</code> schedule expansion re-injects <code>W[3]</code> repeatedly across <code>47/64</code> rounds.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 2.1 &middot; Interactive Bitcoin Block-2 8-Lane Causal Cone &amp; Schedule Re-Injection</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn" data-zone="2">R=0..2 Free</button>
+            <button type="button" class="pill-btn" data-zone="4">R=3..4 O(1)</button>
+            <button type="button" class="pill-btn active" data-zone="12">R=5..16 Frontier</button>
+            <button type="button" class="pill-btn" data-zone="64">R=17..64 Wall</button>
+            <button type="button" class="pill-btn active" id="toggleArcsBtn">W[18]/W[19] Arcs: ON</button>
+            <span class="slider-wrap">
+              <span id="horizonRLabel">R = 12</span>
+              <input id="horizonSlider" type="range" min="1" max="64" value="12" />
+            </span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="horizonCanvas" class="viz" width="840" height="335"></canvas>
+        </div>
+        <div class="figure-caption" id="horizonCaption">
+          <strong>Active Frontier (R = 12):</strong> Nonce <code>W[3]</code> has entered ONCE and has not yet re-entered via <code>W[18]/W[19]</code>. This is the exact clean proving ground where PRIME must demonstrate statistically verified next-nonce lift on fresh unseen headers before pushing past <code>R = 17</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 3                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-num">Chapter 03 &middot; Higher-Dimensional Projection</div>
+      <h2>Unfolding the Degree-32 Modular Addition Cliff onto Orthogonal Carry Planes</h2>
+      <p>
+        Why did earlier continuous solvers (<code>DeepDream max_R = 0</code>, <code>model_b_geom</code> fullerene/icosahedron <code>z = 0.085</code>) stall completely?
+        Because 32-bit modular addition <code>(a + b) mod 2^32</code> packs thirty-two nonlinear carry decisions onto a single collapsed scalar register &mdash; creating an exponentially jagged cliff whose symmetric relaxation sits frozen at <code>x = 1/2</code> (Lean Module 38 Theorem 8).
+      </p>
+      <p>
+        Lifting the trace into higher dimensions &mdash; separating redundant <code>(Sum, Carry)</code> planes and clamping both the 608-bit Header boundary and the Target inequality plane inside <code>T<sub>header,target</sub>(Y)</code> &mdash; unfolds every carry gate into low-degree local geometry where XOR3 and Maj3 live on distinct orthogonal planes.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 3.1 &middot; 3D Drafting Projection: Collapsed Scalar Landscape vs. Lifted Carry-Save Planes</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn" data-proj="flat">Flat Nonce Space</button>
+            <button type="button" class="pill-btn active" data-proj="lift">Carry-Save (Sum, Carry) Lift</button>
+            <button type="button" class="pill-btn" data-proj="ty">Clamped Boundary T(Y)</button>
+            <span class="slider-wrap">
+              <span>Angle <span id="projDegLabel">35&deg;</span></span>
+              <input id="projAngleSlider" type="range" min="0" max="360" value="35" />
+            </span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="projCanvas" class="viz" width="840" height="335"></canvas>
+        </div>
+        <div class="figure-caption" id="projCaption">
+          <strong>Carry-Save Unfolding:</strong> Splitting 32-bit addition into separate <code>Sum</code> (linear <code>GF(2) XOR3</code> plane) and <code>Carry</code> (threshold <code>Maj3</code> sheet) removes the collapsed scalar cliff. Adding PRIME&rsquo;s 3-shell algebraic compression cuts Wave-16 clause bloat by <code>10.31&times;</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 4                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-num">Chapter 04 &middot; Escaping Symmetric Traps &amp; Blinded Controls</div>
+      <h2>Non-Reciprocal Curl (<code>M = J + 2A</code>) &amp; The 8-Point <code>T<sub>header,target</sub></code> Contract</h2>
+      <p>
+        Even after lifting into higher dimensions, any solver built purely from symmetric undirected couplings (<code>J = J^T</code>) obeys detailed balance and stalls on symmetric <code>x = 1/2</code> neutral saddles.
+        In Gen XLIV (<code>#486</code>, Lean Module 44 Thm 8), adding an antisymmetric non-reciprocal curl (<code>M = J + 2A</code>, curl <code>4</code>, det <code>3</code>) generates strictly positive Eisenstein angular torque <code>(v<sub>0</sub> &minus; v<sub>1</sub>)^2 + v<sub>0</sub>^2 + v<sub>1</sub>^2</code> off the origin, converting divergent saddle blowup (<code>512.100</code>) into convergent spiral settling (<code>0.00156</code>) and passing <code>6/6</code> <code>TRUE</code> vs. <code>SHUFFLED</code> target-in-operator benchmarks with <code>0</code> false positives.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 4.1 &middot; Phase Portrait: Symmetric Saddle Trap vs. Non-Reciprocal Curl Spiral</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn" data-dyn="sym">Symmetric J = J^T</button>
+            <button type="button" class="pill-btn active" data-dyn="curl">Non-Reciprocal M = J + 2A</button>
+            <select id="ctrlSelect" class="ctrl-select">
+              <option value="TRUE">Control: TRUE Target in T</option>
+              <option value="SHUFFLED">Control: SHUFFLED Target</option>
+              <option value="DARK">Control: DARK Free Field</option>
+            </select>
+            <button type="button" class="pill-btn" id="dropSwarmBtn">Drop Fresh Swarm</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="curlCanvas" class="viz" width="840" height="335"></canvas>
+        </div>
+        <div class="figure-caption" id="curlCaption">
+          <strong>Non-Reciprocal Curl + TRUE Target:</strong> Breaking <code>J = J^T</code> symmetry turns the flat <code>x = 1/2</code> neutral saddle into an unstable spiral hub that flows directly toward the target basin <code>Y*</code>. Switching to <code>SHUFFLED</code> or <code>DARK</code> must eliminate true-oracle hits cleanly &mdash; proving selectivity comes from header alignment, never lucky guessing.
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <div class="callout-title">Breaking Ahriman &sect;3 &middot; Mandatory Acceptance Contract</div>
+        Every PRIME mining experiment enforces: (1) target inside operator before verification; (2) <code>TRUE</code> &amp; <code>SHUFFLED</code> trajectories diverge dynamically mid-run; (3) target modeled as <code>hash &lt; target</code> threshold basin; (4) nonzero Jacobian <code>&part;Y<sub>nonce</sub>/&part;Y<sub>target</sub></code>; (5) energy-matched <code>TRUE / SHUFFLED / DARK / RANDOM</code> controls; (6) fixed decode rule; (7) exact <code>hashlib</code> verification (<code>0</code> FP); (8) 100% of compile &amp; symbol discovery cost charged to the trial budget.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 5                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-num">Chapter 05 &middot; Recursive Symbol Invention</div>
+      <h2>Recycling Failed Trials: <code>EXPAND &rarr; RESOLVE &rarr; CONTRACT</code> on Unseen Headers</h2>
+      <p>
+        Instead of treating an invalid nonce trial as wasted CPU cycles, PRIME&rsquo;s second engine inspects failed trajectories at the exact loci where opposing local pulls cancel to zero (<code>R = P &minus; N = 0</code>) while internal relational tension remains positive (<code>&Delta; = 2 min(P, N) &gt; 0</code>) &mdash; the exact stretched-spring signature from Lee Smart&rsquo;s VFD / Gen XXXV Seam Compass.
+      </p>
+      <p>
+        At each tense seam, PRIME proposes a new candidate algebraic symbol &mdash; a neutral-bit mask leaving early rounds intact, or a partial carry-cancellation chord &mdash; verifies equivalence with <code>0</code> error, and promotes it to the genome <em>only</em> if it lowers total trials-to-hit on held-out fresh headers.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 5.1 &middot; Live Contraction Stepper: From Raw Failed Trace to Guided Next-Nonce Mask</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn" data-stage="0">1. Failed Trace</button>
+            <button type="button" class="pill-btn" data-stage="1">2. Stretched Seam</button>
+            <button type="button" class="pill-btn active" data-stage="2">3. Invent Symbol</button>
+            <button type="button" class="pill-btn" data-stage="3">4. Contract &amp; Guide</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="symbolCanvas" class="viz" width="840" height="335"></canvas>
+        </div>
+        <div class="figure-caption" id="symbolCaption">
+          <strong>Stage 3 &mdash; Invent Carry / Neutral-Bit Symbol:</strong> The high-tension seam <code>(R = 0, &Delta; &gt; 0)</code> crystallizes into a named chord supernode <code>Z<sub>chord</sub></code>. Verified XOR+magic nullspace shortcuts achieve up to <strong><code>32,768&times;</code></strong> search reduction when magic/crossing counts stay bounded (Gen XLIV Exp 2).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 6                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-num">Chapter 06 &middot; Structural Walls Under Attack</div>
+      <h2>The Four Mathematical Walls Separating <code>R = 5..16</code> from Full 64-Round Mining</h2>
+      <p>
+        Clear visuals of what stops us are as important as visuals of our breakthroughs. Generations XXXVIII&ndash;XLIV proved and quantified four exact walls. Notice how cleanly every open research question corresponds to attacking one specific wall below:
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <div class="figure-title">Figure 6.1 &middot; Interactive Structural Wall Diagnostic: Breaks vs. Proven Barriers</div>
+          <div class="figure-controls">
+            <button type="button" class="pill-btn active" data-wall="0">Wall 1: Carry Glass</button>
+            <button type="button" class="pill-btn" data-wall="1">Wall 2: W[18]/W[19]</button>
+            <button type="button" class="pill-btn" data-wall="2">Wall 3: Crossing cr &ge; n</button>
+            <button type="button" class="pill-btn" data-wall="3">Wall 4: Legendre / &sect;15 Bits</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="wallsCanvas" class="viz" width="840" height="320"></canvas>
+        </div>
+        <div class="figure-caption" id="wallsCaption">
+          <strong>Wall 1 &mdash; Carry Non-Affinity &amp; x = 1/2 Saddle (Lean Mod 38):</strong> <code>AND2 / MAJ3</code> carry chains cannot be closed linearly in <code>GF(2)</code>; naive continuous relaxation stalls completely at <code>x = 1/2</code> (<code>DeepDream max_R = 0</code>). <strong>Active Attack:</strong> Orthogonal Carry-Save lifting + Non-Reciprocal Curl <code>M = J + 2A</code>.
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="mini-card">
+          <h4>Wall 1 &middot; Carry Glass &amp; Symmetric Saddle</h4>
+          Block-2 ternary + <code>GF(2)</code> boundary propagation freezes 1 round from the target across <code>R &ge; 4</code>, leaving <code>87,685</code> COI bits unresolved at <code>R=64</code> and forcing <code>max_R = 0</code> for symmetric continuous gradient settling.
+        </div>
+        <div class="mini-card">
+          <h4>Wall 2 &middot; W[18]/W[19] Message Re-Injection</h4>
+          Wave-17&rsquo;s exact MitM cut yields <code>128&times;</code> candidate speedup for all <code>R &le; 16</code>, then ends sharply at <code>R = 17</code> as message expansion re-injects the nonce into <code>47/64</code> rounds (<code>#483</code> Lean Thm 72).
+        </div>
+        <div class="mini-card">
+          <h4>Wall 3 &middot; Crossing Lemma &amp; Pl&uuml;cker &plusmn;2 Floor</h4>
+          Ajtai&ndash;Chv&aacute;tal&ndash;Newborn&ndash;Szemer&eacute;di&ndash;Leighton enforces <code>cr(G) &ge; e^3/(64 n^2) &ge; n</code> on <code>e &ge; 4n</code> expanders while non-matchgate defects (<code>bosonicSWAP = +2</code>, <code>CZ = &minus;2</code>) force <code>&Omega;(n)</code> magic rank (Gen XLIV Thms 4&ndash;5).
+        </div>
+        <div class="mini-card">
+          <h4>Wall 4 &middot; Legendre 2<sup>g+1</sup>&minus;g&minus;2 &amp; &sect;15 Bit Growth</h4>
+          Macro-gate Cauchy grouping pays <code>2<sup>g+1</sup> &minus; g &minus; 2</code> bits (<code>1..502</code> bits for <code>g = 1..8</code>), multi-prime CRT locks at <code>p* = 3</code> (<code>1.572221</code>), and &sect;15 half-rank compression forces <code>b &ge; 20</code> bits plus ghost modes (Gen XLIV Thms 1&ndash;2, 6, 8).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 7                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch7">
+      <div class="chapter-num">Chapter 07 &middot; Cross-Algorithm Landscape &amp; Epistemic Ledger</div>
+      <h2>SHA-256d, kHeavyHash &amp; Scrypt Compared &mdash; What Is Verified vs. Quarantined</h2>
+      <p>
+        Inspecting multiple proof-of-work algorithms side by side clarifies why chamber geometry and feedback geometry must both be measured rigorously against exact cryptographic verifiers:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm / Experiment</th>
+              <th>Status</th>
+              <th>Exact Measured Geometry &amp; Verified Boundary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>R=6 Bitcoin Block-2 Carry-Free Break (#494 Gen XLV)</strong></td>
+              <td><span class="tag proved">PROVED + 24-HDR VERIFIED</span></td>
+              <td>Round-3 carry-free Bayes chords (Lean Mod 45, <code>0</code> FP): <code>H[0] MSB 1.670&times;</code> (net <code>1.082&times;</code>, <code>3.140&times;</code> vs <code>SHUFFLE</code>, <code>z=+4.59&sigma;</code>), <code>LSB 1.972&times;</code> (net <code>1.302&times;</code>), <code>H[4] MSB 1.943&times;</code> (<code>7.453&times;</code> vs <code>SHUFFLE</code>); kills <code>0.22<sup>R&minus;5</sup></code> surrogate on white noise; honest <code>0</code> chords at <code>R=7 H[0], 8, 64</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Bitcoin SHA-256d Structural Shortcuts (#483)</strong></td>
+              <td><span class="tag proved">PROVED LEAN 4</span></td>
+              <td>Full-64 fold <code>192 &rarr; 122</code> rds (<code>1.574&times;</code>, Lean Thm 69); exact <code>O(1)</code> inversion at <code>R=4, LZ=32</code> (Lean Thm 70); verified bit-exact on Genesis #0.</td>
+            </tr>
+            <tr>
+              <td><strong>SHA-256 Reduced-Round MitM Cut (#253)</strong></td>
+              <td><span class="tag measured">VERIFIED CPU</span></td>
+              <td>Exact forward/backward splice across <code>R &le; 16</code> gives <code>128&times;</code> candidate speedup (<code>24/24</code>), halting cleanly at <code>W[18]</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Kaspa kHeavyHash Chamber (PhotonicCompute Gap A/B)</strong></td>
+              <td><span class="tag proved">BIT-EXACT PASSIVE</span></td>
+              <td>One reusable fixed chamber unitary + 3-term local quadratic &chi; pin step executes all 24 Keccak rounds + 64&times;64 matmul bit-exact (<code>CLAUDE_CHAMBER_GAPS</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Scrypt / Salsa20 Wave Fabric (<code>CANONICAL_TUBE_FINDINGS.md</code>)</strong></td>
+              <td><span class="tag measured">WAVE + INT VERIFIED</span></td>
+              <td><code>MAJ/AND/OR</code> saturate on <code>K4</code>, <code>XOR</code> stabilizes with two internal reference pins (<code>0.925 &rarr; 0.959</code>); matches RFC 7914 <code>N=16</code> vector; bottleneck is <code>ROMix</code> depth.</td>
+            </tr>
+            <tr>
+              <td><strong>Passive Tube / Icosahedron / Fullerene (<code>model_b_geom</code>)</strong></td>
+              <td><span class="tag null">FALSIFIED NULL</span></td>
+              <td><code>320</code>-header blinded race at <code>R=4, K=8</code> failed selectivity: <code>mean_lz_TRUE = 1.069</code> vs. <code>SHUFFLE = 1.103</code> vs. <code>RANDOM = 1.059</code> (<code>z = 0.085</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Continuous DeepDream &amp; Full-64 Poly-Time Break</strong></td>
+              <td><span class="tag open">OPEN / UNCLAIMED</span></td>
+              <td><code>DeepDream max_R = 0</code> on <code>LZ=12</code>; <code>claims_full_64round_sha256_break = False</code>; <code>p_vs_np_claim = "NONE"</code>. Must conquer <code>R = 5..16</code> fresh-header RSI first.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout sentinel">
+        <div class="callout-title">Strict Scientific &amp; Ethical Boundary</div>
+        All mining research in <code>replicator</code> and <code>karma-is-all-you-need</code> runs strictly offline on synthetic headers or historical public block headers (e.g., Bitcoin Genesis Block #0), with <code>0</code> network connections and <code>0</code> false-positive tolerance against NIST FIPS-180-4 <code>hashlib</code>.
+      </div>
+    </section>
+
+    <footer>
+      <strong>PRIME Crypto Mining Visual Atlas</strong> &mdash; Subcategory Companion to <a href="prime_geometric_atlas.html">PRIME Geometric Atlas</a> &amp; <strong>Handbook v2.0</strong>.
+      Grounded verbatim in Hub receipts <code>#494</code> (<code>c3c3d087...</code>), <code>#489</code>, <code>#486</code>, <code>#483</code>, <code>#473</code>, <code>#249</code>, <code>#253</code>, <code>CANONICAL_TUBE_FINDINGS.md</code>, <code>model_b_geom_compare</code>, and <code>PhotonicCompute-AlexLaptop</code> chamber audits.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+
+  function isDark() {
+    return rootEl.getAttribute("data-theme") === "dark";
+  }
+
+  function palette() {
+    if (isDark()) {
+      return {
+        bg1: "#0a131c",
+        bg2: "#101c28",
+        grid: "rgba(120, 180, 210, 0.11)",
+        ink: "#e8eef4",
+        muted: "#8ea0b2",
+        teal: "#4ad9c2",
+        gold: "#f0b952",
+        coral: "#ff796b",
+        indigo: "#8fa2ff",
+        cardFill: "rgba(18, 28, 38, 0.90)"
+      };
+    }
+    return {
+      bg1: "#fdfcf9",
+      bg2: "#f3efe4",
+      grid: "rgba(120, 108, 86, 0.14)",
+      ink: "#1a1f24",
+      muted: "#646f7a",
+      teal: "#0f6e64",
+      gold: "#b8811c",
+      coral: "#c4473a",
+      indigo: "#3949ab",
+      cardFill: "rgba(255, 255, 255, 0.92)"
+    };
+  }
+
+  function withAlpha(hex, alpha) {
+    if (hex.startsWith("rgba(") || hex.startsWith("rgb(")) {
+      var m = hex.match(/\d+/g);
+      return "rgba(" + m[0] + "," + m[1] + "," + m[2] + "," + alpha + ")";
+    }
+    var r = parseInt(hex.slice(1, 3), 16);
+    var g = parseInt(hex.slice(3, 5), 16);
+    var b = parseInt(hex.slice(5, 7), 16);
+    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+  }
+
+  function setupCanvas(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas._baseW === undefined) {
+      canvas._baseW = parseInt(canvas.getAttribute("width"), 10) || 840;
+      canvas._baseH = parseInt(canvas.getAttribute("height"), 10) || 330;
+    }
+    var logicalW = canvas._baseW;
+    var logicalH = canvas._baseH;
+    var targetW = Math.round(logicalW * dpr);
+    var targetH = Math.round(logicalH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH || canvas._dpr !== dpr) {
+      canvas._dpr = dpr;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      canvas.style.aspectRatio = logicalW + " / " + logicalH;
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: logicalW, h: logicalH };
+  }
+
+  function clearBrightStage(ctx, w, h, pal) {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, pal.bg1);
+    g.addColorStop(1, pal.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    for (var x = 28; x < w; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (var y = 28; y < h; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+  }
+
+  // Interactive states
+  var animT = 0;
+  var flowMode = "prime";
+  var horizonR = 12;
+  var showArcs = true;
+  var projMode = "lift";
+  var projAngle = 35;
+  var curlDyn = "curl";
+  var curlCtrl = "TRUE";
+  var symStage = 2;
+  var focusWall = 0;
+
+  // Particles for Ch 4 Curl Landscape
+  var particles = [];
+  function resetSwarm() {
+    particles = [];
+    for (var i = 0; i < 30; i++) {
+      var ang = (i / 30) * Math.PI * 2;
+      var rad = 0.22 + ((i * 7) % 10) * 0.055;
+      particles.push({
+        x: 0.5 + Math.cos(ang) * rad * 0.45,
+        y: 0.5 + Math.sin(ang) * rad * 0.45
+      });
+    }
+    particles[0].x = 0.503; particles[0].y = 0.499;
+    particles[1].x = 0.497; particles[1].y = 0.503;
+  }
+  resetSwarm();
+
+  // ---------------- FIG 1.1: Blind vs PRIME Mining Flow ----------------
+  var flowCanvas = document.getElementById("miningFlowCanvas");
+  var flowCaption = document.getElementById("flowCaption");
+  function drawFlow() {
+    var sc = setupCanvas(flowCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var boxes = flowMode === "blind"
+      ? [
+          { x: 46, y: 105, bw: 155, bh: 88, title: "1. Draw Random", sub: "Independent nonce\nzero memory", col: pal.coral },
+          { x: 260, y: 105, bw: 165, bh: 88, title: "2. Forward SHA-256d", sub: "64 rds + carry\navalanche", col: pal.muted },
+          { x: 486, y: 105, bw: 160, bh: 88, title: "3. Compare Target", sub: "Post-hoc loss only\nNo gradient out", col: pal.muted },
+          { x: 696, y: 105, bw: 112, bh: 88, title: "Discard", sub: "0 info kept\nRepeat 2^LZ", col: pal.coral }
+        ]
+      : [
+          { x: 34, y: 72, bw: 164, bh: 86, title: "1. Fresh Header", sub: "Midstate + W[3]\n+ Target Clamped", col: pal.indigo },
+          { x: 238, y: 72, bw: 186, bh: 86, title: "2. Higher-D T(Y)", sub: "Carry-Save Planes\n+ Curl M = J + 2A", col: pal.teal },
+          { x: 466, y: 72, bw: 170, bh: 86, title: "3. Symbol Engine", sub: "Invent Chords &\nNeutral Masks", col: pal.gold },
+          { x: 676, y: 72, bw: 132, bh: 86, title: "4. hashlib Gate", sub: "0 False Positives\nGuide Next n", col: pal.teal }
+        ];
+
+    boxes.forEach(function (b, idx) {
+      ctx.fillStyle = pal.cardFill;
+      ctx.strokeStyle = b.col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(b.x, b.y, b.bw, b.bh, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = b.col;
+      ctx.font = "700 13px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(b.title, b.x + 12, b.y + 26);
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = "12px ui-monospace, monospace";
+      b.sub.split("\n").forEach(function (line, li) {
+        ctx.fillText(line, b.x + 12, b.y + 48 + li * 17);
+      });
+
+      if (idx < boxes.length - 1) {
+        var nx = boxes[idx + 1].x;
+        var sx = b.x + b.bw;
+        var my = b.y + b.bh * 0.5;
+        ctx.strokeStyle = pal.muted;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx + 4, my); ctx.lineTo(nx - 6, my); ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.beginPath();
+        ctx.moveTo(nx - 4, my); ctx.lineTo(nx - 12, my - 5); ctx.lineTo(nx - 12, my + 5);
+        ctx.closePath(); ctx.fill();
+      }
+    });
+
+    // Animated feedback loop arc for PRIME mode vs broken null for Blind mode
+    if (flowMode === "prime") {
+      var rx1 = boxes[3].x + boxes[3].bw * 0.5;
+      var rx2 = boxes[1].x + boxes[1].bw * 0.5;
+      var ry = boxes[1].y + boxes[1].bh;
+      ctx.strokeStyle = pal.gold;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(rx1, ry + 4);
+      ctx.quadraticCurveTo((rx1 + rx2) * 0.5, h - 22, rx2, ry + 6);
+      ctx.stroke();
+
+      // Feedback pulse bead
+      var t = (animT * 0.4) % 1;
+      var px = (1 - t) * (1 - t) * rx1 + 2 * (1 - t) * t * ((rx1 + rx2) * 0.5) + t * t * rx2;
+      var py = (1 - t) * (1 - t) * (ry + 4) + 2 * (1 - t) * t * (h - 22) + t * t * (ry + 6);
+      ctx.fillStyle = pal.gold;
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = pal.gold;
+      ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Failed-Trial Feedback -> Invent Chords & Bias Next W[3] Candidate", (rx1 + rx2) * 0.5, h - 42);
+    } else {
+      ctx.fillStyle = pal.coral;
+      ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NO FEEDBACK LOOP: Every failed nonce leaves zero information for the next draw.", w * 0.5, h - 46);
+    }
+  }
+
+  // ---------------- FIG 2.1: Causal Cone Horizon ----------------
+  var horizonCanvas = document.getElementById("horizonCanvas");
+  var horizonSlider = document.getElementById("horizonSlider");
+  var horizonRLabel = document.getElementById("horizonRLabel");
+  var horizonCaption = document.getElementById("horizonCaption");
+  var toggleArcsBtn = document.getElementById("toggleArcsBtn");
+
+  function updateHorizonCaption() {
+    horizonRLabel.textContent = "R = " + horizonR;
+    if (horizonR <= 2) {
+      horizonCaption.innerHTML = "<strong>Free Prefix (R = 0..2):</strong> Zero nonce gates exist in Block-2 rounds <code>0..2</code>. Combined with Block-1 midstate &amp; trailing <code>H7=0</code>, full mainnet SHA-256d compresses from <code>192 &rarr; 122</code> rounds (<code>1.574&times;</code>, Lean Thm 69).";
+    } else if (horizonR <= 4) {
+      horizonCaption.innerHTML = "<strong>Exact O(1) Break (R = 3..4):</strong> Single word-level bijection solves <code>R=4, LZ=32</code> (4.29B space) via one exact subtraction (<code>sha_r4_invert_nonce32</code>, Lean Thm 70, 0 false positives).";
+    } else if (horizonR <= 16) {
+      horizonCaption.innerHTML = "<strong>Active Single-Cone Frontier (R = " + horizonR + "):</strong> Nonce <code>W[3]</code> enters ONCE and does not re-enter until <code>W[18]</code>. Wave-17 MitM cuts search <code>128&times;</code> across <code>R &le; 16</code>. Here PRIME tests Carry-Save + Curl + Symbol Invention on fresh headers.";
+    } else {
+      horizonCaption.innerHTML = "<strong>Message-Schedule &amp; Carry Glass Wall (R = " + horizonR + "):</strong> <code>W[18]/W[19]</code> re-injects nonce bits in <code>47/64</code> rounds (Lean Thm 72), leaving <code>87,685</code> COI bits tangled behind the carry-glass wall at <code>R=64</code>.";
+    }
+  }
+
+  function drawHorizon() {
+    var sc = setupCanvas(horizonCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var padL = 78, padR = 26, gridW = w - padL - padR;
+    var colW = gridW / 64, topY = 48, laneH = 22;
+    var lanes = ["a", "b", "c", "d", "e", "f", "g", "h"];
+
+    ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = pal.ink;
+    ctx.textAlign = "left";
+    ctx.fillText("Block-2 State Lanes (a..h) across 64 Rounds", padL, 24);
+
+    // Zone tints
+    [
+      { a: 0, b: 3, c: pal.teal, lbl: "0-2 Free" },
+      { a: 3, b: 5, c: pal.indigo, lbl: "3-4 O(1)" },
+      { a: 5, b: 17, c: pal.gold, lbl: "5-16 Clean Cone" },
+      { a: 17, b: 64, c: pal.coral, lbl: "17-64 W[18]/W[19] Re-Injection" }
+    ].forEach(function (z) {
+      ctx.fillStyle = withAlpha(z.c, isDark() ? 0.10 : 0.08);
+      ctx.fillRect(padL + z.a * colW, topY - 8, (z.b - z.a) * colW, lanes.length * laneH + 14);
+      ctx.fillStyle = z.c;
+      ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(z.lbl, padL + z.a * colW + 4, topY - 14);
+    });
+
+    for (var li = 0; li < lanes.length; li++) {
+      var y = topY + li * laneH;
+      ctx.fillStyle = pal.ink;
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.textAlign = "right";
+      ctx.fillText("lane " + lanes[li], padL - 10, y + 15);
+      for (var r = 0; r < 64; r++) {
+        var c = r <= 2 ? pal.teal : (r <= 4 ? pal.indigo : (r <= 16 ? pal.gold : pal.coral));
+        var active = r < horizonR;
+        ctx.fillStyle = withAlpha(c, active ? (0.62 + 0.25 * ((li + r) % 2)) : 0.16);
+        ctx.fillRect(padL + r * colW + 1, y + 2, Math.max(2, colW - 2), laneH - 4);
+      }
+    }
+
+    // W[0..63] schedule strip
+    var schedY = topY + lanes.length * laneH + 28;
+    ctx.fillStyle = pal.muted;
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("W[0..63]", padL - 10, schedY + 12);
+
+    for (var r2 = 0; r2 < 64; r2++) {
+      var wc = r2 === 3 ? pal.gold : (r2 >= 18 ? withAlpha(pal.coral, r2 < horizonR ? 0.85 : 0.22) : withAlpha(pal.muted, 0.28));
+      ctx.fillStyle = wc;
+      ctx.fillRect(padL + r2 * colW + 1, schedY, Math.max(2, colW - 2), 14);
+    }
+
+    if (showArcs) {
+      var x3 = padL + 3.5 * colW;
+      [18, 19, 26, 35, 50].forEach(function (tr, idx) {
+        var tx = padL + (tr + 0.5) * colW;
+        var reached = horizonR > tr;
+        ctx.strokeStyle = reached ? withAlpha(pal.coral, 0.9) : withAlpha(pal.muted, 0.35);
+        ctx.lineWidth = reached ? 2 : 1.1;
+        ctx.setLineDash(reached ? [] : [4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x3, schedY + 14);
+        ctx.quadraticCurveTo((x3 + tx) * 0.5, schedY + 34 + idx * 7, tx, schedY + 14);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+
+    // Cursor + animated flow bead
+    var bx = padL + ((animT * 0.35) % 1) * horizonR * colW;
+    var by = topY + Math.floor(((animT * 2.8) % 8)) * laneH + laneH * 0.5;
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath(); ctx.arc(bx, by, 4.2, 0, Math.PI * 2); ctx.fill();
+
+    var curX = padL + horizonR * colW;
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(curX, topY - 12); ctx.lineTo(curX, schedY + 18); ctx.stroke();
+  }
+
+  // ---------------- FIG 3.1: Higher-D Projection Canvas ----------------
+  var projCanvas = document.getElementById("projCanvas");
+  var projAngleSlider = document.getElementById("projAngleSlider");
+  var projDegLabel = document.getElementById("projDegLabel");
+  var projCaption = document.getElementById("projCaption");
+
+  function updateProjCaption() {
+    projDegLabel.textContent = projAngle + "\u00b0";
+    if (projMode === "flat") {
+      projCaption.innerHTML = "<strong>Flat Nonce Space (Failure Mode):</strong> Collapsing Sum and Carry into one 32-bit word produces an exponentially rough cliff with <code>AUC = 0.50</code> beyond <code>R = 2</code> and a broad <code>x = 1/2</code> saddle where continuous relaxation stalls (<code>max_R = 0</code>).";
+    } else if (projMode === "lift") {
+      projCaption.innerHTML = "<strong>Carry-Save Lifting <code>(Sum, Carry)</code>:</strong> Elevating each bit-addition onto separate <code>Sum</code> (linear <code>XOR3</code> plane shown above) and <code>Carry</code> (threshold <code>Maj3</code> surface) eliminates the monolithic degree-32 wall inside single-step gates.";
+    } else {
+      projCaption.innerHTML = "<strong>Boundary-Clamped <code>T<sub>header,target</sub>(Y)</code>:</strong> Fixing both Header and Target threshold boundaries on opposite sides of the lifted manifold creates an interior channel whose nonzero Jacobian <code>&part;Y<sub>nonce</sub>/&part;Y<sub>target</sub></code> guides search toward <code>Y*</code>.";
+    }
+  }
+
+  function drawProj() {
+    var sc = setupCanvas(projCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var rad = (projAngle * Math.PI) / 180;
+    var cosA = Math.cos(rad), sinA = Math.sin(rad);
+    var cx = w * 0.5, cy = h * 0.55, scale = Math.min(w, h) * 0.36;
+
+    function project(x, y, z) {
+      var rx = x * cosA - z * sinA;
+      var rz = x * sinA + z * cosA;
+      var p = 1 / (1 + rz * 0.25);
+      return { px: cx + rx * scale * p, py: cy - (y - rz * 0.45) * scale * p };
+    }
+    function zVal(u, v) {
+      if (projMode === "flat") return 0.45 * Math.sin(u * 10) * Math.cos(v * 10);
+      if (projMode === "lift") return 0.5 * v - 0.16 * u * u;
+      return 0.4 * v - 0.45 * Math.exp(-((u - 0.3) * (u - 0.3) + (v + 0.25) * (v + 0.25)) * 3.5);
+    }
+
+    var N = 14;
+    for (var i = 0; i <= N; i++) {
+      var u = -1 + (2 * i) / N;
+      ctx.beginPath();
+      for (var j = 0; j <= N; j++) {
+        var v = -1 + (2 * j) / N;
+        var pt = project(u, zVal(u, v), v);
+        if (j === 0) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+      }
+      ctx.strokeStyle = withAlpha(projMode === "flat" ? pal.coral : (projMode === "lift" ? pal.indigo : pal.teal), 0.72);
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
+    for (var j2 = 0; j2 <= N; j2++) {
+      var v2 = -1 + (2 * j2) / N;
+      ctx.beginPath();
+      for (var i2 = 0; i2 <= N; i2++) {
+        var u2 = -1 + (2 * i2) / N;
+        var pt2 = project(u2, zVal(u2, v2), v2);
+        if (i2 === 0) ctx.moveTo(pt2.px, pt2.py); else ctx.lineTo(pt2.px, pt2.py);
+      }
+      ctx.strokeStyle = withAlpha(pal.muted, 0.35);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    if (projMode === "lift") {
+      var c0 = project(-0.92, 0.72, -0.92), c1 = project(0.92, 0.72, -0.92);
+      var c2 = project(0.92, 0.72, 0.92), c3 = project(-0.92, 0.72, 0.92);
+      ctx.fillStyle = withAlpha(pal.teal, 0.14);
+      ctx.strokeStyle = pal.teal;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(c0.px, c0.py); ctx.lineTo(c1.px, c1.py); ctx.lineTo(c2.px, c2.py); ctx.lineTo(c3.px, c3.py);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.teal;
+      ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Orthogonal XOR3 Sum Plane (Degree 1 GF(2))", c0.px, c0.py - 8);
+    } else if (projMode === "ty") {
+      var h1 = project(-0.9, 0.75, -0.9), h2 = project(0.9, 0.75, 0.9), tg = project(0.3, -0.4, -0.25);
+      ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(h1.px, h1.py); ctx.lineTo(tg.px, tg.py); ctx.lineTo(h2.px, h2.py); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.gold;
+      ctx.beginPath(); ctx.arc(tg.px, tg.py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Clamped Target Basin Y*", tg.px + 10, tg.py + 4);
+    } else {
+      var sad = project(0, zVal(0, 0), 0);
+      ctx.fillStyle = pal.coral;
+      ctx.beginPath(); ctx.arc(sad.px, sad.py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("x = 1/2 Neutral Saddle & Rugged Cliff", sad.px + 10, sad.py - 4);
+    }
+  }
+
+  // ---------------- FIG 4.1: Non-Reciprocal Curl Canvas ----------------
+  var curlCanvas = document.getElementById("curlCanvas");
+  var curlCaption = document.getElementById("curlCaption");
+  var ctrlSelect = document.getElementById("ctrlSelect");
+
+  function updateCurlCaption() {
+    if (curlCtrl === "SHUFFLED") {
+      curlCaption.innerHTML = "<strong>Blinded SHUFFLED Target Control:</strong> Scrambled target decouples trajectories from the valid oracle (<code>0/6</code> on <code>UniqueSAT</code> &amp; <code>Structured3SAT</code>, <code>0</code> FP).";
+    } else if (curlCtrl === "DARK") {
+      curlCaption.innerHTML = "<strong>DARK Free-Field Control:</strong> Target boundary removed; trajectories drift without any contraction toward a satisfying basin.";
+    } else if (curlDyn === "sym") {
+      curlCaption.innerHTML = "<strong>Symmetric J = J^T (Trapped):</strong> Gradient potential diverges along unstable axes or freezes at <code>x = 1/2</code> (<code>sym_saddle_err = 512.100</code>, Gen XLIV Exp 4).";
+    } else {
+      curlCaption.innerHTML = "<strong>Non-Reciprocal M = J + 2A + TRUE Target:</strong> Curl (<code>4</code>) gives positive Eisenstein torque <code>(v0-v1)^2 + v0^2 + v1^2</code>, spiraling smoothly to target <code>Y*</code> (<code>err = 0.00156</code>, <code>6/6</code> TRUE, <code>0</code> FP).";
+    }
+  }
+
+  function drawCurl() {
+    var sc = setupCanvas(curlCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var tx = curlCtrl === "TRUE" ? 0.72 : (curlCtrl === "SHUFFLED" ? 0.25 : 0.5);
+    var ty = curlCtrl === "TRUE" ? 0.34 : (curlCtrl === "SHUFFLED" ? 0.74 : 0.5);
+
+    for (var i = 1; i < 15; i++) {
+      for (var j = 1; j < 9; j++) {
+        var nx = i / 15, ny = j / 9, fx, fy;
+        if (curlCtrl === "DARK") {
+          fx = curlDyn === "curl" ? -(ny - 0.5) * 0.4 : (nx - 0.5) * 0.1;
+          fy = curlDyn === "curl" ? (nx - 0.5) * 0.4 : -(ny - 0.5) * 0.1;
+        } else if (curlDyn === "sym") {
+          fx = -0.7 * (nx - 0.5); fy = 0.75 * (ny - 0.5);
+        } else {
+          fx = -0.45 * (nx - tx) - 1.35 * (ny - ty);
+          fy = 1.35 * (nx - tx) - 0.45 * (ny - ty);
+        }
+        var mag = Math.hypot(fx, fy) || 1;
+        var sx = nx * w, sy = ny * h;
+        ctx.strokeStyle = withAlpha(pal.muted, 0.40);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (fx / mag) * 14, sy + (fy / mag) * 14); ctx.stroke();
+      }
+    }
+
+    particles.forEach(function (pt) {
+      var fx, fy;
+      if (curlCtrl === "DARK") {
+        fx = curlDyn === "curl" ? -(pt.y - 0.5) * 0.008 : 0.0;
+        fy = curlDyn === "curl" ? (pt.x - 0.5) * 0.008 : 0.0;
+      } else if (curlDyn === "sym") {
+        fx = -0.006 * (pt.x - 0.5); fy = 0.007 * (pt.y - 0.5);
+      } else {
+        fx = (-0.5 * (pt.x - tx) - 1.6 * (pt.y - ty)) * 0.015;
+        fy = (1.6 * (pt.x - tx) - 0.5 * (pt.y - ty)) * 0.015;
+      }
+      pt.x = Math.max(0.05, Math.min(0.95, pt.x + fx));
+      pt.y = Math.max(0.08, Math.min(0.92, pt.y + fy));
+      if (curlDyn === "sym" && (pt.y <= 0.09 || pt.y >= 0.91)) {
+        pt.x = 0.28 + Math.random() * 0.44;
+        pt.y = 0.47 + Math.random() * 0.06;
+      }
+      ctx.fillStyle = curlDyn === "curl" && curlCtrl === "TRUE" ? pal.teal : (curlDyn === "sym" ? pal.coral : pal.gold);
+      ctx.beginPath(); ctx.arc(pt.x * w, pt.y * h, 4.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Saddle marker
+    ctx.strokeStyle = pal.coral; ctx.lineWidth = 1.8;
+    ctx.strokeRect(0.5 * w - 6, 0.5 * h - 6, 12, 12);
+    ctx.fillStyle = pal.ink; ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("x = 1/2 Neutral Saddle", 0.5 * w + 10, 0.5 * h + 4);
+
+    if (curlCtrl !== "DARK") {
+      ctx.fillStyle = curlCtrl === "TRUE" ? pal.indigo : pal.gold;
+      ctx.beginPath(); ctx.arc(tx * w, ty * h, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.ink;
+      ctx.fillText(curlCtrl === "TRUE" ? "TRUE Target Basin Y*" : "SHUFFLED Decoy Basin", tx * w + 12, ty * h + 4);
+    }
+  }
+
+  // ---------------- FIG 5.1: Symbol Invention ----------------
+  var symbolCanvas = document.getElementById("symbolCanvas");
+  var symbolCaption = document.getElementById("symbolCaption");
+  function updateSymbolCaption() {
+    var caps = [
+      "<strong>Stage 1 &mdash; Failed Trial Trace Retained:</strong> Instead of throwing away an invalid nonce, PRIME logs which carry and XOR clauses fired along the trajectory.",
+      "<strong>Stage 2 &mdash; Stretched-Spring Seam (R = 0, &Delta; &gt; 0):</strong> PRIME locates balanced-looking seams where opposing pulls cancel in net force (<code>R = P &minus; N = 0</code>) while internal relational tension <code>&Delta; = 2 min(P, N)</code> stays high.",
+      "<strong>Stage 3 &mdash; Invent Carry-Chord / Neutral-Bit Symbol:</strong> The high-tension seam crystallizes into a named chord supernode <code>Z<sub>chord</sub></code>, achieving up to <code>10.31&times;</code> 3-shell clause reduction and up to <code>32,768&times;</code> XOR+magic speedups.",
+      "<strong>Stage 4 &mdash; Contract &amp; Guide Next Nonce:</strong> Surviving verified symbols restrict future <code>W[3]</code> trials to the neutral/invariant subspace — verified strictly on unseen fresh headers with <code>0</code> false positives."
+    ];
+    symbolCaption.innerHTML = caps[symStage];
+  }
+
+  function drawSymbol() {
+    var sc = setupCanvas(symbolCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var nCount = symStage === 3 ? 6 : 12;
+    var rad = Math.min(w, h) * 0.28;
+    var cx = w * 0.34, cy = h * 0.52;
+    var nodes = [];
+    for (var i = 0; i < nCount; i++) {
+      var a = (i / nCount) * Math.PI * 2 + animT * 0.14;
+      nodes.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+    }
+    for (var i2 = 0; i2 < nCount; i2++) {
+      for (var j = i2 + 1; j < nCount; j++) {
+        if ((i2 + j) % 3 === 0 || j === i2 + 1) {
+          var seam = (i2 === 1 && j === 4) || (i2 === 2 && j === 5);
+          ctx.strokeStyle = seam && symStage >= 1 ? pal.coral : withAlpha(pal.muted, 0.38);
+          ctx.lineWidth = seam && symStage >= 1 ? 2.5 : 1.1;
+          ctx.beginPath(); ctx.moveTo(nodes[i2].x, nodes[i2].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(function (n) {
+      ctx.fillStyle = symStage === 0 ? pal.coral : (symStage === 3 ? pal.teal : pal.indigo);
+      ctx.beginPath(); ctx.arc(n.x, n.y, symStage === 3 ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
+    });
+    if (symStage >= 2) {
+      var pulse = 3 * Math.sin(animT * 3);
+      ctx.fillStyle = withAlpha(pal.gold, 0.22);
+      ctx.strokeStyle = pal.gold;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(cx, cy, 25 + pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.ink; ctx.font = "700 12px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillText("Z_chord", cx, cy + 4);
+    }
+
+    // Pipeline box
+    var bx = w * 0.67, bw = w * 0.28;
+    ctx.fillStyle = pal.cardFill;
+    ctx.strokeStyle = symStage === 3 ? pal.teal : pal.indigo;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx, h * 0.20, bw, h * 0.60, 12); ctx.fill(); ctx.stroke();
+
+    var titles = ["Failed Trial State", "Seam Detection", "Symbolic Contraction", "Guided Next-Nonce Output"];
+    var sublines = [
+      ["Blind eval #k fails", "Carry clauses fire", "Zero next-nonce data"],
+      ["R = P - N = 0", "Tension Δ = 2min(P,N) > 0", "Seam isolates motif"],
+      ["10.31x clause drop", "Chord matches exact CNF", "Check unseen header"],
+      ["Up to 32,768x subspace", "Mask narrows W[3]", "0 FP hashlib verified"]
+    ];
+    ctx.fillStyle = symStage === 3 ? pal.teal : pal.indigo;
+    ctx.font = "700 13px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(titles[symStage], bx + 16, h * 0.34);
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = "12px ui-monospace, monospace";
+    sublines[symStage].forEach(function (ln, li) {
+      ctx.fillText(ln, bx + 16, h * 0.47 + li * 22);
+    });
+
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx + rad + 18, cy); ctx.lineTo(bx - 12, cy); ctx.stroke();
+  }
+
+  // ---------------- FIG 6.1: 4 Walls Chart ----------------
+  var wallsCanvas = document.getElementById("wallsCanvas");
+  var wallsCaption = document.getElementById("wallsCaption");
+  function updateWallsCaption() {
+    var caps = [
+      "<strong>Wall 1 &mdash; Carry Glass &amp; Symmetric Saddle (Lean Mod 38):</strong> <code>AND2/MAJ3</code> carries trap GF(2) and symmetric potentials at <code>x = 1/2</code> (<code>DeepDream max_R = 0</code>). <strong>Attack:</strong> Carry-Save lifting + Curl <code>M = J + 2A</code>.",
+      "<strong>Wall 2 &mdash; W[18]/W[19] Message Expansion (Hub #483):</strong> Clean MitM cut yields <code>128&times;</code> across <code>R &le; 16</code>, then stops as nonce re-enters <code>47/64</code> rounds (<code>87,685</code> COI vars at <code>R=64</code>).",
+      "<strong>Wall 3 &mdash; Crossing Lemma &amp; Pl&uuml;cker &plusmn;2 Floor (Lean Mod 44 Thms 4&ndash;5):</strong> Dense expanders force <code>cr(G) &ge; e^3/(64 n^2) &ge; n</code> and non-matchgates impose <code>&Omega;(n)</code> magic rank blocking pure Pfaffians.",
+      "<strong>Wall 4 &mdash; Legendre 2^{g+1}&minus;g&minus;2 &amp; &sect;15 Bit Barrier (Lean Mod 44 Thms 1&ndash;2, 6, 8):</strong> Macro-blocks inflate denominator bits, CRT preserves optimal <code>p* = 3</code> (<code>1.572221</code>), and half-rank compression forces <code>b &ge; 20</code> bits."
+    ];
+    wallsCaption.innerHTML = caps[focusWall];
+  }
+
+  function drawWalls() {
+    var sc = setupCanvas(wallsCanvas);
+    var ctx = sc.ctx, w = sc.w, h = sc.h, pal = palette();
+    clearBrightStage(ctx, w, h, pal);
+
+    var rows = [
+      { lbl: "Free Prefix R=0..2", val: 1.00, col: pal.teal, note: "192 -> 122 rds (1.574x, 0 FN)" },
+      { lbl: "Exact O(1) R=4 LZ=32", val: 1.00, col: pal.teal, note: "1 word sub breaks 4.29B space" },
+      { lbl: "Wave-17 MitM R<=16", val: 0.78, col: pal.indigo, note: "128x speedup stops at W[18]" },
+      { lbl: "Wall 1: Carry Saddle", val: 0.25, col: pal.coral, note: "DeepDream max_R=0; Curl probes" },
+      { lbl: "Wall 2: W18/19 Schedule", val: 0.14, col: pal.gold, note: "47/64 rds + 87,685 COI @ R=64" },
+      { lbl: "Wall 3: Crossing cr>=n", val: 0.18, col: pal.indigo, note: "+-2 Plucker blocks free fermions" },
+      { lbl: "Wall 4: Legendre / s15", val: 0.10, col: pal.coral, note: "b >= 20 bits & p*=3 conservation" }
+    ];
+    var padL = 185, padR = 240, barW = Math.max(90, w - padL - padR), rowH = (h - 30) / rows.length;
+
+    rows.forEach(function (rw, idx) {
+      var y = 16 + idx * rowH;
+      var activeWall = idx === focusWall + 3;
+      if (activeWall) {
+        ctx.fillStyle = withAlpha(rw.col, 0.11);
+        ctx.fillRect(10, y - 2, w - 20, rowH - 2);
+      }
+      ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = pal.ink; ctx.textAlign = "right";
+      ctx.fillText(rw.lbl, padL - 12, y + rowH * 0.58);
+
+      ctx.fillStyle = withAlpha(pal.muted, 0.16);
+      ctx.fillRect(padL, y + 6, barW, rowH - 14);
+
+      var pulse = activeWall ? 0.03 * Math.sin(animT * 4) : 0;
+      ctx.fillStyle = rw.col;
+      ctx.fillRect(padL, y + 6, Math.max(8, barW * (rw.val + pulse)), rowH - 14);
+
+      ctx.fillStyle = pal.muted; ctx.textAlign = "left";
+      ctx.fillText(rw.note, padL + barW + 12, y + rowH * 0.58);
+    });
+  }
+
+  // Controls Wiring
+  function activateBtns(sel, fn) {
+    document.querySelectorAll(sel).forEach(function (b) { b.classList.toggle("active", fn(b)); });
+  }
+
+  document.querySelectorAll("button[data-flow]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      flowMode = b.getAttribute("data-flow");
+      activateBtns("button[data-flow]", function (x) { return x === b; });
+      flowCaption.innerHTML = flowMode === "blind"
+        ? "<strong>Blind Random Mining:</strong> Independent nonce trials yield 0 gradient information on failure; every new nonce starts from scratch across <code>2^LZ</code>."
+        : "<strong>PRIME Guided Loop:</strong> Fresh unseen headers enter a lifted <code>(Sum, Carry)</code> interior space clamped by header + target boundaries, recycling failed traces into chord symbols.";
+      drawFlow();
+    });
+  });
+
+  document.querySelectorAll("button[data-zone]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      horizonR = parseInt(b.getAttribute("data-zone"), 10);
+      horizonSlider.value = String(horizonR);
+      activateBtns("button[data-zone]", function (x) { return x === b; });
+      updateHorizonCaption();
+      drawHorizon();
+    });
+  });
+  horizonSlider.addEventListener("input", function () {
+    horizonR = parseInt(horizonSlider.value, 10);
+    var zr = horizonR <= 2 ? 2 : (horizonR <= 4 ? 4 : (horizonR <= 16 ? 12 : 64));
+    activateBtns("button[data-zone]", function (x) { return parseInt(x.getAttribute("data-zone"), 10) === zr; });
+    updateHorizonCaption();
+    drawHorizon();
+  });
+  toggleArcsBtn.addEventListener("click", function () {
+    showArcs = !showArcs;
+    toggleArcsBtn.classList.toggle("active", showArcs);
+    toggleArcsBtn.textContent = "W[18]/W[19] Arcs: " + (showArcs ? "ON" : "OFF");
+    drawHorizon();
+  });
+
+  document.querySelectorAll("button[data-proj]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      projMode = b.getAttribute("data-proj");
+      activateBtns("button[data-proj]", function (x) { return x === b; });
+      updateProjCaption();
+      drawProj();
+    });
+  });
+  projAngleSlider.addEventListener("input", function () {
+    projAngle = parseInt(projAngleSlider.value, 10);
+    updateProjCaption();
+    drawProj();
+  });
+
+  document.querySelectorAll("button[data-dyn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      curlDyn = b.getAttribute("data-dyn");
+      activateBtns("button[data-dyn]", function (x) { return x === b; });
+      updateCurlCaption();
+    });
+  });
+  ctrlSelect.addEventListener("change", function () {
+    curlCtrl = ctrlSelect.value;
+    updateCurlCaption();
+  });
+  document.getElementById("dropSwarmBtn").addEventListener("click", resetSwarm);
+
+  document.querySelectorAll("button[data-stage]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      symStage = parseInt(b.getAttribute("data-stage"), 10);
+      activateBtns("button[data-stage]", function (x) { return x === b; });
+      updateSymbolCaption();
+      drawSymbol();
+    });
+  });
+
+  document.querySelectorAll("button[data-wall]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      focusWall = parseInt(b.getAttribute("data-wall"), 10);
+      activateBtns("button[data-wall]", function (x) { return x === b; });
+      updateWallsCaption();
+      drawWalls();
+    });
+  });
+
+  function redrawAll() {
+    drawFlow();
+    drawHorizon();
+    drawProj();
+    drawCurl();
+    drawSymbol();
+    drawWalls();
+  }
+
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    rootEl.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "Bright Paper" : "Dark Observatory";
+    redrawAll();
+  });
+
+  window.addEventListener("resize", redrawAll);
+
+  // Active TOC scrollspy
+  var tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
+  var sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  window.addEventListener("scroll", function () {
+    var scrollPos = window.scrollY + 130;
+    var active = sections[0];
+    sections.forEach(function (sec) { if (sec.offsetTop <= scrollPos) active = sec; });
+    tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + active.id); });
+  });
+
+  updateHorizonCaption();
+  updateProjCaption();
+  updateCurlCaption();
+  updateSymbolCaption();
+  updateWallsCaption();
+
+  function tick() {
+    animT += 0.03;
+    drawFlow();
+    drawHorizon();
+    drawCurl();
+    drawSymbol();
+    drawWalls();
+    requestAnimationFrame(tick);
+  }
+  redrawAll();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

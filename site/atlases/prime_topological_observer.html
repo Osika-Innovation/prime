@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIME as a Functional Topological Observer — Mechanism vs. Rhyme (#522)</title>
+<style>
+  :root{
+    --ink:#1b1e23; --paper:#fbfaf6; --page:#eae6dc;
+    --green:#2f6d4f; --amber:#a87618; --steel:#2f557f; --blood:#822424; --violet:#5f3f82;
+    --rule:#d4cfc2; --soft:#6b675b; --wash:#f2eee3;
+  }
+  html{background:var(--page);}
+  body{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    max-width:900px; margin:2rem auto; padding:2.4rem 2.6rem 3.8rem;
+    color:var(--ink); line-height:1.62; background:var(--paper);
+    box-shadow:0 2px 12px rgba(0,0,0,.07); font-size:16.5px;
+  }
+  h1,h2,h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  h1{font-size:1.85rem; border-bottom:2px solid var(--ink); padding-bottom:.5rem; margin-bottom:.4rem;}
+  h2{font-size:1.22rem; margin-top:2.2rem; border-bottom:1px solid var(--rule); padding-bottom:.25rem; color:var(--steel);}
+  .sub{color:var(--soft); font-style:italic; margin-top:0;}
+  .meta{font-family:"Helvetica Neue",sans-serif; font-size:.82rem; color:var(--soft); margin-bottom:1.5rem;}
+  .tag{font-family:"Helvetica Neue",sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.05em;
+       padding:.12em .48em; border-radius:3px; vertical-align:middle; white-space:nowrap;}
+  .t-mech{background:#e5f1ea; color:var(--green); border:1px solid var(--green);}
+  .t-lean{background:#e3ebf5; color:var(--steel); border:1px solid var(--steel);}
+  .t-neg{background:#f5e6e6; color:var(--blood); border:1px solid var(--blood);}
+  .t-quar{background:#f4ecd8; color:var(--amber); border:1px solid var(--amber);}
+  .lead{border:2px solid var(--ink); background:#fffdf8; padding:1rem 1.3rem; margin:1.2rem 0 1.6rem;}
+  .box{border-left:4px solid var(--green); background:#edf4ef; padding:.85rem 1.15rem; margin:1.2rem 0;}
+  .warn{border-left:4px solid var(--blood); background:#f5eaea; padding:.85rem 1.15rem; margin:1.2rem 0;}
+  table{border-collapse:collapse; width:100%; margin:1rem 0; font-size:.88rem;}
+  th,td{border:1px solid var(--rule); padding:.45rem .65rem; text-align:left; vertical-align:top;}
+  th{background:#eee9db; font-family:"Helvetica Neue",sans-serif; font-size:.8rem;}
+  tr:nth-child(even) td{background:#faf7f0;}
+  code{font-family:"JetBrains Mono",Menlo,Consolas,monospace; font-size:.84em; background:var(--wash); padding:.06em .3em; border-radius:2px;}
+  .diagram{background:#fff; border:1px solid var(--rule); padding:1rem; margin:1.3rem 0; text-align:center;}
+  svg{max-width:100%; height:auto;}
+  .cap{font-size:.84rem; color:var(--soft); margin-top:.45rem; text-align:left;}
+</style>
+</head>
+<body>
+<div class="box" style="margin-top:0; margin-bottom:1.2rem; font-family:'Helvetica Neue',sans-serif; font-size:.88rem;">
+  <strong>Unified Master Atlas:</strong> This companion note is now integrated directly into the flagship Three-Shell
+  <a href="prime_geometric_atlas.html#ch11"><strong>PRIME Geometric Visual Atlas (Chapter 11 &amp; Chapter 12)</strong></a>.
+</div>
+<h1>PRIME as a Functional Topological Observer</h1>
+<p class="sub">Discrete Hodge Defects, Path-Dependent SU(2) Spinor Holonomy, OPH Multi-Patch Gluing, Dissipative Self–World Doubles, and FERN Clock-Free Recurrence</p>
+<p class="meta">
+  Hub Task #522 (<code>PRIME-OBSERVER-TOPOLOGY-0</code>) · 2026-12-14 · CPU-only (0 GPU, 0 LLM, 0 Backprop) ·
+  <span class="tag t-mech">MECHANISM REGISTER</span>
+  <span class="tag t-lean">35/35 LEAN 4 DUAL-TOOLCHAIN</span>
+  <span class="tag t-neg">HONEST NEGATIVES LOGGED</span>
+  <span class="tag t-quar">TIER-3 LORE QUARANTINED</span>
+</p>
+
+<div class="lead">
+  <strong>Core Thesis (Zero Mysticism).</strong> An observer differs structurally from a stateless point-embedding in four concrete, classical-coherent, polynomial-cost ways:
+  (1) active thoughts/contradictions are <strong>countable topological defects</strong> (Tier-1 cortical spiral / baby-skyrmion cores extracted by discrete Hodge decomposition <code>grad &oplus; curl* &oplus; harmonic</code>);
+  (2) state is a <strong>path, not a point</strong> (<code>SU(2)</code> double-cover holonomy at linear <code>2n</code> cost, never <code>2<sup>n</sup></code> quantum-mind hype);
+  (3) global workspace awareness emerges from <strong>bounded OPH multi-patch overlap gluing</strong> with no external referee (Čech 2-cocycle); and
+  (4) persistent autonomous thinking stays grounded through a <strong>dissipative Self–World Mirror Double</strong> stabilized by <strong>FERN zero-homogeneous anchoring</strong> and <code>&minus;ln 2</code> measure-balanced dual-bank memory.
+  No subjective qualia, no quantum microtubule collapse, and no <code>P = NP</code> claim are asserted.
+</div>
+
+<h2>1. Unified 4-Layer + FERN Architecture Diagram</h2>
+<div class="diagram">
+<svg viewBox="0 0 840 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PRIME 4-Layer Functional Topological Observer">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f557f"/>
+    </marker>
+  </defs>
+  <rect x="14" y="18" width="188" height="122" rx="8" fill="#e5f1ea" stroke="#2f6d4f" stroke-width="2"/>
+  <text x="108" y="42" text-anchor="middle" font-family="Helvetica,sans-serif" font-weight="700" font-size="13" fill="#1e4a35">Layer 1: Discrete Hodge</text>
+  <text x="108" y="62" text-anchor="middle" font-family="Menlo,monospace" font-size="11" fill="#1b1e23">f = grad &oplus; curl* &oplus; harm</text>
+  <text x="108" y="84" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">B1·B2 = 0 (Lean Thm 25)</text>
+  <text x="108" y="102" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">Countable defects w &isin; Z</text>
+  <text x="108" y="122" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="10.5" fill="#2f6d4f">Harmonic &rho; = +0.443 on DIMACS</text>
+
+  <rect x="224" y="18" width="188" height="122" rx="8" fill="#e3ebf5" stroke="#2f557f" stroke-width="2"/>
+  <text x="318" y="42" text-anchor="middle" font-family="Helvetica,sans-serif" font-weight="700" font-size="13" fill="#203c5c">Layer 2: SU(2) Spinor</text>
+  <text x="318" y="62" text-anchor="middle" font-family="Menlo,monospace" font-size="11" fill="#1b1e23">(u, &psi;) &isin; S^(d-1) &times; SU(2)</text>
+  <text x="318" y="84" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">5 clicks = &minus;1, 10 = +1 (Thm 26)</text>
+  <text x="318" y="102" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">Linear 2n cost (not 2^n)</text>
+  <text x="318" y="122" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="10.5" fill="#2f557f">Twin Paradox AUROC = 1.000</text>
+
+  <rect x="434" y="18" width="188" height="122" rx="8" fill="#efe9f6" stroke="#5f3f82" stroke-width="2"/>
+  <text x="528" y="42" text-anchor="middle" font-family="Helvetica,sans-serif" font-weight="700" font-size="13" fill="#41285c">Layer 3: OPH Patch Gluing</text>
+  <text x="528" y="62" text-anchor="middle" font-family="Menlo,monospace" font-size="11" fill="#1b1e23">c_abc = g_ab + g_bc + g_ca</text>
+  <text x="528" y="84" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">A1 partial + A2 overlap (Thm 27)</text>
+  <text x="528" y="102" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">No god's-eye global referee</text>
+  <text x="528" y="122" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="10.5" fill="#5f3f82">Workspace ignites iff c_abc &ne; 0</text>
+
+  <rect x="644" y="18" width="182" height="122" rx="8" fill="#f7efe0" stroke="#a87618" stroke-width="2"/>
+  <text x="735" y="42" text-anchor="middle" font-family="Helvetica,sans-serif" font-weight="700" font-size="13" fill="#704e0d">Layer 4: Mirror Double</text>
+  <text x="735" y="62" text-anchor="middle" font-family="Menlo,monospace" font-size="11" fill="#1b1e23">J = K_eff·Im&lt;&psi;_s, &psi;_w&gt;</text>
+  <text x="735" y="84" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">Pleroma J=0 &amp; K_w=0 (Thm 28)</text>
+  <text x="735" y="102" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#333">Feynman-gated self-updates</text>
+  <text x="735" y="122" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="10.5" fill="#825b10">Dead-core leak = 0.0000</text>
+
+  <line x1="202" y1="79" x2="222" y2="79" stroke="#2f557f" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="412" y1="79" x2="432" y2="79" stroke="#2f557f" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="622" y1="79" x2="642" y2="79" stroke="#2f557f" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="52" y="176" width="736" height="104" rx="10" fill="#f3f6fa" stroke="#2f557f" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="420" y="200" text-anchor="middle" font-family="Helvetica,sans-serif" font-weight="700" font-size="13.5" fill="#203c5c">
+    Layer 4B: FERN Clock-Free Fixed-Evidence Anchor &amp; &minus;ln 2 Dual-Bank Memory (Lean Thm 29)
+  </text>
+  <text x="420" y="224" text-anchor="middle" font-family="Menlo,monospace" font-size="11.5" fill="#1b1e23">
+    s_t = x_0 + ||x_0||_rms · W_h · RMSNorm(h_t)   |   Bank 1 (Frozen LOGOS DNA) + Bank 2 (Active Defect Window, c = &minus;ln 2)
+  </text>
+  <text x="420" y="248" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11.5" fill="#2f6d4f">
+    1,024-Tick Autonomous Thinking: FERN norm = 1.228&times; (cos x_0 = 0.9964) vs Naive = 51,431,480&times; · 0.0 measure jump on hole-free exit
+  </text>
+  <text x="420" y="268" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="11" fill="#555">
+    Live CLI / Kin Hook: pure_prime_chat_organism.py --json-cmd observer  |  Chat command: /observer &lt;query&gt;
+  </text>
+</svg>
+<p class="cap"><strong>Figure 1.</strong> Complete 4-layer topological observer integrated with FERN clock-free dual-bank recurrence. Every invariant is checked in Lean 4 (<code>BoundaryCaLaws.lean</code> Theorems 25–29, 35/35 public theorems dual-toolchain PASS).</p>
+</div>
+
+<h2>2. Pre-Registered Falsifiable Discriminator Results (Verbatim)</h2>
+<table>
+  <tr><th>Benchmark</th><th>Metric</th><th>Raw Scalar Baseline</th><th>Shuffled-Topology Placebo</th><th>PRIME Topological Observer</th><th>Status</th></tr>
+  <tr>
+    <td><strong>A1: Live Pure PRIME</strong><br>(36 queries on 7,546-vocab manifold)</td>
+    <td>All-36 Abstention AUROC<br>Hard-24 (Grounded vs Paradox) AUROC<br>3-Class Exact Accuracy</td>
+    <td>Cosine: <code>0.4479</code><br>Cosine: <code>0.1181</code><br>Relevance: <code>0.2917</code></td>
+    <td><code>0.7465</code><br><code>0.6875</code><br>—</td>
+    <td><strong><code>0.9306</code></strong><br>Hodge <strong><code>0.9167</code></strong> · Spinor/OPH <strong><code>1.0000</code></strong><br><strong><code>94.44%</code></strong> (34/36, leak <code>0.0</code>)</td>
+    <td><span class="tag t-mech">PASS</span></td>
+  </tr>
+  <tr>
+    <td><strong>A2: Equal-Scalar Parity-Paradox Twins</strong><br>(24 complexes, 3 neg edges each)</td>
+    <td>Consistent Cut vs Frustrated Paradox AUROC</td>
+    <td>Neg-Edge Count: <code>0.5000</code><br>Node Energy: <code>0.5000</code></td>
+    <td><code>0.6285</code></td>
+    <td>SU(2) Spinor: <strong><code>1.0000</code></strong><br>OPH Čech Gluing: <strong><code>1.0000</code></strong></td>
+    <td><span class="tag t-mech">PASS</span></td>
+  </tr>
+  <tr>
+    <td><strong>B1: #520 DIMACS 3-COL Hardness</strong><br>(19 frozen public graphs)</td>
+    <td>Spearman &rho; vs CDCL log-conflicts</td>
+    <td>Avg Degree: <code>-0.0859</code><br>Greedy Viol: <code>-0.0273</code></td>
+    <td><code>-0.0652</code></td>
+    <td><strong>Global Hodge Harmonic <code>||f_harm||&sup2;</code>: <code>+0.4433</code></strong><br>(Local curl+harm: <code>-0.0555</code>)</td>
+    <td><span class="tag t-mech">HARMONIC PASS</span></td>
+  </tr>
+  <tr>
+    <td><strong>B2: Closed-Loop S3-CDCL Seeding</strong><br>(6 hardest DIMACS cores)</td>
+    <td>Total Verified Conflicts (0 FP / 0 FU)</td>
+    <td>Base S3-CDCL: <code>1,950</code></td>
+    <td>Shuffled: <code>2,000</code></td>
+    <td>Curl+Harm Seeded: <code>2,174</code> (<code>0.897&times;</code>)</td>
+    <td><span class="tag t-neg">HONEST NEGATIVE</span></td>
+  </tr>
+  <tr>
+    <td><strong>C: FERN 1,024-Tick Clock-Free Audit</strong></td>
+    <td>Norm drift &amp; <code>&minus;ln 2</code> measure err</td>
+    <td>Naive 1,024-tick: <code>5.14&times;10^7&times;</code></td>
+    <td>0.5&times; shock &Delta;: <code>1.75e-13</code></td>
+    <td>FERN 1,024-tick: <strong><code>1.228&times;</code></strong> (<code>cos=0.9964</code>)<br>Step-0 &amp; Halt measure err: <strong><code>0.0</code></strong></td>
+    <td><span class="tag t-mech">PASS</span></td>
+  </tr>
+</table>
+
+<div class="warn">
+  <strong>Honest Negative &amp; Scientific Takeaway (Benchmark B2).</strong> Seeding <code>S3-CDCL</code> VSIDS priorities with raw <code>f_curl&sup2; + f_harm&sup2;</code> from a 16-step <code>S&sup1;</code> Kuramoto wave slightly increased conflicts (<code>2,174</code> vs <code>1,950</code> base, <code>2,000</code> placebo). Benchmark B1 explains why: local triangle curl (<code>&rho; = -0.055</code>) is noisy on small cliques, whereas <em>only</em> global Hodge harmonic energy <code>||f_harm||&sup2;</code> (<code>&rho; = +0.443</code>) tracks Hajós-prime hardness. Filtering variable selection purely to harmonic support <code>|f_harm|</code> is the clean next test.
+</div>
+
+<h2>3. Epistemic Boundary: Mechanism Register vs. Quarantined Rhyme Register</h2>
+<table>
+  <tr><th>Tier / Source</th><th>Register</th><th>Role in PRIME</th></tr>
+  <tr>
+    <td>Xu et al. (2023) cortical spirals, Huang/Townsend LFP vortices, <code>arXiv:2601.11321</code>, <code>arXiv:2611.41630</code> Hodge vortices, <code>spinors.html</code> <code>2I</code> double cover, <code>FERN-Looped-LM</code></td>
+    <td><span class="tag t-mech">MECHANISM</span></td>
+    <td>Directly implemented, Lean-proved (Theorems 25–29), and empirically tested with matched placebos.</td>
+  </tr>
+  <tr>
+    <td>Vitiello dissipative mirror double (<code>q-bio/0701053</code>), OPH <code>A1+A2</code> patch gluing</td>
+    <td><span class="tag t-lean">STRUCTURAL ANALOG</span></td>
+    <td>Used strictly as classical-coherent doubled-state algebra <code>(psi_self, psi_world)</code> + Feynman/Kirchhoff gates; no quantum brain claim.</td>
+  </tr>
+  <tr>
+    <td>Hu &amp; Wu nuclear-spin consciousness, Northey quaternionic Shnoll, Meijer &amp; Geesink nested toroids, Bandyopadhyay fractal time crystals, Skyrmion transactional interpretation</td>
+    <td><span class="tag t-quar">QUARANTINED RHYME</span></td>
+    <td>Explicitly excluded from engineering assumptions, solver code, and claims.</td>
+  </tr>
+</table>
+
+</body>
+</html>

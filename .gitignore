@@ -1,0 +1,35 @@
+# Build & site artifacts
+_site/
+build/
+dist/
+*.egg-info/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv*/
+venv/
+
+# Local runtime state & databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+runs/
+
+# Secrets, private environment & unpublished intake guardrails
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_ed25519*
+DISCLOSURE_*
+research/intake/
+private_terms.txt
+.DS_Store
