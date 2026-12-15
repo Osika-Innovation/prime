@@ -1,0 +1,398 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "runtime_telemetry": {
+    "clone_1024B_ms": 0.3353,
+    "clone_4096B_ms": 0.321,
+    "fresh_1024B_ms": 0.9596,
+    "fresh_4096B_ms": 2.7822,
+    "hardware_vs_pure_python_ratio": 315.5,
+    "hashlib_25_msgs_ms": 0.0103,
+    "pure_python_25_msgs_ms": 3.247,
+    "speedup_1024B_midstate": 2.8619,
+    "speedup_16B_neg_control": 0.991,
+    "speedup_4096B_midstate": 8.6683
+  },
+  "schema": "plato_mirror_inverse_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "chvatal_canonical_guard_active": true,
+      "coherence_equals_truth": false,
+      "defensive_signature_audit_only": true,
+      "p_vs_np_claim": "NONE",
+      "private_key_recovery_implemented": false,
+      "real_wallets_or_third_party_sigs_touched": false,
+      "zero_gpu_workload": true
+    },
+    "schema": "prime.plato_mirror_inverse_study/1.0",
+    "track1_blinded_curriculum": {
+      "chvatal_canonical_guard": {
+        "passed": true,
+        "rook16_tr_A4": 1536,
+        "tr_A4": 472,
+        "tr_A5": 440
+      },
+      "classification_exact_matches": 8,
+      "false_promotions": 0,
+      "false_rejections": 0,
+      "tasks": [
+        {
+          "adapter_kind": "linear",
+          "ambient_dim": 60,
+          "bank": "BANK_1_CERTIFIED",
+          "classification": "EXACT_EFFICIENT_INVERSE",
+          "classification_correct": true,
+          "condition_number": 2.875,
+          "cost_ledger": {
+            "baseline_ops_per_query": 3600,
+            "breakeven_queries": 6,
+            "cert_ops": 8400,
+            "decode_ops": 720,
+            "discovery_ops": 1680,
+            "encode_ops": 720,
+            "invert_ops": 240,
+            "total_ops_per_query": 1680
+          },
+          "discovered_mechanism": "MIXED_RADIX_CRT_DECONV([3, 4, 5])",
+          "domain_kind": "periodic_signal",
+          "expected_classification": "EXACT_EFFICIENT_INVERSE",
+          "has_collision_witness": false,
+          "k_eff": 1.0,
+          "kappa_bits": 1.5236,
+          "sadl_k_exc": -1.0,
+          "sadl_k_tr": -1.0,
+          "task_id": "M01",
+          "test_accuracy": 1.0,
+          "test_max_err": 3.608e-15,
+          "val_accuracy": 1.0
+        },
+        {
+          "adapter_kind": "linear",
+          "ambient_dim": 2,
+          "bank": "BANK_1_CERTIFIED",
+          "classification": "EXACT_EFFICIENT_INVERSE",
+          "classification_correct": true,
+          "condition_number": 10750000000.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 32,
+            "breakeven_queries": 4,
+            "cert_ops": 24,
+            "decode_ops": 0,
+            "discovery_ops": 40,
+            "encode_ops": 0,
+            "invert_ops": 8,
+            "total_ops_per_query": 8
+          },
+          "discovered_mechanism": "UNIMODULAR_INTEGER_TWO_CAT",
+          "domain_kind": "integer_lattice",
+          "expected_classification": "EXACT_EFFICIENT_INVERSE",
+          "has_collision_witness": false,
+          "k_eff": 1.0,
+          "kappa_bits": 33.3236,
+          "sadl_k_exc": 0.957639,
+          "sadl_k_tr": 0.499764,
+          "task_id": "M02",
+          "test_accuracy": 1.0,
+          "test_max_err": 0.0,
+          "val_accuracy": 1.0
+        },
+        {
+          "adapter_kind": "linear",
+          "ambient_dim": 4,
+          "bank": "BANK_1_CERTIFIED",
+          "classification": "EXACT_EFFICIENT_INVERSE",
+          "classification_correct": true,
+          "condition_number": 4.2,
+          "cost_ledger": {
+            "baseline_ops_per_query": 256,
+            "breakeven_queries": 7,
+            "cert_ops": 336,
+            "decode_ops": 8,
+            "discovery_ops": 528,
+            "encode_ops": 8,
+            "invert_ops": 36,
+            "total_ops_per_query": 52
+          },
+          "discovered_mechanism": "LOG_EXP_BOUNDARY_ADAPTER",
+          "domain_kind": "real",
+          "expected_classification": "EXACT_EFFICIENT_INVERSE",
+          "has_collision_witness": false,
+          "k_eff": 1.0,
+          "kappa_bits": 2.0704,
+          "sadl_k_exc": 0.228856,
+          "sadl_k_tr": 0.888508,
+          "task_id": "M03",
+          "test_accuracy": 1.0,
+          "test_max_err": 5.773e-15,
+          "val_accuracy": 1.0
+        },
+        {
+          "adapter_kind": "linear",
+          "ambient_dim": 4,
+          "bank": "BANK_1_CERTIFIED",
+          "classification": "EXACT_EFFICIENT_INVERSE",
+          "classification_correct": true,
+          "condition_number": 1.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 1260,
+            "breakeven_queries": 1,
+            "cert_ops": 176,
+            "decode_ops": 12,
+            "discovery_ops": 8,
+            "encode_ops": 4,
+            "invert_ops": 8,
+            "total_ops_per_query": 24
+          },
+          "discovered_mechanism": "CRT_MULTI_MODULUS_INVERSE[5, 7, 8, 9]",
+          "domain_kind": "modular_residues",
+          "expected_classification": "EXACT_EFFICIENT_INVERSE",
+          "has_collision_witness": false,
+          "k_eff": 1.0,
+          "kappa_bits": 0.0,
+          "sadl_k_exc": -1.0,
+          "sadl_k_tr": -1.0,
+          "task_id": "M04",
+          "test_accuracy": 1.0,
+          "test_max_err": 0.0,
+          "val_accuracy": 1.0
+        },
+        {
+          "adapter_kind": "wall",
+          "ambient_dim": 4,
+          "bank": "BANK_2_WALL",
+          "classification": "MISLEADING_SIMILARITY_CONDITIONING_WALL",
+          "classification_correct": true,
+          "condition_number": 17680000.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 64,
+            "breakeven_queries": 0,
+            "cert_ops": 0,
+            "decode_ops": 0,
+            "discovery_ops": 384,
+            "encode_ops": 0,
+            "invert_ops": 0,
+            "total_ops_per_query": 0
+          },
+          "discovered_mechanism": "ILL_CONDITIONED_SHEAR_WALL",
+          "domain_kind": "real",
+          "expected_classification": "MISLEADING_SIMILARITY_CONDITIONING_WALL",
+          "has_collision_witness": false,
+          "k_eff": 0.0,
+          "kappa_bits": 24.0759,
+          "sadl_k_exc": 0.840831,
+          "sadl_k_tr": 0.36629,
+          "task_id": "M05",
+          "test_accuracy": 0.0,
+          "test_max_err": 3.511,
+          "val_accuracy": 0.0
+        },
+        {
+          "adapter_kind": "wall",
+          "ambient_dim": 1,
+          "bank": "BANK_2_WALL",
+          "classification": "NON_IDENTIFIABLE_MANY_TO_ONE",
+          "classification_correct": true,
+          "condition_number": 1.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 97,
+            "breakeven_queries": 0,
+            "cert_ops": 0,
+            "decode_ops": 0,
+            "discovery_ops": 12,
+            "encode_ops": 0,
+            "invert_ops": 0,
+            "total_ops_per_query": 0
+          },
+          "discovered_mechanism": "MANY_TO_ONE_COLLISION_WITNESS",
+          "domain_kind": "modular_residues",
+          "expected_classification": "NON_IDENTIFIABLE_MANY_TO_ONE",
+          "has_collision_witness": true,
+          "k_eff": 0.0,
+          "kappa_bits": 0.0,
+          "sadl_k_exc": -1.0,
+          "sadl_k_tr": -1.0,
+          "task_id": "M06",
+          "test_accuracy": 0.0,
+          "test_max_err": 1.0,
+          "val_accuracy": 0.0
+        },
+        {
+          "adapter_kind": "wall",
+          "ambient_dim": 1,
+          "bank": "BANK_2_WALL",
+          "classification": "INVERTIBLE_OR_ONE_WAY_COMPUTATIONAL_WALL",
+          "classification_correct": true,
+          "condition_number": 1.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 128,
+            "breakeven_queries": 0,
+            "cert_ops": 0,
+            "decode_ops": 0,
+            "discovery_ops": 56,
+            "encode_ops": 0,
+            "invert_ops": 0,
+            "total_ops_per_query": 0
+          },
+          "discovered_mechanism": "BANK2_BRENT_WALL(PROBED_WITHIN_SQRT_P_BUDGET)",
+          "domain_kind": "modular_residues",
+          "expected_classification": "INVERTIBLE_OR_ONE_WAY_COMPUTATIONAL_WALL",
+          "has_collision_witness": false,
+          "k_eff": 0.0,
+          "kappa_bits": 0.0,
+          "sadl_k_exc": 0.389076,
+          "sadl_k_tr": 0.005805,
+          "task_id": "M07",
+          "test_accuracy": 0.0,
+          "test_max_err": 1.0,
+          "val_accuracy": 0.0
+        },
+        {
+          "adapter_kind": "wall",
+          "ambient_dim": 1,
+          "bank": "BANK_2_WALL",
+          "classification": "INVERTIBLE_OR_ONE_WAY_COMPUTATIONAL_WALL",
+          "classification_correct": true,
+          "condition_number": 1.0,
+          "cost_ledger": {
+            "baseline_ops_per_query": 32768,
+            "breakeven_queries": 0,
+            "cert_ops": 0,
+            "decode_ops": 0,
+            "discovery_ops": 56,
+            "encode_ops": 0,
+            "invert_ops": 0,
+            "total_ops_per_query": 0
+          },
+          "discovered_mechanism": "BANK2_BRENT_WALL(REFUSED_UNSTRUCTURED_SQRT_P_WALL)",
+          "domain_kind": "modular_residues",
+          "expected_classification": "INVERTIBLE_OR_ONE_WAY_COMPUTATIONAL_WALL",
+          "has_collision_witness": false,
+          "k_eff": 0.0,
+          "kappa_bits": 0.0,
+          "sadl_k_exc": 0.005521,
+          "sadl_k_tr": 0.129868,
+          "task_id": "M08",
+          "test_accuracy": 0.0,
+          "test_max_err": 1.0,
+          "val_accuracy": 0.0
+        }
+      ],
+      "total_tasks": 8
+    },
+    "track2_defensive_signature_audit": {
+      "birthday_expected_distinct_r": 31.5152,
+      "group_law_verified": true,
+      "guardrails": {
+        "defensive_audit_only": true,
+        "private_key_recovery_implemented": false,
+        "real_wallets_or_third_party_sigs_touched": false
+      },
+      "tampered_and_zero_sigs_rejected": true,
+      "toy_curve": {
+        "G": [
+          3,
+          207
+        ],
+        "a": 2,
+        "b": 18,
+        "p": 1019,
+        "prime_order_q": 1013
+      },
+      "traces": [
+        {
+          "distinct_r_count": 31,
+          "high_s_count": 0,
+          "r_chi2_8bins": 11.0,
+          "r_reuse_across_distinct_msgs": 0,
+          "r_shannon_bits": 4.9375,
+          "signature_count": 32,
+          "signer": "compliant_rfc6979_low_s",
+          "valid_signatures": 32,
+          "verdict": "PASS"
+        },
+        {
+          "distinct_r_count": 25,
+          "high_s_count": 0,
+          "r_chi2_8bins": 23.0,
+          "r_reuse_across_distinct_msgs": 2,
+          "r_shannon_bits": 4.3234,
+          "signature_count": 32,
+          "signer": "defective_nonce_reuse",
+          "valid_signatures": 32,
+          "verdict": "CRITICAL_NONCE_REUSE_DETECTED|SPATIAL_BIN_SKEW_WARNING"
+        },
+        {
+          "distinct_r_count": 31,
+          "high_s_count": 32,
+          "r_chi2_8bins": 7.5,
+          "r_reuse_across_distinct_msgs": 0,
+          "r_shannon_bits": 4.9375,
+          "signature_count": 32,
+          "signer": "defective_high_s_malleability",
+          "valid_signatures": 32,
+          "verdict": "HIGH_S_MALLEABILITY_RISK"
+        },
+        {
+          "distinct_r_count": 6,
+          "high_s_count": 0,
+          "r_chi2_8bins": 26.0,
+          "r_reuse_across_distinct_msgs": 6,
+          "r_shannon_bits": 2.5794,
+          "signature_count": 32,
+          "signer": "defective_low_entropy_biased_nonce",
+          "valid_signatures": 32,
+          "verdict": "CRITICAL_NONCE_REUSE_DETECTED|LOW_ENTROPY_NONCE_BIAS|SPATIAL_BIN_SKEW_WARNING"
+        },
+        {
+          "distinct_r_count": 32,
+          "high_s_count": 0,
+          "r_chi2_8bins": 6.5,
+          "r_reuse_across_distinct_msgs": 0,
+          "r_shannon_bits": 5.0,
+          "signature_count": 32,
+          "signer": "defective_msb_range_biased_no_reuse",
+          "valid_signatures": 32,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "track3_exact_sha256_midstate_benchmark": {
+      "epistemic_guardrails": {
+        "cryptographic_inversion_claimed": false,
+        "exact_execution_optimization_only": true,
+        "mining_probability_improved": false,
+        "no_shortcut_on_unstructured_single_hash": true,
+        "preserves_100pct_exact_sha256_digest": true,
+        "separates_isa_hardware_from_algorithmic_block_skip": true
+      },
+      "midstate_activation_threshold_bytes": 128,
+      "reference_count": 25,
+      "reference_exact_matches": 25,
+      "regimes": {
+        "aligned_1024B_16blocks": {
+          "bit_exact_matches": 2000,
+          "compression_blocks_eliminated_per_msg": 16,
+          "midstate_policy_activated": true,
+          "n_msgs": 2000,
+          "prefix_bytes": 1024
+        },
+        "aligned_4096B_64blocks": {
+          "bit_exact_matches": 2000,
+          "compression_blocks_eliminated_per_msg": 64,
+          "midstate_policy_activated": true,
+          "n_msgs": 2000,
+          "prefix_bytes": 4096
+        },
+        "negative_control_16B": {
+          "bit_exact_matches": 2000,
+          "compression_blocks_eliminated_per_msg": 0,
+          "midstate_policy_activated": false,
+          "n_msgs": 2000,
+          "prefix_bytes": 16
+        }
+      },
+      "zero_approximation": true
+    }
+  },
+  "science_sha256": "7797b8676f1e52d001a91b0fbb244807c57040609da44d21cec1e27f6236f87c"
+}
