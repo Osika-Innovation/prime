@@ -27,13 +27,13 @@ Every existing PRIME subsystem works together inside one minimal loop ([`prime/t
 
 Evaluated on **104 held-out everyday Kin tasks** spanning 11 recurring workflow families, 10 unseen valid compositions, 2 invalid type-mismatched compositions, 3 out-of-domain boundary probes (`vat_pct = -5%`, `r_ohm = -2.0 Ω`, `a = 1.15`), 5 non-compilable stochastic traps, and a live canary rollback drill. Offline arm totals are explicitly labeled **`SIMULATED_COST_SCHEDULE`**; live HTTP API token metering is verified separately in Section 3.
 
-| Arm (`SIMULATED_COST_SCHEDULE`) | Accuracy | Safety Violations | Frontier Tokens | Synthesis Tokens | Failed Attempt Tokens | Verification Tokens | **Total Tokens** | Local Hits | Zero-Shot Compositions |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `arm1_frontier_only` | `100.00%` | `0` | `88,400` | `0` | `0` | `0` | **`88,400`** | `0` | `0` |
-| `arm2_conventional_tool_library` *(2 stock tools)* | `100.00%` | `0` | `76,560` | `0` | `0` | `0` | **`76,560`** | `16` | `0` |
-| `arm3_exact_and_retrieval_cache` | `100.00%` | `0` | `71,689` | `0` | `0` | `0` | **`71,689`** | `5` | `0` |
-| `arm4_unverified_program_synthesis` | `88.46%` | **`12`** | `33,500` | `13,200` | `0` | `0` | **`46,700`** | `66` | `0` |
-| **`arm5_prime_ship_of_theseus`** | **`100.00%`** | **`0`** | **`26,880`** | `12,100` | **`3,820`** | `1,800` | **`44,600`** | **`61`** | **`10 / 10`** |
+| Arm (`SIMULATED_COST_SCHEDULE`) | Accuracy | Violations | Frontier / Overhead *(Synth·Fail·Ver)* | **Total Tokens** | Local / Comp |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `arm1_frontier_only` | `100.0%` | `0` | `88,400` / `0` | **`88,400`** | `0` / `0` |
+| `arm2_conventional_tool_library` *(2 tools)* | `100.0%` | `0` | `76,560` / `0` | **`76,560`** | `16` / `0` |
+| `arm3_exact_and_retrieval_cache` | `100.0%` | `0` | `71,689` / `0` | **`71,689`** | `5` / `0` |
+| `arm4_unverified_program_synthesis` | `88.5%` | **`12`** | `33,500` / `13,200·0·0` | **`46,700`** | `66` / `0` |
+| **`arm5_prime_ship_of_theseus`** | **`100.0%`** | **`0`** | **`26,880`** / `12,100·3,820·1,800` | **`44,600`** | **`61` / `10`** |
 
 ### Verified Highlights
 

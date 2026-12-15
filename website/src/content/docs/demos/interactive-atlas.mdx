@@ -1,16 +1,16 @@
 ---
 title: Interactive Atlases, Demos & Lean 4 Formalizations
-description: All 7 live interactive HTML5 Canvas observatories, reproducible CLI benchmarks, and all 15 pure-Init Lean 4 proof modules.
+description: All 8 live interactive HTML5 Canvas observatories, reproducible CLI benchmarks, and all 19 pure-Init Lean 4 proof modules.
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
 
-<EpistemicBadge kind="proven" label="PROVEN · 15 Lean 4 Modules (0 sorry)" />
-<EpistemicBadge kind="measured" label="MEASURED · Reproducible CLI Suite" />
+<EpistemicBadge kind="proven" label="PROVEN · 19 Pure-Init Lean 4 Modules (0 sorry)" />
+<EpistemicBadge kind="measured" label="MEASURED · 8 Offline-Capable HTML5 Atlases" />
 
 ## 1. Live Interactive Research Atlases (8 Observatories)
 
-Every interactive observatory below runs directly in your browser using live HTML5 Canvas and client-side math — zero server backend required, zero static screenshots:
+Every observatory below runs directly in your browser using live HTML5 Canvas and client-side math — zero server backend, zero external CDNs, zero static screenshots:
 
 <div class="prime-card-grid cols-2">
   <a class="prime-card" href="/prime/atlases/prime_moving_observer_2026_atlas.html">
@@ -24,9 +24,9 @@ Every interactive observatory below runs directly in your browser using live HTM
     <p>Complete visual monograph spanning Observable Intertwining, Two Cats, Butterfly &amp; Cathedral, Project Interstellar, and Apple M5 Project Native (Ch. 1&ndash;24).</p>
   </a>
   <a class="prime-card" href="/prime/atlases/prime_plato_research_atlas.html">
-    <span class="prime-card-tag">14 Formal Phases · 60 Figures</span>
+    <span class="prime-card-tag">60 Live Figures · Canonical 472/440</span>
     <h3>Project Plato Research Atlas</h3>
-    <p>Interactive exploration of Theorems I&ndash;XIII, Five-Pillar Discoverability, cyclotomic Z[&zeta;<sub>15</sub>] &amp; E<sub>8</sub> charts, Chemistry of Intelligence, and Kummer Wall compilation.</p>
+    <p>Interactive exploration of Project Plato's Discoverability Law, cyclotomic Z[&zeta;<sub>15</sub>] &amp; E<sub>8</sub> charts, Chemistry of Intelligence, Kummer Wall, and remediated Chv&aacute;tal invariants.</p>
   </a>
   <a class="prime-card" href="/prime/atlases/prime_adaptive_nervous_system_atlas.html">
     <span class="prime-card-tag">Silicon-Native Cell · Live</span>
@@ -53,38 +53,39 @@ Every interactive observatory below runs directly in your browser using live HTM
     <h3>Integer Lattice &amp; Factoring Atlas</h3>
     <p>Complexity-relocation audit across algebraic number fields, bounded tensor networks, and elliptic-curve coordinates.</p>
   </a>
-  <a class="prime-card" href="/prime/atlases/index.html">
-    <span class="prime-card-tag">Full Directory</span>
-    <h3>Standalone Atlas Directory</h3>
-    <p>Direct machine-indexed directory of all 7 offline-capable interactive HTML5 Canvas atlases.</p>
-  </a>
 </div>
+
+Browse all 8 live observatories in one clean index at **[Standalone Atlas Directory (`/atlases/index.html`)](/prime/atlases/index.html)**.
 
 ---
 
-## 2. All 15 Pure-`Init` Lean 4 Modules (`0` Mathlib, `0 sorry`)
+## 2. All 19 Pure-`Init` Lean 4 Modules (`0` Mathlib, `0 sorry`)
 
 Every formal module in [`lean/`](https://github.com/Osika-Innovation/prime/tree/main/lean) compiles in **seconds** using only Lean 4's built-in `Init` prelude — zero multi-gigabyte Mathlib cache required:
 
-| Module | Theorems / Scope | Mathematical Result |
+| Module | Scope | Core Machine-Checked Result |
 | :--- | :--- | :--- |
-| `ProjectPlatoFoundations.lean` | **Theorem I** | Exact observable intertwining $E \circ T = Q \circ E$, trajectory telescoping, discrete Hodge orthogonality, and representation cost lower bounds. |
-| `ProjectPlatoPhase2ATG.lean` | **Theorem II** | Arithmetic tensor geometry, genus-2 CM torus, Legendre symplectic $\mathrm{SL}_2$ invariance, and FERN dual-bank epistemic separation. |
-| `ProjectPlatoPhase3Seam.lean` | **Theorem III** | Coprime character vanishing, Eisenstein unit group order-6 closure, and seam-rank separation. |
-| `ProjectPlatoPhase4Handoffs.lean` | **Theorem IV (Part A)** | Certified representation handoffs, two-place zero-forcing, and defensive dual-bank guardrails. |
-| `ProjectPlatoPhase5Closure.lean` | **Theorem IV (Part B)** | OPH Laplacian kernel intersection, spectral bottleneck inequality, Möbius $\mathrm{PGL}_2$ cross-ratio invariance, and musical-torus tempering obstruction. |
-| `ProjectPlatoPhase6TwoCatsDelight.lean` | **Two-Cat & Delight Laws** | Exact $A + A^{-1} = 3I$, $(A - A^{-1})^2 = 5I$, Delight sign separation, Kondo compute gate monotonicity, and impedance matching. |
-| `ProjectPlatoPhase7TernaryCell.lean` | **Witt & Ternary Cell** | $W_2(\mathbb{F}_3)$ carry cocycle non-split extension, balanced ternary ring isomorphism, $D3Q27$ isotropy, and arithmetic-harmonic non-homomorphism. |
-| `ProjectPlatoPhase8MissingHandoff.lean` | **Handoff Conditioning** | Fiber intersection law, Good–Thomas coprime CRT zero-twiddle bijection, and conditioning precision lower bound. |
-| `ProjectPlatoPhase9Discoverability.lean` | **Theorem V (Five Pillars)** | Pigeonhole chart discovery lower bound (`812` charts on $\mathrm{Aff}(\mathbb{F}_{29})$), Jordan $J_2$ `16×` conditioning, and amortized breakeven threshold. |
-| `ProjectPlatoPhase10IcosianE8.lean` | **Theorem VI (Icosian $E_8$)** | Cyclotomic $\mathbb{Z}[\zeta_{15}]$, golden map $\Phi^2 = \Phi + I_8$ on $E_8$, prime ramification $(2,3,5)$, and Dehn twist conditioning separation. |
-| `ProjectPlatoPhase11Interstellar.lean` | **Theorem IX (Interstellar)** | Kruskal vs. Kretschmann curvature separation, Kerr–Zel'dovich superradiance Wronskian, and Malament–Hogarth energy-bandwidth bounds. |
-| `ProjectPlatoPhase12Compiler.lean` | **Theorem X (Compiler)** | Spectral sector trichotomy, `C-INT1` Chvátal vs. Bipartite invariant separation, full-cost breakeven gate, and Universal Geometry Compiler soundness. |
-| `ProjectPlatoPhase13Chemistry.lean` | **Theorem XII (Chemistry)** | Three-colour moving observer (`610.7×` chiral silent-gap gain), periodic valence closure, Klein $V_4$ Walsh–Hadamard orthogonality, and conformal trapping threshold. |
-| `ProjectPlatoPhase14KummerWall.lean` | **Theorem XIII (Kummer Wall)** | Multiquadratic $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$ discriminant $240^4$, honest Minkowski-vs-$E_8$ anti-conflation bound, cracked-seam companion extension, and tower flood cap. |
-| `BoundaryCaLaws.lean` | **76 Theorems (Cell Laws)** | Boundary CA algebraic closure, reactive skew-symmetric $i\kappa$ + chiral $\pm i\Omega_{\text{sr}}$ damping (`Thm 67`), odd boundary symmetry, and `K_eff = 0.0` quarantine invariants. |
+| `ProjectPlatoFoundations.lean` | **Theorem I** | Exact observable intertwining $E \circ T = Q \circ E$, trajectory telescoping, discrete Hodge orthogonality. |
+| `ProjectPlatoPhase2ATG.lean` | **Theorem II** | Arithmetic tensor geometry, genus-2 CM torus, Legendre $\mathrm{SL}_2$ invariance, FERN dual-bank separation. |
+| `ProjectPlatoPhase3Seam.lean` | **Theorem III** | Coprime character vanishing, Eisenstein order-6 unit closure, and seam-rank separation. |
+| `ProjectPlatoPhase4Handoffs.lean` | **Theorem IV-A** | Certified representation handoffs, two-place zero-forcing, and defensive dual-bank guardrails. |
+| `ProjectPlatoPhase5Closure.lean` | **Theorem IV-B** | OPH Laplacian kernel intersection, spectral bottleneck, Möbius $\mathrm{PGL}_2$ cross-ratio invariance. |
+| `ProjectPlatoPhase6TwoCatsDelight.lean` | **Two-Cat & Delight** | Exact $A + A^{-1} = 3I$, $(A - A^{-1})^2 = 5I$, Delight sign separation, Kondo compute monotonicity. |
+| `ProjectPlatoPhase7TernaryCell.lean` | **Witt & Ternary** | $W_2(\mathbb{F}_3)$ carry cocycle non-split extension, balanced ternary isomorphism, $D3Q27$ isotropy. |
+| `ProjectPlatoPhase8MissingHandoff.lean` | **Conditioning** | Fiber intersection law, Good–Thomas coprime CRT zero-twiddle bijection, precision lower bound. |
+| `ProjectPlatoPhase9Discoverability.lean` | **Theorem V** | Five-Pillar Discoverability Law, pigeonhole `812`-chart lower bound, Jordan `16×` conditioning. |
+| `ProjectPlatoPhase10IcosianE8.lean` | **Theorem VI** | Cyclotomic $\mathbb{Z}[\zeta_{15}]$, golden map $\Phi^2 = \Phi + I_8$ on $E_8$, Dehn-twist conditioning separation. |
+| `ProjectPlatoPhase11Interstellar.lean` | **Theorem IX** | Kruskal vs. Kretschmann curvature separation, superradiance Wronskian, energy-bandwidth bounds. |
+| `ProjectPlatoPhase12Compiler.lean` | **Theorem X** | Spectral sector trichotomy, canonical Chvátal `472/440` `C-INT1` separation, compiler soundness. |
+| `ProjectPlatoPhase13Chemistry.lean` | **Theorem XII** | Three-colour moving observer (`610.7×` chiral silent-gap gain), periodic valence closure, Klein $V_4$. |
+| `ProjectPlatoPhase14KummerWall.lean` | **Theorem XIII** | Multiquadratic $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$ discriminant $240^4$, Minkowski-vs-$E_8$ anti-conflation. |
+| `ProjectPlatoPhase15AdaptiveLanguage.lean` | **Theorem XIV** | Adaptive Mathematical Language growth algebra, Kitamasa fast-forwarding, Brent $\Omega(\sqrt{p})$ cost gate. |
+| `ProjectPlatoPhase16WeierstrassBridge.lean` | **Theorem XV** | $p$-adic solenoids, elliptic uniformization, local height growth & projective $\mathrm{SL}(2,\mathbb{Z})$ conjugacy. |
+| `ProjectPlatoPhase17AbsoluteDescent.lean` | **Theorem XVI** | Flat Čech 1-cocycle `DESCENT_GLUING` vs. twisted $H^1$ seam obstruction & gluing soundness. |
+| `ProjectPlatoPhase18InfoCostGeometry.lean` | **Theorem XVII** | Information-cost geometry bounding adaptive memory packing separation & discovery amortization. |
+| `BoundaryCaLaws.lean` | **76 Cell Laws** | Boundary CA algebraic closure, reactive skew-symmetric $i\kappa$ + chiral damping (`Thm 67`), `K_eff = 0.0`. |
 
-### Verify All 15 Lean 4 Proofs Locally
+### Verify All 19 Lean 4 Proofs Locally
 
 ```sh
 cd lean
@@ -99,12 +100,15 @@ for f in *.lean; do lean "$f" || exit 1; done
 # 1. Run the complete standalone Python test suite (-W error strict)
 python3 -m pytest -W error tests/
 
-# 2. Run the 6-arm Neuromorphic & Dual-Torus SSM benchmark (< 2 seconds on CPU)
-python3 -W error -m prime.ssm.bench_frontier
+# 2. Run the 104-task everyday Ship of Theseus benchmark (< 5 s on CPU)
+python3 -W error -m prime.theseus.bench_theseus
 
-# 3. Run the loopback :8770 daemon self-check (ephemeral port, zero residue)
+# 3. Run the 5-arm 4-layer adaptive resolution memory benchmark (< 3 s on CPU)
+python3 -W error -m prime.theseus.bench_adaptive_memory
+
+# 4. Run the loopback :8770 daemon self-check (ephemeral port, zero residue)
 python3 -m prime.serve --check-only --state-dir /tmp/prime_check
 
-# 4. Run the public security, zero-leak, and broken-link release gate
+# 5. Run the public security, zero-leak, and broken-link release gate
 python3 tools/audit_public.py
 ```

@@ -1,0 +1,28 @@
+{
+  "lean_module_count": 19,
+  "lean_modules": [
+    "BoundaryCaLaws.lean",
+    "ProjectPlatoFoundations.lean",
+    "ProjectPlatoPhase10IcosianE8.lean",
+    "ProjectPlatoPhase11Interstellar.lean",
+    "ProjectPlatoPhase12Compiler.lean",
+    "ProjectPlatoPhase13Chemistry.lean",
+    "ProjectPlatoPhase14KummerWall.lean",
+    "ProjectPlatoPhase15AdaptiveLanguage.lean",
+    "ProjectPlatoPhase16WeierstrassBridge.lean",
+    "ProjectPlatoPhase17AbsoluteDescent.lean",
+    "ProjectPlatoPhase18InfoCostGeometry.lean",
+    "ProjectPlatoPhase2ATG.lean",
+    "ProjectPlatoPhase3Seam.lean",
+    "ProjectPlatoPhase4Handoffs.lean",
+    "ProjectPlatoPhase5Closure.lean",
+    "ProjectPlatoPhase6TwoCatsDelight.lean",
+    "ProjectPlatoPhase7TernaryCell.lean",
+    "ProjectPlatoPhase8MissingHandoff.lean",
+    "ProjectPlatoPhase9Discoverability.lean"
+  ],
+  "atlas_count": 8,
+  "monograph_page_count": 12,
+  "p_vs_np_claim": "NONE",
+  "coherence_equals_truth": false
+}

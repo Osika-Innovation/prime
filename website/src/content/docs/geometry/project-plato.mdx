@@ -1,12 +1,12 @@
 ---
 title: Project Plato, E8, Hopf & Cyclotomic Representations
-description: Theorems I through X, the Five-Pillar Discoverability Law, icosian E8 and cyclotomic Z[zeta_15] charts, Hopf fibers, and the Universal Geometry Compiler.
+description: Phases I through XVIII (Theorems I–XVII), the Five-Pillar Discoverability Law, icosian E8 and cyclotomic Z[zeta_15] charts, Adaptive Mathematical Language, Weierstrass Bridge, Descent Gluing, Information-Cost Geometry, and the Canonical Graph Registry.
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
 
-<EpistemicBadge kind="proven" label="PROVEN · 12 Lean 4 Modules (Theorems I–X)" />
-<EpistemicBadge kind="measured" label="MEASURED · Blind Geometry Compiler" />
+<EpistemicBadge kind="proven" label="PROVEN · 18 Project Plato Lean 4 Modules (+ BoundaryCaLaws = 19)" />
+<EpistemicBadge kind="measured" label="MEASURED · Blind Geometry Compiler & Canonical Registry" />
 
 ## 1. The Universal Geometry Compiler (`prime.plato.geometry_compiler`)
 
@@ -20,40 +20,54 @@ Given black-box observations $(X_0, X_1)$ of an unknown dynamical system, **Proj
 | **Periodic / Orthogonal** | Compact spectrum $|\lambda| = 1$ ($SO(n)$, cyclotomic roots of unity) | Exact norm-preserving rotation; zero exponential blowup. |
 | **Nilpotent / Jordan** | Non-diagonalizable Jordan blocks $(I + N)^t$ | Polynomial growth $O(t^{k-1})$; bounded conditioning (`16×` vs `3.46e12` hyperbolic). |
 | **Hyperbolic (Arnold Cat)** | $\mathrm{SL}(2, \mathbb{Z})$ with $|\lambda_+| > 1 > |\lambda_-|$ | Linear in chart, but requires precision guard $\kappa_{\text{bits}} = \Theta(T \log \varphi^2)$. |
-| **Incompressible Wall** | Non-Abelian chaos, non-Clifford magic, or `C-INT1` regular expander | **Bank-2 Abstention (`K_eff = 0.0`)** — refuses to waste compute! |
+| **Incompressible Wall** | Non-Abelian chaos, non-Clifford magic, or `C-INT1` regular expander | **Bank-2 Abstention (`K_eff = 0.0`)** — refuses to waste compute. |
 
 ---
 
 ## 2. Theorem V — The Five-Pillar Discoverability Law
 
-A major contribution of Project Plato (`lean/ProjectPlatoPhase9Discoverability.lean`) is proving that abstract mathematical equivalence is **necessary but nowhere near sufficient** for real computational speedup. A representation accelerates computation end-to-end **if and only if all five pillars hold simultaneously**:
+A central result of Project Plato (`lean/ProjectPlatoPhase9Discoverability.lean`) proves that abstract mathematical equivalence is **necessary but never sufficient** for real computational speedup. A representation accelerates computation end-to-end **if and only if all five pillars hold simultaneously**:
 
-1. **P1 — Faithfulness:** The intertwiner defect $\Delta = \|E \circ T - Q \circ E\|$ stays within target tolerance on the validity domain $\mathcal{V}$.
-2. **P2 — Operator & Fiber Closure:** Every required composition remains inside the compressed latent algebra without leaking back to ambient space.
+1. **P1 — Faithfulness:** The intertwiner defect $\Delta = \|E \circ T - Q \circ E\|$ stays within target tolerance on validity domain $\mathcal{V}$.
+2. **P2 — Operator & Fiber Closure:** Required compositions remain inside the compressed latent algebra without leaking back to ambient space.
 3. **P3 — Fast Latent Evaluation:** Advancing $Q^t$ costs strictly less than ambient simulation $T^t$.
-4. **P4 — Polynomial Bit-Conditioning ($\kappa_{\text{bits}}$):** Numerical precision needed to invert $E$ or evaluate $D$ does not blow up exponentially (exposing why Dehn twists yield $\kappa_2 = \Theta(m^2)$ even under topological equivalence!).
+4. **P4 — Polynomial Bit-Conditioning ($\kappa_{\text{bits}}$):** Numerical precision needed to invert $E$ or evaluate $D$ does not blow up exponentially (exposing why Dehn twists yield $\kappa_2 = \Theta(m^2)$ even under topological equivalence).
 5. **P5 — Bounded Chart Discovery Cost ($C_{\text{disc}}$):** Discovering the chart amortizes across $K \cdot Q$ downstream queries ($C_{\text{disc}} / (K \cdot Q) \to 0$). Single-shot hidden-chart lookup hits a machine-checked pigeonhole lower bound (`812` distinct conjugate charts over $\mathrm{Aff}(\mathbb{F}_{29})$).
 
 ---
 
 ## 3. Cyclotomic $\mathbb{Z}[\zeta_{15}]$, Icosian $E_8$, & the Butterfly–Cathedral
 
-In `lean/ProjectPlatoPhase10IcosianE8.lean` (**Theorem VI**), PRIME formalizes how **exceptional symmetries** unify golden-ratio hyperbolics with exact lattice geometry:
+In `lean/ProjectPlatoPhase10IcosianE8.lean` (**Theorem VI**), PRIME formalizes how exceptional symmetries unify golden-ratio hyperbolics with exact lattice geometry:
 
-- **Biquadratic & Cyclotomic Unification:** The 15th cyclotomic ring $\mathbb{Z}[\zeta_{15}]$ simultaneously houses Eisenstein 3-fold symmetry ($\omega = \zeta_3$), pentagon/golden 5-fold symmetry ($\varphi = 1 + \zeta_5 + \zeta_5^{-1}$), and the exact golden map on the 8-dimensional $E_8$ lattice:
+- **Biquadratic & Cyclotomic Unification:** The 15th cyclotomic ring $\mathbb{Z}[\zeta_{15}]$ simultaneously houses Eisenstein 3-fold symmetry ($\omega = \zeta_3$), pentagon/golden 5-fold symmetry ($\varphi = 1 + \zeta_5 + \zeta_5^{-1}$), and the golden map on the 8-dimensional $E_8$ lattice:
 
 $$
 \Phi = I_8 + L_{\zeta_5} + L_{\zeta_5}^{-1}, \qquad \Phi^2 = \Phi + I_8, \qquad \Phi^2 \sim I_4 \otimes \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}.
 $$
 
-- **600-Cell / Binary Icosahedral Partition ($2I \subset S^3$):** The 120 elements of the binary icosahedral group $2I$ (the double cover of icosahedral symmetry and the vertex set of the 600-cell) decompose cleanly into **two dual solid tori plus two polar decagons**: $120 = 50 + 50 + 10 + 10$, mediated across a 30-vertex icosidodecahedron section — the exact geometric origin of PRIME's **Butterfly and Cathedral** architecture and its **12 Hopf fibers** ($S^3 \to S^2$).
-- **Measured Conditioning Advantage:** Recovering the native cyclotomic/icosian chart yields a **`14.80×` Gram conditioning improvement** and 8-query cyclic chart identification — while simultaneously proving in Lean 4 that **topological equivalence never guarantees numerical conditioning** without an explicit metric/conditioning audit.
+- **600-Cell / Binary Icosahedral Partition ($2I \subset S^3$):** The 120 elements of $2I$ decompose into **two dual solid tori plus two polar decagons** ($120 = 50 + 50 + 10 + 10$) across a 30-vertex icosidodecahedron section — the geometric origin of PRIME's **Butterfly and Cathedral** architecture and its **12 Hopf fibers** ($S^3 \to S^2$).
+- **Measured Conditioning Advantage:** Recovering the native cyclotomic/icosian chart yields a **`14.80×` Gram conditioning improvement**, while simultaneously proving in Lean 4 that topological equivalence never guarantees numerical conditioning without an explicit conditioning audit.
 
 ---
 
-## 4. Theorem IX & Theorem X: Removable Coordinates vs. Intrinsic Walls
+## 4. Phases XI–XVIII: From Removable Coordinates to Compositional Descent
 
-- **Theorem IX (`ProjectPlatoPhase11Interstellar.lean`):** Uses Kruskal–Szekeres coordinate regularization vs. intrinsic Kretschmann curvature and Penrose compactification to formalize the sharpest line in scientific computing: **bad coordinates create fake hardness that a good chart removes instantly; intrinsic curvature/entanglement cannot be wished away by coordinate relabeling — it merely relocates cost into precision, bandwidth, or pole count.**
-- **Theorem X (`ProjectPlatoPhase12Compiler.lean`):** Proves soundness of the Universal Geometry Compiler and machine-checks **`C-INT1` obstruction certification** — separating locally indistinguishable 4-regular graphs (`Chvátal` vs `Bipartite4Reg12`) and non-Abelian trivial-center groups so PRIME certifies its own boundaries cleanly.
+- **Phase XI (`ProjectPlatoPhase11Interstellar.lean`, Theorem IX):** Kruskal–Szekeres coordinate regularization vs. intrinsic Kretschmann curvature separates *coordinate-dependent* hardness from *intrinsic* curvature/entanglement walls.
+- **Phase XII (`ProjectPlatoPhase12Compiler.lean`, Theorem X):** Proves soundness of the Universal Geometry Compiler and `C-INT1` spectral-obstruction certification.
+- **Phases XIII–XIV (`Chemistry` & `KummerWall`, Theorems XII–XIII):** Three-colour moving observer (`610.7×` chiral silent-gap gain), periodic valence closure, Klein $V_4$ Walsh–Hadamard orthogonality, and multiquadratic $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$ Minkowski-vs-$E_8$ anti-conflation bounds.
+- **Phase XV (`AdaptiveLanguage`, Theorem XIV):** Executable Periodic Catalogue, 5-operation algebraic growth algebra (`DIRECT_SUM`, `TENSOR`, `QUOTIENT`, `CONJUGACY`, `EXTEND_FIELD`), Kitamasa $O(d^2 \log T)$ fast-forwarding, and Brent $\Omega(\sqrt{p})$ discovery-cost gating.
+- **Phase XVI (`WeierstrassBridge`, Theorem XV):** $p$-adic solenoids, elliptic uniformization, projective $\mathrm{SL}(2, \mathbb{Z})/\mathrm{PGL}_2$ Möbius-Chebyshev conjugacy, and local height-growth bounds separating integrable algebraic charts from cryptographic hardness.
+- **Phases XVII–XVIII (`AbsoluteDescent` & `InfoCostGeometry`, Theorems XVI–XVII):** Flat Čech 1-cocycle gluing (`DESCENT_GLUING`) vs. twisted $H^1$ seam cuts, and information-cost geometry bounding memory-packing separation vs. discovery overhead.
 
-Explore all 12 phases interactively in the **[Project Plato Research Atlas](/prime/atlases/prime_plato_research_atlas.html)**.
+---
+
+## 5. Forensic Errata & Canonical Graph Benchmark Registry
+
+<EpistemicBadge kind="proven" label="REMEDIATED · assert_canonical_graph()" />
+
+Following our commitment to transparent scientific auditing (alongside the `GPM` terminology audit in [Vision & Epistemic Contract](/prime/foundations/vision/)), mutation testing caught an early mock 12-vertex 4-regular edge list (`Tr(A^4) = 488, Tr(A^5) = 320`) that turned out to be **3-colorable** (`96` valid 3-colorings) rather than the genuine 4-chromatic Chvátal graph (`Tr(A^4) = 472, Tr(A^5) = 440`, `0` 3-colorings, `18,024` 4-colorings).
+
+- **Remediation:** Replaced the hardcoded label in `prime/plato/geometry_compiler.py` with a live exact chromatic verifier (`is_graph_3_colorable`), updated `ProjectPlatoPhase12Compiler.lean` to the genuine Chvátal invariants (`472 / 440`), sealed versioned erratum receipts, and locked an immutable **`prime/plato/benchmark_registry.py`** (`assert_canonical_graph()`) indexing 7 canonical benchmark graphs plus the explicitly quarantined mock fixture so no benchmark graph can ever silently drift again.
+
+Explore the interactive phases in the **[Project Plato Research Atlas](/prime/atlases/prime_plato_research_atlas.html)**.

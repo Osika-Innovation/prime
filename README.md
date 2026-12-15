@@ -14,7 +14,7 @@ When a discovered chart `(E, Q, D, V)` passes deterministic non-circular verific
 
 ## Quickstart (Standalone in 60 Seconds)
 
-PRIME has a minimal dependency footprint (`Python >= 3.9` and `numpy`, with `100%` Python-stdlib mounting inside jailed child sandboxes):
+PRIME has a minimal dependency footprint (`Python >= 3.9`, `numpy >= 1.24`, and `scipy >= 1.10`, with `100%` Python-stdlib mounting inside jailed child sandboxes):
 
 ```sh
 # 1. Install in editable mode
@@ -40,7 +40,7 @@ python3 tools/build_site.py
 python3 tools/audit_public.py
 ```
 
-Optional pure-`Init` Lean 4 verification (`13` modules, `0` Mathlib dependencies, `0` `sorry`):
+Optional pure-`Init` Lean 4 verification (`19` modules, `0` Mathlib dependencies, `0` `sorry`):
 
 ```sh
 cd lean && for f in *.lean; do lean "$f"; done
@@ -65,7 +65,7 @@ PRIME operates as one of four focused, dependency-acyclic sister repositories:
 
 | Programme | Canonical Domain | Repository | Public Documentation |
 | :--- | :--- | :--- | :--- |
-| **PRIME** *(this repo)* | Representation discovery, executable algebraic genes, Universal Geometry Compiler (`Theorems I-X`), spherical JEPA selector, Zone A `SiblingFoundry` | [`Osika-Innovation/prime`](https://github.com/Osika-Innovation/prime) | [`osika-innovation.github.io/prime`](https://osika-innovation.github.io/prime/) |
+| **PRIME** *(this repo)* | Ship of Theseus self-compiling runtime, 4-layer adaptive memory, executable algebraic genes, Universal Geometry Compiler (`Phases I–XVIII`), spherical JEPA selector, Zone A `SiblingFoundry` | [`Osika-Innovation/prime`](https://github.com/Osika-Innovation/prime) | [`osika-innovation.github.io/prime`](https://osika-innovation.github.io/prime/) |
 | **KIN** | Local-first Sovereign Computing Environment (Web + Tauri v2 + Bun `:47600` node, Ed25519 `kin.event/v1` log, `Ctrl+T` live moldable UI, `DolDoc` Wiki Graph) | [`Osika-Innovation/kin`](https://github.com/Osika-Innovation/kin) | [`osika-innovation.github.io/kin`](https://osika-innovation.github.io/kin/) |
 | **Replicator** | Physical wave engineering & programmable matter (`Desktop Replicator Rev S / Rev F2`, CAD, `RP2350B` firmware, Metal digital twin, volumetric acoustics/optics) | [`Osika-Innovation/replicator`](https://github.com/Osika-Innovation/replicator) | [`osika-innovation.github.io/replicator`](https://osika-innovation.github.io/replicator/) |
 | **Karma** | Mathematical foundations & machine-checked complexity theory (`60+` Lean 4 finite-lattice modules, `P vs NP` barrier & certificate monographs, OPH consensus theory) | [`Osika-Innovation/karma`](https://github.com/Osika-Innovation/karma) | [`osika-innovation.github.io/karma`](https://osika-innovation.github.io/karma/) |

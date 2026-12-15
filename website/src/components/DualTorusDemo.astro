@@ -6,7 +6,7 @@ const { id = 'dual-torus-lab' } = Astro.props;
 ---
 <div class="prime-lab-shell" data-prime-torus-lab={id}>
   <div class="prime-lab-header">
-    <p class="prime-lab-title">LIVE OBSERVATORY · DUAL-TORUS COUNTER-ROTATING WAVES &amp; MOVING CRACKED SEAM</p>
+    <p class="prime-lab-title">LIVE OBSERVATORY · DUAL-TORUS MOVING OBSERVER</p>
     <div class="prime-lab-controls">
       <button type="button" class="prime-lab-btn active" data-mode="prime">PRIME Dual-Torus</button>
       <button type="button" class="prime-lab-btn" data-mode="mamba3">Mamba-3 Complex</button>
@@ -14,9 +14,14 @@ const { id = 'dual-torus-lab' } = Astro.props;
       <button type="button" class="prime-lab-btn" data-mode="binary">Binary Interior</button>
       <button type="button" class="prime-lab-btn action-turn" data-action="turn">+&pi;/2 Turn</button>
       <button type="button" class="prime-lab-btn action-clutter" data-action="clutter">4&times; Clutter Burst</button>
+      <button type="button" class="prime-lab-btn action-pause" data-action="pause" aria-pressed="false">Pause</button>
     </div>
   </div>
-  <canvas class="prime-lab-canvas" width="900" height="320" aria-label="Interactive Dual-Torus Cracked Seam SSM Simulator"></canvas>
+  <canvas class="prime-lab-canvas" aria-label="Interactive Dual-Torus Cracked Seam Observer Simulator"></canvas>
+  <p class="prime-lab-caption">
+    <strong>What you are watching:</strong> Cyan dots track the true signal phase (gold target) while coral counter-rotating waves absorb interference.
+    Click <strong>4&times; Clutter Burst</strong> — notice how PRIME tightens its golden seam aperture to reject noise while staying silent on &sim;70% of steps.
+  </p>
   <div class="prime-lab-telemetry">
     <div class="prime-lab-stat"><span>Architecture Mode</span><strong data-stat="mode">PRIME Dual-Torus</strong></div>
     <div class="prime-lab-stat"><span>Tracked Phase Error</span><strong data-stat="err">0.00 rad</strong></div>
@@ -36,18 +41,55 @@ const { id = 'dual-torus-lab' } = Astro.props;
     const statErr = root.querySelector('[data-stat="err"]');
     const statSil = root.querySelector('[data-stat="silence"]');
     const statAp = root.querySelector('[data-stat="aperture"]');
+    const pauseBtn = root.querySelector('[data-action="pause"]');
 
     const M = 12;
     let mode = 'prime';
     let truePhase = 0;
-    let psiCo = Array.from({ length: M }, (_, i) => ({ re: Math.cos(i * 0.2), im: Math.sin(i * 0.2) }));
-    let psiCtr = Array.from({ length: M }, () => ({ re: 0, im: 0 }));
+    let psiCo = Array.from({ length: M }, () => ({ re: 1.0, im: 0.0 }));
+    let psiCtr = Array.from({ length: M }, () => ({ re: 0.0, im: 0.0 }));
     let seamAngle = 0;
     let clutterFrames = 0;
     let spikeTrail = Array.from({ length: 64 }, () => 0);
     let totalSlots = 0;
     let firedSlots = 0;
     let tStep = 0;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = Boolean(prefersReduced);
+
+    function syncPauseBtn() {
+      if (!pauseBtn) return;
+      pauseBtn.textContent = paused ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.classList.toggle('active', paused);
+    }
+    syncPauseBtn();
+
+    // HiDPI Retina + responsive aspect-ratio sizing (keeps circles true circles on 390px phones!)
+    let cssW = 860;
+    let cssH = 310;
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      cssW = Math.max(260, Math.round(rect.width || 860));
+      const stacked = cssW < 540;
+      cssH = stacked ? 390 : 300;
+      canvas.style.height = `${cssH}px`;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        resizeCanvas();
+        renderFrame();
+      }).observe(canvas);
+    }
 
     const modeLabels = {
       prime: 'PRIME Dual-Torus',
@@ -74,12 +116,19 @@ const { id = 'dual-torus-lab' } = Astro.props;
         mode = btn.getAttribute('data-mode') || 'prime';
         if (statMode) statMode.textContent = modeLabels[mode] || mode;
         resetState();
+        stepSim();
+        renderFrame();
       });
     });
 
     root.querySelectorAll('[data-action]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const act = btn.getAttribute('data-action');
+        if (act === 'pause') {
+          paused = !paused;
+          syncPauseBtn();
+          return;
+        }
         if (act === 'turn') {
           truePhase = (truePhase + Math.PI / 2) % (Math.PI * 2);
           if (mode === 'prime' || mode === 'mamba3') {
@@ -94,23 +143,34 @@ const { id = 'dual-torus-lab' } = Astro.props;
               psiCo[i].im = 0;
             }
           }
-          // Mamba-1 real diagonal cannot rotate imaginary phase: stays pinned on real axis!
         } else if (act === 'clutter') {
           clutterFrames = 36;
+          if (paused) {
+            paused = false;
+            syncPauseBtn();
+          }
+        }
+        if (paused) {
+          stepSim();
+          renderFrame();
         }
       });
     });
 
-    function tick() {
+    let lastAperture = 0.24;
+    let lastClutter = false;
+
+    function stepSim() {
       tStep += 1;
       const isClutter = clutterFrames > 0;
+      lastClutter = isClutter;
       if (clutterFrames > 0) clutterFrames -= 1;
 
       const aperture = mode === 'prime'
         ? (isClutter ? 0.04 : 0.24)
         : (isClutter ? 0.32 : 0.25);
+      lastAperture = aperture;
 
-      // Coherent carrier rotation shared by true reference & complex rotational modes
       truePhase = (truePhase + 0.012) % (Math.PI * 2);
       seamAngle = (seamAngle + 0.032 + aperture * 0.14) % (Math.PI * 2);
 
@@ -134,7 +194,6 @@ const { id = 'dual-torus-lab' } = Astro.props;
             psiCtr[i].re *= 0.85;
             psiCtr[i].im *= 0.85;
           }
-          // Gentle unit-torus amplitude restoration without shifting phase
           const r = Math.hypot(psiCo[i].re, psiCo[i].im);
           if (r > 1e-6) {
             const targetR = r + 0.12 * (1.0 - r);
@@ -145,7 +204,6 @@ const { id = 'dual-torus-lab' } = Astro.props;
           psiCo[i].re = 0.985 * psiCo[i].re + (isClutter ? 0.25 * Math.cos(-0.35 * tStep) : 0.015);
           psiCo[i].im = 0;
         } else {
-          // Binary interior collapses to {-1, +1} on real axis
           const perturb = isClutter ? 0.55 * Math.cos(-0.35 * tStep + i) : 0.02 * Math.sin(tStep * 0.1 + i);
           psiCo[i].re = (psiCo[i].re + perturb) >= 0 ? 1 : -1;
           psiCo[i].im = 0;
@@ -164,7 +222,6 @@ const { id = 'dual-torus-lab' } = Astro.props;
       spikeTrail.push(frameSpikes / M);
       if (spikeTrail.length > 64) spikeTrail.shift();
 
-      // Measure phase error vs truePhase
       const estPhase = Math.atan2(psiCo[0].im, psiCo[0].re);
       const rawDiff = Math.atan2(Math.sin(estPhase - truePhase), Math.cos(estPhase - truePhase));
       const errRad = Math.abs(rawDiff);
@@ -173,31 +230,30 @@ const { id = 'dual-torus-lab' } = Astro.props;
       if (statErr) statErr.textContent = `${errRad.toFixed(2)} rad`;
       if (statSil) statSil.textContent = `${silencePct.toFixed(1)}%`;
       if (statAp) statAp.textContent = aperture.toFixed(2);
+    }
 
-      // Draw frame
-      const W = canvas.width;
-      const H = canvas.height;
+    function renderFrame() {
+      const W = cssW;
+      const H = cssH;
+      const stacked = W < 540;
       ctx.clearRect(0, 0, W, H);
 
-      // Left panel: Dual Torus Phase Ring + Moving Cracked Seam
-      const cx = W * 0.30;
-      const cy = H * 0.50;
-      const R1 = 92;
-      const R2 = 58;
+      const cx = stacked ? W * 0.50 : W * 0.29;
+      const cy = stacked ? 142 : H * 0.52;
+      const R1 = stacked ? Math.min(72, W * 0.22) : Math.min(86, H * 0.30);
+      const R2 = R1 * 0.63;
 
-      // Subtle concentric rings
-      ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
       ctx.lineWidth = 1;
-      [R1, R2, R1 + 22].forEach((rad) => {
+      [R1, R2, R1 + 18].forEach((rad) => {
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.stroke();
       });
 
-      // True target phase marker (gold star vector)
-      const tx = cx + Math.cos(truePhase) * (R1 + 22);
-      const ty = cy + Math.sin(truePhase) * (R1 + 22);
-      ctx.strokeStyle = 'rgba(229,185,103,0.45)';
+      const tx = cx + Math.cos(truePhase) * (R1 + 18);
+      const ty = cy + Math.sin(truePhase) * (R1 + 18);
+      ctx.strokeStyle = 'rgba(229,185,103,0.48)';
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -206,84 +262,97 @@ const { id = 'dual-torus-lab' } = Astro.props;
       ctx.setLineDash([]);
       ctx.fillStyle = '#e5b967';
       ctx.beginPath();
-      ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+      ctx.arc(tx, ty, 5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Moving Cracked Seam wedge (glowing golden aperture)
-      const apSpan = 0.14 + aperture * 1.1;
-      ctx.strokeStyle = isClutter && mode === 'prime' ? 'rgba(52,211,153,0.9)' : 'rgba(229,185,103,0.85)';
-      ctx.lineWidth = 5;
+      const apSpan = 0.14 + lastAperture * 1.1;
+      ctx.strokeStyle = lastClutter && mode === 'prime' ? 'rgba(52,211,153,0.92)' : 'rgba(229,185,103,0.88)';
+      ctx.lineWidth = 4.5;
       ctx.beginPath();
-      ctx.arc(cx, cy, R1 + 10, seamAngle - apSpan * 0.5, seamAngle + apSpan * 0.5);
+      ctx.arc(cx, cy, R1 + 8, seamAngle - apSpan * 0.5, seamAngle + apSpan * 0.5);
       ctx.stroke();
 
-      // Co-rotating wave nodes (cyan)
       for (let i = 0; i < M; i++) {
         const ang = Math.atan2(psiCo[i].im, psiCo[i].re) + (i * 0.04);
-        const rad = R1 * Math.min(1.12, Math.max(0.45, Math.hypot(psiCo[i].re, psiCo[i].im)));
+        const rad = R1 * Math.min(1.10, Math.max(0.45, Math.hypot(psiCo[i].re, psiCo[i].im)));
         const px = cx + Math.cos(ang) * rad;
         const py = cy + Math.sin(ang) * rad;
         ctx.fillStyle = mode === 'binary' ? '#fb7185' : '#38bdf8';
         ctx.beginPath();
-        ctx.arc(px, py, i === 0 ? 6.5 : 3.6, 0, Math.PI * 2);
+        ctx.arc(px, py, i === 0 ? 6 : 3.4, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Counter-rotating wave nodes (coral inner torus)
       if (mode === 'prime') {
         for (let i = 0; i < M; i++) {
           const ang = -tStep * 0.045 - i * (Math.PI * 2 / M);
-          const mag = 0.72 + 0.45 * Math.hypot(psiCtr[i].re, psiCtr[i].im);
-          const px = cx + Math.cos(ang) * R2 * Math.min(1.25, mag);
-          const py = cy + Math.sin(ang) * R2 * Math.min(1.25, mag);
-          ctx.fillStyle = 'rgba(251,113,133,0.82)';
+          const mag = 0.72 + 0.42 * Math.hypot(psiCtr[i].re, psiCtr[i].im);
+          const px = cx + Math.cos(ang) * R2 * Math.min(1.22, mag);
+          const py = cy + Math.sin(ang) * R2 * Math.min(1.22, mag);
+          ctx.fillStyle = 'rgba(251,113,133,0.85)';
           ctx.beginPath();
-          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Labels on left panel
-      ctx.fillStyle = '#94a3b8';
       ctx.font = '11px ui-monospace, Menlo, monospace';
-      ctx.fillText('OUTER: Co-rotating ψ₊ (+ω)', 18, 24);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('OUTER: Co-rotating ψ₊', 16, 22);
       ctx.fillStyle = '#fb7185';
-      ctx.fillText('INNER: Counter-rotating ψ₋ (−ω)', 18, 42);
-      ctx.fillStyle = '#e5b967';
-      ctx.fillText('GOLD ARC: Moving Cracked Seam Δₜ(uₜ)', 18, H - 16);
+      ctx.fillText('INNER: Counter-rotating ψ₋', 16, 38);
 
-      // Right panel: Sparse Boundary Spike Stream {-1, 0, +1}
-      const rx = W * 0.56;
-      const rw = W * 0.40;
-      const ry = H * 0.50;
+      // Right (desktop) or Bottom (mobile) panel: Sparse Ternary Seam Spike Trace
+      const bx0 = stacked ? 18 : W * 0.56;
+      const bw = stacked ? W - 36 : W * 0.40;
+      const baseY = stacked ? 318 : H * 0.56;
+      const traceTitleY = stacked ? 264 : 22;
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('SPARSE SEAM SPIKES s_t ∈ {-1, 0, +1}', bx0, traceTitleY);
+      ctx.fillStyle = lastClutter ? '#fb7185' : '#34d399';
+      ctx.fillText(
+        lastClutter
+          ? (mode === 'prime' ? 'CLUTTER REJECTED BY SEAM' : 'CLUTTER CORRUPTING PHASE')
+          : 'COHERENT PHASE LOCK',
+        bx0,
+        traceTitleY + 16
+      );
+
       ctx.strokeStyle = 'rgba(148,163,184,0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(rx, ry);
-      ctx.lineTo(rx + rw, ry);
+      ctx.moveTo(bx0, baseY);
+      ctx.lineTo(bx0 + bw, baseY);
       ctx.stroke();
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillText('SPARSE SEAM SPIKES sₜ ∈ {−1, 0, +1}', rx, 24);
-      ctx.fillStyle = isClutter ? '#fda4af' : '#34d399';
-      ctx.fillText(isClutter ? 'STATUS: 4× OPPOSITE-HELICITY CLUTTER' : 'STATUS: COHERENT PHASE LOCK', rx, 42);
-
-      const barW = rw / spikeTrail.length;
-      spikeTrail.forEach((v, idx) => {
-        const bx = rx + idx * barW;
-        const bh = v * 92;
-        if (Math.abs(v) < 0.04) {
+      const stepW = bw / spikeTrail.length;
+      const maxBarH = stacked ? 44 : 68;
+      for (let i = 0; i < spikeTrail.length; i++) {
+        const val = spikeTrail[i];
+        const x = bx0 + i * stepW;
+        if (Math.abs(val) < 0.02) {
           ctx.fillStyle = 'rgba(148,163,184,0.28)';
-          ctx.fillRect(bx, ry - 1, Math.max(2, barW - 2), 2);
+          ctx.fillRect(x, baseY - 1, Math.max(1.5, stepW - 1.5), 2);
         } else {
-          ctx.fillStyle = v > 0 ? '#38bdf8' : '#fb7185';
-          ctx.fillRect(bx, v > 0 ? ry - bh : ry, Math.max(2, barW - 2), Math.abs(bh));
+          const bh = Math.min(maxBarH, Math.abs(val) * maxBarH);
+          ctx.fillStyle = val > 0 ? '#38bdf8' : '#fb7185';
+          ctx.fillRect(x, val > 0 ? baseY - bh : baseY, Math.max(2, stepW - 1.5), bh);
         }
-      });
-
-      requestAnimationFrame(tick);
+      }
     }
 
-    requestAnimationFrame(tick);
+    // Seed initial state cleanly even when reduced-motion starts paused
+    stepSim();
+    renderFrame();
+
+    function loop() {
+      if (!paused) {
+        stepSim();
+        renderFrame();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   });
 </script>

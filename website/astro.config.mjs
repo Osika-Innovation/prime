@@ -15,8 +15,8 @@ export default defineConfig({
     starlight({
       title: 'PRIME',
       description:
-        'Recursive Representation Discovery, Executable Algebraic Genes, Dual-Torus State-Space Models & Universal Geometry Compilation.',
-      tagline: 'Intelligence as Verified Representation Discovery',
+        'PRIME is an open-source intelligence architecture that discovers verified mathematical laws, compiles recurring work into local zero-token skills, and runs adaptive 4-layer memory across software, Apple Silicon, and physical wave systems.',
+      tagline: 'Intelligence That Learns by Building Skills',
       social: [
         {
           icon: 'github',
@@ -77,13 +77,15 @@ export default defineConfig({
         },
       ],
       head: [
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'theme-color',
-            content: '#070a12',
-          },
-        },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#070a12' } },
+        { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'PRIME · Osika Innovation' } },
+        { tag: 'meta', attrs: { property: 'og:title', content: 'PRIME — Intelligence That Learns by Building Verified Skills' } },
+        { tag: 'meta', attrs: { property: 'og:description', content: 'Open-source intelligence architecture: Ship of Theseus self-compiling loop, 4-layer adaptive memory, Dual-Torus Moving Observer, 19 Pure-Init Lean 4 proofs & 8 live interactive atlases.' } },
+        { tag: 'meta', attrs: { property: 'og:url', content: 'https://osika-innovation.github.io/prime/' } },
+        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        { tag: 'meta', attrs: { name: 'twitter:title', content: 'PRIME — Intelligence That Learns by Building Verified Skills' } },
+        { tag: 'meta', attrs: { name: 'twitter:description', content: 'Discover the law, prove it in a sealed sandbox, and run it locally forever at zero AI token cost.' } },
       ],
     }),
   ],

@@ -31,8 +31,8 @@ ATLAS_METADATA: dict[str, tuple[str, str]] = {
         "Live interactive visual monograph spanning observable intertwining, Two Cats, Butterfly & Cathedral, Project Interstellar, and Apple M5 Project Native.",
     ),
     "prime_plato_research_atlas.html": (
-        "Project Plato Research Atlas (Phases I–XII)",
-        "Interactive mathematical observatory covering Theorems I–X, the Five-Pillar Discoverability Law, cyclotomic Z[zeta_15] & E8 charts, and blind compilation.",
+        "Project Plato Research Atlas (60 Live Figures)",
+        "Interactive mathematical observatory covering the Five-Pillar Discoverability Law, cyclotomic Z[zeta_15] & E8 charts, Chemistry of Intelligence, Kummer Wall, and canonical Chvatal 472/440 invariants.",
     ),
     "architecture_explorer_v2.html": (
         "PRIME Architecture Explorer v2",
@@ -91,7 +91,7 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "title": "Project Plato, E8, Hopf & Cyclotomics",
         "url": "/prime/geometry/project-plato/",
         "group": "Geometric Dynamics",
-        "description": "Theorems I–X, Five-Pillar Discoverability Law, Z[zeta_15] & icosian E8 charts (14.80x Gram conditioning), and Universal Geometry Compiler.",
+        "description": "Phases I–XVIII (Theorems I–XVII), Five-Pillar Discoverability Law, Z[zeta_15] & E8 charts, Adaptive Language, Weierstrass Bridge, Descent Gluing, and Canonical Graph Registry.",
     },
     {
         "title": "The Ship of Theseus — Self-Compiling Intelligence",
@@ -121,7 +121,7 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "title": "Interactive Atlases, Demos & Lean 4",
         "url": "/prime/demos/interactive-atlas/",
         "group": "Observatory & Proofs",
-        "description": "All preserved live HTML5 Interactive Atlases, 13 Pure-Init Lean 4 proof modules (0 Mathlib, 0 sorry), and reproducible CLI commands.",
+        "description": "All 8 preserved live HTML5 Interactive Atlases, all 19 Pure-Init Lean 4 proof modules (0 Mathlib, 0 sorry), and reproducible CLI commands.",
     },
     {
         "title": "Quickstart, Runtime Contracts & Roadmap",
@@ -138,9 +138,34 @@ def _extract_html_title(fp: Path) -> str:
     return html.unescape(m.group(1)).strip() if m else fp.stem.replace("_", " ").title()
 
 
+_FLOATING_ATLAS_NAV = """
+<style id="prime-atlas-return-style">
+.prime-atlas-return-bar{position:fixed;top:12px;right:14px;z-index:99999;display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(7,10,18,0.88);backdrop-filter:blur(8px);border:1px solid rgba(229,185,103,0.42);font:600 12px/1 ui-monospace,Menlo,monospace;box-shadow:0 6px 20px rgba(0,0,0,0.45)}
+.prime-atlas-return-bar a{color:#fae2af;text-decoration:none}
+.prime-atlas-return-bar a:hover{color:#38bdf8;text-decoration:underline}
+.prime-atlas-return-bar span{color:rgba(148,163,184,0.6)}
+</style>
+<nav class="prime-atlas-return-bar" aria-label="PRIME Navigation"><a href="/prime/">&larr; PRIME</a><span>&middot;</span><a href="/prime/atlases/index.html">All 8 Atlases</a></nav>
+"""
+
+
+def _sync_atlas_html(src: Path, dst: Path) -> None:
+    """Copy standalone HTML5 atlas into `_site/atlases/`, ensuring favicon and `/prime/` return nav."""
+    raw = src.read_text(encoding="utf-8", errors="ignore")
+    if 'rel="icon"' not in raw and "rel='icon'" not in raw and "</head>" in raw:
+        raw = raw.replace("</head>", '  <link rel="icon" type="image/svg+xml" href="/prime/favicon.svg">\n</head>', 1)
+    has_back_link = ('href="/prime/"' in raw) or ("href='/prime/'" in raw) or ('href="../index.html"' in raw)
+    if not has_back_link and "</body>" in raw:
+        raw = raw.replace("</body>", f"{_FLOATING_ATLAS_NAV}\n</body>", 1)
+    dst.write_text(raw, encoding="utf-8")
+
+
 def main() -> int:
     if not OUT_DIR.is_dir():
         raise SystemExit("_site/ does not exist. Run `cd website && npm run build` first.")
+
+    lean_files = sorted((ROOT / "lean").glob("*.lean"))
+    lean_count = len(lean_files)
 
     out_atlases = OUT_DIR / "atlases"
     out_atlases.mkdir(parents=True, exist_ok=True)
@@ -148,7 +173,7 @@ def main() -> int:
     atlas_entries: list[dict[str, str]] = []
     for src in sorted(SITE_ATLASES.glob("*.html")):
         dst = out_atlases / src.name
-        shutil.copyfile(src, dst)
+        _sync_atlas_html(src, dst)
         title, desc = ATLAS_METADATA.get(
             src.name,
             (_extract_html_title(src), "Interactive HTML5 observatory preserved live from the PRIME research archive."),
@@ -163,7 +188,21 @@ def main() -> int:
             }
         )
 
-    # Emit styled _site/atlases/index.html
+    # Emit single-source site_metrics.json (preventing cross-page count drift!)
+    site_metrics = {
+        "lean_module_count": lean_count,
+        "lean_modules": [p.name for p in lean_files],
+        "atlas_count": len(atlas_entries),
+        "monograph_page_count": len(STARLIGHT_PAGES),
+        "p_vs_np_claim": "NONE",
+        "coherence_equals_truth": False,
+    }
+    metrics_src = ROOT / "website" / "src" / "data" / "site_metrics.json"
+    metrics_src.parent.mkdir(parents=True, exist_ok=True)
+    metrics_src.write_text(json.dumps(site_metrics, indent=2) + "\n", encoding="utf-8")
+    (OUT_DIR / "site-metrics.json").write_text(json.dumps(site_metrics, indent=2) + "\n", encoding="utf-8")
+
+    # Emit styled _site/atlases/index.html with balanced 2-column (4x2) grid & favicon
     cards_html = "\n".join(
         f"""      <a class="card" href="./{html.escape(a['file'])}">
         <span class="tag">LIVE HTML5 CANVAS</span>
@@ -177,7 +216,8 @@ def main() -> int:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PRIME Interactive Research Atlases</title>
+  <title>PRIME Interactive Research Atlases ({len(atlas_entries)} Live Observatories)</title>
+  <link rel="icon" type="image/svg+xml" href="/prime/favicon.svg">
   <style>
     :root {{ color-scheme: dark; }}
     body {{
@@ -189,7 +229,8 @@ def main() -> int:
     .nav a {{ color: #e5b967; text-decoration: none; }}
     h1 {{ font-family: Georgia, serif; font-size: 2.3rem; margin: 0 0 0.75rem; color: #fae2af; }}
     .lede {{ color: #94a3b8; max-width: 68ch; margin-bottom: 2rem; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; }}
+    .grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }}
+    @media (max-width: 720px) {{ .grid {{ grid-template-columns: 1fr; }} }}
     .card {{
       display: block; text-decoration: none; color: inherit;
       background: linear-gradient(155deg, rgba(16, 23, 42, 0.92), rgba(9, 13, 26, 0.96));
@@ -204,9 +245,9 @@ def main() -> int:
 </head>
 <body>
   <main>
-    <div class="nav"><a href="/prime/">&larr; Back to PRIME Monograph</a> &nbsp;&middot;&nbsp; <a href="/prime/demos/interactive-atlas/">Observatory &amp; Lean 4 Guide</a></div>
+    <div class="nav"><a href="/prime/">&larr; Back to PRIME Monograph</a> &nbsp;&middot;&nbsp; <a href="/prime/demos/interactive-atlas/">Observatory &amp; Lean 4 Guide ({lean_count} Modules)</a></div>
     <h1>PRIME Interactive Research Atlases</h1>
-    <p class="lede">Every interactive visualization built across PRIME is preserved live as an executable HTML5 Canvas observatory &mdash; never flattened into static screenshots.</p>
+    <p class="lede">All {len(atlas_entries)} interactive visualizations built across PRIME are preserved live as executable HTML5 Canvas observatories &mdash; zero external CDNs, never flattened into static screenshots.</p>
     <section class="grid">
 {cards_html}
     </section>
@@ -224,13 +265,14 @@ def main() -> int:
         json.dumps(search_index, indent=2) + "\n", encoding="utf-8"
     )
 
-    # Emit llms.txt
+    # Emit llms.txt (dynamically synced with exact lean_count and atlas_count!)
     llms_lines = [
-        "# PRIME — Recursive Representation Discovery & Executable Intelligence",
+        "# PRIME — Intelligence That Learns by Building Verified Skills",
         "",
-        "> Open-source intelligence architecture (Apache-2.0): validity-guarded executable algebraic genes,",
-        "> Dual-Torus Cracked-Seam State-Space Models, Universal Geometry Compiler (Theorems I–X),",
-        "> standalone Live Eye embodiment & :8770 loopback daemon, and 13 pure-Init Lean 4 proof modules.",
+        f"> Open-source intelligence architecture (Apache-2.0): Ship of Theseus self-compiling runtime,",
+        f"> 4-layer adaptive resolution memory, Dual-Torus Moving Observer, Universal Geometry Compiler",
+        f"> (Phases I–XVIII), standalone Live Eye & :8770 loopback daemon, {lean_count} pure-Init Lean 4 proof modules,",
+        f"> and {len(atlas_entries)} offline-capable interactive HTML5 Canvas atlases.",
         "",
         "Site: https://osika-innovation.github.io/prime/",
         "Repository: https://github.com/Osika-Innovation/prime",
@@ -248,7 +290,7 @@ def main() -> int:
 
     print(
         f"PRIME site finalized: {len(STARLIGHT_PAGES)} monograph pages + "
-        f"{len(atlas_entries)} interactive atlases synced into _site/."
+        f"{len(atlas_entries)} interactive atlases + {lean_count} Lean 4 modules synced into _site/."
     )
     return 0
 
