@@ -1,0 +1,63 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_info_cost_geometry_receipt/1.0",
+  "science": {
+    "atg_planar_wire_bounds": {
+      "equilateral_triangle_1bit_delta": 1.5,
+      "n_bits": 64,
+      "segment_1bit_delta": 1.0,
+      "segment_64bit_wire": 64.0,
+      "triangle_64bit_wire": 96.0,
+      "triangle_extra_wire_bits": 32.0,
+      "unit_square_1bit_delta": 2.0
+    },
+    "chvatal_canonical_guard": {
+      "edge_sha256": "14f07f10f2385d61b3bcb205ba4c739daac3c7301d946df198af12ddfe229d0f",
+      "lambda_min": -3.0,
+      "passed": true,
+      "tr_A4": 472,
+      "tr_A5": 440
+    },
+    "curve_exact_overlap_descent": {
+      "approx_blend_err": 0.448465,
+      "cracked_seam_min_bits": 82.584963,
+      "dims_saved_vs_direct_sum": 4,
+      "gene_sha256": "aea728123c4904391fb3e14c1a54b4c6315628181330e9f5d5dfea6258f2a7d6",
+      "global_dim": 5,
+      "glued": true,
+      "max_local_chart_err": 0.0
+    },
+    "epistemic_guardrails": {
+      "concept_energy_is_ward_inertia_formalization": true,
+      "p_vs_np_claim": "NONE",
+      "resident_compression_creates_free_exact_recall": false,
+      "sgf_full_merge_cost_formula_disclosed_by_author": false,
+      "zero_gpu_workload": true,
+      "zero_large_sweep": true
+    },
+    "paper_adaptive_resolution": {
+      "dense_active_scales_count": 10,
+      "dense_fallback_to_uniform": true,
+      "dense_total_ops": 11520,
+      "dense_uniform_ops": 10240,
+      "sparse_active_scales": [
+        0,
+        6
+      ],
+      "sparse_beats_uniform": true,
+      "sparse_total_ops": 3328,
+      "sparse_uniform_ops": 10240
+    },
+    "schema": "prime.plato_info_cost_geometry/1.0",
+    "sgf_concept_energy_and_relocation": {
+      "conservation_holds": true,
+      "distinct_merge_energy": 1.2,
+      "exact_history_bits": 1024.0,
+      "lossless_identical_merge_energy": 0.0,
+      "orbital_bits_relocated": 768.0,
+      "resident_bits": 256.0
+    }
+  },
+  "science_sha256": "d01ccb64626085734a54bf0659192132639740f8360192a5cc15fbb18b5d33bc"
+}

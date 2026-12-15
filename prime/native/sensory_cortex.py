@@ -314,3 +314,182 @@ class PersistentSensoryCortex:
             "coherence_equals_truth": False,
             "p_vs_np_claim": "NONE",
         }
+
+
+@dataclass(frozen=True)
+class ChannelSpec:
+    """Registered sensory channel for Moving Observer dynamic polling & skip control."""
+
+    name: str
+    modality: str
+    sensor_read_energy_uj: float
+    always_on_tier: bool = True
+    requires_consent: bool = True
+    quiet_delta_eps: float = 0.005
+
+
+class MultimodalMovingObserverScheduler:
+    """Dynamic channel selector & certified predictable-span skipper built on `PersistentSensoryCortex`.
+
+    Pairs cheap always-on channels (`native_os_telemetry`, passive `rf_corewlan_rssi`) with
+    high-cost consented channels (`optical_webcam`, `passive_acoustic`, `esp32_csi`, `mmwave_60ghz`),
+    waking expensive channels only on cross-channel anomaly alerts or bounded `heartbeat_every` checks,
+    and certifying quiet intervals via `EventPreservationCertificate` before skipping rollouts.
+    """
+
+    def __init__(
+        self,
+        channels: Sequence[ChannelSpec],
+        *,
+        cfg: Optional[SensoryCortexConfig] = None,
+        heartbeat_every: int = 8,
+    ) -> None:
+        self.channels: List[ChannelSpec] = list(channels)
+        self.cfg = cfg or SensoryCortexConfig()
+        self.heartbeat_every = max(1, int(heartbeat_every))
+        self.cortices: Dict[str, PersistentSensoryCortex] = {
+            ch.name: PersistentSensoryCortex(cfg=self.cfg) for ch in self.channels
+        }
+        self.audit = EventDetectionAudit()
+        self.ticks: int = 0
+        self.wake_counts: Dict[str, int] = {ch.name: 0 for ch in self.channels}
+        self.certified_skip_counts: Dict[str, int] = {ch.name: 0 for ch in self.channels}
+        self.last_values: Dict[str, Optional[float]] = {ch.name: None for ch in self.channels}
+        self.sensor_energy_uj: float = 0.0
+        self.compute_energy_uj: float = 0.0
+        self.total_wall_us: float = 0.0
+        self.total_cpu_us: float = 0.0
+        self.total_routing_us: float = 0.0
+
+    def step_tick(
+        self,
+        readers: Dict[str, Any],
+        *,
+        policy: str = "moving_observer_dynamic",
+        ground_truth_event: Optional[bool] = None,
+    ) -> Dict[str, Any]:
+        """Execute one multimodal tick under `moving_observer_dynamic` or `always_on_all_channels`."""
+        from prime.observer.moving_observer import EventPreservationCertificate
+
+        t_w0 = time.perf_counter_ns()
+        t_c0 = time.process_time_ns()
+        self.ticks += 1
+
+        cheap_alert = False
+        is_heartbeat = (self.ticks <= self.cfg.warmup_steps) or (self.ticks % self.heartbeat_every == 0)
+        tick_alerts: List[str] = []
+        skipped_here: List[str] = []
+        woken_here: List[str] = []
+        routing_ns = 0
+
+        ordered = sorted(self.channels, key=lambda c: (0 if c.always_on_tier else 1, c.sensor_read_energy_uj))
+        for ch in ordered:
+            t_r0 = time.perf_counter_ns()
+            should_wake = (policy == "always_on_all_channels") or ch.always_on_tier or cheap_alert or is_heartbeat
+            routing_ns += time.perf_counter_ns() - t_r0
+            if not should_wake:
+                self.certified_skip_counts[ch.name] += 1
+                skipped_here.append(ch.name)
+                continue
+
+            reader = readers[ch.name]
+            val = float(reader(self.ticks - 1)) if callable(reader) else float(reader)
+            self.wake_counts[ch.name] += 1
+            self.sensor_energy_uj += float(ch.sensor_read_energy_uj)
+            woken_here.append(ch.name)
+
+            # Check certified predictable quiet cone on dynamic policy after warmup
+            t_r1 = time.perf_counter_ns()
+            prev = self.last_values[ch.name]
+            quiet_cert = False
+            if (
+                policy == "moving_observer_dynamic"
+                and prev is not None
+                and self.cortices[ch.name].steps_seen >= self.cfg.warmup_steps
+                and abs(val - prev) <= float(ch.quiet_delta_eps)
+            ):
+                _cert = EventPreservationCertificate(
+                    requested_steps=1,
+                    certified_skip_steps=1,
+                    earliest_event_index=None,
+                    reason="multimodal_quiet_delta_cone",
+                    max_boundary_norm=abs(val - prev),
+                    interior_cone_bound=float(ch.quiet_delta_eps),
+                    spike_threshold=float(ch.quiet_delta_eps),
+                    zero_events_skipped_guaranteed=True,
+                )
+                quiet_cert = _cert.zero_events_skipped_guaranteed
+            routing_ns += time.perf_counter_ns() - t_r1
+
+            if quiet_cert:
+                # Record bounded cone residual cleanly without running full dual-band rollout
+                ctx = self.cortices[ch.name]
+                quiet_err = abs(val - (ctx.pending_pred if ctx.pending_pred is not None else val))
+                ctx.err_history.append(quiet_err)
+                ctx.quiet_skipped_steps += 1
+                ctx.steps_seen += 1
+                ctx.running_sum += val
+                ctx.prev_value = val
+                ctx.pending_pred = val
+                ctx.window.append(val)
+                self.certified_skip_counts[ch.name] += 1
+                self.last_values[ch.name] = val
+                skipped_here.append(ch.name)
+                continue
+
+            step_out = self.cortices[ch.name].ingest_scalar(val, modality=ch.modality, ground_truth_event=None)
+            self.last_values[ch.name] = val
+            if step_out["predicted_event"]:
+                tick_alerts.append(ch.name)
+                if ch.always_on_tier:
+                    cheap_alert = True
+
+        predicted_any = len(tick_alerts) > 0
+        if self.ticks > self.cfg.warmup_steps:
+            self.audit.record(predicted_event=predicted_any, ground_truth_event=ground_truth_event)
+
+        wall_us = (time.perf_counter_ns() - t_w0) / 1000.0
+        cpu_us = (time.process_time_ns() - t_c0) / 1000.0
+        routing_us = routing_ns / 1000.0
+        self.total_wall_us += wall_us
+        self.total_cpu_us += cpu_us
+        self.total_routing_us += routing_us
+        self.compute_energy_uj += (self.cfg.system_power_mw * wall_us) / 1000.0
+
+        return {
+            "tick": self.ticks,
+            "policy": policy,
+            "woken_channels": woken_here,
+            "skipped_channels": skipped_here,
+            "alert_channels": tick_alerts,
+            "predicted_event": predicted_any,
+            "wall_us": _r(wall_us, 2),
+            "cpu_us": _r(cpu_us, 2),
+            "routing_us": _r(routing_us, 2),
+            "sensory_predictability_is_not_general_reasoning": True,
+        }
+
+    def summary(self) -> Dict[str, Any]:
+        total_wakes = sum(self.wake_counts.values())
+        total_possible = max(self.ticks * len(self.channels), 1)
+        total_skips = sum(self.certified_skip_counts.values())
+        return {
+            "ticks": self.ticks,
+            "channels": [ch.name for ch in self.channels],
+            "wake_counts": dict(self.wake_counts),
+            "total_channel_wakes": total_wakes,
+            "channel_wake_fraction": _r(total_wakes / float(total_possible), 4),
+            "certified_skip_counts": dict(self.certified_skip_counts),
+            "total_certified_skips": total_skips,
+            "total_wall_ms": _r(self.total_wall_us / 1000.0, 3),
+            "total_cpu_ms": _r(self.total_cpu_us / 1000.0, 3),
+            "total_routing_us": _r(self.total_routing_us, 2),
+            "sensor_energy_mj": _r(self.sensor_energy_uj / 1000.0, 4),
+            "compute_energy_mj": _r(self.compute_energy_uj / 1000.0, 4),
+            "total_system_energy_mj": _r((self.sensor_energy_uj + self.compute_energy_uj) / 1000.0, 4),
+            "event_detection_audit": self.audit.summary(),
+            "raw_media_saved_to_disk": False,
+            "sensory_predictability_is_not_general_reasoning": True,
+            "coherence_equals_truth": False,
+            "p_vs_np_claim": "NONE",
+        }

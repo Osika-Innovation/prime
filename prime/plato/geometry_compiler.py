@@ -226,19 +226,47 @@ class GeometryChartContract:
 
 
 def chvatal_12v_edges() -> List[Tuple[int, int]]:
-    """Canonical 12-vertex 4-regular Chvatal graph (triangle-free, chi=4, UNSAT for 3-COL, matched to PAPER #566)."""
+    """Genuine 12-vertex 4-regular Chvatal graph (triangle-free, chi=4, 3-COL UNSAT, Tr(A^4)=472, Tr(A^5)=440; Chvatal 1970 / nx.chvatal_graph())."""
     return [
-        (0, 1), (0, 2), (0, 3), (0, 4),
-        (1, 5), (1, 6), (1, 7),
-        (2, 5), (2, 8), (2, 9),
-        (3, 6), (3, 10), (3, 11),
-        (4, 7), (4, 10), (4, 11),
+        (0, 1), (0, 4), (0, 6), (0, 9),
+        (1, 2), (1, 5), (1, 7),
+        (2, 3), (2, 6), (2, 8),
+        (3, 4), (3, 7), (3, 9),
+        (4, 5), (4, 8),
         (5, 10), (5, 11),
-        (6, 8), (6, 9),
-        (7, 8), (7, 9),
+        (6, 10), (6, 11),
+        (7, 8), (7, 11),
         (8, 10),
-        (9, 11),
+        (9, 10), (9, 11),
     ]
+
+
+def is_graph_3_colorable(n: int, edges: Sequence[Tuple[int, int]]) -> bool:
+    """Exact S3-symmetry-reduced backtracking verifier for proper 3-coloring (no hardcoded verdicts)."""
+    if n <= 0:
+        return True
+    adj: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        if u == v:
+            return False
+        adj[u].append(v)
+        adj[v].append(u)
+    colors = [-1] * n
+    colors[0] = 0
+
+    def _bt(idx: int) -> bool:
+        if idx == n:
+            return True
+        used = {colors[w] for w in adj[idx] if colors[w] >= 0}
+        for c in (0, 1, 2):
+            if c not in used:
+                colors[idx] = c
+                if _bt(idx + 1):
+                    return True
+                colors[idx] = -1
+        return False
+
+    return _bt(1)
 
 
 def bipartite_4reg_12v_edges() -> List[Tuple[int, int]]:
@@ -300,8 +328,10 @@ def _group_center_stats_sn(N: int) -> Dict[str, Any]:
 
 def certify_cint1_obstructions(seed: int = 2026) -> Dict[str, Any]:
     """Construct exact C-INT1 separation witnesses answering PAPER #566 directive."""
-    A_chv = adjacency_matrix(12, chvatal_12v_edges())
-    A_bip = adjacency_matrix(12, bipartite_4reg_12v_edges())
+    chv_edges = chvatal_12v_edges()
+    bip_edges = bipartite_4reg_12v_edges()
+    A_chv = adjacency_matrix(12, chv_edges)
+    A_bip = adjacency_matrix(12, bip_edges)
     Q12 = _orthogonal_from_seed(12, seed + 19)
     A_chv_rot = _fmm(_fmm(Q12, A_chv), Q12.T)
     A_bip_rot = _fmm(_fmm(Q12, A_bip), Q12.T)
@@ -355,8 +385,8 @@ def certify_cint1_obstructions(seed: int = 2026) -> Dict[str, Any]:
             "bipartite_rotated_tr_A5": tr5_bip_rot,
             "chvatal_lambda_min": _r(float(np.min(eigs_chv)), 8),
             "bipartite_lambda_min": _r(float(np.min(eigs_bip)), 8),
-            "chvatal_3col_sat": False,
-            "bipartite_3col_sat": True,
+            "chvatal_3col_sat": is_graph_3_colorable(12, chv_edges),
+            "bipartite_3col_sat": is_graph_3_colorable(12, bip_edges),
         },
         "group_center_discovery_wall": sn_stats,
         "kretschmann_curvature_fence": {

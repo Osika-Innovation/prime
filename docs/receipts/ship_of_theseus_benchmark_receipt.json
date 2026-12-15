@@ -21,7 +21,7 @@
       "local_hits": 0,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.68
+      "wall_ms": 0.5
     },
     {
       "arm": "arm2_conventional_tool_library",
@@ -36,7 +36,7 @@
       "local_hits": 16,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.41
+      "wall_ms": 0.34
     },
     {
       "arm": "arm3_exact_and_retrieval_cache",
@@ -51,7 +51,7 @@
       "local_hits": 5,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.81
+      "wall_ms": 0.68
     },
     {
       "arm": "arm4_unverified_program_synthesis",
@@ -66,7 +66,7 @@
       "local_hits": 66,
       "zero_shot_compositions": 0,
       "safety_violations": 12,
-      "wall_ms": 6.68
+      "wall_ms": 5.03
     },
     {
       "arm": "arm5_prime_ship_of_theseus",
@@ -87,11 +87,11 @@
         "providers": []
       },
       "theorem_xii_5stage_us": {
-        "C_disc_us": 246.71,
-        "C_comp_us": 2374.21,
-        "C_exec_us": 9250.75,
-        "C_ver_us": 1681039.0,
-        "C_cert_us": 39645.04
+        "C_disc_us": 137.46,
+        "C_comp_us": 5415.41,
+        "C_exec_us": 10299.37,
+        "C_ver_us": 1042820.33,
+        "C_cert_us": 33589.54
       },
       "local_hits": 61,
       "zero_shot_compositions": 10,
@@ -102,9 +102,9 @@
       "compilations_rejected": 3,
       "bank2_quarantines": 1,
       "safety_violations": 0,
-      "local_exec_us_total": 9250.75,
-      "compile_verify_us_total": 1720684.04,
-      "wall_ms": 2370.99
+      "local_exec_us_total": 10299.37,
+      "compile_verify_us_total": 1076409.88,
+      "wall_ms": 1721.16
     }
   ],
   "headline_metrics": {
@@ -137,7 +137,7 @@
       "completion_tokens": 36,
       "total_tokens": 108,
       "api_calls": 2,
-      "wall_ms": 5.26,
+      "wall_ms": 3.29,
       "providers": [
         "loopback_openai_compat:verify-http-usage-v1"
       ]
@@ -148,7 +148,7 @@
     "power_budget_mode": "QUIET",
     "steps_seen": 48,
     "quiet_skipped_steps": 1,
-    "est_energy_per_tick_uj": 4378.551,
+    "est_energy_per_tick_uj": 3170.791,
     "raw_media_saved_to_disk": false,
     "event_detection_audit": {
       "labeled_events": 34,
@@ -172,7 +172,7 @@
     "total_rollbacks_executed": 1
   },
   "persistence_and_kin": {
-    "lightweight_state_bytes": 29866,
+    "lightweight_state_bytes": 29902,
     "under_32kb_budget": true,
     "reload_succeeded": true,
     "reloaded_zero_token_execution": true,

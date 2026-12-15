@@ -8,7 +8,7 @@ Certifies:
   T3: Cyclotomic C_5 Companion Unimodular Generation of Hyperbolic Golden Polynomial
       (C_5^5 = I_4, G = 2 I_4 + C_5 + C_5^4, G^2 - 3 G + I_4 = 0)
   T4: C-INT1 Chart-Invariant Separation on Chvatal_12v vs Bipartite4Reg12
-      (both 4-regular degree=4, yet Tr(A^4) = 488 != 552 and Tr(A^5) = 320 != 0)
+      (both 4-regular degree=4 & triangle-free, yet Tr(A^4) = 472 != 552 and Tr(A^5) = 440 != 0)
   T5: Sigh-Mod9/UCM Exact Identities, Companion Non-Uniqueness (mod 25),
       and Witt W_2(F_3) Carry Localization
   T6: Compiler Full-Cost Break-Even Gate and Honest Dense Fallback
@@ -170,18 +170,18 @@ theorem T3_cyclotomic_generates_hyperbolic_golden :
 -- ============================================================================
 
 def chvNbrs : Nat → List Nat
-  | 0  => [1, 2, 3, 4]
-  | 1  => [0, 5, 6, 7]
-  | 2  => [0, 5, 8, 9]
-  | 3  => [0, 6, 10, 11]
-  | 4  => [0, 7, 10, 11]
-  | 5  => [1, 2, 10, 11]
-  | 6  => [1, 3, 8, 9]
-  | 7  => [1, 4, 8, 9]
-  | 8  => [2, 6, 7, 10]
-  | 9  => [2, 6, 7, 11]
-  | 10 => [3, 4, 5, 8]
-  | 11 => [3, 4, 5, 9]
+  | 0  => [1, 4, 6, 9]
+  | 1  => [0, 2, 5, 7]
+  | 2  => [1, 3, 6, 8]
+  | 3  => [2, 4, 7, 9]
+  | 4  => [0, 3, 5, 8]
+  | 5  => [1, 4, 10, 11]
+  | 6  => [0, 2, 10, 11]
+  | 7  => [1, 3, 8, 11]
+  | 8  => [2, 4, 7, 10]
+  | 9  => [0, 3, 10, 11]
+  | 10 => [5, 6, 8, 9]
+  | 11 => [5, 6, 7, 9]
   | _  => []
 
 def bipNbrs : Nat → List Nat
@@ -239,10 +239,10 @@ def bipTr5Val : Nat := trA5Walks bipNbrs
 theorem T4_cint1_chvatal_vs_bipartite_invariant_separation :
     graphValid4Reg chvNbrs = true ∧
     graphValid4Reg bipNbrs = true ∧
-    chvTr4Val = 488 ∧
+    chvTr4Val = 472 ∧
     bipTr4Val = 552 ∧
     chvTr4Val ≠ bipTr4Val ∧
-    chvTr5Val = 320 ∧
+    chvTr5Val = 440 ∧
     bipTr5Val = 0 ∧
     chvTr5Val ≠ bipTr5Val := by
   refine ⟨rfl, rfl, rfl, rfl, ?_, rfl, rfl, ?_⟩
@@ -325,7 +325,7 @@ theorem T7_nonabelian_sn_center_trivial_vs_abelian :
 
 theorem T8_phase12_compiler_guardrails_and_theorem_x :
     c5Pow5 = m4I ∧
-    chvTr4Val = 488 ∧
+    chvTr4Val = 472 ∧
     bipTr4Val = 552 ∧
     s3CenterCount = 1 ∧
     (2 ^ 6) % 9 = 1 ∧

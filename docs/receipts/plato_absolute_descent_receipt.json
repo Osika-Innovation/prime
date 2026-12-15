@@ -1,0 +1,93 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_absolute_descent_receipt/1.0",
+  "science": {
+    "cocycle_entropy_witt_p3": {
+      "archimedean_2cocycle_err": 0.0,
+      "archimedean_additivity_err": 0.0,
+      "prime_p": 3,
+      "witt_carry_2cocycle_max_err_mod_p": 0,
+      "witt_carry_additivity_max_err_mod_p": 0
+    },
+    "cocycle_entropy_witt_p5": {
+      "archimedean_2cocycle_err": 0.0,
+      "archimedean_additivity_err": 0.0,
+      "prime_p": 5,
+      "witt_carry_2cocycle_max_err_mod_p": 0,
+      "witt_carry_additivity_max_err_mod_p": 0
+    },
+    "epistemic_guardrails": {
+      "compiled_external_14m_lean_corpus": false,
+      "computable_bound_ne_polytime": true,
+      "dlog_shortcut_claimed": false,
+      "p_vs_np_claim": "NONE",
+      "zero_gpu_workload": true
+    },
+    "flat_overlap_descent": {
+      "approx_blend_err": 0.448465,
+      "cocycle_defect": 0.0,
+      "cracked_seam_min_bits": {
+        "archimedean_entropy_bits": 1.0,
+        "cocycle_twist_bits": 0.0,
+        "nonarchimedean_witt_bits": 1.584963,
+        "overlap_rank": 4,
+        "precision_bits_per_coord": 20,
+        "rank_precision_bits": 80.0,
+        "total_min_seam_bits": 82.584963
+      },
+      "dims_saved_vs_direct_sum": 4,
+      "direct_sum_dim": 9,
+      "gene_sha256": "aea728123c4904391fb3e14c1a54b4c6315628181330e9f5d5dfea6258f2a7d6",
+      "gene_verified": true,
+      "global_dim": 5,
+      "glued": true,
+      "growth_op": "DESCENT_GLUING",
+      "max_local_chart_err": 0.0,
+      "obstruction": "NONE",
+      "overlap_compatibility_err": 0.0
+    },
+    "frobenius_descent_fp2_twisted_leg": {
+      "descends_to_fp": false,
+      "frobenius_leg_detected": true,
+      "prime_p": 5,
+      "rank_base": 1,
+      "rank_combined_span": 2,
+      "rank_frobenius": 1
+    },
+    "frobenius_descent_fp_invariant": {
+      "descends_to_fp": true,
+      "frobenius_leg_detected": false,
+      "prime_p": 5,
+      "rank_base": 1,
+      "rank_combined_span": 1,
+      "rank_frobenius": 1
+    },
+    "schema": "prime.plato_absolute_descent/1.0",
+    "six_way_taxonomy_count": 6,
+    "twisted_h1_mobius_neg_control": {
+      "approx_blend_err": 2.0,
+      "cocycle_defect": 2.0,
+      "cracked_seam_min_bits": {
+        "archimedean_entropy_bits": 1.0,
+        "cocycle_twist_bits": 1.0,
+        "nonarchimedean_witt_bits": 1.584963,
+        "overlap_rank": 4,
+        "precision_bits_per_coord": 20,
+        "rank_precision_bits": 80.0,
+        "total_min_seam_bits": 83.584963
+      },
+      "dims_saved_vs_direct_sum": 0,
+      "direct_sum_dim": 9,
+      "gene_sha256": "OBSTRUCTION_REFUSED_NO_GENE",
+      "gene_verified": false,
+      "global_dim": 5,
+      "glued": false,
+      "growth_op": "DESCENT_GLUING",
+      "max_local_chart_err": 2.0,
+      "obstruction": "NONTRIVIAL_H1_COCYCLE_OBSTRUCTION",
+      "overlap_compatibility_err": 0.0
+    }
+  },
+  "science_sha256": "b9e26020f891390fe6c4315a4bbbdf2d2aef33cf3332df749e185fc11949911e"
+}

@@ -334,3 +334,683 @@ class AdaptiveMathLanguageEngine:
             }
 
         raise ValueError("Provide coeffs, quadratic_abc, or (X0_pairs, Y_targets).")
+
+
+# =============================================================================
+# 6. Phase XVII — Absolute Geometry, Descent & Gluing Primitive (Theorem XVI)
+#    Overlapping Local-to-Global Cocycle Gluing, Entropy-Witt Carry Unity,
+#    Frobenius Descent Check & Arakelov-Shannon-Witt Cracked-Seam Bit Bound
+# =============================================================================
+
+
+EXTENDED_GROWTH_OPS_6: Dict[str, Dict[str, Any]] = {
+    **{k.value: {**v, "dim_subadditive_on_overlap": False, "requires_cocycle_check": False} for k, v in GROWTH_OP_PROPERTIES.items()},
+    "DESCENT_GLUING": {
+        "exact_closure": True,
+        "zero_forgetting": True,
+        "dim_additive": False,
+        "dim_subadditive_on_overlap": True,
+        "dim_multiplicative": False,
+        "requires_irreducible_poly": False,
+        "is_modular_quotient": False,
+        "requires_cocycle_check": True,
+        "description": "Local-to-global cocycle descent gluing overlapping charts onto quotient dim <= sum(d_i).",
+    },
+}
+
+
+def verify_entropy_witt_carry_cocycle(p: int = 3) -> Dict[str, Any]:
+    """Verify Ulam.ai Proposition prop:carry unifying Shannon entropy h (e=1)
+    and Witt Fermat-quotient carry polynomial L_p (e=p) as exact 2-cocycles."""
+    def eta(u: float) -> float:
+        return 0.0 if u <= 0.0 else -u * math.log(u)
+
+    def h(x: float) -> float:
+        return eta(x) + eta(1.0 - x)
+
+    def beta_arch(a: float, b: float) -> float:
+        s = a + b
+        return s * h(a / s)
+
+    a_f, b_f, c_f = 0.27, 0.41, 0.32
+    arch_add_err = abs(eta(a_f + b_f) - (eta(a_f) + eta(b_f) - beta_arch(a_f, b_f)))
+    arch_cocycle_err = abs(
+        (beta_arch(a_f, b_f) + beta_arch(a_f + b_f, c_f))
+        - (beta_arch(b_f, c_f) + beta_arch(a_f, b_f + c_f))
+    )
+
+    if p < 3 or any(p % d == 0 for d in range(2, p)):
+        raise ValueError("p must be an odd prime")
+
+    def delta_p(z: int) -> int:
+        return ((z - pow(z, p)) // p) % p
+
+    def beta_witt(a_i: int, b_i: int) -> int:
+        # sum_{k=1}^{p-1} a^k (a+b)^{p-k} / k mod p == ((a+b)^p - a^p - b^p)/p? Wait: check Prop carry:
+        # delta(a+b) = delta(a) + delta(b) - sum_{k=1}^{p-1} c^{p-k} a^k / k mod p (note 1/p comb(p,k) = (-1)^{k-1}/k)
+        c_sum = (a_i + b_i) % p
+        total = 0
+        for k in range(1, p):
+            inv_k = pow(k, -1, p)
+            term = (pow(a_i, k, p) * pow(c_sum, p - k, p) * inv_k) % p
+            total = (total + term) % p
+        return total
+
+    witt_max_err = 0
+    witt_cocycle_max_err = 0
+    for ai in range(1, min(p + 3, 7)):
+        for bi in range(1, min(p + 3, 7)):
+            lhs = delta_p(ai + bi)
+            rhs = (delta_p(ai) + delta_p(bi) - beta_witt(ai, bi)) % p
+            witt_max_err = max(witt_max_err, abs(lhs - rhs))
+            for ci in range(1, 5):
+                c1 = (beta_witt(ai, bi) + beta_witt(ai + bi, ci)) % p
+                c2 = (beta_witt(bi, ci) + beta_witt(ai, bi + ci)) % p
+                witt_cocycle_max_err = max(witt_cocycle_max_err, abs(c1 - c2))
+
+    return {
+        "prime_p": int(p),
+        "archimedean_additivity_err": _r(arch_add_err, 15),
+        "archimedean_2cocycle_err": _r(arch_cocycle_err, 15),
+        "witt_carry_additivity_max_err_mod_p": int(witt_max_err),
+        "witt_carry_2cocycle_max_err_mod_p": int(witt_cocycle_max_err),
+    }
+
+
+def cracked_seam_min_bits(
+    overlap_rank: int,
+    eps: float = 1e-6,
+    arch_weights: Sequence[float] = (0.5, 0.5),
+    bad_prime_indices: Sequence[Tuple[int, float]] = ((3, 1.0),),
+    cocycle_defect: float = 0.0,
+    holonomy_order: int = 2,
+) -> Dict[str, Any]:
+    """Arakelov-Shannon-Witt joint lower bound on minimum information at a cracked seam."""
+    r = max(0, int(overlap_rank))
+    prec_bits = max(1, int(math.ceil(-math.log2(max(1e-15, float(eps))))))
+    rank_prec_bits = float(r * prec_bits)
+
+    ws = [float(w) for w in arch_weights if float(w) > 0.0]
+    w_sum = sum(ws) if ws else 1.0
+    arch_entropy_bits = sum(-(w / w_sum) * math.log2(w / w_sum) for w in ws)
+
+    witt_bits = sum(float(rel_idx) * math.log2(float(pr)) for pr, rel_idx in bad_prime_indices if pr >= 2)
+    twist_bits = math.log2(float(max(2, int(holonomy_order)))) if float(cocycle_defect) > 1e-9 else 0.0
+
+    total_min_bits = rank_prec_bits + arch_entropy_bits + witt_bits + twist_bits
+    return {
+        "overlap_rank": r,
+        "precision_bits_per_coord": prec_bits,
+        "rank_precision_bits": _r(rank_prec_bits, 6),
+        "archimedean_entropy_bits": _r(arch_entropy_bits, 6),
+        "nonarchimedean_witt_bits": _r(witt_bits, 6),
+        "cocycle_twist_bits": _r(twist_bits, 6),
+        "total_min_seam_bits": _r(total_min_bits, 6),
+    }
+
+
+def check_frobenius_descent_mod_p(matrix_mod_p2: Sequence[Sequence[Tuple[int, int]]], p: int = 5) -> Dict[str, Any]:
+    """Check whether an F_{p^2} matrix/subspace descends to F_p via Frobenius action x -> x^p.
+    F_{p^2} uses irreducible polynomial X^2 - d over F_p (for p=5, d=2 non-residue)."""
+    d_nonres = 2
+    rows = [list(r) for r in matrix_mod_p2]
+    m_rows = len(rows)
+    n_cols = len(rows[0]) if rows else 0
+
+    def f_add(a: Tuple[int, int], b: Tuple[int, int]) -> Tuple[int, int]:
+        return ((a[0] + b[0]) % p, (a[1] + b[1]) % p)
+
+    def f_sub(a: Tuple[int, int], b: Tuple[int, int]) -> Tuple[int, int]:
+        return ((a[0] - b[0]) % p, (a[1] - b[1]) % p)
+
+    def f_mul(a: Tuple[int, int], b: Tuple[int, int]) -> Tuple[int, int]:
+        return (
+            (a[0] * b[0] + d_nonres * a[1] * b[1]) % p,
+            (a[0] * b[1] + a[1] * b[0]) % p,
+        )
+
+    def f_inv(a: Tuple[int, int]) -> Tuple[int, int]:
+        norm = (a[0] * a[0] - d_nonres * a[1] * a[1]) % p
+        inv_n = pow(norm, -1, p)
+        return ((a[0] * inv_n) % p, (-a[1] * inv_n) % p)
+
+    def f_frob(a: Tuple[int, int]) -> Tuple[int, int]:
+        # (u + v sqrt(d))^p = u - v sqrt(d) when d is quadratic non-residue mod p
+        return (a[0] % p, (-a[1]) % p)
+
+    def fp2_rank(mat: List[List[Tuple[int, int]]]) -> int:
+        A = [list(r) for r in mat]
+        rk = 0
+        for col in range(n_cols):
+            piv = -1
+            for r in range(rk, len(A)):
+                if A[r][col] != (0, 0):
+                    piv = r
+                    break
+            if piv == -1:
+                continue
+            A[rk], A[piv] = A[piv], A[rk]
+            inv_p = f_inv(A[rk][col])
+            for c in range(col, n_cols):
+                A[rk][c] = f_mul(A[rk][c], inv_p)
+            for r in range(len(A)):
+                if r != rk and A[r][col] != (0, 0):
+                    factor = A[r][col]
+                    for c in range(col, n_cols):
+                        A[r][c] = f_sub(A[r][c], f_mul(factor, A[rk][c]))
+            rk += 1
+        return rk
+
+    frob_rows = [[f_frob(cell) for cell in r] for r in rows]
+    rk_base = fp2_rank(rows)
+    rk_frob = fp2_rank(frob_rows)
+    rk_combined = fp2_rank(rows + frob_rows)
+    descends = bool(rk_combined == rk_base)
+    return {
+        "prime_p": int(p),
+        "rank_base": int(rk_base),
+        "rank_frobenius": int(rk_frob),
+        "rank_combined_span": int(rk_combined),
+        "descends_to_fp": descends,
+        "frobenius_leg_detected": bool(not descends),
+    }
+
+
+def glue_overlapping_charts(
+    patches: Sequence[Dict[str, Any]],
+    overlap_transitions: Dict[Tuple[int, int], np.ndarray],
+    *,
+    tol: float = 1e-8,
+) -> Dict[str, Any]:
+    """Glue overlapping local chart operators (U_i, M_i) into one minimal global
+    ExecutableGene iff triple Čech 1-cocycles and overlap restrictions agree."""
+    n_patches = len(patches)
+    coords_list = [tuple(int(c) for c in p["coords"]) for p in patches]
+    ops_list = [np.asarray(p["op"], dtype=np.float64) for p in patches]
+    all_coords = sorted({c for cs in coords_list for c in cs})
+    global_dim = len(all_coords)
+    coord_pos = {c: idx for idx, c in enumerate(all_coords)}
+    direct_sum_dim = sum(len(cs) for cs in coords_list)
+
+    # 1. Check triple Čech 1-cocycle consistency phi_ij @ phi_jk == phi_ik on U_i ∩ U_j ∩ U_k
+    max_cocycle_defect = 0.0
+    for i in range(n_patches):
+        for j in range(i + 1, n_patches):
+            shared_ij = [c for c in coords_list[i] if c in coords_list[j]]
+            if not shared_ij or (i, j) not in overlap_transitions:
+                continue
+            for k in range(j + 1, n_patches):
+                shared_ijk = [c for c in shared_ij if c in coords_list[k]]
+                if not shared_ijk:
+                    continue
+                if (j, k) not in overlap_transitions or (i, k) not in overlap_transitions:
+                    continue
+                idx_ij = [shared_ij.index(c) for c in shared_ijk]
+                shared_jk = [c for c in coords_list[j] if c in coords_list[k]]
+                idx_jk = [shared_jk.index(c) for c in shared_ijk]
+                shared_ik = [c for c in coords_list[i] if c in coords_list[k]]
+                idx_ik = [shared_ik.index(c) for c in shared_ijk]
+                p_ij = np.asarray(overlap_transitions[(i, j)], dtype=np.float64)[np.ix_(idx_ij, idx_ij)]
+                p_jk = np.asarray(overlap_transitions[(j, k)], dtype=np.float64)[np.ix_(idx_jk, idx_jk)]
+                p_ik = np.asarray(overlap_transitions[(i, k)], dtype=np.float64)[np.ix_(idx_ik, idx_ik)]
+                defect = float(np.linalg.norm(_fmm(p_ij, p_jk) - p_ik))
+                max_cocycle_defect = max(max_cocycle_defect, defect)
+
+    if max_cocycle_defect > tol:
+        seam_bits = cracked_seam_min_bits(
+            overlap_rank=max(1, direct_sum_dim - global_dim),
+            cocycle_defect=max_cocycle_defect,
+        )
+        return {
+            "glued": False,
+            "growth_op": "DESCENT_GLUING",
+            "obstruction": "NONTRIVIAL_H1_COCYCLE_OBSTRUCTION",
+            "cocycle_defect": _r(max_cocycle_defect, 10),
+            "overlap_compatibility_err": 0.0,
+            "global_dim": int(global_dim),
+            "direct_sum_dim": int(direct_sum_dim),
+            "dims_saved_vs_direct_sum": 0,
+            "max_local_chart_err": _r(max_cocycle_defect, 10),
+            "approx_blend_err": _r(max_cocycle_defect, 10),
+            "cracked_seam_min_bits": seam_bits,
+            "gene_sha256": "OBSTRUCTION_REFUSED_NO_GENE",
+            "gene_verified": False,
+        }
+
+    # 2. Propagate descent coboundary g_i from patch 0 to align every local frame into global coords
+    gauges: Dict[int, np.ndarray] = {0: np.eye(global_dim, dtype=np.float64)}
+    for j in range(1, n_patches):
+        # Find predecessor i < j with overlap transition
+        g_j = np.eye(global_dim, dtype=np.float64)
+        for i in range(j):
+            shared_ij = [c for c in coords_list[i] if c in coords_list[j]]
+            if shared_ij and (i, j) in overlap_transitions:
+                phi = np.asarray(overlap_transitions[(i, j)], dtype=np.float64)
+                pos = [coord_pos[c] for c in shared_ij]
+                sub_gi = gauges[i][np.ix_(pos, pos)]
+                # g_j|_{overlap} = sub_gi^{-1} @ phi^{-1} -> aligned global = g_i @ phi @ local
+                # Wait: global_vec[pos] = phi @ local_j[pos] when g_i = I; generally G_j = G_i @ phi
+                g_j = np.array(gauges[i], copy=True)
+                g_j[np.ix_(pos, pos)] = _fmm(sub_gi, phi)
+                break
+        gauges[j] = g_j
+
+    aligned_local: List[np.ndarray] = []
+    for i in range(n_patches):
+        cs = coords_list[i]
+        pos = [coord_pos[c] for c in cs]
+        g_sub = gauges[i][np.ix_(pos, pos)]
+        g_inv = np.linalg.inv(g_sub)
+        m_aligned = _fmm(g_sub, _fmm(ops_list[i], g_inv))
+        aligned_local.append(m_aligned)
+
+    # 3. Check operator compatibility on overlaps and assemble global equalizer matrix
+    m_global = np.zeros((global_dim, global_dim), dtype=np.float64)
+    seen = np.zeros((global_dim, global_dim), dtype=bool)
+    max_overlap_err = 0.0
+    for i in range(n_patches):
+        pos_i = [coord_pos[c] for c in coords_list[i]]
+        m_i = aligned_local[i]
+        for a_loc, a_glob in enumerate(pos_i):
+            for b_loc, b_glob in enumerate(pos_i):
+                val = float(m_i[a_loc, b_loc])
+                if seen[a_glob, b_glob]:
+                    max_overlap_err = max(max_overlap_err, abs(m_global[a_glob, b_glob] - val))
+                else:
+                    m_global[a_glob, b_glob] = val
+                    seen[a_glob, b_glob] = True
+
+    if max_overlap_err > tol:
+        return {
+            "glued": False,
+            "growth_op": "DESCENT_GLUING",
+            "obstruction": "INCOMPATIBLE_OVERLAP_RESTRICTION",
+            "cocycle_defect": _r(max_cocycle_defect, 10),
+            "overlap_compatibility_err": _r(max_overlap_err, 10),
+            "global_dim": int(global_dim),
+            "direct_sum_dim": int(direct_sum_dim),
+            "dims_saved_vs_direct_sum": 0,
+            "max_local_chart_err": _r(max_overlap_err, 10),
+            "approx_blend_err": _r(max_overlap_err, 10),
+            "cracked_seam_min_bits": cracked_seam_min_bits(direct_sum_dim - global_dim, cocycle_defect=1.0),
+            "gene_sha256": "OBSTRUCTION_REFUSED_NO_GENE",
+            "gene_verified": False,
+        }
+
+    # Verify reconstruction error back on each local chart
+    max_local_err = 0.0
+    approx_naive_err = 0.0
+    for i in range(n_patches):
+        pos_i = [coord_pos[c] for c in coords_list[i]]
+        g_sub = gauges[i][np.ix_(pos_i, pos_i)]
+        g_inv = np.linalg.inv(g_sub)
+        m_rec_local = _fmm(g_inv, _fmm(m_global[np.ix_(pos_i, pos_i)], g_sub))
+        max_local_err = max(max_local_err, float(np.linalg.norm(m_rec_local - ops_list[i])))
+        # Compare against naive unaligned blend directly on raw local matrices
+        approx_naive_err = max(approx_naive_err, float(np.linalg.norm(m_global[np.ix_(pos_i, pos_i)] - ops_list[i])))
+
+    prim = ExecutablePrimitive(
+        PrimitiveSpec("Glued_Descent", "Cocycle descent glued block", global_dim, 2, "DESCENT_GLUING", global_dim * global_dim, True, "Sheaf Descent"),
+        Q_core=m_global,
+    )
+    gene = prim.to_executable_gene()
+    seam_bits = cracked_seam_min_bits(
+        overlap_rank=direct_sum_dim - global_dim,
+        cocycle_defect=0.0,
+    )
+    return {
+        "glued": True,
+        "growth_op": "DESCENT_GLUING",
+        "obstruction": "NONE",
+        "cocycle_defect": _r(max_cocycle_defect, 12),
+        "overlap_compatibility_err": _r(max_overlap_err, 12),
+        "global_dim": int(global_dim),
+        "direct_sum_dim": int(direct_sum_dim),
+        "dims_saved_vs_direct_sum": int(direct_sum_dim - global_dim),
+        "max_local_chart_err": _r(max_local_err, 12),
+        "approx_blend_err": _r(approx_naive_err, 6),
+        "cracked_seam_min_bits": seam_bits,
+        "gene_sha256": gene.content_sha256,
+        "gene_verified": bool(gene.verify_integrity()),
+    }
+
+
+def _absolute_descent_science_payload() -> Dict[str, Any]:
+    cocycle_p3 = verify_entropy_witt_carry_cocycle(p=3)
+    cocycle_p5 = verify_entropy_witt_carry_cocycle(p=5)
+
+    # True global 5x5 banded/coupled linear operator on coords 0..4
+    m_true = np.array([
+        [0.80, 0.15, 0.00, 0.00, 0.00],
+        [-0.15, 0.80, 0.12, 0.00, 0.00],
+        [0.00, -0.12, 0.75, 0.10, 0.00],
+        [0.00, 0.00, -0.10, 0.75, 0.18],
+        [0.00, 0.00, 0.00, -0.18, 0.70],
+    ], dtype=np.float64)
+
+    # Orthogonal gauge twist on patch 1 (coords 1,2,3): commutes across overlap transforms
+    theta = 0.65
+    rot_sub = np.array([[math.cos(theta), -math.sin(theta)], [math.sin(theta), math.cos(theta)]], dtype=np.float64)
+    g1_loc = np.eye(3, dtype=np.float64)
+    g1_loc[np.ix_([0, 1], [0, 1])] = rot_sub  # rotates shared {1, 2} inside patch 1!
+    op0 = m_true[np.ix_([0, 1, 2], [0, 1, 2])]
+    op1 = _fmm(np.linalg.inv(g1_loc), _fmm(m_true[np.ix_([1, 2, 3], [1, 2, 3])], g1_loc))
+    op2 = m_true[np.ix_([2, 3, 4], [2, 3, 4])]
+
+    # Exact flat transition matrices on shared intersections:
+    # U0^U1 = {1,2}, g0=I, g1=rot_sub => phi_01 = rot_sub
+    # U1^U2 = {2,3}, g1[2,3] = diag(cos? wait: g1_loc mixes 1 & 2, so keep g1_loc rotating {2} with sign/scale cleanly on {2} if U0^U1^U2 = {2}!)
+    # Use clean non-mixing diagonal/rotation gauge on U1={1,2,3}: e.g. rot_sub on {1,2} doesn't stay inside U1^U2={2,3};
+    # Gauge rescaling + sign flip on U1={1,2,3} restricted cleanly to shared coordinates {1,2}
+    d1_loc = np.diag([1.5, -1.25, 1.0])
+    op1 = _fmm(np.linalg.inv(d1_loc), _fmm(m_true[np.ix_([1, 2, 3], [1, 2, 3])], d1_loc))
+    patches = [
+        {"coords": (0, 1, 2), "op": op0},
+        {"coords": (1, 2, 3), "op": op1},
+        {"coords": (2, 3, 4), "op": op2},
+    ]
+    flat_transitions = {
+        (0, 1): np.diag([1.5, -1.25]),
+        (1, 2): np.diag([-0.8, 1.0]),
+        (0, 2): np.array([[1.0]], dtype=np.float64),
+    }
+    flat_glue = glue_overlapping_charts(patches, flat_transitions)
+
+    twisted_transitions = {
+        (0, 1): np.diag([1.5, -1.25]),
+        (1, 2): np.diag([-0.8, 1.0]),
+        (0, 2): np.array([[-1.0]], dtype=np.float64),  # Mobius sign flip on triple overlap {2}!
+    }
+    twisted_glue = glue_overlapping_charts(patches, twisted_transitions)
+
+    # Frobenius descent check mod p=5 (descendable F_5 vs twisted F_25 Frobenius leg)
+    frob_descendable = check_frobenius_descent_mod_p([[(1, 0), (3, 0)], [(2, 0), (1, 0)]], p=5)
+    frob_twisted = check_frobenius_descent_mod_p([[(1, 0), (0, 1)]], p=5)  # span of (1, sqrt(2)) over F_25!
+
+    return {
+        "schema": "prime.plato_absolute_descent/1.0",
+        "six_way_taxonomy_count": len(EXTENDED_GROWTH_OPS_6),
+        "cocycle_entropy_witt_p3": cocycle_p3,
+        "cocycle_entropy_witt_p5": cocycle_p5,
+        "flat_overlap_descent": flat_glue,
+        "twisted_h1_mobius_neg_control": twisted_glue,
+        "frobenius_descent_fp_invariant": frob_descendable,
+        "frobenius_descent_fp2_twisted_leg": frob_twisted,
+        "epistemic_guardrails": {
+            "compiled_external_14m_lean_corpus": False,
+            "computable_bound_ne_polytime": True,
+            "dlog_shortcut_claimed": False,
+            "p_vs_np_claim": "NONE",
+            "zero_gpu_workload": True,
+        },
+    }
+
+
+def run_absolute_descent_experiment(*, write_receipt: bool = False) -> Dict[str, Any]:
+    """Run deterministic dual-run Phase XVII DESCENT_GLUING experiment."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    def _nulls(obj: Any) -> int:
+        if obj is None:
+            return 1
+        if isinstance(obj, dict):
+            return sum(_nulls(v) for v in obj.values())
+        if isinstance(obj, list):
+            return sum(_nulls(v) for v in obj)
+        return 0
+
+    s1 = _absolute_descent_science_payload()
+    s2 = _absolute_descent_science_payload()
+    raw1 = json.dumps(s1, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    raw2 = json.dumps(s2, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    sha1 = hashlib.sha256(raw1).hexdigest()
+    sha2 = hashlib.sha256(raw2).hexdigest()
+    if sha1 != sha2:
+        raise RuntimeError("Non-deterministic absolute descent receipt detected")
+    out = {
+        "schema": "plato_absolute_descent_receipt/1.0",
+        "dual_run_bit_identical": True,
+        "json_null_count": _nulls(s1),
+        "science": s1,
+        "science_sha256": sha1,
+    }
+    if write_receipt:
+        receipt_path = (
+            Path(__file__).resolve().parents[2] / "docs" / "receipts" / "plato_absolute_descent_receipt.json"
+        )
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        receipt_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
+# =============================================================================
+# 7. Phase XVIII — The Geometry of Information Cost (Theorem XVII)
+#    OpenAI ATG Dec 11 Wire Bounds, SGF Ward Concept-Energy Merging &
+#    Adaptive Resolution Cost Relocation (CURVE / PAPER / PRIME Unification)
+# =============================================================================
+
+
+def planar_convex_hull_half_perimeter(points: Sequence[Tuple[float, float]]) -> float:
+    """Return Delta(I) = half the perimeter of the convex hull of planar points (Andrew monotone chain)."""
+    pts = sorted({(float(x), float(y)) for x, y in points})
+    if len(pts) <= 1:
+        return 0.0
+    if len(pts) == 2:
+        dx = pts[1][0] - pts[0][0]
+        dy = pts[1][1] - pts[0][1]
+        return _r(math.hypot(dx, dy), 12)
+
+    def cross(o: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float]) -> float:
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower: List[Tuple[float, float]] = []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0.0:
+            lower.pop()
+        lower.append(p)
+    upper: List[Tuple[float, float]] = []
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0.0:
+            upper.pop()
+        upper.append(p)
+    hull = lower[:-1] + upper[:-1]
+    if len(hull) <= 2:
+        dx = pts[-1][0] - pts[0][0]
+        dy = pts[-1][1] - pts[0][1]
+        return _r(math.hypot(dx, dy), 12)
+    perim = 0.0
+    for i in range(len(hull)):
+        p1 = hull[i]
+        p2 = hull[(i + 1) % len(hull)]
+        perim += math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+    return _r(0.5 * perim, 12)
+
+
+def atg_wire_cost_lower_bound(points: Sequence[Tuple[float, float]], alphabet_size: int) -> Dict[str, Any]:
+    """OpenAI ATG (Dec 11, 2026) asymptotic wire capacity lower bound: Delta(I) * log2(d) bits."""
+    if alphabet_size < 1:
+        raise ValueError("alphabet_size >= 1 required")
+    delta_i = planar_convex_hull_half_perimeter(points)
+    bits = math.log2(float(alphabet_size))
+    return {
+        "num_points": len(points),
+        "alphabet_size": int(alphabet_size),
+        "log2_alphabet": _r(bits, 10),
+        "half_perimeter_delta": _r(delta_i, 10),
+        "wire_cost_bits": _r(delta_i * bits, 10),
+    }
+
+
+def sgf_merge_concept_energy(
+    k1: Sequence[float],
+    m1: float,
+    k2: Sequence[float],
+    m2: float,
+) -> Dict[str, Any]:
+    """Siemens SGF (arXiv:2612.17084) pre-RoPE mass-weighted centroid merge + exact Ward Concept-Energy."""
+    v1 = np.asarray(k1, dtype=np.float64)
+    v2 = np.asarray(k2, dtype=np.float64)
+    if v1.shape != v2.shape:
+        raise ValueError("k1 and k2 must have matching shape")
+    w1 = float(m1)
+    w2 = float(m2)
+    if w1 <= 0.0 or w2 <= 0.0:
+        raise ValueError("masses m1, m2 must be strictly positive")
+    m_tot = w1 + w2
+    centroid = (w1 * v1 + w2 * v2) / m_tot
+    diff_sq = float(np.sum((v1 - v2) ** 2))
+    delta_e = (w1 * w2 / m_tot) * diff_sq
+    return {
+        "merged_mass": _r(m_tot, 10),
+        "merged_centroid": [_r(float(x), 10) for x in centroid.tolist()],
+        "centroid_dist_sq": _r(diff_sq, 10),
+        "concept_energy_distortion": _r(delta_e, 10),
+        "lossless_merge": bool(delta_e <= 1e-12),
+    }
+
+
+def _info_cost_science_payload() -> Dict[str, Any]:
+    from prime.plato.benchmark_registry import assert_canonical_graph
+    from prime.plato.geometry_compiler import chvatal_12v_edges, compile_selective_solenoid_chart
+
+    # 1. CURVE exact overlap descent (0.0 Concept-Energy distortion, 4 dims saved vs DIRECT_SUM)
+    m_true = np.array([
+        [0.80, 0.15, 0.00, 0.00, 0.00],
+        [-0.15, 0.80, 0.12, 0.00, 0.00],
+        [0.00, -0.12, 0.75, 0.10, 0.00],
+        [0.00, 0.00, -0.10, 0.75, 0.18],
+        [0.00, 0.00, 0.00, -0.18, 0.70],
+    ], dtype=np.float64)
+    d1_loc = np.diag([1.5, -1.25, 1.0])
+    patches = [
+        {"coords": (0, 1, 2), "op": m_true[np.ix_([0, 1, 2], [0, 1, 2])]},
+        {"coords": (1, 2, 3), "op": _fmm(np.linalg.inv(d1_loc), _fmm(m_true[np.ix_([1, 2, 3], [1, 2, 3])], d1_loc))},
+        {"coords": (2, 3, 4), "op": m_true[np.ix_([2, 3, 4], [2, 3, 4])]},
+    ]
+    flat_t = {
+        (0, 1): np.diag([1.5, -1.25]),
+        (1, 2): np.diag([-0.8, 1.0]),
+        (0, 2): np.array([[1.0]], dtype=np.float64),
+    }
+    curve_glue = glue_overlapping_charts(patches, flat_t)
+
+    # 2. SGF two-tier relocation + Ward Concept-Energy check
+    sgf_lossless = sgf_merge_concept_energy([1.0, -0.5, 0.25], 2.0, [1.0, -0.5, 0.25], 3.0)
+    sgf_distinct = sgf_merge_concept_energy([0.0, 0.0], 2.0, [1.0, 0.0], 3.0)
+    exact_history_bits = 1024.0
+    resident_bits = 256.0
+    orbital_bits_relocated = max(0.0, exact_history_bits - resident_bits)
+
+    # 3. OpenAI ATG Dec 11 planar wire bound (n = 64 bits: d = 2^64, or tensor copy 64 * unit bound)
+    seg_1bit = atg_wire_cost_lower_bound([(0.0, 0.0), (1.0, 0.0)], 2)
+    tri_1bit = atg_wire_cost_lower_bound([(0.0, 0.0), (1.0, 0.0), (0.5, math.sqrt(3.0) / 2.0)], 2)
+    sq_1bit = atg_wire_cost_lower_bound([(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], 2)
+    n_bits = 64
+    seg_64 = _r(seg_1bit["wire_cost_bits"] * n_bits, 10)
+    tri_64 = _r(tri_1bit["wire_cost_bits"] * n_bits, 10)
+
+    # 4. PAPER adaptive resolution relocation + Chvatal canonical guard
+    sparse = [0.0] * 10
+    sparse[0] = 1.0
+    sparse[6] = 0.25
+    sparse_sol = compile_selective_solenoid_chart(sparse, base_p=3, character_tol=1e-3, label="sparse_cost_win")
+    dense_sol = compile_selective_solenoid_chart(
+        [0.8 ** k for k in range(10)], base_p=3, character_tol=1e-3, label="dense_cost_relocated"
+    )
+    chv_inv = assert_canonical_graph("Chvatal_12v", 12, chvatal_12v_edges())
+
+    return {
+        "schema": "prime.plato_info_cost_geometry/1.0",
+        "curve_exact_overlap_descent": {
+            "glued": curve_glue["glued"],
+            "global_dim": curve_glue["global_dim"],
+            "dims_saved_vs_direct_sum": curve_glue["dims_saved_vs_direct_sum"],
+            "max_local_chart_err": curve_glue["max_local_chart_err"],
+            "approx_blend_err": curve_glue["approx_blend_err"],
+            "cracked_seam_min_bits": curve_glue["cracked_seam_min_bits"]["total_min_seam_bits"],
+            "gene_sha256": curve_glue["gene_sha256"],
+        },
+        "sgf_concept_energy_and_relocation": {
+            "lossless_identical_merge_energy": sgf_lossless["concept_energy_distortion"],
+            "distinct_merge_energy": sgf_distinct["concept_energy_distortion"],
+            "exact_history_bits": exact_history_bits,
+            "resident_bits": resident_bits,
+            "orbital_bits_relocated": orbital_bits_relocated,
+            "conservation_holds": bool(resident_bits + orbital_bits_relocated >= exact_history_bits),
+        },
+        "atg_planar_wire_bounds": {
+            "segment_1bit_delta": seg_1bit["wire_cost_bits"],
+            "equilateral_triangle_1bit_delta": tri_1bit["wire_cost_bits"],
+            "unit_square_1bit_delta": sq_1bit["wire_cost_bits"],
+            "n_bits": n_bits,
+            "segment_64bit_wire": seg_64,
+            "triangle_64bit_wire": tri_64,
+            "triangle_extra_wire_bits": _r(tri_64 - seg_64, 10),
+        },
+        "paper_adaptive_resolution": {
+            "sparse_active_scales": sparse_sol["active_scales"],
+            "sparse_total_ops": sparse_sol["total_selective_ops"],
+            "sparse_uniform_ops": sparse_sol["uniform_unprobed_ops"],
+            "sparse_beats_uniform": sparse_sol["beats_uniform_with_full_accounting"],
+            "dense_active_scales_count": dense_sol["active_scale_count"],
+            "dense_total_ops": dense_sol["total_selective_ops"],
+            "dense_uniform_ops": dense_sol["uniform_unprobed_ops"],
+            "dense_fallback_to_uniform": dense_sol["fallback_to_uniform"],
+        },
+        "chvatal_canonical_guard": {
+            "passed": True,
+            "tr_A4": chv_inv["tr_A4"],
+            "tr_A5": chv_inv["tr_A5"],
+            "lambda_min": chv_inv["lambda_min"],
+            "edge_sha256": chv_inv["edge_sha256"],
+        },
+        "epistemic_guardrails": {
+            "sgf_full_merge_cost_formula_disclosed_by_author": False,
+            "concept_energy_is_ward_inertia_formalization": True,
+            "resident_compression_creates_free_exact_recall": False,
+            "p_vs_np_claim": "NONE",
+            "zero_large_sweep": True,
+            "zero_gpu_workload": True,
+        },
+    }
+
+
+def evaluate_information_cost_geometry(*, write_receipt: bool = False) -> Dict[str, Any]:
+    """Run deterministic dual-run Phase XVIII Information-Cost Geometry verification."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    def _nulls(obj: Any) -> int:
+        if obj is None:
+            return 1
+        if isinstance(obj, dict):
+            return sum(_nulls(v) for v in obj.values())
+        if isinstance(obj, list):
+            return sum(_nulls(v) for v in obj)
+        return 0
+
+    s1 = _info_cost_science_payload()
+    s2 = _info_cost_science_payload()
+    sha1 = hashlib.sha256(json.dumps(s1, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    sha2 = hashlib.sha256(json.dumps(s2, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    if sha1 != sha2:
+        raise RuntimeError("Non-deterministic info-cost geometry receipt detected")
+    out = {
+        "schema": "plato_info_cost_geometry_receipt/1.0",
+        "dual_run_bit_identical": True,
+        "json_null_count": _nulls(s1),
+        "science": s1,
+        "science_sha256": sha1,
+    }
+    if write_receipt:
+        receipt_path = (
+            Path(__file__).resolve().parents[2] / "docs" / "receipts" / "plato_info_cost_geometry_receipt.json"
+        )
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        receipt_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+

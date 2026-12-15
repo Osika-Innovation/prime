@@ -177,9 +177,11 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
         inv_p0 = {"items": [{"qty": 2, "unit_eur": 100.0}], "vat_pct": 25.0, "discount_pct": 0.0}
         inv_p1 = {"items": [{"qty": 1, "unit_eur": 80.0}], "vat_pct": 25.0, "discount_pct": 10.0}
         inv_p2 = {"items": [{"qty": 4, "unit_eur": 50.0}], "vat_pct": 25.0, "discount_pct": 0.0}
+        inv_hold = {"items": [{"qty": 3, "unit_eur": 40.0}], "vat_pct": 25.0, "discount_pct": 0.0}
         inv_exp0 = {"net_eur": 200.0, "vat_eur": 50.0, "gross_eur": 250.0, "item_count": 1}
         inv_exp1 = {"net_eur": 72.0, "vat_eur": 18.0, "gross_eur": 90.0, "item_count": 1}
-        inv_probes = [{"input": inv_p0, "expected": inv_exp0}, {"input": inv_p1, "expected": inv_exp1}]
+        inv_exp_hold = {"net_eur": 120.0, "vat_eur": 30.0, "gross_eur": 150.0, "item_count": 1}
+        inv_probes = [{"input": inv_hold, "expected": inv_exp_hold}]
 
         for pay_i, exp_i in [(inv_p0, inv_exp0), (inv_p1, inv_exp1)]:
             req_run = urllib.request.Request(

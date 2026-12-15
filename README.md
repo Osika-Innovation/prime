@@ -84,6 +84,7 @@ PRIME operates as one of four focused, dependency-acyclic sister repositories:
 
 ## Documentation & Interactive Atlases
 
+- [`docs/CLAIM_CLASSIFICATION_AND_BENCHMARKS.md`](./docs/CLAIM_CLASSIFICATION_AND_BENCHMARKS.md) — Explicit `PROVED · LEAN 4` vs. `MEASURED` vs. `MODELED` Claim Matrix & Reproducible Benchmarks
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — The 4-Primitive Kernel, Executable Genes vs. RAG, and Universal Geometry Compiler
 - [`docs/THEOREMS_AND_LEAN.md`](./docs/THEOREMS_AND_LEAN.md) — Machine-Checked Pure-`Init` Lean 4 Theorems (`Theorems I-X` & `Theorem VII`)
 - [`docs/ECOSYSTEM_AND_INTERFACES.md`](./docs/ECOSYSTEM_AND_INTERFACES.md) — Runtime Contracts with KIN (`:47600` / `:8770`), Replicator, and Karma
