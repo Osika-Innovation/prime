@@ -1,0 +1,449 @@
+---
+interface Props {
+  plate: 'ship-intertwiner' | 'temporal-pincer-sadl' | 'topological-observer' | 'two-cats-circle';
+  figureNumber?: string;
+  caption?: string;
+}
+const { plate, figureNumber, caption } = Astro.props;
+---
+
+<figure class="tikz-plate">
+  <div class="tikz-canvas">
+    {plate === 'ship-intertwiner' && (
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circular coverage geometry and Ship of Theseus branching crystallization tree">
+        <defs>
+          <marker id="tk-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-ink" />
+          </marker>
+          <marker id="tk-arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-navy" />
+          </marker>
+          <marker id="tk-arr-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-crimson" />
+          </marker>
+        </defs>
+
+        <!-- Panel (a): Circular Phase & Validity Domain Coverage Ring (TikZ Style) -->
+        <text x="20" y="24" class="tk-panel-title">(a) Validity-Guarded Phase Coverage on &#x211D;/&#x2124;</text>
+
+        <!-- Base reference circle & center O -->
+        <circle cx="152" cy="176" r="88" fill="none" class="tk-stroke-rule" stroke-width="1.2" />
+        <circle cx="152" cy="176" r="68" fill="none" class="tk-stroke-rule" stroke-width="0.9" stroke-dasharray="3,3" />
+        <circle cx="152" cy="176" r="2.2" class="tk-fill-ink" />
+        <text x="140" y="191" class="tk-math">O</text>
+        <text x="152" y="160" text-anchor="middle" class="tk-small-muted">Circumference = 1</text>
+
+        <!-- Covered Bank-1 Arc 1 (navy, top-right to bottom-right) -->
+        <path d="M 152 88 A 88 88 0 0 1 236 202" fill="none" class="tk-stroke-navy" stroke-width="4.2" stroke-linecap="round" />
+        <!-- Covered Bank-1 Arc 2 (navy, bottom-left to left) -->
+        <path d="M 110 253 A 88 88 0 0 1 68 150" fill="none" class="tk-stroke-navy" stroke-width="4.2" stroke-linecap="round" />
+        <!-- Certified Quiet Safe Zone Arc (emerald, bottom-right to bottom-left) -->
+        <path d="M 232 212 A 88 88 0 0 1 120 258" fill="none" class="tk-stroke-emerald" stroke-width="4.2" stroke-linecap="round" />
+        <!-- Active Cracked-Seam Aperture Arc (ochre, top-left overlap collar) -->
+        <path d="M 70 144 A 88 88 0 0 1 97 107" fill="none" class="tk-stroke-ochre" stroke-width="4.8" stroke-linecap="round" />
+        <!-- Uncovered Bank-2 Obstruction Gap (crimson, top-left to top) -->
+        <path d="M 102 103 A 88 88 0 0 1 146 88" fill="none" class="tk-stroke-crimson" stroke-width="4.2" stroke-dasharray="6,3" />
+
+        <!-- Inner chord annotation for safe-zone span -->
+        <line x1="152" y1="176" x2="236" y2="202" class="tk-stroke-muted" stroke-width="0.9" stroke-dasharray="2,2" />
+        <text x="188" y="200" class="tk-math-sm">a<tspan dy="3" font-size="9">t</tspan></text>
+
+        <!-- Sensor / Chart boundary markers X_1 .. X_4 -->
+        <circle cx="152" cy="88" r="3.6" class="tk-fill-ink" />
+        <text x="155" y="75" class="tk-math">X<tspan dy="3" font-size="9">1</tspan></text>
+
+        <circle cx="236" cy="202" r="3.6" class="tk-fill-ink" />
+        <text x="245" y="206" class="tk-math">X<tspan dy="3" font-size="9">2</tspan></text>
+
+        <circle cx="110" cy="253" r="3.6" class="tk-fill-ink" />
+        <text x="95" y="272" class="tk-math">X<tspan dy="3" font-size="9">3</tspan></text>
+
+        <circle cx="68" cy="150" r="3.6" class="tk-fill-ink" />
+        <text x="45" y="152" class="tk-math">X<tspan dy="3" font-size="9">4</tspan></text>
+
+        <!-- Gap & Seam callout labels -->
+        <text x="96" y="79" text-anchor="middle" class="tk-label-crimson">Bank-2 Gap</text>
+        <text x="96" y="92" text-anchor="middle" class="tk-math-sm tk-fill-crimson">(K<tspan dy="2" font-size="8">eff</tspan><tspan dy="-2"> = 0)</tspan></text>
+        <text x="53" y="114" text-anchor="end" class="tk-label-ochre">Seam</text>
+        <text x="53" y="126" text-anchor="end" class="tk-math-sm tk-fill-ochre">&#x0394;<tspan dy="2" font-size="8">t</tspan></text>
+        <text x="195" y="286" text-anchor="middle" class="tk-label-emerald">Quiet Skip Zone (Thm XI)</text>
+
+        <!-- Inline TikZ Legend for Panel (a) -->
+        <g transform="translate(274, 108)">
+          <circle cx="6" cy="0" r="3.2" class="tk-fill-ink" />
+          <text x="18" y="4" class="tk-legend">Chart boundary X<tspan dy="2" font-size="8.5">i</tspan></text>
+
+          <line x1="0" y1="22" x2="14" y2="22" class="tk-stroke-navy" stroke-width="3.5" />
+          <text x="18" y="26" class="tk-legend">Verified Bank-1 domain &#x1D4B1;</text>
+
+          <line x1="0" y1="44" x2="14" y2="44" class="tk-stroke-emerald" stroke-width="3.5" />
+          <text x="18" y="48" class="tk-legend">Certified fast-forward arc</text>
+
+          <line x1="0" y1="66" x2="14" y2="66" class="tk-stroke-ochre" stroke-width="3.5" />
+          <text x="18" y="70" class="tk-legend">Moving seam aperture</text>
+
+          <line x1="0" y1="88" x2="14" y2="88" class="tk-stroke-crimson" stroke-width="3.5" stroke-dasharray="4,2" />
+          <text x="18" y="92" class="tk-legend">Quarantined obstruction</text>
+        </g>
+
+        <!-- Vertical divider -->
+        <line x1="454" y1="20" x2="454" y2="312" class="tk-stroke-rule" stroke-width="1" stroke-dasharray="3,4" />
+
+        <!-- Panel (b): Ship of Theseus Branching & Crystallization Tree + Intertwiner -->
+        <text x="474" y="24" class="tk-panel-title">(b) Ship of Theseus Branching &amp; Exact Intertwiner Gate</text>
+
+        <!-- Generation labels on left -->
+        <text x="474" y="64" class="tk-small-muted">Call 1 (Z<tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> = 1)</tspan></text>
+        <text x="474" y="120" class="tk-small-muted">Zone A Probe</text>
+        <text x="474" y="178" class="tk-small-muted">GATE Verify</text>
+        <text x="474" y="236" class="tk-small-muted">Call 3+ (0 tok)</text>
+
+        <!-- Dashed extinction box around quarantined Bank-2 subtree -->
+        <rect x="556" y="102" width="118" height="94" rx="5" fill="none" class="tk-stroke-crimson" stroke-width="1.1" stroke-dasharray="4,3" />
+        <text x="615" y="211" text-anchor="middle" class="tk-label-crimson">Quarantined subtree</text>
+        <text x="615" y="223" text-anchor="middle" class="tk-small-muted">(Bank-2 wall · 0 reuse)</text>
+
+        <!-- Tree Edges -->
+        <line x1="664" y1="60" x2="604" y2="116" class="tk-stroke-muted" stroke-width="1.4" />
+        <line x1="664" y1="60" x2="664" y2="116" class="tk-stroke-muted" stroke-width="1.4" />
+        <line x1="664" y1="60" x2="736" y2="116" class="tk-stroke-navy" stroke-width="2.1" />
+
+        <!-- Extinct subtree branches -->
+        <line x1="604" y1="116" x2="578" y2="174" class="tk-stroke-crimson" stroke-width="1.2" stroke-dasharray="3,2" />
+        <line x1="604" y1="116" x2="634" y2="174" class="tk-stroke-crimson" stroke-width="1.2" stroke-dasharray="3,2" />
+
+        <!-- Verified Bank-1 branches -->
+        <line x1="736" y1="116" x2="704" y2="174" class="tk-stroke-navy" stroke-width="1.8" />
+        <line x1="736" y1="116" x2="774" y2="174" class="tk-stroke-emerald" stroke-width="2.1" />
+        <line x1="704" y1="174" x2="736" y2="232" class="tk-stroke-navy" stroke-width="1.8" />
+        <line x1="774" y1="174" x2="736" y2="232" class="tk-stroke-emerald" stroke-width="2.1" />
+        <line x1="774" y1="174" x2="824" y2="232" class="tk-stroke-navy" stroke-width="1.8" />
+
+        <!-- Tree Nodes -->
+        <!-- Root: unfamiliar query -->
+        <circle cx="664" cy="60" r="6" class="tk-fill-ochre tk-stroke-ink" stroke-width="1.2" />
+        <text x="678" y="64" class="tk-math-sm">Frontier assist (54 tok)</text>
+
+        <!-- Gen 1 nodes -->
+        <circle cx="604" cy="116" r="5" class="tk-fill-crimson tk-stroke-ink" stroke-width="1.1" />
+        <!-- isolated leaf -->
+        <circle cx="664" cy="116" r="5" class="tk-fill-paper tk-stroke-muted" stroke-width="1.3" />
+        <path d="M 661 113 L 667 119 M 667 113 L 661 119" class="tk-stroke-muted" stroke-width="1.1" />
+        <circle cx="736" cy="116" r="5.5" class="tk-fill-navy tk-stroke-ink" stroke-width="1.2" />
+
+        <!-- Gen 2 nodes -->
+        <circle cx="578" cy="174" r="4.8" class="tk-fill-paper tk-stroke-crimson" stroke-width="1.3" />
+        <path d="M 575 171 L 581 177 M 581 171 L 575 177" class="tk-stroke-crimson" stroke-width="1.1" />
+        <circle cx="634" cy="174" r="4.8" class="tk-fill-paper tk-stroke-crimson" stroke-width="1.3" />
+        <path d="M 631 171 L 637 177 M 637 171 L 631 177" class="tk-stroke-crimson" stroke-width="1.1" />
+
+        <circle cx="704" cy="174" r="5.5" class="tk-fill-navy tk-stroke-ink" stroke-width="1.2" />
+        <circle cx="774" cy="174" r="5.5" class="tk-fill-emerald tk-stroke-ink" stroke-width="1.2" />
+        <text x="786" y="177" class="tk-label-emerald">E&#x2218;T = Q&#x2218;E</text>
+
+        <!-- Gen 3 nodes: zero-token Bank-1 composition -->
+        <circle cx="736" cy="232" r="6" class="tk-fill-emerald tk-stroke-ink" stroke-width="1.3" />
+        <circle cx="824" cy="232" r="5.5" class="tk-fill-navy tk-stroke-ink" stroke-width="1.2" />
+        <text x="778" y="255" text-anchor="middle" class="tk-label-navy">Zero-shot f<tspan dy="2" font-size="8.5">B</tspan><tspan dy="-2">&#x2218;f</tspan><tspan dy="2" font-size="8.5">A</tspan><tspan dy="-2"> (0 API tok)</tspan></text>
+
+        <!-- Bottom compact legend for Panel (b) -->
+        <g transform="translate(474, 294)">
+          <circle cx="6" cy="0" r="4" class="tk-fill-emerald tk-stroke-ink" stroke-width="1" />
+          <text x="16" y="4" class="tk-legend">Certified Bank-1 skill</text>
+          <circle cx="144" cy="0" r="4" class="tk-fill-paper tk-stroke-crimson" stroke-width="1.2" />
+          <path d="M 141.5 -2.5 L 146.5 2.5 M 146.5 -2.5 L 141.5 2.5" class="tk-stroke-crimson" stroke-width="1" />
+          <text x="154" y="4" class="tk-legend">Rejected / Bank-2 trap</text>
+          <circle cx="288" cy="0" r="4" class="tk-fill-ochre tk-stroke-ink" stroke-width="1" />
+          <text x="298" y="4" class="tk-legend">Frontier seed</text>
+        </g>
+      </svg>
+    )}
+
+    {plate === 'temporal-pincer-sadl' && (
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Learned Temporal Pincer commutative diagram and SADL demand-supply phase plane">
+        <defs>
+          <marker id="tp-arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-navy" />
+          </marker>
+          <marker id="tp-arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-emerald" />
+          </marker>
+          <marker id="tp-arr-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-ochre" />
+          </marker>
+          <marker id="tp-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-ink" />
+          </marker>
+        </defs>
+
+        <!-- Panel (a): INTACT Learned Temporal Pincer -->
+        <text x="20" y="24" class="tk-panel-title">(a) Learned Temporal Pincer (INTACT + Independent GATE)</text>
+
+        <!-- State nodes z_t, z_{t+1}, sg(z_g) -->
+        <circle cx="72" cy="96" r="22" class="tk-fill-paper tk-stroke-navy" stroke-width="1.8" />
+        <text x="72" y="101" text-anchor="middle" class="tk-math">z<tspan dy="3" font-size="10">t</tspan></text>
+
+        <circle cx="236" cy="96" r="22" class="tk-fill-paper tk-stroke-navy" stroke-width="1.8" />
+        <text x="236" y="101" text-anchor="middle" class="tk-math">z&#x0302;<tspan dy="3" font-size="10">t+1</tspan></text>
+
+        <circle cx="386" cy="96" r="24" class="tk-fill-paper tk-stroke-ochre" stroke-width="1.8" stroke-dasharray="4,2" />
+        <text x="386" y="100" text-anchor="middle" class="tk-math-sm">sg(z<tspan dy="3" font-size="9">g</tspan><tspan dy="-3">)</tspan></text>
+
+        <!-- Forward Predictor arrow -->
+        <path d="M 96 96 L 210 96" fill="none" class="tk-stroke-navy" stroke-width="1.9" marker-end="url(#tp-arr-navy)" />
+        <text x="153" y="84" text-anchor="middle" class="tk-math-sm tk-fill-navy">F<tspan dy="2" font-size="9">&#x03C6;</tspan><tspan dy="-2">(z</tspan><tspan dy="2" font-size="9">t</tspan><tspan dy="-2">, a</tspan><tspan dy="2" font-size="9">t</tspan><tspan dy="-2">, a</tspan><tspan dy="-4" font-size="9">&minus;</tspan><tspan dy="4">)</tspan></text>
+
+        <!-- Local intent & Goal intent curves converging into Shared G_eta -->
+        <path d="M 230 118 Q 214 156 184 176" fill="none" class="tk-stroke-navy" stroke-width="1.5" marker-end="url(#tp-arr-navy)" />
+        <text x="164" y="146" text-anchor="end" class="tk-math-sm">m<tspan dy="2" font-size="8.5">loc</tspan><tspan dy="-2"> = z</tspan><tspan dy="2" font-size="8.5">t+1</tspan><tspan dy="-2">&minus;z</tspan><tspan dy="2" font-size="8.5">t</tspan></text>
+
+        <path d="M 374 118 Q 320 144 268 184" fill="none" class="tk-stroke-ochre" stroke-width="1.7" marker-end="url(#tp-arr-ochre)" />
+        <text x="380" y="168" text-anchor="middle" class="tk-math-sm tk-fill-ochre">m<tspan dy="2" font-size="8.5">goal</tspan><tspan dy="-2"> = sg(z</tspan><tspan dy="2" font-size="8.5">g</tspan><tspan dy="-2">)&minus;z</tspan><tspan dy="2" font-size="8.5">t</tspan></text>
+
+        <!-- Shared 4-slot Operator Box G_eta -->
+        <rect x="64" y="176" width="200" height="54" rx="5" class="tk-fill-wash tk-stroke-ink" stroke-width="1.6" />
+        <text x="164" y="198" text-anchor="middle" class="tk-panel-title">Shared Operator G<tspan dy="2" font-size="9">&#x03B7;</tspan></text>
+        <text x="164" y="217" text-anchor="middle" class="tk-mono-sm">[z<tspan dy="2" font-size="8">s</tspan><tspan dy="-2">; m; z</tspan><tspan dy="2" font-size="8">s</tspan><tspan dy="-2">&#x2299;m; a</tspan><tspan dy="-3" font-size="8">&minus;</tspan><tspan dy="3">] &#x2192; (&#x03BC;, &#x03C3;)</tspan></text>
+
+        <!-- Arrow to Independent GATE Verifier -->
+        <line x1="164" y1="230" x2="164" y2="262" class="tk-stroke-ink" stroke-width="1.6" marker-end="url(#tp-arr-ink)" />
+        <rect x="52" y="266" width="224" height="48" rx="5" class="tk-fill-paper tk-stroke-emerald" stroke-width="1.7" />
+        <text x="164" y="286" text-anchor="middle" class="tk-label-emerald">Independent Forward GATE</text>
+        <text x="164" y="303" text-anchor="middle" class="tk-small-muted">Direct (0 search) · Guarded A (&#x2264;36) · Bank-2 Wall</text>
+
+        <!-- Right-side metric callouts inside Panel (a) -->
+        <g transform="translate(294, 244)">
+          <text x="0" y="0" class="tk-label-navy">Replicator H=3:</text>
+          <text x="0" y="16" class="tk-small-muted">52.1% vs 29.2% CEM</text>
+          <text x="0" y="31" class="tk-small-muted">24.8&times; fewer calls</text>
+          <text x="0" y="49" class="tk-label-emerald">Kin H=2..3:</text>
+          <text x="0" y="65" class="tk-small-muted">100% · 57.2&times; vs BFS</text>
+        </g>
+
+        <!-- Vertical divider -->
+        <line x1="454" y1="20" x2="454" y2="322" class="tk-stroke-rule" stroke-width="1" stroke-dasharray="3,4" />
+
+        <!-- Panel (b): SADL Demand-Supply Phase Plane (k_exc vs k_tr) -->
+        <text x="474" y="24" class="tk-panel-title">(b) SADL Demand&#x2013;Supply Phase Plane (k<tspan dy="2" font-size="9">exc</tspan><tspan dy="-2">, k</tspan><tspan dy="2" font-size="9">tr</tspan><tspan dy="-2">)</tspan></text>
+
+        <!-- Plot area: origin at (526, 276), width=230, height=210 (scale 1.0 -> 210px) -->
+        <!-- Shaded Balanced Region (k_exc >= q, k_tr >= q), q = 0.65 => x_q = 526 + 136.5 = 662.5, y_q = 276 - 136.5 = 139.5 -->
+        <rect x="662.5" y="66" width="73.5" height="73.5" class="tk-zone-emerald" />
+        <!-- Excitation Deficit Region (k_exc < min(k_tr, q)) -->
+        <polygon points="526,276 526,66 662.5,66 662.5,139.5" class="tk-zone-crimson" />
+        <!-- Transmission Deficit Region (k_tr < min(k_exc, q)) -->
+        <polygon points="526,276 662.5,139.5 736,139.5 736,276" class="tk-zone-ochre" />
+
+        <!-- Coordinate Axes -->
+        <line x1="526" y1="276" x2="758" y2="276" class="tk-stroke-ink" stroke-width="1.4" marker-end="url(#tp-arr-ink)" />
+        <line x1="526" y1="276" x2="526" y2="52" class="tk-stroke-ink" stroke-width="1.4" marker-end="url(#tp-arr-ink)" />
+        <text x="765" y="280" class="tk-math">k<tspan dy="3" font-size="9">exc</tspan></text>
+        <text x="526" y="45" text-anchor="middle" class="tk-math">k<tspan dy="3" font-size="9">tr</tspan></text>
+
+        <!-- Dashed q lines & diagonal k_exc = k_tr -->
+        <line x1="662.5" y1="66" x2="662.5" y2="276" class="tk-stroke-navy" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="526" y1="139.5" x2="736" y2="139.5" class="tk-stroke-navy" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="526" y1="276" x2="662.5" y2="139.5" class="tk-stroke-muted" stroke-width="1.1" stroke-dasharray="2,2" />
+
+        <!-- Axis Ticks -->
+        <text x="518" y="288" text-anchor="end" class="tk-small-muted">0</text>
+        <text x="662.5" y="292" text-anchor="middle" class="tk-math-sm tk-fill-navy">q</text>
+        <text x="736" y="292" text-anchor="middle" class="tk-small-muted">1</text>
+        <text x="518" y="143" text-anchor="end" class="tk-math-sm tk-fill-navy">q</text>
+        <text x="518" y="70" text-anchor="end" class="tk-small-muted">1</text>
+
+        <!-- Region Labels -->
+        <text x="699" y="102" text-anchor="middle" class="tk-label-emerald">S = 0</text>
+        <text x="699" y="116" text-anchor="middle" class="tk-small-muted">Balanced</text>
+
+        <text x="592" y="130" text-anchor="middle" class="tk-label-crimson">Excitation</text>
+        <text x="592" y="143" text-anchor="middle" class="tk-label-crimson">Deficit</text>
+        <text x="592" y="157" text-anchor="middle" class="tk-small-muted">5/7 &amp; Algebra</text>
+
+        <text x="676" y="220" text-anchor="middle" class="tk-label-ochre">Transmission</text>
+        <text x="676" y="233" text-anchor="middle" class="tk-label-ochre">Deficit</text>
+        <text x="676" y="247" text-anchor="middle" class="tk-small-muted">Widen Seam</text>
+
+        <!-- Measured #605 Plato Repair Trajectory: (0.009, 0.851) -> (0.905, 0.921) -->
+        <!-- x0 = 526 + 0.009*210 = 527.9, y0 = 276 - 0.851*210 = 97.3 -->
+        <!-- x1 = 526 + 0.905*210 = 716.0, y1 = 276 - 0.921*210 = 82.6 -->
+        <path d="M 531 97 Q 624 72 710 83" fill="none" class="tk-stroke-emerald" stroke-width="2.2" marker-end="url(#tp-arr-emerald)" />
+        <circle cx="529" cy="97" r="4.2" class="tk-fill-crimson tk-stroke-ink" stroke-width="1" />
+        <circle cx="716" cy="83" r="4.5" class="tk-fill-emerald tk-stroke-ink" stroke-width="1" />
+        <text x="612" y="72" text-anchor="middle" class="tk-label-emerald">SADL repair (+47.5 pp)</text>
+
+        <!-- Measured Case B blind-fiber point: (0.978, 0.344) => x=731, y=203.8 -->
+        <circle cx="731" cy="204" r="4.2" class="tk-fill-ochre tk-stroke-ink" stroke-width="1" />
+
+        <!-- Right-side compact equation block -->
+        <g transform="translate(768, 92)">
+          <text x="0" y="0" class="tk-math-sm">q = &#x221A;(q<tspan dy="2" font-size="8">reg</tspan><tspan dy="-2">q</tspan><tspan dy="2" font-size="8">exc</tspan><tspan dy="-2">)</tspan></text>
+          <text x="0" y="22" class="tk-math-sm">k = min(k<tspan dy="2" font-size="8">exc</tspan><tspan dy="-2">, k</tspan><tspan dy="2" font-size="8">tr</tspan><tspan dy="-2">)</tspan></text>
+          <text x="0" y="48" class="tk-small-muted">Supply deficit:</text>
+          <text x="0" y="65" class="tk-math-sm">S = [log(q/k)]<tspan dy="-4" font-size="8">2</tspan><tspan dy="6" font-size="8">+</tspan></text>
+          <text x="0" y="96" class="tk-small-muted">Non-invertible:</text>
+          <text x="0" y="112" class="tk-label-crimson">LOOCV &#x2265; 0.80</text>
+          <text x="0" y="126" class="tk-small-muted">&#x2192; Bank-2 Wall</text>
+        </g>
+      </svg>
+    )}
+
+    {plate === 'topological-observer' && (
+      <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-Layer Functional Topological Observer and FERN Clock-Free Fixed-Point Cobweb Plot">
+        <defs>
+          <marker id="to-arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-navy" />
+          </marker>
+          <marker id="to-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-ink" />
+          </marker>
+          <marker id="to-arr-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-crimson" />
+          </marker>
+        </defs>
+
+        <!-- Top Band: 4-Layer Functional Topological Observer + FERN Anchor -->
+        <text x="20" y="22" class="tk-panel-title">(a) 4-Layer Functional Topological Observer &amp; FERN Dual-Bank Anchor (Lean Thms 25&#x2013;29)</text>
+
+        <!-- Layer 1 -->
+        <rect x="20" y="38" width="192" height="104" rx="5" class="tk-fill-paper tk-stroke-emerald" stroke-width="1.6" />
+        <text x="116" y="58" text-anchor="middle" class="tk-label-emerald">Layer 1 · Discrete Hodge</text>
+        <text x="116" y="77" text-anchor="middle" class="tk-mono-sm">f = grad &#x2295; curl* &#x2295; harm</text>
+        <text x="116" y="96" text-anchor="middle" class="tk-small-muted">B<tspan dy="2" font-size="8">1</tspan><tspan dy="-2">B</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> = 0 · Thm 25</tspan></text>
+        <text x="116" y="114" text-anchor="middle" class="tk-small-muted">Vortex defects w &#x2208; &#x2124;</text>
+        <text x="116" y="131" text-anchor="middle" class="tk-label-emerald">DIMACS harm &#x03C1; = +0.443</text>
+
+        <!-- Layer 2 -->
+        <rect x="234" y="38" width="192" height="104" rx="5" class="tk-fill-paper tk-stroke-navy" stroke-width="1.6" />
+        <text x="330" y="58" text-anchor="middle" class="tk-label-navy">Layer 2 · SU(2) Spinor</text>
+        <text x="330" y="77" text-anchor="middle" class="tk-mono-sm">(u, &#x03C8;) &#x2208; S<tspan dy="-3" font-size="8">d&minus;1</tspan><tspan dy="3"> &times; SU(2)</tspan></text>
+        <text x="330" y="96" text-anchor="middle" class="tk-small-muted">5 clicks = &minus;I, 10 = +I · Thm 26</text>
+        <text x="330" y="114" text-anchor="middle" class="tk-small-muted">Linear 2n cost (not 2<tspan dy="-3" font-size="8">n</tspan><tspan dy="3">)</tspan></text>
+        <text x="330" y="131" text-anchor="middle" class="tk-label-navy">Twin Paradox AUROC = 1.000</text>
+
+        <!-- Layer 3 -->
+        <rect x="448" y="38" width="192" height="104" rx="5" class="tk-fill-paper tk-stroke-plum" stroke-width="1.6" />
+        <text x="544" y="58" text-anchor="middle" class="tk-label-plum">Layer 3 · OPH Gluing</text>
+        <text x="544" y="77" text-anchor="middle" class="tk-mono-sm">c<tspan dy="2" font-size="8">abc</tspan><tspan dy="-2"> = g</tspan><tspan dy="2" font-size="8">ab</tspan><tspan dy="-2"> + g</tspan><tspan dy="2" font-size="8">bc</tspan><tspan dy="-2"> + g</tspan><tspan dy="2" font-size="8">ca</tspan></text>
+        <text x="544" y="96" text-anchor="middle" class="tk-small-muted">A1 partial + A2 overlap · Thm 27</text>
+        <text x="544" y="114" text-anchor="middle" class="tk-small-muted">No global referee required</text>
+        <text x="544" y="131" text-anchor="middle" class="tk-label-plum">Workspace ignites iff c<tspan dy="2" font-size="8">abc</tspan><tspan dy="-2"> &#x2260; 0</tspan></text>
+
+        <!-- Layer 4 -->
+        <rect x="662" y="38" width="198" height="104" rx="5" class="tk-fill-paper tk-stroke-ochre" stroke-width="1.6" />
+        <text x="761" y="58" text-anchor="middle" class="tk-label-ochre">Layer 4 · Mirror Double</text>
+        <text x="761" y="77" text-anchor="middle" class="tk-mono-sm">J = K<tspan dy="2" font-size="8">eff</tspan><tspan dy="-2">&middot;Im&#x27E8;&#x03C8;</tspan><tspan dy="2" font-size="8">s</tspan><tspan dy="-2">, &#x03C8;</tspan><tspan dy="2" font-size="8">w</tspan><tspan dy="-2">&#x27E9;</tspan></text>
+        <text x="761" y="96" text-anchor="middle" class="tk-small-muted">Pleroma J = 0 &amp; K<tspan dy="2" font-size="8">w</tspan><tspan dy="-2"> = 0 · Thm 28</tspan></text>
+        <text x="761" y="114" text-anchor="middle" class="tk-small-muted">Feynman-gated self-updates</text>
+        <text x="761" y="131" text-anchor="middle" class="tk-label-ochre">Dead-core leak = 0.0000</text>
+
+        <!-- Connecting arrows -->
+        <line x1="212" y1="90" x2="231" y2="90" class="tk-stroke-navy" stroke-width="1.7" marker-end="url(#to-arr-navy)" />
+        <line x1="426" y1="90" x2="445" y2="90" class="tk-stroke-navy" stroke-width="1.7" marker-end="url(#to-arr-navy)" />
+        <line x1="640" y1="90" x2="659" y2="90" class="tk-stroke-navy" stroke-width="1.7" marker-end="url(#to-arr-navy)" />
+
+        <!-- Bottom Band: Left = FERN Anchor Box, Right = Fixed-Point Cobweb Plot (Image 2 Style!) -->
+        <text x="20" y="176" class="tk-panel-title">(b) Layer 4B: FERN Clock-Free Anchor &amp; &minus;ln 2 Dual-Bank</text>
+        <rect x="20" y="192" width="414" height="196" rx="5" class="tk-fill-wash tk-stroke-navy" stroke-width="1.4" stroke-dasharray="5,3" />
+        <text x="38" y="218" class="tk-label-navy">Zero-Homogeneous Fixed-Evidence Anchor (Lean Thm 29):</text>
+        <text x="38" y="242" class="tk-mono-sm">s<tspan dy="2" font-size="8">t</tspan><tspan dy="-2"> = x</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> + &#x2016;x</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2">&#x2016;</tspan><tspan dy="2" font-size="8">rms</tspan><tspan dy="-2"> &middot; W</tspan><tspan dy="2" font-size="8">h</tspan><tspan dy="-2"> &middot; RMSNorm(h</tspan><tspan dy="2" font-size="8">t</tspan><tspan dy="-2">)</tspan></text>
+        <text x="38" y="268" class="tk-small-muted">Scale-shock invariance (0.5&times; and 10&times;): &#x0394; &lt; 10<tspan dy="-3" font-size="8">&minus;12</tspan></text>
+        <line x1="38" y1="284" x2="416" y2="284" class="tk-stroke-rule" stroke-width="1" />
+        <text x="38" y="306" class="tk-label-emerald">Measure-Balanced Dual-Bank Attention (c = &minus;ln 2):</text>
+        <text x="38" y="328" class="tk-mono-sm">exp(z &minus; ln 2) + exp(z &minus; ln 2) = 1.0 &middot; exp(z)</text>
+        <text x="38" y="352" class="tk-small-muted">Bank 1 (Frozen LOGOS DNA) + Bank 2 (Active Defect Window)</text>
+        <text x="38" y="372" class="tk-label-emerald">Step-0 &amp; hole-free halt measure error = 0.0000</text>
+
+        <!-- Right: Cobweb Fixed-Point Stability Curve (Directly inspired by Image 2!) -->
+        <text x="466" y="176" class="tk-panel-title">(c) 1,024-Tick Recurrence Cobweb: Naive vs. FERN</text>
+        <!-- Axes origin at (514, 368), width=230, height=166 -->
+        <line x1="514" y1="368" x2="778" y2="368" class="tk-stroke-ink" stroke-width="1.3" marker-end="url(#to-arr-ink)" />
+        <line x1="514" y1="368" x2="514" y2="196" class="tk-stroke-ink" stroke-width="1.3" marker-end="url(#to-arr-ink)" />
+        <text x="786" y="372" class="tk-math-sm">&#x2016;h<tspan dy="2" font-size="8">t</tspan><tspan dy="-2">&#x2016;</tspan></text>
+        <text x="514" y="189" text-anchor="middle" class="tk-math-sm">&#x2016;h<tspan dy="2" font-size="8">t+1</tspan><tspan dy="-2">&#x2016;</tspan></text>
+
+        <!-- Identity line y = s -->
+        <line x1="514" y1="368" x2="736" y2="206" class="tk-stroke-muted" stroke-width="1.1" stroke-dasharray="4,3" />
+        <text x="716" y="213" class="tk-math-sm tk-fill-muted">y = s</text>
+
+        <!-- Supercritical Naive Blowup Curve (crimson, slope > 1) -->
+        <path d="M 514 360 Q 596 310 668 202" fill="none" class="tk-stroke-crimson" stroke-width="1.8" marker-end="url(#to-arr-crimson)" />
+        <text x="676" y="200" class="tk-label-crimson">Naive (5.14&times;10<tspan dy="-3" font-size="8">7</tspan><tspan dy="3">&times;)</tspan></text>
+
+        <!-- FERN Contractive Fixed-Evidence Curve (navy, slope < 1 at fixed point q*) -->
+        <path d="M 514 316 Q 608 282 764 268" fill="none" class="tk-stroke-navy" stroke-width="2.2" />
+        <text x="768" y="264" class="tk-label-navy">FERN G(s)</text>
+
+        <!-- Fixed point intersection (628, 285) on y=s -->
+        <circle cx="628" cy="285" r="4.5" class="tk-fill-emerald tk-stroke-ink" stroke-width="1.2" />
+        <line x1="628" y1="285" x2="628" y2="368" class="tk-stroke-emerald" stroke-width="1" stroke-dasharray="3,2" />
+        <line x1="514" y1="285" x2="628" y2="285" class="tk-stroke-emerald" stroke-width="1" stroke-dasharray="3,2" />
+        <text x="628" y="384" text-anchor="middle" class="tk-label-emerald">q* = 1.228&times;</text>
+
+        <!-- Cobweb staircase converging to q* (ochre) -->
+        <polyline points="546,368 546,304 602,304 602,289 622,289 622,286 628,285" fill="none" class="tk-stroke-ochre" stroke-width="1.6" />
+        <text x="556" y="354" class="tk-label-ochre">h<tspan dy="2" font-size="8">t+1</tspan><tspan dy="-2"> &#x2191; q*</tspan></text>
+        <text x="742" y="314" text-anchor="middle" class="tk-small-muted">cos(x<tspan dy="2" font-size="8">0</tspan><tspan dy="-2">) = 0.9964</tspan></text>
+        <text x="742" y="330" text-anchor="middle" class="tk-small-muted">at T = 1,024 ticks</text>
+      </svg>
+    )}
+
+    {plate === 'two-cats-circle' && (
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlapping reciprocal coupling vs disjoint quiet-coast toroidal phase rings">
+        <!-- Directly inspired by Image 1's bottom (i) Overlapping vs (ii) Disjoint pair! -->
+        <!-- (i) Overlapping: Active Reciprocal Coupling -->
+        <text x="172" y="24" text-anchor="middle" class="tk-panel-title">(i) Overlapping Seam: 0 &lt; &#x03BA;<tspan dy="2" font-size="9">rec</tspan><tspan dy="-2"> (Active Reciprocal Exchange)</tspan></text>
+        <circle cx="172" cy="144" r="72" fill="none" class="tk-stroke-emerald" stroke-width="3.6" />
+        <!-- Co-rotating arc F_0 -->
+        <path d="M 172 72 A 72 72 0 0 0 104 166" fill="none" class="tk-stroke-navy" stroke-width="4.4" stroke-linecap="round" />
+        <!-- Counter-rotating arc F_x overlapping -->
+        <path d="M 218 89 A 72 72 0 0 0 112 104" fill="none" class="tk-stroke-ochre" stroke-width="4.4" stroke-linecap="round" />
+        <!-- Highlighted overlap collar -->
+        <path d="M 172 72 A 72 72 0 0 0 112 104" fill="none" class="tk-stroke-crimson" stroke-width="5.2" stroke-dasharray="5,2" />
+
+        <circle cx="172" cy="72" r="3.8" class="tk-fill-paper tk-stroke-ink" stroke-width="1.5" />
+        <text x="172" y="61" text-anchor="middle" class="tk-math-sm">0 (Seam)</text>
+        <circle cx="218" cy="89" r="3.8" class="tk-fill-paper tk-stroke-ink" stroke-width="1.5" />
+        <text x="234" y="88" class="tk-math-sm">&#x03B8;<tspan dy="2" font-size="8.5">x</tspan></text>
+        <text x="84" y="138" text-anchor="end" class="tk-label-navy">&#x03C8;<tspan dy="2" font-size="8.5">+</tspan></text>
+        <text x="148" y="134" text-anchor="middle" class="tk-label-crimson">J A J<tspan dy="-3" font-size="8">&minus;1</tspan><tspan dy="3"> = A</tspan><tspan dy="-3" font-size="8">&minus;1</tspan></text>
+        <text x="228" y="226" text-anchor="middle" class="tk-label-emerald">Safe coast: 1 &minus; a &minus; x</text>
+
+        <!-- Center Legend -->
+        <g transform="translate(366, 98)">
+          <circle cx="7" cy="0" r="3.5" class="tk-fill-paper tk-stroke-ink" stroke-width="1.4" />
+          <text x="19" y="4" class="tk-legend">Phase anchor 0, x</text>
+          <line x1="0" y1="22" x2="15" y2="22" class="tk-stroke-navy" stroke-width="3.4" />
+          <text x="19" y="26" class="tk-legend">Co-rotating &#x03C8;<tspan dy="2" font-size="8.5">+</tspan></text>
+          <line x1="0" y1="44" x2="15" y2="44" class="tk-stroke-ochre" stroke-width="3.4" />
+          <text x="19" y="48" class="tk-legend">Counter-rotating &#x03C8;<tspan dy="2" font-size="8.5">&minus;</tspan></text>
+          <line x1="0" y1="66" x2="15" y2="66" class="tk-stroke-emerald" stroke-width="3.4" />
+          <text x="19" y="70" class="tk-legend">Linear coast zone</text>
+          <line x1="0" y1="88" x2="15" y2="88" class="tk-stroke-crimson" stroke-width="3.4" stroke-dasharray="4,2" />
+          <text x="19" y="92" class="tk-legend">Odd-cubic seam</text>
+        </g>
+
+        <!-- (ii) Disjoint: Certified Quiet Fast-Forward -->
+        <text x="698" y="24" text-anchor="middle" class="tk-panel-title">(ii) Disjoint Sectors: High-Q Fast-Forward (&#x03BA;<tspan dy="2" font-size="9">rec</tspan><tspan dy="-2"> = 0)</tspan></text>
+        <circle cx="698" cy="144" r="72" fill="none" class="tk-stroke-emerald" stroke-width="3.6" />
+        <!-- Co-rotating arc top-left -->
+        <path d="M 698 72 A 72 72 0 0 0 630 164" fill="none" class="tk-stroke-navy" stroke-width="4.4" stroke-linecap="round" />
+        <!-- Disjoint counter-rotating arc bottom-right -->
+        <path d="M 766 122 A 72 72 0 0 1 704 216" fill="none" class="tk-stroke-ochre" stroke-width="4.4" stroke-linecap="round" />
+
+        <circle cx="698" cy="72" r="3.8" class="tk-fill-paper tk-stroke-ink" stroke-width="1.5" />
+        <text x="698" y="61" text-anchor="middle" class="tk-math-sm">0</text>
+        <circle cx="704" cy="216" r="3.8" class="tk-fill-paper tk-stroke-ink" stroke-width="1.5" />
+        <text x="704" y="234" text-anchor="middle" class="tk-math-sm">&#x03B8;<tspan dy="2" font-size="8.5">x</tspan></text>
+        <text x="698" y="146" text-anchor="middle" class="tk-small-muted">O(M log L) skip</text>
+        <text x="612" y="226" text-anchor="middle" class="tk-label-emerald">Disjoint safe: 1 &minus; 2a</text>
+      </svg>
+    )}
+  </div>
+  {(figureNumber || caption) && (
+    <figcaption class="tikz-caption">
+      {figureNumber && <strong>{figureNumber}. </strong>}
+      {caption}
+    </figcaption>
+  )}
+</figure>

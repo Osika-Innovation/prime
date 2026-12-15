@@ -19,8 +19,8 @@ const { id = 'dual-torus-lab' } = Astro.props;
   </div>
   <canvas class="prime-lab-canvas" aria-label="Interactive Dual-Torus Cracked Seam Observer Simulator"></canvas>
   <p class="prime-lab-caption">
-    <strong>What you are watching:</strong> Cyan dots track the true signal phase (gold target) while coral counter-rotating waves absorb interference.
-    Click <strong>4&times; Clutter Burst</strong> — notice how PRIME tightens its golden seam aperture to reject noise while staying silent on &sim;70% of steps.
+    <strong>What you are watching:</strong> Blue dots track the true signal phase (ochre target) while crimson counter-rotating waves absorb interference.
+    Click <strong>4&times; Clutter Burst</strong> — notice how PRIME tightens its moving seam aperture to reject noise while staying silent on &sim;70% of steps.
   </p>
   <div class="prime-lab-telemetry">
     <div class="prime-lab-stat"><span>Architecture Mode</span><strong data-stat="mode">PRIME Dual-Torus</strong></div>
@@ -236,6 +236,33 @@ const { id = 'dual-torus-lab' } = Astro.props;
       const W = cssW;
       const H = cssH;
       const stacked = W < 540;
+      const isLight = document.documentElement.dataset.theme === 'light';
+      const pal = isLight
+        ? {
+            grid: 'rgba(27,30,35,0.16)',
+            target: '#a66d14',
+            targetDash: 'rgba(166,109,20,0.55)',
+            seamClutter: '#26734d',
+            seamNormal: '#a66d14',
+            co: '#1e4b85',
+            ctr: '#a63228',
+            label: '#57544c',
+            good: '#26734d',
+            quietBar: 'rgba(27,30,35,0.18)',
+          }
+        : {
+            grid: 'rgba(148,163,184,0.20)',
+            target: '#dfa94b',
+            targetDash: 'rgba(223,169,75,0.50)',
+            seamClutter: '#52c48c',
+            seamNormal: '#dfa94b',
+            co: '#6ea9e6',
+            ctr: '#e37672',
+            label: '#93a3b8',
+            good: '#52c48c',
+            quietBar: 'rgba(148,163,184,0.24)',
+          };
+
       ctx.clearRect(0, 0, W, H);
 
       const cx = stacked ? W * 0.50 : W * 0.29;
@@ -243,7 +270,7 @@ const { id = 'dual-torus-lab' } = Astro.props;
       const R1 = stacked ? Math.min(72, W * 0.22) : Math.min(86, H * 0.30);
       const R2 = R1 * 0.63;
 
-      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+      ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
       [R1, R2, R1 + 18].forEach((rad) => {
         ctx.beginPath();
@@ -253,21 +280,21 @@ const { id = 'dual-torus-lab' } = Astro.props;
 
       const tx = cx + Math.cos(truePhase) * (R1 + 18);
       const ty = cy + Math.sin(truePhase) * (R1 + 18);
-      ctx.strokeStyle = 'rgba(229,185,103,0.48)';
+      ctx.strokeStyle = pal.targetDash;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(tx, ty);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#e5b967';
+      ctx.fillStyle = pal.target;
       ctx.beginPath();
-      ctx.arc(tx, ty, 5, 0, Math.PI * 2);
+      ctx.arc(tx, ty, 4.8, 0, Math.PI * 2);
       ctx.fill();
 
       const apSpan = 0.14 + lastAperture * 1.1;
-      ctx.strokeStyle = lastClutter && mode === 'prime' ? 'rgba(52,211,153,0.92)' : 'rgba(229,185,103,0.88)';
-      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = lastClutter && mode === 'prime' ? pal.seamClutter : pal.seamNormal;
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
       ctx.arc(cx, cy, R1 + 8, seamAngle - apSpan * 0.5, seamAngle + apSpan * 0.5);
       ctx.stroke();
@@ -277,9 +304,9 @@ const { id = 'dual-torus-lab' } = Astro.props;
         const rad = R1 * Math.min(1.10, Math.max(0.45, Math.hypot(psiCo[i].re, psiCo[i].im)));
         const px = cx + Math.cos(ang) * rad;
         const py = cy + Math.sin(ang) * rad;
-        ctx.fillStyle = mode === 'binary' ? '#fb7185' : '#38bdf8';
+        ctx.fillStyle = mode === 'binary' ? pal.ctr : pal.co;
         ctx.beginPath();
-        ctx.arc(px, py, i === 0 ? 6 : 3.4, 0, Math.PI * 2);
+        ctx.arc(px, py, i === 0 ? 5.6 : 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -289,18 +316,18 @@ const { id = 'dual-torus-lab' } = Astro.props;
           const mag = 0.72 + 0.42 * Math.hypot(psiCtr[i].re, psiCtr[i].im);
           const px = cx + Math.cos(ang) * R2 * Math.min(1.22, mag);
           const py = cy + Math.sin(ang) * R2 * Math.min(1.22, mag);
-          ctx.fillStyle = 'rgba(251,113,133,0.85)';
+          ctx.fillStyle = pal.ctr;
           ctx.beginPath();
-          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      ctx.font = '11px ui-monospace, Menlo, monospace';
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('OUTER: Co-rotating ψ₊', 16, 22);
-      ctx.fillStyle = '#fb7185';
-      ctx.fillText('INNER: Counter-rotating ψ₋', 16, 38);
+      ctx.font = 'italic 11.5px Georgia, "Palatino Linotype", serif';
+      ctx.fillStyle = pal.co;
+      ctx.fillText('Outer ring: Co-rotating ψ₊', 16, 22);
+      ctx.fillStyle = pal.ctr;
+      ctx.fillText('Inner ring: Counter-rotating ψ₋', 16, 38);
 
       // Right (desktop) or Bottom (mobile) panel: Sparse Ternary Seam Spike Trace
       const bx0 = stacked ? 18 : W * 0.56;
@@ -308,9 +335,10 @@ const { id = 'dual-torus-lab' } = Astro.props;
       const baseY = stacked ? 318 : H * 0.56;
       const traceTitleY = stacked ? 264 : 22;
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = pal.label;
       ctx.fillText('SPARSE SEAM SPIKES s_t ∈ {-1, 0, +1}', bx0, traceTitleY);
-      ctx.fillStyle = lastClutter ? '#fb7185' : '#34d399';
+      ctx.fillStyle = lastClutter && mode !== 'prime' ? pal.ctr : pal.good;
       ctx.fillText(
         lastClutter
           ? (mode === 'prime' ? 'CLUTTER REJECTED BY SEAM' : 'CLUTTER CORRUPTING PHASE')
@@ -319,7 +347,7 @@ const { id = 'dual-torus-lab' } = Astro.props;
         traceTitleY + 16
       );
 
-      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(bx0, baseY);
@@ -332,11 +360,11 @@ const { id = 'dual-torus-lab' } = Astro.props;
         const val = spikeTrail[i];
         const x = bx0 + i * stepW;
         if (Math.abs(val) < 0.02) {
-          ctx.fillStyle = 'rgba(148,163,184,0.28)';
+          ctx.fillStyle = pal.quietBar;
           ctx.fillRect(x, baseY - 1, Math.max(1.5, stepW - 1.5), 2);
         } else {
           const bh = Math.min(maxBarH, Math.abs(val) * maxBarH);
-          ctx.fillStyle = val > 0 ? '#38bdf8' : '#fb7185';
+          ctx.fillStyle = val > 0 ? pal.co : pal.ctr;
           ctx.fillRect(x, val > 0 ? baseY - bh : baseY, Math.max(2, stepW - 1.5), bh);
         }
       }

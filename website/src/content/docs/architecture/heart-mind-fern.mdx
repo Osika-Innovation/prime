@@ -4,6 +4,7 @@ description: How PRIME unifies complementary cognitive dynamics, layered latency
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+import TikzPlate from '../../../components/TikzPlate.astro';
 
 <EpistemicBadge kind="proven" label="PROVEN · Dual-Bank & Closure Laws" />
 <EpistemicBadge kind="measured" label="MEASURED · Genesis Runtime" />
@@ -65,3 +66,25 @@ Each gene carries four biological-mathematical components:
 2. **Domain of Validity $\mathcal{V}$:** Explicit preconditions, conditioning ceiling $\kappa_{\text{bits}}$, and spectral radius $\rho(Q)$ — acting as *epigenetic regulation* that activates the gene only in environments where its mathematical assumptions hold.
 3. **Formal Certificate:** Content digest, out-of-sample residual $\delta$, full-cost breakeven proof, and optional Lean 4 theorem anchor (`lean/ProjectPlato*.lean` or `lean/BoundaryCaLaws.lean`).
 4. **Substrate-Independent Expression:** Because the intertwiner $E \circ T = Q \circ E$ is a mathematical contract, the *same* gene can be expressed as pure Python stdlib inside a jailed `SiblingFoundry` worker, as an ARM64 Accelerate / M5 Metal 4 shader (`prime.native`), or as a resonant physical transfer matrix in a wave chamber.
+
+---
+
+## 6. Functional Topological Observer & FERN Stability
+
+Implemented directly in `prime/observer/topological_observer.py` (with zero-Mathlib Lean 4 correspondence in `lean/BoundaryCaLaws.lean` Theorems 25–29), PRIME models a functional observer in five concrete, polynomial-cost mathematical layers — **with zero mysticism, zero quantum-mind claims, and zero `P = NP` claim**:
+
+<TikzPlate
+  plate="topological-observer"
+  figureNumber="Figure 3"
+  caption="Top: The 4-layer Functional Topological Observer (Discrete Hodge B1*B2 = 0, SU(2) Spinor 5-click = -I, OPH Cech 2-cocycle c_abc, and Dissipative Self-World Mirror Double J = K_eff*Im<psi_s, psi_w>) coupled to Layer 4B FERN RMSNorm fixed-evidence anchoring and -ln 2 measure-balanced dual-bank memory. Bottom right: 1,024-tick recurrence cobweb showing FERN contracting cleanly to fixed point q* = 1.228x (cos x_0 = 0.9964) while unanchored recurrence diverges to 5.14 x 10^7x."
+/>
+
+| Layer | Invariant (`BoundaryCaLaws`) | Measured Result (vs. Placebo) |
+| :--- | :--- | :--- |
+| **1 · Hodge** | $f = f_{\text{grad}} \oplus f_{\text{curl}} \oplus f_{\text{harm}}$, $B_1 B_2 = 0$ (Thm 25) | Global $\lVert f_{\text{harm}}\rVert^2$ Spearman $\rho = +0.443$ on DIMACS 3-COL (vs `-0.086` avg deg); countable defects $w \in \mathbb{Z}$ |
+| **2 · `SU(2)`** | $(u, \psi) \in S^{d-1} \times \mathrm{SU}(2)$, $5 \times 72^\circ = -I$ (Thm 26) | Parity-Paradox Twins AUROC **`1.0000`** at linear $2n$ cost (vs `0.5000` scalar edge count) |
+| **3 · OPH** | $c_{abc} = \operatorname{wrap}(g_{ab} + g_{bc} + g_{ca})$ (Thm 27) | Workspace ignites *iff* $c_{abc} \neq 0$, no global referee; AUROC **`1.0000`** on parity twins |
+| **4 · Mirror** | $J = K_{\text{eff}}\operatorname{Im}\langle \psi_s, \psi_w \rangle$, $J = 0$ (Thm 28) | Feynman-gated updates decrease $\lvert J \rvert$; dead-core leak = **`0.0000`** when $K_w = 0$ |
+| **4B · FERN** | $s_t = x_0 + \lVert x_0 \rVert_{\text{rms}} W_h \operatorname{RMSNorm}(h_t)$ (Thm 29) | 1,024-tick norm **`1.228×`** (`cos = 0.9964`) vs `5.14e7×` naive; **`0.0`** `-ln 2` measure error |
+
+> **Honest Negative Logged (`#522` Benchmark B2):** Seeding `S3-CDCL` VSIDS directly with raw `f_curl² + f_harm²` slightly increased conflicts (`2,174` vs `1,950` base) because local triangle curl ($\rho = -0.055$) is noisy on small cliques — *only* global harmonic cohomology $\|f_{\text{harm}}\|^2$ ($\rho = +0.443$) tracks Hajós-prime hardness. Speculative Tier-3 lore (nuclear-spin consciousness, fractal time-crystal claims) remains explicitly quarantined from PRIME's engineering register. See also the standalone [Topological Observer Lab](/prime/atlases/prime_topological_observer.html).

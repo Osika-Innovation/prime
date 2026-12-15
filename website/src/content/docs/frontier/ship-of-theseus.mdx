@@ -4,6 +4,7 @@ description: PRIME's principal operational architecture closing the self-compili
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+import TikzPlate from '../../../components/TikzPlate.astro';
 
 <EpistemicBadge kind="measured" label="104-Task Everyday Kin Suite · 100.0% Acc · 0 Safety Violations" />
 
@@ -63,7 +64,27 @@ Evaluated across `600` turns (`24` recurring chatter patterns + `8` rare needles
 
 ---
 
-## 5. Reproduce Locally (CPU-Only, `< 6 s`)
+## 5. Learned Temporal Pincer (`INTACT`) & `SADL` Demand–Supply Geometry (`#605`)
+
+Converging two MIT-licensed mechanisms directly into `prime/theseus/temporal_pincer.py`, `SphericalGeneJEPA`, `ShipOfTheseusRuntime`, and `:8770` (`/prime/pincer/{status,diagnose}`) closes two long-standing gaps without adding a parallel framework:
+
+<TikzPlate
+  plate="temporal-pincer-sadl"
+  figureNumber="Figure 2"
+  caption="Convergent INTACT Temporal Pincer + SADL Demand-Supply Phase Plane inside PRIME (CPU-only, 3.85 s wall-clock, dual-run bit-identical receipt)."
+/>
+
+- **Learned Temporal Pincer (`arXiv:2607.26056v2`):** Pairs causal Forward prediction $F_\phi(z_t, a_t, a_t^-)$ with ONE shared 4-slot Intent-to-Action operator $G_\eta([z_s;\, m;\, z_s \odot m;\, a_s^-])$ trained jointly on attached local transitions and detached future goals, ALWAYS verified by an independent forward `GATE` with bounded `Guarded A` local refinement (`<= 36` candidates).
+  - **Replicator Dual-Torus Control (`MovingObserverOrganism`, $H=3$, `ODD_CUBIC_SEAM`):** Receding-Horizon Direct beats 600-rollout Pure CEM (`43.75%` vs `29.17%`) with **`0` search** (`447×` speedup); Direct + Independent `GATE` + Guarded A reaches **`52.08%`** (`+22.91 pp` over CEM, `24.75×` fewer verifier calls).
+  - **Kin Software Interaction ($H=2\text{–}3$):** **`100.0%`** verified compositions in **`1.00`** verifier call vs `57.17` for BFS (**`57.17×`** cut) with **`0/8`** adversarial contract violations (vs `8/8` without `GATE`).
+- **`SADL` Demand–Supply Geometry (`arXiv:2611.21596`):** Measures upstream Excitation $F_{\text{exc}}(H)$ (normalized by uncentered energy $e_H$) and regularized CCA Transmission $F_{\text{tr}}(H, Z)$ against detached endpoint demand $q = \sqrt{q_{\text{reg}}\, q_{\text{exc}}}$.
+  - Catches shared-mean collapse (`f_var_h = 0.0026`) that BatchNorm/L2 endpoint Participation Ratio (`PR_z = 10.33`) completely misses; one-sided `AnalyticSADLSupplyRepair` lifts `f_var_h` **`380.8×`** and `erank(H)` **`7.02×`**, boosting held-out 4-class Plato mathematical chart discovery **`+47.50 pp`** (`33.75% -> 81.25%`).
+  - Catches blind-fiber transmission bottlenecks (`k_tr = 0.344 < q = 0.953`) and leaves balanced channels bit-identically untouched (`max_diff = 0.0`).
+  - **Honest Non-Invertible Wall (`p_vs_np_claim = NONE`):** Unbiased Hat-Matrix LOOCV ambiguity (`1.50 >= 0.80`) paired with `brent_discovery_cost_gate` achieves **`100.0%` honest Bank-2 abstention (`20/20`, `0` hallucinated inversions)** on a SHA-256 modular hash trap.
+
+---
+
+## 6. Reproduce Locally (CPU-Only, `< 6 s`)
 
 ```sh
 # Run the 104-task everyday Kin 5-arm benchmark + HTTP measured usage check
@@ -72,6 +93,9 @@ python3 -W error -m prime.theseus.bench_theseus
 # Run the 5-arm 4-layer adaptive resolution memory & sensory benchmark
 python3 -W error -m prime.theseus.bench_adaptive_memory
 
+# Run the 3-domain INTACT Temporal Pincer + SADL Demand-Supply benchmark
+python3 -W error -m prime.theseus.bench_temporal_pincer
+
 # Run the standalone verification suite (-W error clean)
-python3 -m pytest -W error tests/test_ship_of_theseus.py tests/test_adaptive_memory.py tests/test_embodiment_and_serve.py
+python3 -m pytest -W error tests/test_ship_of_theseus.py tests/test_adaptive_memory.py tests/test_temporal_pincer.py tests/test_topological_observer.py
 ```

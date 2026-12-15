@@ -5,6 +5,7 @@ description: Reciprocal Arnold-cat dynamics, counter-rotating waves on a torus, 
 
 import DualTorusDemo from '../../../components/DualTorusDemo.astro';
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+import TikzPlate from '../../../components/TikzPlate.astro';
 
 <EpistemicBadge kind="proven" label="PROVEN · Lean 4 Phase 6, 10 & Cell Laws" />
 <EpistemicBadge kind="measured" label="MEASURED · 6-Arm SSM Benchmark" />
@@ -31,7 +32,7 @@ In our **Nonlinear Boundaries, Linear Interior** principle ($F_t = D \circ L^t \
 
 ---
 
-## 2. Counter-Rotating Waves on a Torus ($\psi_+$ and $\psi_-$)
+## 2. Counter-Rotating Waves on a Torus (ψ₊ and ψ₋)
 
 Take a latent state living on a dual torus driven by two complementary complex wave fields:
 
@@ -48,6 +49,12 @@ This exact algebra explains why **two counter-rotating waves outperform a single
 1. Common-mode clutter cancels directly in the boundary difference potential $\mathrm{Re}(\psi_+ - \psi_-)$.
 2. Co-rotating positive-helicity signals resonate constructively in $\psi_+$ while opposite-helicity clutter is shunted into $\psi_-$ and damped away.
 3. Coupled with an irrational **Golden-Angle modal carrier spectrum** ($\omega_i \propto i(\varphi - 1) \bmod 1$), the torus explores phase space quasiperiodically without locking prematurely into low-order rational resonances.
+
+<TikzPlate
+  plate="two-cats-circle"
+  figureNumber="Figure 4"
+  caption="Comparison of toroidal phase coupling regimes: (i) overlapping active seam (kappa_rec > 0) where counter-rotating sectors exchange information across the odd-cubic cracked seam under J A J^-1 = A^-1, vs. (ii) disjoint high-Q coast (kappa_rec = 0) enabling exact O(M log L) Theorem XI fast-forwarding across certified quiet arcs."
+/>
 
 ---
 
