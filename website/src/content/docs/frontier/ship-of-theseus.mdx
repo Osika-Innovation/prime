@@ -50,12 +50,28 @@ Evaluated on **104 held-out everyday Kin tasks** spanning 11 recurring workflow 
 
 ---
 
-## 4. Reproduce Locally (CPU-Only, `< 6 s`)
+## 4. Cleanroom 4-Layer Adaptive Resolution Memory (`prime.theseus.adaptive_memory`)
+
+Inspired by the adaptive-resolution framing of bounded long-context memory (while remaining strictly cleanroom and non-infringing with respect to patent-pending external KV-cache interception methods), PRIME organizes operational memory into **four complementary layers** built entirely from PRIME's open-source primitives:
+
+1. **Layer 1 — Exact Working Memory:** Pinned anchors + fixed-size recent ring buffer (`deque`), exact verbatim fidelity.
+2. **Layer 2 — Compressed Semantic Memory:** Fixed-budget unit-sphere $S^{15}$ prototype bank + `FastSeamsMemory` with spectral anti-monopoly regularization (`PR = 8.4548`, minimum pairwise angle `50.12°`, hard weight-share cap `0.2069`).
+3. **Layer 3 — Retrievable Episodic Memory:** Surprisal-gated SQLite store with versioned update history (`supersedes_id`) recalling **both** latest revised values and superseded original facts at **`75.76%` smaller disk footprint** than unfiltered RAG (`32.8 KB` vs. `135.2 KB` over `600` turns).
+4. **Layer 4 — Verified Executable LOGOS DNA:** Compiles recurring workflows into pure-stdlib Bank-1 capabilities and zero-shot CURVE compositions (`6 / 6` unseen pipelines at `0` LLM tokens, `58.48%` fewer workflow tokens than Episodic RAG).
+
+Evaluated across `600` turns (`24` recurring chatter patterns + `8` rare needles + `4` versioned updates) plus `120` low-power `QUIET` sensory ticks: Streaming and H2O heavy-hitter caches drop to **`0.0%`** rare-needle recall under chatter monopoly, whereas PRIME holds **`100.0%` overall / rare-needle / historical-update recall** in **`8,977` bytes resident RAM**, skips `24` quiet sensory spans (`96.67%` sensory episodic write compression, `recall = 1.0`), and supplies strictly bounded `<= 1,105`-char contexts compatible with local **`mlx_lm.server`**, **`llama.cpp`**, and **`Ollama`** endpoints via `/prime/memory/{remember,recall,status}`.
+
+---
+
+## 5. Reproduce Locally (CPU-Only, `< 6 s`)
 
 ```sh
 # Run the 104-task everyday Kin 5-arm benchmark + HTTP measured usage check
 python3 -W error -m prime.theseus.bench_theseus
 
+# Run the 5-arm 4-layer adaptive resolution memory & sensory benchmark
+python3 -W error -m prime.theseus.bench_adaptive_memory
+
 # Run the standalone verification suite (-W error clean)
-python3 -m pytest -W error tests/test_ship_of_theseus.py tests/test_embodiment_and_serve.py
+python3 -m pytest -W error tests/test_ship_of_theseus.py tests/test_adaptive_memory.py tests/test_embodiment_and_serve.py
 ```

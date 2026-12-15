@@ -10,6 +10,9 @@ Implements the canonical PRIME <-> KIN runtime boundary documented in
   - `POST /prime/theseus/compose`     — Execute CURVE CompositionContract-verified Bank-1 pipeline (`0` tokens)
   - `POST /prime/theseus/rollback`    — Roll back an active Bank-1 capability to previous verified version
   - `GET  /prime/theseus/crystallize` — Export verified Bank-1 tools as `kin.crystallized_bundle/v1`
+  - `POST /prime/memory/remember`     — Ingest observation/fact into PRIME 4-layer adaptive memory
+  - `POST /prime/memory/recall`       — Recall across Working (L1), Semantic (L2), Episodic (L3) & Bank-1 tools (L4)
+  - `GET  /prime/memory/status`       — Inspect RAM, SQLite disk growth, S^15 geometry (PR/angle) & QUIET energy
   - `POST /prime/theseus/save-state`  — Persist lightweight organism + Live Eye state (< 32 KB, zero raw media)
   - `GET  /prime/foundry/siblings`    — Authenticated Zone A SiblingFoundry roster
   - `POST /prime/foundry/spawn`       — Authenticated Zone A child spawn with Bank-1 genes mounted
@@ -213,6 +216,13 @@ def create_prime_server(
                 self._send_json(HTTPStatus.OK, {"ok": True, "bundle": bundle})
                 return
 
+            if path == "/prime/memory/status":
+                with ctx.lock:
+                    mem_summary = ctx.theseus.memory.export_lightweight_summary()
+                    mem_summary["layer4_bank1_capabilities"] = sorted(ctx.theseus.capabilities.keys())
+                self._send_json(HTTPStatus.OK, {"ok": True, "memory": mem_summary})
+                return
+
             if path == "/prime/observatory/feed":
                 with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
                     genes = [
@@ -320,7 +330,10 @@ def create_prime_server(
                             microphone=payload.get("microphone_enabled") if "microphone_enabled" in payload else payload.get("microphone"),
                             voice_output=payload.get("voice_output_enabled") if "voice_output_enabled" in payload else payload.get("voice_output"),
                         )
-                    ctx.theseus.set_audio_consent(bool(pol.get("microphone_enabled", False)))
+                    ctx.theseus.set_audio_consent(
+                        bool(pol.get("microphone_enabled", False)),
+                        camera_enabled=bool(pol.get("camera_enabled", False)),
+                    )
                 self._send_json(HTTPStatus.OK, {"ok": True, "consent": pol})
                 return
 
@@ -398,6 +411,52 @@ def create_prime_server(
                         ctx.theseus.save_lightweight_state()
                     snap = ctx.theseus.status_snapshot()
                 self._send_json(HTTPStatus.OK, {"ok": ok_rb, "family": fam, "status": snap})
+                return
+
+            if path == "/prime/memory/remember":
+                content = str(payload.get("content", "")).strip()
+                if not content:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "content_required"})
+                    return
+                with ctx.lock:
+                    rec_out = ctx.theseus.memory.remember(
+                        content,
+                        entity_key=str(payload.get("entity_key", "")),
+                        pinned_anchor=bool(payload.get("pinned_anchor", False)),
+                        external_surprisal=None if "surprisal" not in payload else float(payload["surprisal"]),
+                        metadata=payload.get("metadata") if isinstance(payload.get("metadata"), dict) else None,
+                        force_episodic=bool(payload.get("force_episodic", False)),
+                    )
+                self._send_json(HTTPStatus.OK, {"ok": True, "record": rec_out})
+                return
+
+            if path == "/prime/memory/recall":
+                q = str(payload.get("query", "")).strip()
+                if not q:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "query_required"})
+                    return
+                with ctx.lock:
+                    rec_res = ctx.theseus.memory.recall(
+                        q,
+                        top_k=int(payload.get("top_k", 4)),
+                        include_history=bool(payload.get("include_history", False)),
+                        entity_hint=str(payload.get("entity_hint", "")),
+                    )
+                    ctx_str = ctx.theseus.memory.build_bounded_llm_context(
+                        q,
+                        max_chars=int(payload.get("max_chars", 2400)),
+                        bank1_tool_names=list(ctx.theseus.capabilities.keys()),
+                        entity_hint=str(payload.get("entity_hint", "")),
+                    )
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "recall": rec_res,
+                        "bounded_llm_context": ctx_str,
+                        "layer4_bank1_capabilities": sorted(ctx.theseus.capabilities.keys()),
+                    },
+                )
                 return
 
             if path == "/prime/theseus/save-state":

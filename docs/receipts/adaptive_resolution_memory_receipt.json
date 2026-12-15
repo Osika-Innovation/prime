@@ -1,0 +1,161 @@
+{
+  "schema": "prime.adaptive_memory.benchmark_receipt/v1",
+  "experiment": "PRIME-ADAPTIVE-MEM-0 Cleanroom 4-Layer Adaptive Resolution Memory (Hub #598)",
+  "ip_and_epistemic_guardrails": {
+    "p_vs_np_claim": "NONE",
+    "coherence_equals_truth": false,
+    "paper_only": true,
+    "cleanroom_notice": "Evaluates PRIME's own open-source 4-layer memory (Working + S^15/FastSeams + SQLite Episodic + Verified LOGOS DNA). Does NOT copy or reimplement patent-pending KV-cache interception methods from arXiv:2612.17084.",
+    "cost_basis": "SIMULATED_COST_SCHEDULE (workflow tokens); RAM, disk bytes, recall, latency & QUIET sensory telemetry are directly measured."
+  },
+  "arms": [
+    {
+      "arm": "arm1_streaming_sliding_kv",
+      "resident_ram_bytes": 3805,
+      "disk_bytes": 0,
+      "overall_recall": 0.2667,
+      "recall_by_category": {
+        "out_of_window_rare_needle": 0.0,
+        "fact_update_latest": 0.0,
+        "fact_update_history": 0.0,
+        "in_window_exact": 1.0
+      },
+      "mean_ingest_us": 0.03,
+      "mean_recall_us": 1.77,
+      "est_energy_per_turn_uj": 0.339,
+      "unseen_compositions_solved_zero_tokens": 0,
+      "workflow_llm_tokens_simulated": 16800
+    },
+    {
+      "arm": "arm2_h2o_heavy_hitter_kv",
+      "resident_ram_bytes": 3445,
+      "disk_bytes": 0,
+      "overall_recall": 0.2667,
+      "recall_by_category": {
+        "out_of_window_rare_needle": 0.0,
+        "fact_update_latest": 0.0,
+        "fact_update_history": 0.0,
+        "in_window_exact": 1.0
+      },
+      "mean_ingest_us": 0.07,
+      "mean_recall_us": 1.39,
+      "est_energy_per_turn_uj": 0.702,
+      "unseen_compositions_solved_zero_tokens": 0,
+      "workflow_llm_tokens_simulated": 16800
+    },
+    {
+      "arm": "arm3_infini_recurrent_only",
+      "resident_ram_bytes": 1850,
+      "disk_bytes": 0,
+      "overall_recall": 0.1333,
+      "recall_by_category": {
+        "out_of_window_rare_needle": 0.0,
+        "fact_update_latest": 0.0,
+        "fact_update_history": 0.0,
+        "in_window_exact": 0.5
+      },
+      "mean_ingest_us": 27.72,
+      "mean_recall_us": 29.31,
+      "est_energy_per_turn_uj": 283.887,
+      "unseen_compositions_solved_zero_tokens": 0,
+      "workflow_llm_tokens_simulated": 16800
+    },
+    {
+      "arm": "arm4_episodic_rag_unfiltered",
+      "resident_ram_bytes": 16384,
+      "disk_bytes": 135168,
+      "overall_recall": 1.0,
+      "recall_by_category": {
+        "out_of_window_rare_needle": 1.0,
+        "fact_update_latest": 1.0,
+        "fact_update_history": 1.0,
+        "in_window_exact": 1.0
+      },
+      "mean_ingest_us": 6.63,
+      "mean_recall_us": 134.81,
+      "est_energy_per_turn_uj": 67.846,
+      "unseen_compositions_solved_zero_tokens": 0,
+      "workflow_llm_tokens_simulated": 13776
+    },
+    {
+      "arm": "arm5_prime_4layer_adaptive",
+      "resident_ram_bytes": 8977,
+      "disk_bytes": 32768,
+      "overall_recall": 1.0,
+      "recall_by_category": {
+        "out_of_window_rare_needle": 1.0,
+        "fact_update_latest": 1.0,
+        "fact_update_history": 1.0,
+        "in_window_exact": 1.0
+      },
+      "mean_ingest_us": 73.34,
+      "mean_recall_us": 275.52,
+      "est_energy_per_turn_uj": 751.047,
+      "unseen_compositions_solved_zero_tokens": 6,
+      "workflow_llm_tokens_simulated": 5720,
+      "semantic_geometry": {
+        "prototype_count": 19,
+        "participation_ratio": 8.4548,
+        "min_pairwise_angle_deg": 50.12,
+        "max_weight_share": 0.2069,
+        "monopoly_releases": 0
+      }
+    }
+  ],
+  "scaling_curve_arm5": {
+    "turn_100": {
+      "resident_ram_bytes": 5880,
+      "episodic_disk_bytes": 20480,
+      "episodic_writes": 8
+    },
+    "turn_300": {
+      "resident_ram_bytes": 7048,
+      "episodic_disk_bytes": 28672,
+      "episodic_writes": 12
+    },
+    "turn_600": {
+      "resident_ram_bytes": 8701,
+      "episodic_disk_bytes": 32768,
+      "episodic_writes": 20
+    }
+  },
+  "headline_metrics": {
+    "arm5_overall_recall": 1.0,
+    "arm5_rare_needle_recall": 1.0,
+    "arm2_h2o_rare_needle_recall": 0.0,
+    "arm1_streaming_rare_needle_recall": 0.0,
+    "arm5_fact_update_history_recall": 1.0,
+    "arm5_resident_ram_bytes_at_600_turns": 8977,
+    "arm5_disk_bytes_vs_unfiltered_rag": {
+      "arm5": 32768,
+      "arm4_rag": 135168,
+      "reduction": 0.7576
+    },
+    "arm5_unseen_compositions_zero_tokens": 6,
+    "workflow_token_reduction_vs_rag": 0.5848,
+    "bounded_local_llm_context_max_chars": 1105,
+    "semantic_participation_ratio": 8.4548,
+    "semantic_min_pairwise_angle_deg": 50.12,
+    "semantic_max_weight_share": 0.2069
+  },
+  "eml_selective_sensory_resolution": {
+    "ticks_ingested": 120,
+    "episodic_writes_triggered_by_sensory": 4,
+    "episodic_write_compression_ratio": 0.9667,
+    "quiet_skipped_steps": 24,
+    "event_detection_audit": {
+      "labeled_events": 106,
+      "tp": 2,
+      "fp": 2,
+      "tn": 102,
+      "fn": 0,
+      "miss_rate": 0.0,
+      "false_prediction_rate": 0.0192,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "est_energy_per_tick_uj": 2880.502,
+    "raw_media_saved_to_disk": false
+  }
+}

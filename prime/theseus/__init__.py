@@ -9,6 +9,12 @@ Closes the full recursive self-compiling loop inside ONE minimal runtime connect
   - KIN `kin.crystallized_tool/v1` local-software crystallization export
 """
 
+from prime.theseus.adaptive_memory import (
+    AdaptiveMemoryConfig,
+    AdaptiveResolutionMemory,
+    SemanticPrototype,
+    WorkingRecord,
+)
 from prime.theseus.runtime import (
     CompiledCapability,
     CompositionContract,
@@ -24,15 +30,19 @@ from prime.theseus.runtime import (
 )
 
 __all__ = [
+    "AdaptiveMemoryConfig",
+    "AdaptiveResolutionMemory",
     "CompiledCapability",
     "CompositionContract",
     "ExecutionOutcome",
     "FullCostAccount",
     "LiveHttpFrontierProvider",
     "MeasuredApiUsage",
+    "SemanticPrototype",
     "ShipOfTheseusRuntime",
     "ValidityContract",
     "WorkflowKind",
     "WorkflowTask",
+    "WorkingRecord",
     "verify_composition_contract",
 ]

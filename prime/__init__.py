@@ -66,6 +66,12 @@ from prime.ssm.cracked_seam_ssm import (
     PRESET_VARIANTS,
     quantize_ternary,
 )
+from prime.theseus.adaptive_memory import (
+    AdaptiveMemoryConfig,
+    AdaptiveResolutionMemory,
+    SemanticPrototype,
+    WorkingRecord,
+)
 from prime.theseus.runtime import (
     CompiledCapability,
     CompositionContract,
@@ -83,7 +89,9 @@ from prime.theseus.runtime import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "AdaptiveMemoryConfig",
     "AdaptiveNervousCell",
+    "AdaptiveResolutionMemory",
     "BinaryBoundaryCodec",
     "CoherentBlockSeamScheduler",
     "CompiledCapability",
@@ -117,6 +125,7 @@ __all__ = [
     "PrimeIntelligenceKernel",
     "PrimeRuntimeContext",
     "SectorDecomposition",
+    "SemanticPrototype",
     "SensoryAction",
     "SensoryConsentPolicy",
     "SharedFernLogosRegistry",
@@ -132,6 +141,7 @@ __all__ = [
     "ValidityContract",
     "WorkflowKind",
     "WorkflowTask",
+    "WorkingRecord",
     "__version__",
     "build_seatbelt_profile",
     "build_task_probe_cache",

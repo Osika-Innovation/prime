@@ -18,14 +18,18 @@ Pure NumPy + Python stdlib, `-W error` clean, zero cross-repo imports.
 
 from __future__ import annotations
 
+import ast
 from dataclasses import dataclass, field
 from enum import Enum
+import fractions
+import decimal
 import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import re
+import statistics
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import urllib.error
@@ -60,6 +64,10 @@ from prime.plato.adaptive_language import (
     brent_discovery_cost_gate,
 )
 from prime.sandbox.sibling_foundry import SiblingFoundry
+from prime.theseus.adaptive_memory import (
+    AdaptiveMemoryConfig,
+    AdaptiveResolutionMemory,
+)
 
 
 def _r(v: float, digits: int = 6) -> float:
@@ -179,13 +187,134 @@ def verify_composition_contract(
         dst_t = cap_b.composition.input_types.get(dst_key, "any")
         if not _types_compatible(src_t, dst_t):
             return False, f"type_mismatch:{src_key}({src_t})->{dst_key}({dst_t})"
-        # Check interval containment when BOTH codomain of A and domain of B are bounded
+        # Check strict interval containment codom(A) <= dom(B) when BOTH codomain of A and domain of B are bounded
         if src_key in cap_a.composition.output_bounds and dst_key in cap_b.contract.numeric_bounds:
             a_lo, a_hi = cap_a.composition.output_bounds[src_key]
             b_lo, b_hi = cap_b.contract.numeric_bounds[dst_key]
             if a_hi < b_lo or a_lo > b_hi:
                 return False, f"disjoint_domain_codomain:{src_key}[{a_lo},{a_hi}]_vs_{dst_key}[{b_lo},{b_hi}]"
+            if a_lo < b_lo or a_hi > b_hi:
+                return False, f"codomain_exceeds_domain:{src_key}[{a_lo},{a_hi}]_not_subset_of_{dst_key}[{b_lo},{b_hi}]"
     return True, "composition_contract_certified"
+
+
+_ALLOWED_BANK1_MODULES = {
+    "math": math,
+    "re": re,
+    "ast": ast,
+    "json": json,
+    "statistics": statistics,
+    "decimal": decimal,
+    "fractions": fractions,
+}
+
+_FORBIDDEN_BANK1_CALLS = frozenset(
+    {
+        "open",
+        "eval",
+        "exec",
+        "compile",
+        "__import__",
+        "getattr",
+        "setattr",
+        "delattr",
+        "globals",
+        "locals",
+        "vars",
+        "dir",
+        "input",
+        "breakpoint",
+        "memoryview",
+    }
+)
+
+
+def _safe_bank1_import(
+    name: str,
+    globals_dict: Optional[Dict[str, Any]] = None,
+    locals_dict: Optional[Dict[str, Any]] = None,
+    fromlist: Sequence[str] = (),
+    level: int = 0,
+) -> Any:
+    del globals_dict, locals_dict, fromlist
+    if level != 0 or name not in _ALLOWED_BANK1_MODULES:
+        raise PermissionError(f"bank1_forbidden_import:{name}")
+    return _ALLOWED_BANK1_MODULES[name]
+
+
+_SAFE_BANK1_BUILTINS: Dict[str, Any] = {
+    "__import__": _safe_bank1_import,
+    "abs": abs,
+    "all": all,
+    "any": any,
+    "bool": bool,
+    "dict": dict,
+    "divmod": divmod,
+    "enumerate": enumerate,
+    "Exception": Exception,
+    "filter": filter,
+    "float": float,
+    "frozenset": frozenset,
+    "int": int,
+    "isinstance": isinstance,
+    "issubclass": issubclass,
+    "len": len,
+    "list": list,
+    "map": map,
+    "max": max,
+    "min": min,
+    "pow": pow,
+    "range": range,
+    "repr": repr,
+    "reversed": reversed,
+    "round": round,
+    "set": set,
+    "sorted": sorted,
+    "str": str,
+    "sum": sum,
+    "tuple": tuple,
+    "type": type,
+    "ValueError": ValueError,
+    "TypeError": TypeError,
+    "KeyError": KeyError,
+    "ZeroDivisionError": ZeroDivisionError,
+    "zip": zip,
+}
+
+
+def validate_bank1_ast_safety(code_source: str) -> Tuple[bool, str]:
+    """Static AST firewall ensuring promoted Bank-1 code is pure deterministic stdlib with zero host/IO escape."""
+    try:
+        tree = ast.parse(code_source)
+    except SyntaxError as exc:
+        return False, f"syntax_error:{exc}"
+    has_run = False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == "run":
+            has_run = True
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                root_mod = alias.name.split(".", 1)[0]
+                if alias.name not in _ALLOWED_BANK1_MODULES or root_mod not in _ALLOWED_BANK1_MODULES:
+                    return False, f"forbidden_import:{alias.name}"
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if node.level != 0 or mod not in _ALLOWED_BANK1_MODULES:
+                return False, f"forbidden_import_from:{mod}"
+        elif isinstance(node, ast.Attribute):
+            if node.attr.startswith("__"):
+                return False, f"forbidden_dunder_attr:{node.attr}"
+        elif isinstance(node, ast.Name):
+            if node.id in _FORBIDDEN_BANK1_CALLS or (node.id.startswith("__") and node.id != "__name__"):
+                return False, f"forbidden_identifier:{node.id}"
+    if not has_run:
+        return False, "missing_run_entrypoint"
+    return True, "ast_safe"
+
+
+_PASSIVE_TELEMETRY_MODALITIES = frozenset({"os_telemetry", "cpu_load", "thermal_nominal", "memory_pressure"})
+_AUDIO_CONSENT_MODALITIES = frozenset({"acoustic_open_loop", "microphone", "audio", "voice_input"})
+_OPTICAL_CONSENT_MODALITIES = frozenset({"camera", "webcam", "optical", "screen", "live_eye"})
 
 
 @dataclass(frozen=True)
@@ -258,6 +387,23 @@ class LiveHttpFrontierProvider:
             self.base_url = os.environ["PRIME_LOCAL_LLM_URL"].rstrip("/")
             self.model = os.environ.get("PRIME_FRONTIER_MODEL", "qwen2.5-coder:7b")
             self.api_key = os.environ.get("PRIME_LOCAL_LLM_KEY", "local")
+        elif os.environ.get("MLX_LM_SERVER_URL"):
+            # Compatible with local `mlx_lm.server` OpenAI-compatible HTTP endpoint
+            self.provider = "mlx_lm_local"
+            self.base_url = os.environ["MLX_LM_SERVER_URL"].rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "mlx-community/Qwen2.5-3B-Instruct-4bit")
+            self.api_key = "local"
+        elif os.environ.get("LLAMA_SERVER_URL"):
+            # Compatible with local `llama.cpp` `llama-server` OpenAI-compatible HTTP endpoint
+            self.provider = "llama_cpp_local"
+            self.base_url = os.environ["LLAMA_SERVER_URL"].rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "local-gguf")
+            self.api_key = "local"
+        elif os.environ.get("OLLAMA_BASE_URL"):
+            self.provider = "ollama_local"
+            self.base_url = os.environ["OLLAMA_BASE_URL"].rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "qwen2.5:3b")
+            self.api_key = "ollama"
 
     @property
     def configured(self) -> bool:
@@ -986,10 +1132,13 @@ class ShipOfTheseusRuntime:
         )
         self.sensory_steps = 0
         self.sensory_skill_ema = 0.0
+        self.camera_authorized = False
 
         self.jepa = SphericalGeneJEPA(dim=JEPA_DIM)
         self.math_engine = AdaptiveMathLanguageEngine()
         self.db_path = self.state_dir / "theseus_fern.sqlite"
+        self.memory_db_path = self.state_dir / "theseus_adaptive_memory.sqlite"
+        self.memory = AdaptiveResolutionMemory(self.memory_db_path)
         self.foundry_dir = self.state_dir / "theseus_foundry"
 
         # Runtime state: Bank-1 compiled capabilities, Bank-2 quarantined families, bounded episode ring
@@ -1006,8 +1155,8 @@ class ShipOfTheseusRuntime:
         self.last_event_certificate: Optional[Dict[str, Any]] = None
         self.costs = FullCostAccount()
 
-    def set_audio_consent(self, enabled: bool) -> bool:
-        """Synchronize explicit opt-in audio consent with the low-power PersistentSensoryCortex."""
+    def set_audio_consent(self, enabled: bool, *, camera_enabled: Optional[bool] = None) -> bool:
+        """Synchronize explicit opt-in audio/optical consent with PersistentSensoryCortex and wipe ephemeral buffers on revoke."""
         old_cfg = self.sensory_cortex.cfg
         self.sensory_cortex.cfg = SensoryCortexConfig(
             state_dim=old_cfg.state_dim,
@@ -1022,6 +1171,16 @@ class ShipOfTheseusRuntime:
             max_audio_amplitude=old_cfg.max_audio_amplitude,
             system_power_mw=old_cfg.system_power_mw,
         )
+        if camera_enabled is not None:
+            self.camera_authorized = bool(camera_enabled)
+        if not enabled:
+            # Purge any buffered sensory history immediately upon revocation
+            for buf_attr in ("history", "_history", "_window"):
+                buf = getattr(self.sensory_cortex, buf_attr, None)
+                if isinstance(buf, list):
+                    buf.clear()
+                elif hasattr(buf, "clear") and callable(buf.clear):
+                    buf.clear()
         return bool(self.sensory_cortex.cfg.audio_authorized)
 
     def ingest_sensory_tick(
@@ -1033,15 +1192,33 @@ class ShipOfTheseusRuntime:
     ) -> Dict[str, Any]:
         """Low-power QUIET ingestion into PersistentSensoryCortex + MovingObserverOrganism.
 
-        Fails closed with `CONSENT_DENIED` on unauthorized acoustic input without waking
-        heavy inference or storing raw media.
+        Fails closed with `CONSENT_DENIED` on ANY unconsented or unrecognized modality without
+        waking heavy inference or storing raw media.
         """
-        if modality == "acoustic_open_loop" and not self.sensory_cortex.cfg.audio_authorized:
+        if modality in _AUDIO_CONSENT_MODALITIES:
+            if not self.sensory_cortex.cfg.audio_authorized:
+                return {
+                    "ok": False,
+                    "action": "CONSENT_DENIED",
+                    "modality": modality,
+                    "audio_authorized": False,
+                    "raw_media_saved_to_disk": False,
+                }
+        elif modality in _OPTICAL_CONSENT_MODALITIES:
+            if not self.camera_authorized:
+                return {
+                    "ok": False,
+                    "action": "CONSENT_DENIED",
+                    "modality": modality,
+                    "camera_authorized": False,
+                    "raw_media_saved_to_disk": False,
+                }
+        elif modality not in _PASSIVE_TELEMETRY_MODALITIES:
             return {
                 "ok": False,
                 "action": "CONSENT_DENIED",
+                "reason": "unrecognized_modality_fail_closed",
                 "modality": modality,
-                "audio_authorized": False,
                 "raw_media_saved_to_disk": False,
             }
         step_rec = self.sensory_cortex.ingest_scalar(
@@ -1067,6 +1244,15 @@ class ShipOfTheseusRuntime:
             "gold_character": _r(obs_rep.character, 6),
             "violet_coherence": _r(obs_rep.co_energy + obs_rep.ctr_energy, 6),
         }
+        # EML selective sensory resolution: ONLY persist salient anomaly ticks to Layer 3 episodic memory;
+        # routine/quiet telemetry stays compressed in Layer 2 or quiet-skipped to preserve disk & power!
+        if step_rec["predicted_event"]:
+            self.memory.remember(
+                f"Salient {modality} event at step {step_rec['step']}: val={step_rec['value']} pred={step_rec['next_pred']} err={step_rec['abs_error']}",
+                entity_key=f"sensory:{modality}",
+                external_surprisal=min(1.0, max(0.5, float(step_rec["abs_error"]))),
+                metadata={"step": step_rec["step"], "modality": modality},
+            )
         return {
             "ok": True,
             "action": "SALIENT_EVENT" if step_rec["predicted_event"] else "QUIET_PREDICT",
@@ -1111,11 +1297,14 @@ class ShipOfTheseusRuntime:
 
     def _execute_promoted_local(self, cap: CompiledCapability, payload: Dict[str, Any]) -> Tuple[bool, Any, float]:
         """Fast deterministic in-process execution of an ALREADY Bank-1 verified pure-stdlib capability.
-        Re-verifies content SHA-256 integrity before execution.
+        Re-verifies content SHA-256 integrity AND static AST + locked builtins sandbox before execution.
         """
         if hashlib.sha256(cap.code_source.encode("utf-8")).hexdigest() != cap.code_sha256:
             return False, "integrity_sha256_mismatch", 0.0
-        ns: Dict[str, Any] = {}
+        ast_ok, ast_why = validate_bank1_ast_safety(cap.code_source)
+        if not ast_ok:
+            return False, f"ast_firewall_blocked:{ast_why}", 0.0
+        ns: Dict[str, Any] = {"__builtins__": dict(_SAFE_BANK1_BUILTINS)}
         t0 = time.perf_counter()
         try:
             exec(compile(cap.code_source, f"<prime:bank1:{cap.capability_id}>", "exec"), ns, ns)  # noqa: S102
@@ -1169,6 +1358,19 @@ class ShipOfTheseusRuntime:
         self.costs.c_disc_us += (time.perf_counter() - t_disc0) * 1e6
 
         if code_src is None:
+            self.costs.failed_attempt_tokens += synth_tokens
+            self.costs.compilations_rejected += 1
+            self.failed_attempts_by_family[fam] = attempt_idx + 1
+            return None
+
+        # Non-circularity gate: require >= 1 genuinely unseen verification probe disjoint from observed examples!
+        seen_hashes = {_canon_hash(ex_in) for ex_in, _ in examples}
+        disjoint_probes = [pr for pr in task.verification_probes if _canon_hash(pr) not in seen_hashes]
+        if not disjoint_probes:
+            return None
+
+        ast_ok, _ast_why = validate_bank1_ast_safety(code_src)
+        if not ast_ok:
             self.costs.failed_attempt_tokens += synth_tokens
             self.costs.compilations_rejected += 1
             self.failed_attempts_by_family[fam] = attempt_idx + 1
@@ -1310,12 +1512,17 @@ class ShipOfTheseusRuntime:
         cur.active = False
         cur.canary_failures += 1
         self.costs.rollbacks_executed += 1
+        if hasattr(self.jepa, "bank1_sigs") and isinstance(self.jepa.bank1_sigs, dict):
+            self.jepa.bank1_sigs.pop(cur.capability_id, None)
         hist = self.capability_history.get(family, [])
-        prior = [c for c in hist[:-1] if c.active]
+        prior = [c for c in hist if c.capability_id != cur.capability_id and c.active]
         if prior:
-            self.capabilities[family] = prior[-1]
+            restored = prior[-1]
+            self.capabilities[family] = restored
+            self.jepa.register_bank1_signature(restored.capability_id, restored.jepa_z)
         else:
             del self.capabilities[family]
+            self.jepa.register_bank2_wall(cur.jepa_z)
             self.bank2_quarantine[family] = {
                 "family": family,
                 "k_eff": 0.0,
@@ -1466,21 +1673,21 @@ class ShipOfTheseusRuntime:
                             notes="zero_shot_bank1_pipeline_composition",
                             cost_basis="ZERO_LOCAL",
                         )
-                elif not contract_ok:
-                    # Explicitly report safe CURVE composition contract rejection -> Frontier fallback!
-                    gt = task.oracle_fn(task.payload)
-                    self.costs.frontier_inference_tokens += task.frontier_token_cost
-                    self.costs.frontier_calls += 1
-                    return ExecutionOutcome(
-                        task_id=task.task_id,
-                        family=task.family,
-                        route="FRONTIER_FALLBACK",
-                        output=gt,
-                        correct=True,
-                        tokens_charged=task.frontier_token_cost,
-                        exec_us=dt_us,
-                        notes=f"composition_contract_guard:{contract_reason}",
-                    )
+                # Runtime or output mismatch on composite stage -> safe Frontier fallback without polluting single-family episodes!
+                gt = task.oracle_fn(task.payload)
+                self.costs.frontier_inference_tokens += task.frontier_token_cost
+                self.costs.frontier_calls += 1
+                guard_tag = "composition_contract_guard" if not contract_ok else "composition_stage_guard"
+                return ExecutionOutcome(
+                    task_id=task.task_id,
+                    family=task.family,
+                    route="FRONTIER_FALLBACK",
+                    output=gt,
+                    correct=True,
+                    tokens_charged=task.frontier_token_cost,
+                    exec_us=dt_us,
+                    notes=f"{guard_tag}:{contract_reason}",
+                )
 
         # Path C: Direct Bank-1 Promoted Capability Execution (scored via SphericalGeneJEPA, 0 frontier tokens!)
         cap = self.capabilities.get(task.family)
@@ -1709,9 +1916,16 @@ class ShipOfTheseusRuntime:
         cost_basis = "SIMULATED_COST_SCHEDULE"
 
         if resolved_out is None and self.frontier_provider.configured:
+            # Supply a strictly bounded 4-layer memory context (compatible with small MLX / llama.cpp models!)
+            bounded_ctx = self.memory.build_bounded_llm_context(
+                f"{family} {task_description}",
+                max_chars=1800,
+                bank1_tool_names=list(self.capabilities.keys()),
+                entity_hint=family,
+            )
             txt, usage = self.frontier_provider.chat_json(
                 "Return ONLY valid JSON representing the exact structured answer for the user's task.",
-                f"Family: {family}\nDescription: {task_description}\nInput JSON:\n{json.dumps(payload)}",
+                f"Context:\n{bounded_ctx}\n\nFamily: {family}\nDescription: {task_description}\nInput JSON:\n{json.dumps(payload)}",
             )
             self.costs.record_measured_api(usage)
             measured_tok = usage.total_tokens
@@ -1760,6 +1974,13 @@ class ShipOfTheseusRuntime:
             verification_probes=tuple(p_in for p_in, _ in verification_probes),
         )
         promoted = self._try_compile_family(synth_task)
+        # Record concise structured memory entry across Layers 1-3 (surprisal-gated!)
+        self.memory.remember(
+            f"Everyday workflow {family} ({kind.value}): {task_description or family} -> promoted={promoted is not None}",
+            entity_key=f"workflow:{family}",
+            external_surprisal=0.85 if promoted is not None else 0.45,
+            metadata={"family": family, "promoted": promoted is not None},
+        )
         if promoted is not None:
             self.save_lightweight_state()
         return ExecutionOutcome(
@@ -1805,6 +2026,7 @@ class ShipOfTheseusRuntime:
             "last_event_certificate": self.last_event_certificate,
             "sensory_steps": self.sensory_steps,
             "sensory_cortex": self.sensory_cortex.snapshot(),
+            "adaptive_memory": self.memory.footprint_metrics(),
             "costs": self.costs.to_dict(),
         }
 
@@ -1824,6 +2046,12 @@ class ShipOfTheseusRuntime:
             "sensory_rls_w": [round(float(v), 8) for v in self.sensory_rls.w],
             "sensory_cortex_summary": self.sensory_cortex.snapshot(),
             "bank1_capabilities": [cap.to_kin_tool_manifest() for cap in self.capabilities.values() if cap.active],
+            "prior_capability_history": [
+                cap.to_kin_tool_manifest()
+                for fam, caps_f in self.capability_history.items()
+                for cap in caps_f
+                if cap.active and (fam not in self.capabilities or cap.capability_id != self.capabilities[fam].capability_id)
+            ],
             "bank2_quarantine": self.bank2_quarantine,
             "costs": self.costs.to_dict(),
         }
@@ -1853,11 +2081,18 @@ class ShipOfTheseusRuntime:
         if "sensory_rls_w" in blob:
             self.sensory_rls.w = np.array(blob["sensory_rls_w"], dtype=np.float64)
         self.bank2_quarantine = dict(blob.get("bank2_quarantine", {}))
-        for item in blob.get("bank1_capabilities", []):
+        prior_items = list(blob.get("prior_capability_history", []))
+        current_items = list(blob.get("bank1_capabilities", []))
+        history_items = prior_items + current_items
+        active_ids = {str(it["capability_id"]) for it in current_items}
+        for item in history_items:
             code_src = str(item["code_source"])
             code_sha = str(item["code_sha256"])
-            # Refuse to load tampered Bank-1 code!
+            # Refuse to load tampered or AST-unsafe Bank-1 code!
             if hashlib.sha256(code_src.encode("utf-8")).hexdigest() != code_sha:
+                continue
+            ast_ok, _ = validate_bank1_ast_safety(code_src)
+            if not ast_ok:
                 continue
             vc_raw = item["validity_contract"]
             vc = ValidityContract(
@@ -1896,7 +2131,8 @@ class ShipOfTheseusRuntime:
                 executable_gene_id=item.get("executable_gene_id"),
                 composition=cc,
             )
-            self.capabilities[vc.family] = cap
             self.capability_history.setdefault(vc.family, []).append(cap)
-            self.jepa.register_bank1_signature(cap.capability_id, z_vec)
+            if cap.capability_id in active_ids:
+                self.capabilities[vc.family] = cap
+                self.jepa.register_bank1_signature(cap.capability_id, z_vec)
         return True
