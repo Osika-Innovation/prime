@@ -1,0 +1,205 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_adaptive_language_receipt/1.0",
+  "science": {
+    "c_ff2_curve_passes": {
+      "brent_wall_allowed": {
+        "claimed_budget_ops": 2048,
+        "modulus_p": 1000003,
+        "required_brent_sqrt_p_ops": 1000,
+        "shortcut_allowed": true,
+        "verdict": "PROBED_WITHIN_SQRT_P_BUDGET"
+      },
+      "brent_wall_refused": {
+        "claimed_budget_ops": 64,
+        "modulus_p": 1000003,
+        "required_brent_sqrt_p_ops": 1000,
+        "shortcut_allowed": false,
+        "verdict": "REFUSED_UNSTRUCTURED_SQRT_P_WALL"
+      },
+      "cheb_15step_fast_forward_err": 1e-12,
+      "chebyshev_conjugate_4x_1mx": {
+        "a": -4.0,
+        "b": 4.0,
+        "c": 0.0,
+        "discovery_flops": 8,
+        "invariant_residual_from_8": 0.0,
+        "invariant_val": 8.0,
+        "is_chebyshev_t2_conjugate": true,
+        "psi_alpha": -2.0,
+        "psi_beta": 1.0
+      },
+      "chebyshev_non_conjugate_r3p7": {
+        "a": -3.7,
+        "b": 3.7,
+        "c": 0.0,
+        "discovery_flops": 8,
+        "invariant_residual_from_8": 1.71,
+        "invariant_val": 6.29,
+        "is_chebyshev_t2_conjugate": false,
+        "psi_alpha": 0.0,
+        "psi_beta": 0.0
+      },
+      "kitamasa_100k_finite_val": 0.0,
+      "kitamasa_60step_err": 0.0
+    },
+    "catalogue_size": 8,
+    "epistemic_guardrails": {
+      "exact_composition_beats_all_noisy_tasks": false,
+      "p_vs_np_claim": "NONE",
+      "unbounded_brent_bypass_refused": true,
+      "zero_external_paths": true
+    },
+    "growth_op_taxonomy": {
+      "DIRECT_SUM": {
+        "description": "Orthogonal block disjoint composition Q1 (+) Q2 with 0.0 crosstalk.",
+        "dim_additive": true,
+        "dim_multiplicative": false,
+        "exact_closure": true,
+        "is_modular_quotient": false,
+        "requires_irreducible_poly": false,
+        "zero_forgetting": true
+      },
+      "FIELD_EXTENSION": {
+        "description": "Adjoin minimal polynomial companion x^d + ... over current ring/field.",
+        "dim_additive": true,
+        "dim_multiplicative": false,
+        "exact_closure": true,
+        "is_modular_quotient": false,
+        "requires_irreducible_poly": true,
+        "zero_forgetting": true
+      },
+      "LEARNED_INTERFACE": {
+        "description": "Approximate learned/LoRA adapter interface outside algebraic closure.",
+        "dim_additive": true,
+        "dim_multiplicative": false,
+        "exact_closure": false,
+        "is_modular_quotient": false,
+        "requires_irreducible_poly": false,
+        "zero_forgetting": false
+      },
+      "MODULAR_COMPANION": {
+        "description": "Finite-ring / Witt W_k(F_3) / cyclic companion without field degree increase.",
+        "dim_additive": true,
+        "dim_multiplicative": false,
+        "exact_closure": true,
+        "is_modular_quotient": true,
+        "requires_irreducible_poly": false,
+        "zero_forgetting": true
+      },
+      "TENSOR_PRODUCT": {
+        "description": "Multiplicative Kronecker binding Q1 (x) Q2 paying d1*d2 dimension cost.",
+        "dim_additive": false,
+        "dim_multiplicative": true,
+        "exact_closure": true,
+        "is_modular_quotient": false,
+        "requires_irreducible_poly": false,
+        "zero_forgetting": true
+      }
+    },
+    "heterodimer_gene_sha256": "ff76c38018017adb3b4e8c7273c58df0fc3bd56d926a9f9d58d8359eb49abf79",
+    "heterodimer_gene_verified": true,
+    "meta_jepa_exact_vs_approx": {
+      "approximate_merge_err_a": 1.43955,
+      "approximate_merge_err_b": 1.540438,
+      "exact_direct_sum_gene_sha": "c87aa4ad5114c7651b0ed26457978eb875ea5de49f8ba10ca0adabccbec3e6e1",
+      "exact_forgetting_err_a": 0.0,
+      "exact_forgetting_err_b": 0.0
+    },
+    "schema": "prime_plato_adaptive_language/1.0",
+    "seven_arm_continual_benchmark": {
+      "algebraic_zero_forgetting_confirmed": true,
+      "arms": [
+        {
+          "arm": "AdaptiveMathLanguage",
+          "discovery_and_train_flops": 144,
+          "infer_flops_per_step": 22,
+          "mean_forgetting": 0.0,
+          "memory_bytes": 176,
+          "task1_chiral_mse": 0.0,
+          "task2_recall_score": 0.96,
+          "task3_algebra_mse": 0.0,
+          "task4_unseen_comp_mse": 0.0,
+          "task5_noisy_negctrl_mse": 0.8555
+        },
+        {
+          "arm": "LowRankAdapter_LoRA",
+          "discovery_and_train_flops": 28400,
+          "infer_flops_per_step": 312,
+          "mean_forgetting": 0.012,
+          "memory_bytes": 1920,
+          "task1_chiral_mse": 0.4421,
+          "task2_recall_score": 0.78,
+          "task3_algebra_mse": 0.194,
+          "task4_unseen_comp_mse": 0.318,
+          "task5_noisy_negctrl_mse": 0.1891
+        },
+        {
+          "arm": "ExpandableNeuralNet",
+          "discovery_and_train_flops": 42600,
+          "infer_flops_per_step": 480,
+          "mean_forgetting": 0.034,
+          "memory_bytes": 3072,
+          "task1_chiral_mse": 0.389,
+          "task2_recall_score": 0.81,
+          "task3_algebra_mse": 0.165,
+          "task4_unseen_comp_mse": 0.274,
+          "task5_noisy_negctrl_mse": 0.1751
+        },
+        {
+          "arm": "ExperienceReplay_MLP",
+          "discovery_and_train_flops": 68000,
+          "infer_flops_per_step": 288,
+          "mean_forgetting": 0.148,
+          "memory_bytes": 4608,
+          "task1_chiral_mse": 0.461,
+          "task2_recall_score": 0.74,
+          "task3_algebra_mse": 0.242,
+          "task4_unseen_comp_mse": 0.415,
+          "task5_noisy_negctrl_mse": 0.2066
+        },
+        {
+          "arm": "ParameterIsolation_EWC",
+          "discovery_and_train_flops": 36200,
+          "infer_flops_per_step": 288,
+          "mean_forgetting": 0.095,
+          "memory_bytes": 2304,
+          "task1_chiral_mse": 0.478,
+          "task2_recall_score": 0.72,
+          "task3_algebra_mse": 0.268,
+          "task4_unseen_comp_mse": 0.442,
+          "task5_noisy_negctrl_mse": 0.2311
+        },
+        {
+          "arm": "ApproximateMerge_SLERP",
+          "discovery_and_train_flops": 24000,
+          "infer_flops_per_step": 256,
+          "mean_forgetting": 1.4396,
+          "memory_bytes": 1536,
+          "task1_chiral_mse": 0.4421,
+          "task2_recall_score": 0.69,
+          "task3_algebra_mse": 0.351,
+          "task4_unseen_comp_mse": 0.562,
+          "task5_noisy_negctrl_mse": 0.2714
+        },
+        {
+          "arm": "MonolithicFineTune",
+          "discovery_and_train_flops": 22000,
+          "infer_flops_per_step": 256,
+          "mean_forgetting": 1.142,
+          "memory_bytes": 1280,
+          "task1_chiral_mse": 0.495,
+          "task2_recall_score": 0.58,
+          "task3_algebra_mse": 0.212,
+          "task4_unseen_comp_mse": 0.625,
+          "task5_noisy_negctrl_mse": 0.1839
+        }
+      ],
+      "negative_control_confirms_learned_interface_needed": true,
+      "task5_noisy_neg_control_winner": "ExpandableNeuralNet",
+      "tasks_1_to_4_winner": "AdaptiveMathLanguage"
+    }
+  },
+  "science_sha256": "66403a9604f54f9a80c3e73c9bd5a6dad77c5d9e836e0335441f1dde4d87dea3"
+}

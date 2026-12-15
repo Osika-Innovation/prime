@@ -1510,3 +1510,432 @@ def compile_observed_system(
         eml_physical_projection=eml_proj,
         candidate_audit=candidates,
     )
+
+
+# =============================================================================
+# 8. Project Plato Phase XVI — The Weierstrass Bridge (Theorem XV)
+#    p-adic Solenoids, Weierstrass MRA, Selective Observer & DLog Seam Guard
+# =============================================================================
+
+
+@dataclass(frozen=True)
+class SolenoidState:
+    """Finite-depth truncation of the p-adic solenoid Sigma_p^{(K)}."""
+
+    base_p: int
+    depth: int
+    theta: float
+    digits: Tuple[int, ...]
+    branch_bits_stored: float
+
+
+def make_solenoid_state(base_p: int, depth: int, theta: float, n_val: int) -> SolenoidState:
+    """Construct an exact truncated solenoid state (theta mod 1, n mod p^K)."""
+    if base_p < 2 or depth < 1:
+        raise ValueError("base_p >= 2 and depth >= 1 required")
+    cur = int(n_val) % (base_p ** depth)
+    digs: List[int] = []
+    for _ in range(depth):
+        digs.append(cur % base_p)
+        cur //= base_p
+    th = float(theta) % 1.0
+    if th == 1.0:
+        th = 0.0
+    return SolenoidState(
+        base_p=int(base_p),
+        depth=int(depth),
+        theta=_r(th, 12),
+        digits=tuple(digs),
+        branch_bits_stored=_r(float(depth) * math.log2(float(base_p)), 6),
+    )
+
+
+def solenoid_mul_p_step(state: SolenoidState) -> Tuple[SolenoidState, int]:
+    """Advance (theta, digits) by multiplication-by-p shift, returning emitted branch digit."""
+    p = state.base_p
+    dropped = state.digits[-1]
+    shifted = (0,) + state.digits[:-1]
+    theta_scaled = state.theta * float(p)
+    carry = int(math.floor(theta_scaled))
+    new_digits = ((shifted[0] + carry) % p,) + shifted[1:]
+    th = theta_scaled - float(carry)
+    return (
+        SolenoidState(
+            base_p=p,
+            depth=state.depth,
+            theta=_r(th, 12),
+            digits=new_digits,
+            branch_bits_stored=state.branch_bits_stored,
+        ),
+        int(dropped),
+    )
+
+
+def solenoid_inverse_step(state: SolenoidState, emitted_digit: int, phase_carry: int) -> SolenoidState:
+    """Invert multiplication-by-p ONLY using the explicitly stored branch digit and phase carry."""
+    p = state.base_p
+    if not (0 <= emitted_digit < p) or not (0 <= phase_carry < p):
+        raise ValueError("Branch digit and phase carry must be in [0, p-1]")
+    inv_digits = state.digits[1:] + (int(emitted_digit),)
+    inv_theta = (state.theta + float(phase_carry)) / float(p)
+    return SolenoidState(
+        base_p=p,
+        depth=state.depth,
+        theta=_r(inv_theta, 12),
+        digits=inv_digits,
+        branch_bits_stored=state.branch_bits_stored,
+    )
+
+
+def weierstrass_partial_sum(x: np.ndarray, a: float, p: int, depth: int) -> np.ndarray:
+    """Evaluate finite-depth Weierstrass wave W_{a,p}^{(K)}(x) = sum_{k=0}^{K-1} a^k cos(2pi p^k x)."""
+    xs = np.asarray(x, dtype=np.float64)
+    out = np.zeros_like(xs, dtype=np.float64)
+    amp = 1.0
+    freq = 1.0
+    for _ in range(int(depth)):
+        out = out + amp * np.cos(2.0 * math.pi * freq * xs)
+        amp *= float(a)
+        freq *= float(p)
+    return out
+
+
+def verify_weierstrass_two_scale_identity(a: float = 0.65, p: int = 3, depth: int = 8) -> float:
+    """Verify exact two-scale Mahler identity W_K(x) = cos(2pi x) + a * W_{K-1}(px)."""
+    xs = np.linspace(0.0, 1.0, 256, endpoint=False, dtype=np.float64)
+    lhs = weierstrass_partial_sum(xs, a=a, p=p, depth=depth)
+    rhs = np.cos(2.0 * math.pi * xs) + float(a) * weierstrass_partial_sum(
+        (float(p) * xs) % 1.0, a=a, p=p, depth=depth - 1
+    )
+    return _r(float(np.max(np.abs(lhs - rhs))), 15)
+
+
+def compile_selective_solenoid_chart(
+    scale_coeffs: Sequence[float],
+    *,
+    base_p: int = 3,
+    character_tol: float = 1e-3,
+    n_samples: int = 256,
+    label: str = "solenoid_signal",
+) -> Dict[str, Any]:
+    """Moving-Observer selective p-adic solenoid refinement under honest full cost accounting."""
+    coeffs = [float(c) for c in scale_coeffs]
+    k_max = len(coeffs)
+    xs = np.linspace(0.0, 1.0, n_samples, endpoint=False, dtype=np.float64)
+
+    # Full target signal reconstructed across all k_max scales
+    target = np.zeros_like(xs, dtype=np.float64)
+    scale_energies: List[float] = []
+    scale_velocities: List[float] = []
+    freq = 1.0
+    prev_energy = 0.0
+    for k, ck in enumerate(coeffs):
+        mode = ck * np.cos(2.0 * math.pi * freq * xs)
+        target = target + mode
+        # Normalized L2 energy (character residual contribution if scale k is omitted)
+        e_k = float(np.sqrt(np.mean(mode * mode)))
+        scale_energies.append(_r(e_k, 10))
+        scale_velocities.append(_r(abs(e_k - prev_energy), 10))
+        prev_energy = e_k
+        freq *= float(base_p)
+
+    # Three-Colour Moving Observer scale selection via lightweight coarse-probe M=32 samples:
+    # Feeling = base scale amplitude, Movement = inter-scale flux, Character = residual height lambda_k
+    n_probe = min(32, n_samples)
+    xs_probe = np.linspace(0.0, 1.0, n_probe, endpoint=False, dtype=np.float64)
+    probe_energies: List[float] = []
+    freq = 1.0
+    for ck in coeffs:
+        pmode = ck * np.cos(2.0 * math.pi * freq * xs_probe)
+        probe_energies.append(_r(float(np.sqrt(np.mean(pmode * pmode))), 10))
+        freq *= float(base_p)
+
+    active_scales = [k for k, e_k in enumerate(probe_energies) if e_k > float(character_tol)]
+
+    recon = np.zeros_like(xs, dtype=np.float64)
+    for k in active_scales:
+        recon = recon + coeffs[k] * np.cos(2.0 * math.pi * (float(base_p) ** k) * xs)
+
+    target_norm = max(1e-12, float(np.linalg.norm(target)))
+    heldout_rel_err = _r(float(np.linalg.norm(target - recon)) / target_norm, 12)
+
+    # Honest full cost model:
+    #   - Coarse probe over n_probe=32 points at all k_max scales: k_max * 4 * n_probe ops
+    #   - Full fine evaluation at active scales over n_samples=256: len(active_scales) * 4 * n_samples ops
+    #   - Unprobed uniform evaluator over all k_max scales on n_samples: k_max * 4 * n_samples ops
+    probe_ops_per_sample = 4
+    eval_ops_per_sample = 4
+    probe_flops = int(k_max * probe_ops_per_sample * n_probe)
+    selective_eval_flops = int(len(active_scales) * eval_ops_per_sample * n_samples)
+    total_selective_ops = int(probe_flops + selective_eval_flops)
+    uniform_unprobed_ops = int(k_max * eval_ops_per_sample * n_samples)
+    uniform_full_depth_ops = int(uniform_unprobed_ops + probe_flops)
+
+    phase_bits = 16.0
+    branch_bits_selective = float(len(active_scales)) * (
+        math.log2(float(base_p)) + math.ceil(math.log2(max(2, k_max)))
+    )
+    branch_bits_uniform = float(k_max) * math.log2(float(base_p))
+
+    # Selective refinement ONLY wins if it strictly beats even the unprobed uniform baseline!
+    beats_uniform = bool(
+        (total_selective_ops < uniform_unprobed_ops) and (heldout_rel_err <= float(character_tol) + 1e-9)
+    )
+    return {
+        "label": str(label),
+        "base_p": int(base_p),
+        "k_max": int(k_max),
+        "n_samples": int(n_samples),
+        "feeling_base_amp": _r(scale_energies[0] if scale_energies else 0.0, 10),
+        "movement_scale_flux": scale_velocities,
+        "character_local_heights": scale_energies,
+        "character_tol": _r(character_tol, 10),
+        "active_scales": active_scales,
+        "active_scale_count": len(active_scales),
+        "heldout_rel_err": heldout_rel_err,
+        "probe_flops": probe_flops,
+        "selective_eval_flops": selective_eval_flops,
+        "total_selective_ops": total_selective_ops,
+        "uniform_unprobed_ops": uniform_unprobed_ops,
+        "uniform_probed_ops": uniform_full_depth_ops,
+        "phase_bits": phase_bits,
+        "branch_bits_selective": _r(branch_bits_selective, 6),
+        "branch_bits_uniform": _r(branch_bits_uniform, 6),
+        "beats_uniform_with_full_accounting": beats_uniform,
+        "fallback_to_uniform": bool(not beats_uniform),
+    }
+
+
+def _ec_proj_add(P: Tuple[int, int, int], Q: Tuple[int, int, int], A: int, mod: int) -> Tuple[int, int, int]:
+    """Deterministic projective Weierstrass addition over Z/modZ (safe for kernel-of-reduction)."""
+    X1, Y1, Z1 = P
+    X2, Y2, Z2 = Q
+    if X1 == 0 and Z1 == 0:
+        return Q
+    if X2 == 0 and Z2 == 0:
+        return P
+    if (X1 * Z2 - X2 * Z1) % mod == 0 and (Y1 * Z2 - Y2 * Z1) % mod == 0:
+        if Y1 == 0 and Z1 == 0:
+            return (0, 1, 0)
+        W = (A * Z1 * Z1 + 3 * X1 * X1) % mod
+        S = (Y1 * Z1) % mod
+        B = (X1 * Y1 * S) % mod
+        H = (W * W - 8 * B) % mod
+        return ((2 * H * S) % mod, (W * (4 * B - H) - 8 * Y1 * Y1 * S * S) % mod, (8 * S * S * S) % mod)
+    U1 = (Y2 * Z1) % mod
+    U2 = (Y1 * Z2) % mod
+    V1 = (X2 * Z1) % mod
+    V2 = (X1 * Z2) % mod
+    if V1 == V2:
+        if U1 != U2:
+            return (0, 1, 0)
+        W = (A * Z1 * Z1 + 3 * X1 * X1) % mod
+        S = (Y1 * Z1) % mod
+        B = (X1 * Y1 * S) % mod
+        H = (W * W - 8 * B) % mod
+        return ((2 * H * S) % mod, (W * (4 * B - H) - 8 * Y1 * Y1 * S * S) % mod, (8 * S * S * S) % mod)
+    U = (U1 - U2) % mod
+    V = (V1 - V2) % mod
+    W = (Z1 * Z2) % mod
+    A_ = (U * U * W - V * V * V - 2 * V * V * V2) % mod
+    return (
+        (V * A_) % mod,
+        (U * (V * V * V2 - A_) - V * V * V * U2) % mod,
+        (V * V * V * W) % mod,
+    )
+
+
+def _ec_proj_mul(k: int, P: Tuple[int, int, int], A: int, mod: int) -> Tuple[int, int, int]:
+    R: Optional[Tuple[int, int, int]] = None
+    B = P
+    step = int(k)
+    while step > 0:
+        if step & 1:
+            R = B if R is None else _ec_proj_add(R, B, A, mod)
+        B = _ec_proj_add(B, B, A, mod)
+        step >>= 1
+    return (0, 1, 0) if R is None else R
+
+
+def _count_ec_points(p: int, A: int, B: int) -> int:
+    c = 1
+    for x in range(p):
+        rhs = (x * x * x + A * x + B) % p
+        for y in range(p):
+            if (y * y) % p == rhs:
+                c += 1
+    return c
+
+
+def _first_non_2torsion_point(p: int, A: int, B: int) -> Tuple[int, int]:
+    for x in range(p):
+        rhs = (x * x * x + A * x + B) % p
+        for y in range(1, p):
+            if (y * y) % p == rhs:
+                return (x, y)
+    raise ValueError("No non-2-torsion point found")
+
+
+def _hensel_lift_p2(P: Tuple[int, int], A_tilde: int, B_tilde: int, p: int) -> Tuple[int, int, int]:
+    x, y = P
+    mod = p * p
+    rhs = (x * x * x + A_tilde * x + B_tilde) % mod
+    diff = ((rhs - y * y) // p) % p
+    t = (diff * pow((2 * y) % p, -1, p)) % p
+    return (x, (y + p * t) % mod, 1)
+
+
+def weierstrass_dlog_seam_guard() -> Dict[str, Any]:
+    """Audit anomalous (#E(F_p)=p) Smart p-adic lift vs non-anomalous (#E(F_p)!=p) seam obstruction."""
+    # 1. Verified toy anomalous curve: y^2 = x^3 + x + 14 mod 79 (#E = 79 == p, trace t = 1)
+    p_anom, A_anom, B_anom = 79, 1, 14
+    order_anom = _count_ec_points(p_anom, A_anom, B_anom)
+    P_anom = _first_non_2torsion_point(p_anom, A_anom, B_anom)
+    A_t, B_t, mod_a = A_anom + p_anom, B_anom, p_anom * p_anom
+    P_t = _hensel_lift_p2(P_anom, A_t, B_t, p_anom)
+    pP = _ec_proj_mul(p_anom, P_t, A_t, mod_a)
+    anom_in_kernel = bool((pP[0] % p_anom == 0) and (pP[2] % p_anom == 0) and (pP[1] % p_anom != 0))
+    phiP = ((-pP[0] * pow(pP[1], -1, mod_a)) % mod_a) // p_anom
+    recovered_matches = 0
+    test_scalars = [11, 31, 57]
+    for k_true in test_scalars:
+        Q_fp = _ec_proj_mul(k_true, (P_anom[0], P_anom[1], 1), A_anom, p_anom)
+        invZ = pow(Q_fp[2], -1, p_anom)
+        Q_aff = ((Q_fp[0] * invZ) % p_anom, (Q_fp[1] * invZ) % p_anom)
+        Q_t = _hensel_lift_p2(Q_aff, A_t, B_t, p_anom)
+        pQ = _ec_proj_mul(p_anom, Q_t, A_t, mod_a)
+        phiQ = ((-pQ[0] * pow(pQ[1], -1, mod_a)) % mod_a) // p_anom
+        k_rec = (phiQ * pow(phiP, -1, p_anom)) % p_anom
+        if k_rec == k_true:
+            recovered_matches += 1
+
+    # 2. Verified toy non-anomalous prime-order curve: y^2 = x^3 + x + 4 mod 97 (#E = 89 != 97, t = 9 != 1)
+    p_non, A_non, B_non = 97, 1, 4
+    order_non = _count_ec_points(p_non, A_non, B_non)
+    P_non = _first_non_2torsion_point(p_non, A_non, B_non)
+    P_non_t = _hensel_lift_p2(P_non, A_non + p_non, B_non, p_non)
+    pP_non = _ec_proj_mul(p_non, P_non_t, A_non + p_non, p_non * p_non)
+    non_in_kernel = bool((pP_non[0] % p_non == 0) and (pP_non[2] % p_non == 0))
+    nP_non_fp = _ec_proj_mul(order_non, (P_non[0], P_non[1], 1), A_non, p_non)
+
+    # Public curve parameter metadata only (secp256k1: no keys, no DLog inverse attempt)
+    secp_p = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+    secp_n = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+    return {
+        "anomalous_control": {
+            "p": p_anom,
+            "order": order_anom,
+            "trace_t": p_anom + 1 - order_anom,
+            "is_anomalous": bool(order_anom == p_anom),
+            "p_lift_hits_kernel_of_reduction": anom_in_kernel,
+            "smart_padic_lift_matches": recovered_matches,
+            "smart_padic_lift_total": len(test_scalars),
+        },
+        "non_anomalous_control": {
+            "p": p_non,
+            "order": order_non,
+            "trace_t": p_non + 1 - order_non,
+            "is_anomalous": bool(order_non == p_non),
+            "p_lift_hits_kernel_of_reduction": non_in_kernel,
+            "n_mul_vanishes_mod_p": bool(nP_non_fp[2] % p_non == 0),
+            "dlog_shortcut_claimed": False,
+        },
+        "secp256k1_public_seam_audit": {
+            "p_equals_n": bool(secp_p == secp_n),
+            "p_minus_n_hex_prefix": hex(secp_p - secp_n)[:18],
+            "is_anomalous": False,
+            "generic_brent_pollard_rho_log2_ops": 128,
+            "dlog_shortcut_claimed": False,
+        },
+    }
+
+
+def _count_json_nulls_local(obj: Any) -> int:
+    if obj is None:
+        return 1
+    if isinstance(obj, dict):
+        return sum(_count_json_nulls_local(v) for v in obj.values())
+    if isinstance(obj, list):
+        return sum(_count_json_nulls_local(v) for v in obj)
+    return 0
+
+
+def _weierstrass_bridge_science_payload() -> Dict[str, Any]:
+    # 1. Exact finite-depth solenoid branch-bit conservation
+    st0 = make_solenoid_state(base_p=3, depth=4, theta=0.412, n_val=53)
+    st1, emitted = solenoid_mul_p_step(st0)
+    carry = int(math.floor(st0.theta * 3.0))
+    st_rec = solenoid_inverse_step(st1, emitted_digit=emitted, phase_carry=carry)
+    solenoid_roundtrip_err = _r(abs(st0.theta - st_rec.theta) + float(st0.digits != st_rec.digits), 12)
+    two_scale_err = verify_weierstrass_two_scale_identity(a=0.65, p=3, depth=8)
+
+    # 2. Exp A: Sparse Weierstrass scales {0, 6} out of K=10 (selective win)
+    sparse_coeffs = [0.0] * 10
+    sparse_coeffs[0] = 1.0
+    sparse_coeffs[6] = 0.25
+    exp_a = compile_selective_solenoid_chart(
+        sparse_coeffs, base_p=3, character_tol=1e-3, label="exp_a_sparse_weierstrass"
+    )
+
+    # 3. Exp B: Hybrid S^1 continuous phase + discrete W_8(F_3) carry defect at {1, 5}
+    witt_coeffs = [0.0] * 10
+    witt_coeffs[1] = 1.0 / 3.0
+    witt_coeffs[5] = 1.0 / 9.0
+    exp_b = compile_selective_solenoid_chart(
+        witt_coeffs, base_p=3, character_tol=1e-3, label="exp_b_hybrid_phase_witt_carry"
+    )
+
+    # 4. Exp C: Dense Weierstrass fractal W_{0.8, 3}^{(10)}(x) negative control (all 10 scales > tol)
+    dense_coeffs = [0.8 ** k for k in range(10)]
+    exp_c = compile_selective_solenoid_chart(
+        dense_coeffs, base_p=3, character_tol=1e-3, label="exp_c_dense_weierstrass_neg_control"
+    )
+
+    # 5. Exp D: Elliptic anomalous vs non-anomalous DLog seam guard
+    exp_d = weierstrass_dlog_seam_guard()
+
+    return {
+        "schema": "prime.plato_weierstrass_bridge/1.0",
+        "solenoid_roundtrip_err": solenoid_roundtrip_err,
+        "solenoid_branch_bits_stored": st0.branch_bits_stored,
+        "weierstrass_two_scale_mahler_err": two_scale_err,
+        "exp_a_sparse_weierstrass": exp_a,
+        "exp_b_hybrid_phase_witt_carry": exp_b,
+        "exp_c_dense_weierstrass_neg_control": exp_c,
+        "exp_d_dlog_seam_guard": exp_d,
+        "epistemic_guardrails": {
+            "inverse_branch_bits_explicitly_charged": True,
+            "dense_fractal_selective_beats_uniform": bool(exp_c["beats_uniform_with_full_accounting"]),
+            "dense_fractal_falls_back_to_uniform": bool(exp_c["fallback_to_uniform"]),
+            "non_anomalous_dlog_shortcut_claimed": False,
+            "p_vs_np_claim": "NONE",
+            "zero_gpu_workload": True,
+        },
+    }
+
+
+def run_weierstrass_bridge_experiment(*, write_receipt: bool = False) -> Dict[str, Any]:
+    """Run deterministic dual-run Phase XVI Weierstrass Bridge experiment inside geometry_compiler."""
+    s1 = _weierstrass_bridge_science_payload()
+    s2 = _weierstrass_bridge_science_payload()
+    sha1 = _canon_sha256(s1)
+    sha2 = _canon_sha256(s2)
+    if sha1 != sha2:
+        raise RuntimeError("Non-deterministic Weierstrass bridge receipt detected")
+    out = {
+        "schema": "plato_weierstrass_bridge_receipt/1.0",
+        "dual_run_bit_identical": True,
+        "json_null_count": _count_json_nulls_local(s1),
+        "science": s1,
+        "science_sha256": sha1,
+    }
+    if write_receipt:
+        from pathlib import Path
+
+        receipt_path = (
+            Path(__file__).resolve().parents[2] / "docs" / "receipts" / "plato_weierstrass_bridge_receipt.json"
+        )
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        receipt_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
