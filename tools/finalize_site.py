@@ -94,6 +94,12 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "description": "Theorems I–X, Five-Pillar Discoverability Law, Z[zeta_15] & icosian E8 charts (14.80x Gram conditioning), and Universal Geometry Compiler.",
     },
     {
+        "title": "The Ship of Theseus — Self-Compiling Intelligence",
+        "url": "/prime/frontier/ship-of-theseus/",
+        "group": "Architectural Frontier",
+        "description": "Unified self-compiling PRIME runtime closing the loop across recurring KIN workflows, Zone A SiblingFoundry synthesis, zero-shot compositions, canary rollback, and explicit opt-in sensory consent.",
+    },
+    {
         "title": "The Moving Observer — Canonical Organism",
         "url": "/prime/frontier/moving-observer-organism/",
         "group": "Architectural Frontier",

@@ -12,13 +12,28 @@ import urllib.request
 import numpy as np
 import pytest
 
-from prime.embodiment.live_eye import LiveEyeEngine, SensoryAction
+from prime.embodiment.live_eye import LiveEyeEngine, SensoryAction, SensoryConsentPolicy
 from prime.serve.daemon import create_prime_server
 
 
-def test_live_eye_thought_economics_chiral_echo_and_privacy() -> None:
+def test_live_eye_thought_economics_chiral_echo_and_privacy(tmp_path: Path) -> None:
     eye = LiveEyeEngine()
     calm_frame = np.full((32, 32, 3), 120.0, dtype=np.float64)
+
+    # Privacy-by-construction: ALL sensors default OFF until explicit opt-in!
+    denied = eye.observe(calm_frame)
+    assert denied.action == SensoryAction.CONSENT_DENIED
+    assert eye.step_count == 0
+    assert eye.status_snapshot()["ephemeral_buffers_active"] is False
+
+    # Grant explicit opt-in consent for camera, microphone, and voice output
+    pol = eye.set_consent(camera=True, microphone=True, voice_output=True)
+    assert pol == {
+        "camera_enabled": True,
+        "microphone_enabled": True,
+        "voice_output_enabled": True,
+        "persist_raw_media": False,
+    }
 
     # Warm up on static calm scene -> surprise drops and frontier tokens hit 0
     for _ in range(18):
@@ -57,9 +72,22 @@ def test_live_eye_thought_economics_chiral_echo_and_privacy() -> None:
     res_novel = eye.observe(novel_frame)
     assert res_novel.surprise > 0.20
 
-    # Privacy-by-construction buffer purge
+    # Privacy-by-construction buffer purge + revoke_all_consent + lightweight state persistence
     eye.purge_ephemeral_buffers()
     assert eye.status_snapshot()["ephemeral_buffers_active"] is False
+
+    state_file = eye.save_lightweight_state(tmp_path / "live_eye_state.json")
+    assert state_file.stat().st_size < 16384
+    raw_txt = state_file.read_text(encoding="utf-8")
+    assert "ephemeral_frame" not in raw_txt
+    eye2 = LiveEyeEngine()
+    assert eye2.load_lightweight_state(state_file) is True
+    assert eye2.step_count == eye.step_count
+    # Restored engine still enforces explicit opt-in consent before capturing new frames!
+    assert eye2.observe(calm_frame).action == SensoryAction.CONSENT_DENIED
+
+    eye.revoke_all_consent()
+    assert eye.observe(calm_frame).action == SensoryAction.CONSENT_DENIED
 
     # Export certified Bank-1 sensory gene
     gene = eye.export_bank1_sensory_gene()
@@ -108,8 +136,31 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
         assert step_out["ok"] is True
         assert step_out["mode"] == "dual_torus_ssm"
 
-        # 4. Authenticated kernel step (Live Eye mode with frame)
+        # 4. Authenticated Live Eye step fails closed with CONSENT_DENIED before explicit opt-in
         frame_8x8 = [[100.0] * 8 for _ in range(8)]
+        req_eye_denied = urllib.request.Request(
+            f"{base}/prime/kernel/step",
+            data=json.dumps({"frame": frame_8x8}).encode("utf-8"),
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_eye_denied, timeout=3) as resp:
+            eye_denied = json.loads(resp.read().decode("utf-8"))
+        assert eye_denied["ok"] is True
+        assert eye_denied["result"]["action"] == "CONSENT_DENIED"
+
+        # 4b. Grant explicit camera/mic/voice consent via /prime/live-eye/consent -> Live Eye step succeeds
+        req_consent = urllib.request.Request(
+            f"{base}/prime/live-eye/consent",
+            data=json.dumps({"camera": True, "microphone": True, "voice_output": True}).encode("utf-8"),
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_consent, timeout=3) as resp:
+            consent_out = json.loads(resp.read().decode("utf-8"))
+        assert consent_out["ok"] is True
+        assert consent_out["consent"]["camera_enabled"] is True
+
         req_eye = urllib.request.Request(
             f"{base}/prime/kernel/step",
             data=json.dumps({"frame": frame_8x8}).encode("utf-8"),
@@ -120,6 +171,29 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
             eye_out = json.loads(resp.read().decode("utf-8"))
         assert eye_out["ok"] is True
         assert eye_out["mode"] == "live_eye"
+        assert eye_out["result"]["action"] != "CONSENT_DENIED"
+
+        # 4c. Theseus crystallization export & lightweight state persistence endpoints
+        req_crys = urllib.request.Request(
+            f"{base}/prime/theseus/crystallize", headers=auth_headers, method="GET"
+        )
+        with urllib.request.urlopen(req_crys, timeout=3) as resp:
+            crys_out = json.loads(resp.read().decode("utf-8"))
+        assert crys_out["ok"] is True
+        assert crys_out["bundle"]["schema"] == "kin.crystallized_bundle/v1"
+
+        req_save = urllib.request.Request(
+            f"{base}/prime/theseus/save-state",
+            data=b"{}",
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_save, timeout=3) as resp:
+            save_out = json.loads(resp.read().decode("utf-8"))
+        assert save_out["ok"] is True
+        assert save_out["raw_media_persisted"] is False
+        assert save_out["theseus_state_bytes"] < 32768
+        assert save_out["live_eye_state_bytes"] < 16384
 
         # 5. Authenticated foundry spawn mounts Bank-1 inherited genes automatically
         req_spawn = urllib.request.Request(

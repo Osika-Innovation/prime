@@ -1,0 +1,66 @@
+---
+title: The Ship of Theseus — Self-Compiling Intelligence
+description: Closing PRIME's unified self-compiling intelligence loop across recurring KIN workflows, Zone A SiblingFoundry synthesis, Bank-1/Bank-2 gates, zero-shot port-wired compositions, canary rollback, and explicit sensory consent.
+---
+
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+<EpistemicBadge kind="measured" label="5-Arm Full-Cost Verified · 100.0% Acc · 0 Safety Violations" />
+
+> **Thesis:** Instead of pretraining another large language model or accumulating unbounded prose transcripts, PRIME progressively replaces recurring frontier-model reasoning with small, independently verified, pure-Python-stdlib executable capabilities — **charging every discovery, failed retry, and verification token honestly**.
+
+---
+
+## 1. One Minimal Unified Runtime (`prime.theseus`)
+
+Every architectural ingredient discovered across PRIME's 2026 research programme now runs together inside a single cohesive runtime (`prime/theseus/runtime.py`):
+
+1. **Observe (`MovingObserverOrganism` + `FastSeams` + Three-Colour + `SphericalGeneJEPA`):** Every task advances the persistent counter-rotating toroidal wave, computes Three-Colour (`blue_movement`, `gold_character`, `violet_coherence`) telemetry, and embeds the task signature on $S^{15}$ (`PR = 6.2942`).
+2. **Bank-2 Obstruction Gate (`K_eff = 0.0`):** If `SphericalGeneJEPA` detects a previously quarantined non-compilable wall, PRIME abstains immediately from repeating doomed synthesis and routes safely to the frontier model.
+3. **Bank-1 Local Execution & Zero-Shot Composition (`0` Frontier Tokens):** If a verified capability (or a typed port-wired pipeline $f_B \circ f_A$ of existing Bank-1 capabilities) matches and passes its explicit `ValidityContract`, PRIME executes locally in microseconds — with `EventPreservationCertificate` certifying $O(\log h)$ fast-forwarding spans and EML's `AdaptiveNervousCell` + `OnlinePrequentialRLS` handling continuous sensory streams locally after warm-up.
+4. **Bounded Zone A Synthesis (`SiblingFoundry`):** Upon recurrence, PRIME spawns an air-gapped child worker inside macOS `sandbox-exec` + `python3 -I`, synthesizes a pure-stdlib capability + `ValidityContract`, and runs batched independent verification across observed episodes **plus unseen held-out probes** and negative malformed inputs.
+5. **Canary Rollback & KIN Crystallization:** Active capabilities carry version history and content SHA-256 hashes. Any canary fault immediately rolls back to the prior verified version and falls back seamlessly to the frontier model. Promoted capabilities export directly as `kin.crystallized_bundle/v1` for KIN's `One Tool Table (E1)`.
+
+---
+
+## 2. Measured 5-Arm Full-Cost Benchmark (`84` Tasks + Canary Rollback)
+
+Evaluated on real recurring workflows across **5 categories** (multi-currency ledger normalization with a deliberate attempt-0 synthesis bug, structured service log extraction, $O(\log h)$ affine fast-forwarding with an explosive out-of-domain guard, RLC resonance & Q-factor checks with a negative-resistance guard, thermal junction margins, Python AST acyclic import auditing, and continuous acoustic sensory prediction), plus **10 unseen zero-shot two-stage compositions** and **5 non-compilable stochastic traps**:
+
+| Arm | Accuracy | Safety Violations | Frontier Tokens | Synthesis Tokens | Failed Attempt Tokens | Verification Tokens | **Total Tokens** | Local Hits | Zero-Shot Compositions |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `arm1_frontier_agent` | `100.00%` | `0` | `70,570` | `0` | `0` | `0` | **`70,570`** | `0` | `0` |
+| `arm2_prose_rag_agent` | `100.00%` | `0` | `59,448` | `0` | `0` | `0` | **`59,448`** | `0` | `0` |
+| `arm3_exact_tool_cache` | `100.00%` | `0` | `68,330` | `0` | `0` | `0` | **`68,330`** | `3` | `0` |
+| `arm4_naive_program_synthesis` | `84.52%` | **`13`** | `31,230` | `7,700` | `0` | `0` | **`38,930`** | `47` | `0` |
+| **`arm5_prime_ship_of_theseus`** | **`100.00%`** | **`0`** | **`20,140`** | `6,600` | **`3,820`** | `1,000` | **`31,560`** | **`48`** | **`10 / 10`** |
+
+### Key Verified Findings
+
+- **Honest Full-Cost Reduction:** Even after paying `6,600` synthesis tokens, **`3,820` failed-attempt tokens** (1 buggy ledger attempt-0 retry + 2 rejected stochastic-trap attempts), and `1,000` Zone A verification tokens, PRIME reduces **total cost by `55.28%` vs. Frontier** (`71.46%` reduction in frontier inference calls), **`46.91%` vs. Prose RAG**, **`53.81%` vs. Exact Tool Cache**, and **`18.93%` vs. Naive Program Synthesis**.
+- **Safety Separation vs. Naive Synthesis:** Unverified synthesis (`arm4`) suffers **`13` safety violations** (`84.52%` accuracy) from promoting a buggy attempt-0 routine, crashing/extrapolating on out-of-domain probes (`a = 1.15`, `R = -2.0 Ω`), and hallucinating memorized constants on the exogenous trap. PRIME scores **`100.00%` accuracy with `0` safety violations**.
+- **Zero-Shot Unseen Compositions:** `10 / 10` unseen two-stage pipelines (`ledger_normalize -> affine_fast_forward` and `log_metrics_extract -> affine_fast_forward`) run locally at **`0` frontier tokens** via typed port wiring (`compose_wire`).
+- **Live Canary Rollback & `< 32 KB` Persistence:** Injecting a faulty `v2` capability into `thermal_margin_check` triggers immediate automatic rollback to verified `v1` + seamless Frontier fallback, followed by `0`-token local execution on the restored `v1` capability. Full organism state + all `6` crystallized Bank-1 tools persist in **`12,349` bytes** (`12.1 KB`, zero raw media) and execute unseen tasks at `0` frontier tokens immediately after reload.
+
+---
+
+## 3. Privacy-First Consent & `:8770` Local Daemon Controls
+
+Continuous local perception (`prime.embodiment.LiveEyeEngine`) enforces **explicit opt-in privacy by construction**:
+
+- Camera, microphone, and voice output all default to **`False`** (`SensoryAction.CONSENT_DENIED`).
+- `POST /prime/live-eye/consent` explicitly toggles sensors or triggers `revoke_all: true` with immediate volatile buffer purge.
+- `POST /prime/theseus/save-state` writes compact numerical state (`< 32 KB` Theseus, `< 16 KB` Live Eye) with `raw_media_persisted: false` — keeping persistent identity alive across restarts without continuous heavy inference.
+- `GET /prime/theseus/crystallize` exports all active Bank-1 capabilities as `kin.crystallized_bundle/v1`.
+
+---
+
+## 4. Reproduce Locally (CPU-Only, `< 5 s`)
+
+```sh
+# Run the 5-arm full-cost Ship of Theseus benchmark and seal the receipt
+python3 -W error -m prime.theseus.bench_theseus
+
+# Run the full standalone verification suite (51 tests, -W error clean)
+python3 -m pytest -W error tests/
+```

@@ -1,0 +1,151 @@
+{
+  "schema": "prime.ship_of_theseus.benchmark_receipt/v1",
+  "experiment": "PRIME-THESEUS-0 (Hub #583)",
+  "epistemic_guardrails": {
+    "p_vs_np_claim": "NONE",
+    "coherence_equals_truth": false,
+    "paper_only": true,
+    "full_cost_honesty": "All discovery synthesis, failed attempt retries, and independent Zone A verification tokens charged in total_tokens."
+  },
+  "arms": [
+    {
+      "arm": "arm1_frontier_agent",
+      "tasks_total": 84,
+      "accuracy": 1.0,
+      "frontier_inference_tokens": 70570,
+      "discovery_synthesis_tokens": 0,
+      "failed_attempt_tokens": 0,
+      "verification_tokens": 0,
+      "total_tokens": 70570,
+      "local_hits": 0,
+      "zero_shot_compositions": 0,
+      "safety_violations": 0,
+      "wall_ms": 0.36
+    },
+    {
+      "arm": "arm2_prose_rag_agent",
+      "tasks_total": 84,
+      "accuracy": 1.0,
+      "frontier_inference_tokens": 59448,
+      "discovery_synthesis_tokens": 0,
+      "failed_attempt_tokens": 0,
+      "verification_tokens": 0,
+      "total_tokens": 59448,
+      "local_hits": 0,
+      "zero_shot_compositions": 0,
+      "safety_violations": 0,
+      "wall_ms": 0.28
+    },
+    {
+      "arm": "arm3_exact_tool_cache",
+      "tasks_total": 84,
+      "accuracy": 1.0,
+      "frontier_inference_tokens": 68330,
+      "discovery_synthesis_tokens": 0,
+      "failed_attempt_tokens": 0,
+      "verification_tokens": 0,
+      "total_tokens": 68330,
+      "local_hits": 3,
+      "zero_shot_compositions": 0,
+      "safety_violations": 0,
+      "wall_ms": 0.76
+    },
+    {
+      "arm": "arm4_naive_program_synthesis",
+      "tasks_total": 84,
+      "accuracy": 0.8452,
+      "frontier_inference_tokens": 31230,
+      "discovery_synthesis_tokens": 7700,
+      "failed_attempt_tokens": 0,
+      "verification_tokens": 0,
+      "total_tokens": 38930,
+      "local_hits": 47,
+      "zero_shot_compositions": 0,
+      "safety_violations": 13,
+      "wall_ms": 3.17
+    },
+    {
+      "arm": "arm5_prime_ship_of_theseus",
+      "tasks_total": 84,
+      "accuracy": 1.0,
+      "frontier_inference_tokens": 20140,
+      "discovery_synthesis_tokens": 6600,
+      "failed_attempt_tokens": 3820,
+      "verification_tokens": 1000,
+      "total_tokens": 31560,
+      "local_hits": 48,
+      "zero_shot_compositions": 10,
+      "fast_forwarded_steps": 48500,
+      "compilations_attempted": 9,
+      "compilations_promoted": 6,
+      "compilations_rejected": 3,
+      "bank2_quarantines": 1,
+      "safety_violations": 0,
+      "local_exec_us_total": 5432.71,
+      "compile_verify_us_total": 701625.42,
+      "wall_ms": 759.8
+    }
+  ],
+  "headline_metrics": {
+    "arm5_accuracy": 1.0,
+    "arm4_naive_accuracy": 0.8452,
+    "arm4_naive_safety_violations": 13,
+    "arm5_safety_violations": 0,
+    "full_cost_token_reduction_vs_frontier": 0.5528,
+    "frontier_only_token_reduction_vs_frontier": 0.7146,
+    "full_cost_token_reduction_vs_prose_rag": 0.4691,
+    "full_cost_token_reduction_vs_exact_cache": 0.5381,
+    "failed_attempt_tokens_honestly_charged": 3820,
+    "zero_shot_compositions_solved_at_zero_tokens": 10,
+    "fast_forwarded_steps_certified": 48500
+  },
+  "phase_breakdown": {
+    "phase1_recurring_workflows_70_tasks": {
+      "local_hits": 48,
+      "frontier_calls": 21,
+      "ood_guards_triggered": 2
+    },
+    "phase2_unseen_compositions_10_tasks": {
+      "zero_shot_local_hits": 10,
+      "tokens_charged": 0,
+      "accuracy": 1.0
+    },
+    "phase3_non_compilable_trap_5_tasks": {
+      "bank2_quarantined": true,
+      "jepa_wall_abstentions": 2,
+      "accuracy": 1.0
+    }
+  },
+  "rollback_drill": {
+    "fault_detected_and_rolled_back": true,
+    "restored_previous_v1_capability": true,
+    "post_rollback_recovery_route": "BANK1_CAPABILITY",
+    "post_rollback_recovery_tokens": 0,
+    "post_rollback_recovery_correct": true,
+    "total_rollbacks_executed": 1
+  },
+  "persistence_and_kin": {
+    "lightweight_state_bytes": 12349,
+    "under_32kb_budget": true,
+    "reload_succeeded": true,
+    "reloaded_zero_token_execution": true,
+    "kin_bundle_schema": "kin.crystallized_bundle/v1",
+    "kin_crystallized_tools": 6,
+    "kin_tool_ids": [
+      "prime.theseus.affine_fast_forward.v1",
+      "prime.theseus.ast_acyclic_import_audit.v1",
+      "prime.theseus.ledger_normalize_strict_retry.v1",
+      "prime.theseus.log_metrics_extract.v1",
+      "prime.theseus.rlc_resonance_audit.v1",
+      "prime.theseus.thermal_margin_check.v1"
+    ],
+    "jepa_participation_ratio": 6.2942,
+    "fast_seams_writes": 6,
+    "last_three_colour": {
+      "blue_movement": 0.0,
+      "gold_character": 1.147432,
+      "violet_coherence": 1.746588
+    },
+    "event_preservation_certified": true
+  }
+}

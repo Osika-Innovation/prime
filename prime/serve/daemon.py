@@ -2,11 +2,14 @@
 
 Implements the canonical PRIME <-> KIN runtime boundary documented in
 `docs/ECOSYSTEM_AND_INTERFACES.md`:
-  - `GET  /prime/health`            — Unauthenticated liveness + version + gene count
-  - `POST /prime/kernel/step`       — Authenticated multimodal / SSM step
-  - `GET  /prime/foundry/siblings`  — Authenticated Zone A SiblingFoundry roster
-  - `POST /prime/foundry/spawn`     — Authenticated Zone A child spawn with Bank-1 genes mounted
-  - `GET  /prime/observatory/feed`  — Authenticated telemetry, Bank-1 genes & SSM benchmark feed
+  - `GET  /prime/health`              — Unauthenticated liveness + version + gene count
+  - `POST /prime/kernel/step`         — Authenticated multimodal / SSM / MovingObserver step
+  - `POST /prime/live-eye/consent`    — Explicit opt-in / revoke-all webcam, mic, and voice controls
+  - `GET  /prime/theseus/crystallize` — Export verified Bank-1 tools as `kin.crystallized_bundle/v1`
+  - `POST /prime/theseus/save-state`  — Persist lightweight organism + Live Eye state (< 32 KB, zero raw media)
+  - `GET  /prime/foundry/siblings`    — Authenticated Zone A SiblingFoundry roster
+  - `POST /prime/foundry/spawn`       — Authenticated Zone A child spawn with Bank-1 genes mounted
+  - `GET  /prime/observatory/feed`    — Authenticated telemetry, Bank-1 genes, Live Eye & Theseus feed
 
 Zero third-party web frameworks (`http.server.ThreadingHTTPServer` stdlib only),
 strictly bound to `127.0.0.1`, constant-time Bearer token verification (`hmac.compare_digest`),
@@ -39,6 +42,7 @@ from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
 from prime.observer.moving_observer import MovingObserverConfig, MovingObserverOrganism
 from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
+from prime.theseus.runtime import ShipOfTheseusRuntime
 
 MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
 
@@ -73,6 +77,10 @@ class PrimeRuntimeContext:
         self.auth_token = _ensure_auth_token(self.state_dir, auth_token)
         self.lock = threading.Lock()
         self.live_eye = LiveEyeEngine()
+        self.live_eye_state_path = self.state_dir / "live_eye_persistent_state.json"
+        self.live_eye.load_lightweight_state(self.live_eye_state_path)
+        self.theseus = ShipOfTheseusRuntime(self.state_dir / "theseus")
+        self.theseus.load_lightweight_state()
         self.observer = MovingObserverOrganism(
             MovingObserverConfig(name="prime_daemon_moving_observer")
         )
@@ -195,6 +203,12 @@ def create_prime_server(
                 self._send_json(HTTPStatus.OK, {"ok": True, "lineage": lineage})
                 return
 
+            if path == "/prime/theseus/crystallize":
+                with ctx.lock:
+                    bundle = ctx.theseus.export_kin_crystallized_bundle()
+                self._send_json(HTTPStatus.OK, {"ok": True, "bundle": bundle})
+                return
+
             if path == "/prime/observatory/feed":
                 with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
                     genes = [
@@ -208,6 +222,7 @@ def create_prime_server(
                         for g in store.load_bank1_genes().values()
                     ]
                     eye = ctx.live_eye.status_snapshot()
+                    theseus_snap = ctx.theseus.status_snapshot()
                     lineage = foundry.list_lineage()
                     n_sibs = len(lineage.get("siblings", []))
                 self._send_json(
@@ -216,6 +231,7 @@ def create_prime_server(
                         "ok": True,
                         "bank1_genes": genes,
                         "live_eye": eye,
+                        "theseus": theseus_snap,
                         "moving_observer": {
                             "tick": ctx.observer.tick,
                             "state_memory_bytes": ctx.observer.state_memory_bytes,
@@ -289,6 +305,36 @@ def create_prime_server(
                         },
                     )
                     return
+
+            if path == "/prime/live-eye/consent":
+                with ctx.lock:
+                    if bool(payload.get("revoke_all", False)):
+                        pol = ctx.live_eye.revoke_all_consent()
+                    else:
+                        pol = ctx.live_eye.set_consent(
+                            camera=payload.get("camera_enabled") if "camera_enabled" in payload else payload.get("camera"),
+                            microphone=payload.get("microphone_enabled") if "microphone_enabled" in payload else payload.get("microphone"),
+                            voice_output=payload.get("voice_output_enabled") if "voice_output_enabled" in payload else payload.get("voice_output"),
+                        )
+                self._send_json(HTTPStatus.OK, {"ok": True, "consent": pol})
+                return
+
+            if path == "/prime/theseus/save-state":
+                with ctx.lock:
+                    t_path = ctx.theseus.save_lightweight_state()
+                    e_path = ctx.live_eye.save_lightweight_state(ctx.live_eye_state_path)
+                    t_bytes = t_path.stat().st_size
+                    e_bytes = e_path.stat().st_size
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "theseus_state_bytes": t_bytes,
+                        "live_eye_state_bytes": e_bytes,
+                        "raw_media_persisted": False,
+                    },
+                )
+                return
 
             if path == "/prime/foundry/spawn":
                 name = str(payload.get("name", "prime-worker"))[:48]

@@ -20,21 +20,23 @@ PRIME has a minimal dependency footprint (`Python >= 3.9` and `numpy`, with `100
 # 1. Install in editable mode
 python3 -m pip install -e .
 
-# 2. Run the standalone verification suite
+# 2. Run the standalone verification suite (51 tests, -W error clean)
 python3 -m pytest -W error tests/
 
-# 3. Run the 8-arm Moving Observer + Hardware + Acoustic benchmark (< 4 s on CPU)
+# 3. Run the 5-arm full-cost Ship of Theseus self-compiling benchmark (< 4 s on CPU)
+python3 -W error -m prime.theseus.bench_theseus
+
+# 4. Run the 8-arm Moving Observer + Hardware + Acoustic benchmark (< 4 s on CPU)
 python3 -W error -m prime.observer.bench_moving_observer
 
-# 4. Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark (< 2 s on CPU)
+# 5. Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark (< 2 s on CPU)
 python3 -W error -m prime.ssm.bench_frontier
 
-# 4. Run the standalone :8770 loopback daemon self-check
+# 6. Run the standalone :8770 loopback daemon self-check
 python3 -m prime.serve --check-only --state-dir /tmp/prime_check
 
-# 5. Build and audit the Astro Starlight public website & Interactive Atlases (_site/)
-(cd website && npm install && npm run build)
-python3 tools/finalize_site.py
+# 7. Build and audit the Astro Starlight public website & Interactive Atlases (_site/)
+python3 tools/build_site.py
 python3 tools/audit_public.py
 ```
 

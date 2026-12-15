@@ -12,6 +12,7 @@ from prime.embodiment.live_eye import (
     LiveEyeEngine,
     LiveEyeStepResult,
     SensoryAction,
+    SensoryConsentPolicy,
 )
 from prime.genes.executable_gene_kernel import (
     ComputationalTask,
@@ -65,6 +66,15 @@ from prime.ssm.cracked_seam_ssm import (
     PRESET_VARIANTS,
     quantize_ternary,
 )
+from prime.theseus.runtime import (
+    CompiledCapability,
+    ExecutionOutcome,
+    FullCostAccount,
+    ShipOfTheseusRuntime,
+    ValidityContract,
+    WorkflowKind,
+    WorkflowTask,
+)
 
 __version__ = "0.1.0"
 
@@ -72,6 +82,7 @@ __all__ = [
     "AdaptiveNervousCell",
     "BinaryBoundaryCodec",
     "CoherentBlockSeamScheduler",
+    "CompiledCapability",
     "ComputationalTask",
     "CouplingGeometry",
     "CrackedSeamConfig",
@@ -80,7 +91,9 @@ __all__ = [
     "EventPreservationCertificate",
     "ExecutableGene",
     "ExecutableGeneStore",
+    "ExecutionOutcome",
     "FastSeamsMemory",
+    "FullCostAccount",
     "FullCostLedger",
     "Gene",
     "GeometryChartContract",
@@ -98,7 +111,9 @@ __all__ = [
     "PrimeRuntimeContext",
     "SectorDecomposition",
     "SensoryAction",
+    "SensoryConsentPolicy",
     "SharedFernLogosRegistry",
+    "ShipOfTheseusRuntime",
     "SiblingFoundry",
     "SphericalGeneJEPA",
     "SubstrateProfile",
@@ -107,6 +122,9 @@ __all__ = [
     "TheoremXFastForwarder",
     "TiedFeedbackEqPropHead",
     "TransformationKind",
+    "ValidityContract",
+    "WorkflowKind",
+    "WorkflowTask",
     "__version__",
     "build_seatbelt_profile",
     "build_task_probe_cache",
