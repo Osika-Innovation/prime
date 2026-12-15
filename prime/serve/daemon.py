@@ -36,6 +36,7 @@ from prime.genes.executable_gene_kernel import (
     mount_inherited_genes_for_sibling,
 )
 from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
+from prime.observer.moving_observer import MovingObserverConfig, MovingObserverOrganism
 from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
 
@@ -72,13 +73,16 @@ class PrimeRuntimeContext:
         self.auth_token = _ensure_auth_token(self.state_dir, auth_token)
         self.lock = threading.Lock()
         self.live_eye = LiveEyeEngine()
+        self.observer = MovingObserverOrganism(
+            MovingObserverConfig(name="prime_daemon_moving_observer")
+        )
         self.ssm = DualTorusCrackedSeamSSM(
             PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4
         )
-        # Seed canonical Bank-1 SSM gene if empty so standalone foundry spawns immediately inherit executable DNA
+        # Seed canonical Bank-1 Moving Observer gene if empty so spawned siblings immediately inherit executable DNA
         with self.open_gene_store() as store:
             if len(store.load_bank1_genes()) == 0:
-                store.publish_bank1_gene(self.ssm.export_bank1_linear_gene())
+                store.publish_bank1_gene(self.observer.export_bank1_gene())
 
     @contextmanager
     def open_gene_store(self) -> Iterator[ExecutableGeneStore]:
@@ -211,6 +215,13 @@ def create_prime_server(
                         "ok": True,
                         "bank1_genes": genes,
                         "live_eye": eye,
+                        "moving_observer": {
+                            "tick": ctx.observer.tick,
+                            "state_memory_bytes": ctx.observer.state_memory_bytes,
+                            "fast_seams_writes": ctx.observer.fast_seams.writes,
+                            "topology_nodes": ctx.observer.topology.n_nodes,
+                            "recommended_substrate": ctx.observer.recommend_substrate(population_k=1, can_fast_forward=True),
+                        },
                         "sibling_count": n_sibs,
                     },
                 )
@@ -246,8 +257,25 @@ def create_prime_server(
                         self._send_json(HTTPStatus.OK, {"ok": True, "mode": "live_eye", "result": res.to_dict()})
                         return
                     u = np.asarray(payload.get("u", [0.0, 0.0, 0.0, 0.0]), dtype=np.float64)
+                    if u.shape == (6,) or payload.get("mode") == "moving_observer":
+                        kv_w = None
+                        if "kv_write" in payload and isinstance(payload["kv_write"], list) and len(payload["kv_write"]) == 2:
+                            kv_w = (np.asarray(payload["kv_write"][0], dtype=np.float64), np.asarray(payload["kv_write"][1], dtype=np.float64))
+                        kv_q = None if "kv_query" not in payload else np.asarray(payload["kv_query"], dtype=np.float64)
+                        feat, rep, kv_out = ctx.observer.step(u, kv_write=kv_w, kv_query=kv_q)
+                        self._send_json(
+                            HTTPStatus.OK,
+                            {
+                                "ok": True,
+                                "mode": "moving_observer",
+                                "report": rep.to_dict(),
+                                "kv_recalled": None if kv_out is None else [round(float(v), 6) for v in kv_out],
+                                "feature_norm": round(float(np.linalg.norm(feat)), 6),
+                            },
+                        )
+                        return
                     if u.shape != (4,):
-                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "u_must_be_4d_vector"})
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "u_must_be_4d_or_6d_vector"})
                         return
                     feat, tel = ctx.ssm.step(u)
                     self._send_json(

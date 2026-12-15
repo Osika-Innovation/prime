@@ -52,6 +52,7 @@ export default defineConfig({
         {
           label: 'Architectural Frontier',
           items: [
+            { label: 'The Moving Observer Organism', slug: 'frontier/moving-observer-organism' },
             { label: 'Ultimate JEPA & Neuromorphic SSMs', slug: 'frontier/jepa-neuromorphic-ssm' },
           ],
         },

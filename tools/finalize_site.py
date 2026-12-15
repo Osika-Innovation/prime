@@ -22,6 +22,10 @@ OUT_DIR = ROOT / "_site"
 CATALOG_PATH = ROOT / "site" / "catalog.json"
 
 ATLAS_METADATA: dict[str, tuple[str, str]] = {
+    "prime_moving_observer_2026_atlas.html": (
+        "PRIME Genesis — The Moving Observer & 2026 Evolution Atlas",
+        "Interactive 2026 provenance timeline, live two-clock Moving Observer & 5/7 topology growth simulator, SIMD-32 compaction heatmap, and verified 8-arm shootout.",
+    ),
     "prime_geometric_atlas.html": (
         "PRIME Geometric Atlas (Chapters 1–24)",
         "Live interactive visual monograph spanning observable intertwining, Two Cats, Butterfly & Cathedral, Project Interstellar, and Apple M5 Project Native.",
@@ -88,6 +92,12 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "url": "/prime/geometry/project-plato/",
         "group": "Geometric Dynamics",
         "description": "Theorems I–X, Five-Pillar Discoverability Law, Z[zeta_15] & icosian E8 charts (14.80x Gram conditioning), and Universal Geometry Compiler.",
+    },
+    {
+        "title": "The Moving Observer — Canonical Organism",
+        "url": "/prime/frontier/moving-observer-organism/",
+        "group": "Architectural Frontier",
+        "description": "Two-clock non-freezing dual-torus wave SSM, FastSeams O(1) recall, tied-feedback EqProp + 5/7 growth, SIMD-32 compaction, and chiral voice-vs-echo.",
     },
     {
         "title": "Ultimate JEPA & Neuromorphic SSMs",

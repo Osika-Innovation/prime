@@ -16,12 +16,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-from prime.genes.executable_gene_kernel import ExecutableGene, JEPA_DIM
-from prime.genes.quantum_resonator_compression import mv
-from prime.ssm.cracked_seam_ssm import (
-    CrackedSeamConfig,
-    DualTorusCrackedSeamSSM,
-    PRESET_VARIANTS,
+from prime.genes.executable_gene_kernel import ExecutableGene
+from prime.genes.quantum_resonator_compression import mm, mv
+from prime.observer.moving_observer import (
+    MovingObserverConfig,
+    MovingObserverOrganism,
 )
 
 LATENT_DIM = 32  # S^31 hypersphere world-model latent manifold
@@ -55,6 +54,9 @@ class LiveEyeStepResult:
     spike_fired_frac: float
     frontier_tokens_spent: int
     latent_norm: float
+    seam_position: int = 0
+    seam_aperture: float = 0.0
+    coupling_geometry: str = "QUIET_COAST"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -67,6 +69,9 @@ class LiveEyeStepResult:
             "spike_fired_frac": round(self.spike_fired_frac, 4),
             "frontier_tokens_spent": self.frontier_tokens_spent,
             "latent_norm": round(self.latent_norm, 6),
+            "seam_position": self.seam_position,
+            "seam_aperture": round(self.seam_aperture, 4),
+            "coupling_geometry": self.coupling_geometry,
         }
 
 
@@ -92,9 +97,15 @@ class LiveEyeEngine:
         self.z_state = _unit_sphere(np.ones(LATENT_DIM, dtype=np.float64))
         self.z_pred = self.z_state.copy()
 
-        # Dual-torus cracked-seam SSM for chiral audiovisual reflex & self-echo cancellation
-        self.ssm = DualTorusCrackedSeamSSM(
-            PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4
+        # Canonical Moving Observer organism (non-freezing dual-torus + dynamic seam + FastSeams + EML router)
+        self.observer = MovingObserverOrganism(
+            MovingObserverConfig(
+                name="live_eye_moving_observer",
+                n_modes=12,
+                input_dim=6,
+                kappa_rec=0.0,
+                selective_reciprocal_seam=True,
+            )
         )
         self._prev_patch: Optional[np.ndarray] = None
         self._ephemeral_frame: Optional[np.ndarray] = None
@@ -154,17 +165,19 @@ class LiveEyeEngine:
         r_pow = float(np.dot(r, r))
         if r_pow < 1e-12:
             return raw_energy, 0.0
-        # Quadrature pair (r, shifted r) cancels linear + 90-deg phase-shifted acoustic echo
-        r_quad = np.roll(r, 1)
-        r_quad[0] = 0.0
-        gram = np.array(
-            [[float(np.dot(r, r)), float(np.dot(r, r_quad))],
-             [float(np.dot(r_quad, r)), float(np.dot(r_quad, r_quad))]],
-            dtype=np.float64,
-        ) + 1e-8 * np.eye(2, dtype=np.float64)
-        rhs = np.array([float(np.dot(r, m)), float(np.dot(r_quad, m))], dtype=np.float64)
-        alpha = np.linalg.solve(gram, rhs)
-        residual = m - (alpha[0] * r + alpha[1] * r_quad)
+        # Multi-lag chiral quadrature + odd-cubic speaker-nonlinearity echo projector
+        lags = min(8, n)
+        cols = [np.roll(r, k) for k in range(lags)]
+        for k in range(lags):
+            cols[k][:k] = 0.0
+        if lags >= 3:
+            cols.append(cols[2] ** 3)
+        if lags >= 5:
+            cols.append(cols[4] ** 3)
+        Phi = np.column_stack(cols)
+        gram = mm(Phi.T, Phi) + 1e-6 * np.eye(Phi.shape[1], dtype=np.float64)
+        alpha = np.linalg.solve(gram, mv(Phi.T, m))
+        residual = m - mv(Phi, alpha)
         ext_energy = float(np.sqrt(np.mean(residual ** 2)))
         supp_db = 20.0 * math.log10(max(raw_energy, 1e-9) / max(ext_energy, 1e-9))
         return ext_energy, max(0.0, supp_db)
@@ -196,17 +209,19 @@ class LiveEyeEngine:
         # Chiral self-echo suppression
         ext_voice, echo_supp_db = self._chiral_audio_filter(mic_pcm, speaker_ref_pcm)
 
-        # Feed compact 4D sensory packet into the Dual-Torus Cracked Seam SSM
-        u_ssm = np.array(
+        # Feed compact 6D sensory packet into the canonical Moving Observer organism
+        u_obs = np.array(
             [
                 float(np.mean(patch)) - 0.5,
                 motion,
                 ext_voice - (0.05 if is_speaking else 0.0),
-                surprise,
+                surprise + ext_voice,
+                float(np.std(patch)),
+                1.0 if is_speaking else 0.0,
             ],
             dtype=np.float64,
         )
-        _feat, ssm_tel = self.ssm.step(u_ssm)
+        _feat, obs_rep, _kv = self.observer.step(u_obs, external_character=surprise)
 
         # Online low-cost tangent predictor update (keeps calm scenes at near-zero surprise)
         err = z_obs - self.z_pred
@@ -231,7 +246,7 @@ class LiveEyeEngine:
             self.total_frontier_escalations += 1
         elif surprise >= self.cfg.surprise_observe_threshold or motion >= 0.12:
             action = SensoryAction.OBSERVE_CLOSER
-        elif ssm_tel["fired_frac"] > 0.0 or ext_voice > 0.05:
+        elif obs_rep.spike_fired_frac > 0.0 or ext_voice > 0.05:
             action = SensoryAction.UPDATE_WORLD_MODEL
         else:
             action = SensoryAction.QUIET
@@ -244,9 +259,12 @@ class LiveEyeEngine:
             motion_energy=motion,
             external_voice_energy=ext_voice,
             self_echo_suppression_db=echo_supp_db,
-            spike_fired_frac=float(ssm_tel["fired_frac"]),
+            spike_fired_frac=float(obs_rep.spike_fired_frac),
             frontier_tokens_spent=frontier_tokens,
             latent_norm=float(np.linalg.norm(self.z_state)),
+            seam_position=obs_rep.seam_position,
+            seam_aperture=obs_rep.seam_aperture,
+            coupling_geometry=obs_rep.coupling_geometry.value,
         )
         self.history.append(res.to_dict())
         if len(self.history) > 128:
@@ -259,8 +277,8 @@ class LiveEyeEngine:
         self._ephemeral_audio = None
 
     def export_bank1_sensory_gene(self) -> ExecutableGene:
-        """Export the certified linear interior of the Live Eye SSM as a Bank-1 ExecutableGene."""
-        return self.ssm.export_bank1_linear_gene(gene_id="exec:prime_live_eye:chiral_reflex_ssm")
+        """Export the certified linear interior of the Live Eye Moving Observer as a Bank-1 ExecutableGene."""
+        return self.observer.export_bank1_gene(gene_id="exec:prime_live_eye:moving_observer_reflex")
 
     def status_snapshot(self) -> Dict[str, Any]:
         return {
@@ -269,5 +287,6 @@ class LiveEyeEngine:
             "latent_dim": LATENT_DIM,
             "ephemeral_buffers_active": (self._ephemeral_frame is not None or self._ephemeral_audio is not None),
             "total_frontier_escalations": self.total_frontier_escalations,
+            "recommended_substrate": self.observer.recommend_substrate(population_k=1, can_fast_forward=True),
             "last_event": self.history[-1] if self.history else None,
         }

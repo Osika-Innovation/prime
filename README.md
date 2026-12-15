@@ -23,7 +23,10 @@ python3 -m pip install -e .
 # 2. Run the standalone verification suite
 python3 -m pytest -W error tests/
 
-# 3. Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark (< 2 s on CPU)
+# 3. Run the 8-arm Moving Observer + Hardware + Acoustic benchmark (< 4 s on CPU)
+python3 -W error -m prime.observer.bench_moving_observer
+
+# 4. Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark (< 2 s on CPU)
 python3 -W error -m prime.ssm.bench_frontier
 
 # 4. Run the standalone :8770 loopback daemon self-check
