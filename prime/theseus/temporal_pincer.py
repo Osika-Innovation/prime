@@ -121,6 +121,7 @@ def _sample_stats(U: np.ndarray, eps: float = 1e-6) -> Dict[str, Any]:
         "mean": mean,
         "centered": centered,
         "cov": cov,
+        "eigs_pos": eigs_pos,
         "total_energy": total_energy,
         "var_mean": var_mean,
         "f_var": f_var,
@@ -140,20 +141,24 @@ def sadl_excitation(
 
     Normalizes covariance by UNCENTERED energy e_U = max(||U||_F^2 / (N d), eps),
     catching BOTH dominant shared-mean components AND low-rank spectral collapse.
+
+    Uses the exact symmetric PSD spectral identity
+    ``log det(I_d + gamma * cov / e_U) = sum_i log(1 + gamma * lambda_i / e_U)``
+    from ``eigvalsh(cov)`` — avoiding redundant LU factorization and Apple
+    Accelerate ``dgetrf`` spurious FPU RuntimeWarnings on high-dim SPD matrices.
     """
     if gamma <= 0.0 or eps <= 0.0:
         raise ValueError("gamma and eps must be positive")
     st = _sample_stats(U, eps=eps)
     n, d = st["n"], st["d"]
     m_u = min(d, n - 1)
-    rel_cov = st["cov"] / st["total_energy"]
-    eye_d = np.eye(d, dtype=np.float64)
-    sign, logdet = np.linalg.slogdet(eye_d + float(gamma) * rel_cov)
-    if sign <= 0.0 or not math.isfinite(float(logdet)):
+    rel_eigs = st["eigs_pos"] / st["total_energy"]
+    logdet = float(np.sum(np.log1p(float(gamma) * rel_eigs)))
+    if not math.isfinite(logdet) or logdet < 0.0:
         f_exc = 0.0
     else:
         max_val = float(m_u) * math.log1p(float(gamma) * float(d) / float(m_u))
-        f_exc = max(0.0, min(1.0, float(logdet) / max(1e-12, max_val)))
+        f_exc = max(0.0, min(1.0, logdet / max(1e-12, max_val)))
     return f_exc, st
 
 

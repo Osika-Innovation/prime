@@ -2,16 +2,16 @@
   "dual_run_bit_identical": true,
   "json_null_count": 0,
   "runtime_telemetry": {
-    "clone_1024B_ms": 0.3353,
-    "clone_4096B_ms": 0.321,
-    "fresh_1024B_ms": 0.9596,
-    "fresh_4096B_ms": 2.7822,
-    "hardware_vs_pure_python_ratio": 315.5,
-    "hashlib_25_msgs_ms": 0.0103,
-    "pure_python_25_msgs_ms": 3.247,
-    "speedup_1024B_midstate": 2.8619,
-    "speedup_16B_neg_control": 0.991,
-    "speedup_4096B_midstate": 8.6683
+    "clone_1024B_ms": 0.339,
+    "clone_4096B_ms": 0.3238,
+    "fresh_1024B_ms": 0.9917,
+    "fresh_4096B_ms": 2.8996,
+    "hardware_vs_pure_python_ratio": 358.14,
+    "hashlib_25_msgs_ms": 0.0095,
+    "pure_python_25_msgs_ms": 3.388,
+    "speedup_1024B_midstate": 2.925,
+    "speedup_16B_neg_control": 1.0657,
+    "speedup_4096B_midstate": 8.9551
   },
   "schema": "plato_mirror_inverse_receipt/1.0",
   "science": {
@@ -59,8 +59,8 @@
           "has_collision_witness": false,
           "k_eff": 1.0,
           "kappa_bits": 1.5236,
-          "sadl_k_exc": -1.0,
-          "sadl_k_tr": -1.0,
+          "sadl_k_exc": 0.946355,
+          "sadl_k_tr": 0.999924,
           "task_id": "M01",
           "test_accuracy": 1.0,
           "test_max_err": 3.608e-15,
@@ -394,5 +394,5 @@
       "zero_approximation": true
     }
   },
-  "science_sha256": "7797b8676f1e52d001a91b0fbb244807c57040609da44d21cec1e27f6236f87c"
+  "science_sha256": "638d0364217c6cafc40cbe0b8717fffd06f33e20e4c7234721ef7cef646b9a71"
 }
