@@ -173,7 +173,57 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
         assert eye_out["mode"] == "live_eye"
         assert eye_out["result"]["action"] != "CONSENT_DENIED"
 
-        # 4c. Theseus crystallization export & lightweight state persistence endpoints
+        # 4c. Operational Ship of Theseus loop over :8770 HTTP (run -> promote -> 0-token local -> compose -> rollback)
+        inv_p0 = {"items": [{"qty": 2, "unit_eur": 100.0}], "vat_pct": 25.0, "discount_pct": 0.0}
+        inv_p1 = {"items": [{"qty": 1, "unit_eur": 80.0}], "vat_pct": 25.0, "discount_pct": 10.0}
+        inv_p2 = {"items": [{"qty": 4, "unit_eur": 50.0}], "vat_pct": 25.0, "discount_pct": 0.0}
+        inv_exp0 = {"net_eur": 200.0, "vat_eur": 50.0, "gross_eur": 250.0, "item_count": 1}
+        inv_exp1 = {"net_eur": 72.0, "vat_eur": 18.0, "gross_eur": 90.0, "item_count": 1}
+        inv_probes = [{"input": inv_p0, "expected": inv_exp0}, {"input": inv_p1, "expected": inv_exp1}]
+
+        for pay_i, exp_i in [(inv_p0, inv_exp0), (inv_p1, inv_exp1)]:
+            req_run = urllib.request.Request(
+                f"{base}/prime/theseus/run",
+                data=json.dumps({
+                    "family": "daemon_invoice",
+                    "kind": "data_transform",
+                    "payload": pay_i,
+                    "frontier_output": exp_i,
+                    "verification_probes": inv_probes,
+                }).encode("utf-8"),
+                headers=auth_headers,
+                method="POST",
+            )
+            with urllib.request.urlopen(req_run, timeout=5) as resp:
+                run_out = json.loads(resp.read().decode("utf-8"))
+            assert run_out["ok"] is True
+
+        req_local = urllib.request.Request(
+            f"{base}/prime/theseus/run",
+            data=json.dumps({"family": "daemon_invoice", "kind": "data_transform", "payload": inv_p2}).encode("utf-8"),
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_local, timeout=5) as resp:
+            local_out = json.loads(resp.read().decode("utf-8"))
+        assert local_out["ok"] is True
+        assert local_out["outcome"]["route"] == "BANK1_CAPABILITY"
+        assert local_out["outcome"]["tokens_charged"] == 0
+        assert local_out["outcome"]["output"]["gross_eur"] == 250.0
+
+        # Sensory cortex ingest route respects opt-in consent & low-power QUIET telemetry
+        req_sens = urllib.request.Request(
+            f"{base}/prime/sensory/ingest",
+            data=json.dumps({"value": 0.42, "modality": "os_telemetry"}).encode("utf-8"),
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_sens, timeout=3) as resp:
+            sens_out = json.loads(resp.read().decode("utf-8"))
+        assert sens_out["ok"] is True
+        assert sens_out["cortex_snapshot"]["power_budget_mode"] == "QUIET"
+
+        # Crystallize export & explicit rollback over HTTP
         req_crys = urllib.request.Request(
             f"{base}/prime/theseus/crystallize", headers=auth_headers, method="GET"
         )
@@ -181,6 +231,17 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
             crys_out = json.loads(resp.read().decode("utf-8"))
         assert crys_out["ok"] is True
         assert crys_out["bundle"]["schema"] == "kin.crystallized_bundle/v1"
+        assert crys_out["bundle"]["tool_count"] == 1
+
+        req_rb = urllib.request.Request(
+            f"{base}/prime/theseus/rollback",
+            data=json.dumps({"family": "daemon_invoice", "reason": "daemon_test_rollback"}).encode("utf-8"),
+            headers=auth_headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req_rb, timeout=3) as resp:
+            rb_out = json.loads(resp.read().decode("utf-8"))
+        assert rb_out["ok"] is True
 
         req_save = urllib.request.Request(
             f"{base}/prime/theseus/save-state",

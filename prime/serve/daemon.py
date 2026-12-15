@@ -4,12 +4,16 @@ Implements the canonical PRIME <-> KIN runtime boundary documented in
 `docs/ECOSYSTEM_AND_INTERFACES.md`:
   - `GET  /prime/health`              — Unauthenticated liveness + version + gene count
   - `POST /prime/kernel/step`         — Authenticated multimodal / SSM / MovingObserver step
-  - `POST /prime/live-eye/consent`    — Explicit opt-in / revoke-all webcam, mic, and voice controls
+  - `POST /prime/live-eye/consent`    — Explicit opt-in / revoke-all webcam, mic, voice & sensory audio controls
+  - `POST /prime/sensory/ingest`      — Low-power QUIET PersistentSensoryCortex + MovingObserver telemetry step
+  - `POST /prime/theseus/run`         — Execute everyday Kin task through self-compiling Ship of Theseus loop
+  - `POST /prime/theseus/compose`     — Execute CURVE CompositionContract-verified Bank-1 pipeline (`0` tokens)
+  - `POST /prime/theseus/rollback`    — Roll back an active Bank-1 capability to previous verified version
   - `GET  /prime/theseus/crystallize` — Export verified Bank-1 tools as `kin.crystallized_bundle/v1`
   - `POST /prime/theseus/save-state`  — Persist lightweight organism + Live Eye state (< 32 KB, zero raw media)
   - `GET  /prime/foundry/siblings`    — Authenticated Zone A SiblingFoundry roster
   - `POST /prime/foundry/spawn`       — Authenticated Zone A child spawn with Bank-1 genes mounted
-  - `GET  /prime/observatory/feed`    — Authenticated telemetry, Bank-1 genes, Live Eye & Theseus feed
+  - `GET  /prime/observatory/feed`    — Authenticated telemetry, Bank-1 genes, Live Eye, Sensory Cortex & Theseus feed
 
 Zero third-party web frameworks (`http.server.ThreadingHTTPServer` stdlib only),
 strictly bound to `127.0.0.1`, constant-time Bearer token verification (`hmac.compare_digest`),
@@ -42,7 +46,7 @@ from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
 from prime.observer.moving_observer import MovingObserverConfig, MovingObserverOrganism
 from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
-from prime.theseus.runtime import ShipOfTheseusRuntime
+from prime.theseus.runtime import ShipOfTheseusRuntime, WorkflowKind
 
 MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
 
@@ -316,7 +320,84 @@ def create_prime_server(
                             microphone=payload.get("microphone_enabled") if "microphone_enabled" in payload else payload.get("microphone"),
                             voice_output=payload.get("voice_output_enabled") if "voice_output_enabled" in payload else payload.get("voice_output"),
                         )
+                    ctx.theseus.set_audio_consent(bool(pol.get("microphone_enabled", False)))
                 self._send_json(HTTPStatus.OK, {"ok": True, "consent": pol})
+                return
+
+            if path == "/prime/sensory/ingest":
+                if "value" not in payload:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "value_required"})
+                    return
+                val = float(payload["value"])
+                modality = str(payload.get("modality", "os_telemetry"))
+                gt_ev = payload.get("ground_truth_event")
+                with ctx.lock:
+                    res_s = ctx.theseus.ingest_sensory_tick(
+                        val,
+                        modality=modality,
+                        ground_truth_event=None if gt_ev is None else bool(gt_ev),
+                    )
+                self._send_json(HTTPStatus.OK, res_s)
+                return
+
+            if path == "/prime/theseus/run":
+                fam = str(payload.get("family", "")).strip()
+                if not fam or not isinstance(payload.get("payload"), dict):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "family_and_payload_dict_required"})
+                    return
+                try:
+                    kind = WorkflowKind(str(payload.get("kind", WorkflowKind.DATA_TRANSFORM.value)))
+                except ValueError:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_workflow_kind"})
+                    return
+                raw_probes = payload.get("verification_probes", [])
+                probes = []
+                if isinstance(raw_probes, list):
+                    for pr in raw_probes:
+                        if isinstance(pr, dict) and isinstance(pr.get("input"), dict) and "expected" in pr:
+                            probes.append((pr["input"], pr["expected"]))
+                with ctx.lock:
+                    outcome = ctx.theseus.run_everyday_task(
+                        family=fam,
+                        kind=kind,
+                        payload=payload["payload"],
+                        task_description=str(payload.get("task_description", "")),
+                        frontier_output=payload.get("frontier_output"),
+                        verification_probes=probes,
+                        simulated_frontier_cost=int(payload.get("simulated_frontier_cost", 750)),
+                    )
+                    costs = ctx.theseus.costs.to_dict()
+                self._send_json(HTTPStatus.OK, {"ok": True, "outcome": outcome.to_dict(), "costs": costs})
+                return
+
+            if path == "/prime/theseus/compose":
+                fams = payload.get("families", [])
+                wire = payload.get("wire", [])
+                task_payload = payload.get("payload", {})
+                if not isinstance(fams, list) or not isinstance(task_payload, dict):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "families_list_and_payload_dict_required"})
+                    return
+                with ctx.lock:
+                    comp_res = ctx.theseus.compose_capabilities(
+                        [str(f) for f in fams],
+                        task_payload,
+                        wire=[w for w in wire if isinstance(w, dict)] if isinstance(wire, list) else (),
+                    )
+                self._send_json(HTTPStatus.OK, comp_res)
+                return
+
+            if path == "/prime/theseus/rollback":
+                fam = str(payload.get("family", "")).strip()
+                reason = str(payload.get("reason", "operator_requested_rollback"))
+                if not fam:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "family_required"})
+                    return
+                with ctx.lock:
+                    ok_rb = ctx.theseus.rollback_capability(fam, reason=reason)
+                    if ok_rb:
+                        ctx.theseus.save_lightweight_state()
+                    snap = ctx.theseus.status_snapshot()
+                self._send_json(HTTPStatus.OK, {"ok": ok_rb, "family": fam, "status": snap})
                 return
 
             if path == "/prime/theseus/save-state":

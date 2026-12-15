@@ -68,12 +68,16 @@ from prime.ssm.cracked_seam_ssm import (
 )
 from prime.theseus.runtime import (
     CompiledCapability,
+    CompositionContract,
     ExecutionOutcome,
     FullCostAccount,
+    LiveHttpFrontierProvider,
+    MeasuredApiUsage,
     ShipOfTheseusRuntime,
     ValidityContract,
     WorkflowKind,
     WorkflowTask,
+    verify_composition_contract,
 )
 
 __version__ = "0.1.0"
@@ -83,6 +87,7 @@ __all__ = [
     "BinaryBoundaryCodec",
     "CoherentBlockSeamScheduler",
     "CompiledCapability",
+    "CompositionContract",
     "ComputationalTask",
     "CouplingGeometry",
     "CrackedSeamConfig",
@@ -100,7 +105,9 @@ __all__ = [
     "LiveEyeConfig",
     "LiveEyeEngine",
     "LiveEyeStepResult",
+    "LiveHttpFrontierProvider",
     "LocalTopology57Adapter",
+    "MeasuredApiUsage",
     "MovingObserverConfig",
     "MovingObserverOrganism",
     "NervousCellConfig",
@@ -138,4 +145,5 @@ __all__ = [
     "quantize_ternary",
     "stable_digest",
     "validate_gene_on_task",
+    "verify_composition_contract",
 ]

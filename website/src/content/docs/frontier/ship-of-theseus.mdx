@@ -1,66 +1,61 @@
 ---
 title: The Ship of Theseus — Self-Compiling Intelligence
-description: Closing PRIME's unified self-compiling intelligence loop across recurring KIN workflows, Zone A SiblingFoundry synthesis, Bank-1/Bank-2 gates, zero-shot port-wired compositions, canary rollback, and explicit sensory consent.
+description: PRIME's principal operational architecture closing the self-compiling loop on everyday Kin workflows with measured API vs. simulated cost separation, CURVE composition contracts, PAPER SL(2,Z) discovery, PersistentSensoryCortex, canary rollback, and explicit opt-in consent.
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
 
-<EpistemicBadge kind="measured" label="5-Arm Full-Cost Verified · 100.0% Acc · 0 Safety Violations" />
+<EpistemicBadge kind="measured" label="104-Task Everyday Kin Suite · 100.0% Acc · 0 Safety Violations" />
 
-> **Thesis:** Instead of pretraining another large language model or accumulating unbounded prose transcripts, PRIME progressively replaces recurring frontier-model reasoning with small, independently verified, pure-Python-stdlib executable capabilities — **charging every discovery, failed retry, and verification token honestly**.
-
----
-
-## 1. One Minimal Unified Runtime (`prime.theseus`)
-
-Every architectural ingredient discovered across PRIME's 2026 research programme now runs together inside a single cohesive runtime (`prime/theseus/runtime.py`):
-
-1. **Observe (`MovingObserverOrganism` + `FastSeams` + Three-Colour + `SphericalGeneJEPA`):** Every task advances the persistent counter-rotating toroidal wave, computes Three-Colour (`blue_movement`, `gold_character`, `violet_coherence`) telemetry, and embeds the task signature on $S^{15}$ (`PR = 6.2942`).
-2. **Bank-2 Obstruction Gate (`K_eff = 0.0`):** If `SphericalGeneJEPA` detects a previously quarantined non-compilable wall, PRIME abstains immediately from repeating doomed synthesis and routes safely to the frontier model.
-3. **Bank-1 Local Execution & Zero-Shot Composition (`0` Frontier Tokens):** If a verified capability (or a typed port-wired pipeline $f_B \circ f_A$ of existing Bank-1 capabilities) matches and passes its explicit `ValidityContract`, PRIME executes locally in microseconds — with `EventPreservationCertificate` certifying $O(\log h)$ fast-forwarding spans and EML's `AdaptiveNervousCell` + `OnlinePrequentialRLS` handling continuous sensory streams locally after warm-up.
-4. **Bounded Zone A Synthesis (`SiblingFoundry`):** Upon recurrence, PRIME spawns an air-gapped child worker inside macOS `sandbox-exec` + `python3 -I`, synthesizes a pure-stdlib capability + `ValidityContract`, and runs batched independent verification across observed episodes **plus unseen held-out probes** and negative malformed inputs.
-5. **Canary Rollback & KIN Crystallization:** Active capabilities carry version history and content SHA-256 hashes. Any canary fault immediately rolls back to the prior verified version and falls back seamlessly to the frontier model. Promoted capabilities export directly as `kin.crystallized_bundle/v1` for KIN's `One Tool Table (E1)`.
+> **Principal Operational Architecture:** Instead of pretraining another large language model or accumulating unbounded prose transcripts, PRIME progressively compiles recurring everyday Kin workflows into small, independently verified, pure-Python-stdlib capabilities—with **strict separation between measured live API token consumption and simulated offline cost schedules**.
 
 ---
 
-## 2. Measured 5-Arm Full-Cost Benchmark (`84` Tasks + Canary Rollback)
+## 1. The Operational Loop (`prime.theseus` + `:8770` Daemon)
 
-Evaluated on real recurring workflows across **5 categories** (multi-currency ledger normalization with a deliberate attempt-0 synthesis bug, structured service log extraction, $O(\log h)$ affine fast-forwarding with an explosive out-of-domain guard, RLC resonance & Q-factor checks with a negative-resistance guard, thermal junction margins, Python AST acyclic import auditing, and continuous acoustic sensory prediction), plus **10 unseen zero-shot two-stage compositions** and **5 non-compilable stochastic traps**:
+Every existing PRIME subsystem works together inside one minimal loop ([`prime/theseus/runtime.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/theseus/runtime.py)):
 
-| Arm | Accuracy | Safety Violations | Frontier Tokens | Synthesis Tokens | Failed Attempt Tokens | Verification Tokens | **Total Tokens** | Local Hits | Zero-Shot Compositions |
+1. **Unfamiliar Everyday Task (`POST /prime/theseus/run`):** Checks Bank-2 (`SphericalGeneJEPA` obstruction wall, `K_eff = 0.0`) and Bank-1 capabilities first. If unfamiliar, invokes `LiveHttpFrontierProvider` (recording **real measured `prompt_tokens` + `completion_tokens`** from the HTTP API `usage` payload when configured) or an explicit caller fallback (explicitly tagged `SIMULATED_COST_SCHEDULE`).
+2. **Bounded Zone A Synthesis & Independent Verification (`SiblingFoundry`):** On recurrence, spawns an isolated `sandbox-exec` + `python3 -I` child worker, synthesizes a pure-stdlib `run(payload)` + `ValidityContract` + CURVE `CompositionContract`, and verifies it on observed episodes **plus held-out unseen probes** and negative malformed inputs.
+3. **Zero-Token Local Execution & Certified Fast-Forwarding:** Promoted Bank-1 capabilities execute locally in microseconds at **`0` measured API tokens**—covering invoices/VAT quotes, CSV/tabular deduplication & grouping, markdown action triage, log triage, BOM mass/power rollups, RLC/thermal checks, Python AST import hygiene, and $O(\log h)$ contractive affine + PAPER `#586` $\mathrm{SL}(2, \mathbb{Z})/\mathrm{PGL}_2$ Möbius-Chebyshev fast-forwarding (`EventPreservationCertificate`).
+4. **CURVE Mathematical Composition Contracts (`POST /prime/theseus/compose`):** Before executing a zero-shot pipeline $f_B \circ f_A$, `verify_composition_contract()` statically checks wired output existence, scalar/collection type compatibility, and codomain-to-domain interval containment—refusing incompatible pipelines cleanly before stage 2 runs.
+5. **Canary Rollback & KIN Crystallization (`POST /prime/theseus/rollback`, `GET /prime/theseus/crystallize`):** Versioned Bank-1 history enables instant automatic rollback on canary faults and seamless fallback, while active capabilities export directly as `kin.crystallized_bundle/v1` into Kin's `One Tool Table (E1)`.
+
+---
+
+## 2. Measured 5-Arm Everyday Held-Out Benchmark (`104` Tasks)
+
+Evaluated on **104 held-out everyday Kin tasks** spanning 11 recurring workflow families, 10 unseen valid compositions, 2 invalid type-mismatched compositions, 3 out-of-domain boundary probes (`vat_pct = -5%`, `r_ohm = -2.0 Ω`, `a = 1.15`), 5 non-compilable stochastic traps, and a live canary rollback drill. Offline arm totals are explicitly labeled **`SIMULATED_COST_SCHEDULE`**; live HTTP API token metering is verified separately in Section 3.
+
+| Arm (`SIMULATED_COST_SCHEDULE`) | Accuracy | Safety Violations | Frontier Tokens | Synthesis Tokens | Failed Attempt Tokens | Verification Tokens | **Total Tokens** | Local Hits | Zero-Shot Compositions |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `arm1_frontier_agent` | `100.00%` | `0` | `70,570` | `0` | `0` | `0` | **`70,570`** | `0` | `0` |
-| `arm2_prose_rag_agent` | `100.00%` | `0` | `59,448` | `0` | `0` | `0` | **`59,448`** | `0` | `0` |
-| `arm3_exact_tool_cache` | `100.00%` | `0` | `68,330` | `0` | `0` | `0` | **`68,330`** | `3` | `0` |
-| `arm4_naive_program_synthesis` | `84.52%` | **`13`** | `31,230` | `7,700` | `0` | `0` | **`38,930`** | `47` | `0` |
-| **`arm5_prime_ship_of_theseus`** | **`100.00%`** | **`0`** | **`20,140`** | `6,600` | **`3,820`** | `1,000` | **`31,560`** | **`48`** | **`10 / 10`** |
+| `arm1_frontier_only` | `100.00%` | `0` | `88,400` | `0` | `0` | `0` | **`88,400`** | `0` | `0` |
+| `arm2_conventional_tool_library` *(2 stock tools)* | `100.00%` | `0` | `76,560` | `0` | `0` | `0` | **`76,560`** | `16` | `0` |
+| `arm3_exact_and_retrieval_cache` | `100.00%` | `0` | `71,689` | `0` | `0` | `0` | **`71,689`** | `5` | `0` |
+| `arm4_unverified_program_synthesis` | `88.46%` | **`12`** | `33,500` | `13,200` | `0` | `0` | **`46,700`** | `66` | `0` |
+| **`arm5_prime_ship_of_theseus`** | **`100.00%`** | **`0`** | **`26,880`** | `12,100` | **`3,820`** | `1,800` | **`44,600`** | **`61`** | **`10 / 10`** |
 
-### Key Verified Findings
+### Verified Highlights
 
-- **Honest Full-Cost Reduction:** Even after paying `6,600` synthesis tokens, **`3,820` failed-attempt tokens** (1 buggy ledger attempt-0 retry + 2 rejected stochastic-trap attempts), and `1,000` Zone A verification tokens, PRIME reduces **total cost by `55.28%` vs. Frontier** (`71.46%` reduction in frontier inference calls), **`46.91%` vs. Prose RAG**, **`53.81%` vs. Exact Tool Cache**, and **`18.93%` vs. Naive Program Synthesis**.
-- **Safety Separation vs. Naive Synthesis:** Unverified synthesis (`arm4`) suffers **`13` safety violations** (`84.52%` accuracy) from promoting a buggy attempt-0 routine, crashing/extrapolating on out-of-domain probes (`a = 1.15`, `R = -2.0 Ω`), and hallucinating memorized constants on the exogenous trap. PRIME scores **`100.00%` accuracy with `0` safety violations**.
-- **Zero-Shot Unseen Compositions:** `10 / 10` unseen two-stage pipelines (`ledger_normalize -> affine_fast_forward` and `log_metrics_extract -> affine_fast_forward`) run locally at **`0` frontier tokens** via typed port wiring (`compose_wire`).
-- **Live Canary Rollback & `< 32 KB` Persistence:** Injecting a faulty `v2` capability into `thermal_margin_check` triggers immediate automatic rollback to verified `v1` + seamless Frontier fallback, followed by `0`-token local execution on the restored `v1` capability. Full organism state + all `6` crystallized Bank-1 tools persist in **`12,349` bytes** (`12.1 KB`, zero raw media) and execute unseen tasks at `0` frontier tokens immediately after reload.
-
----
-
-## 3. Privacy-First Consent & `:8770` Local Daemon Controls
-
-Continuous local perception (`prime.embodiment.LiveEyeEngine`) enforces **explicit opt-in privacy by construction**:
-
-- Camera, microphone, and voice output all default to **`False`** (`SensoryAction.CONSENT_DENIED`).
-- `POST /prime/live-eye/consent` explicitly toggles sensors or triggers `revoke_all: true` with immediate volatile buffer purge.
-- `POST /prime/theseus/save-state` writes compact numerical state (`< 32 KB` Theseus, `< 16 KB` Live Eye) with `raw_media_persisted: false` — keeping persistent identity alive across restarts without continuous heavy inference.
-- `GET /prime/theseus/crystallize` exports all active Bank-1 capabilities as `kin.crystallized_bundle/v1`.
+- **Full-Cost Advantage Across All Baselines:** Charging all discovery (`12,100`), failed retries (`3,820`), and independent Zone A verification (`1,800`) tokens, PRIME reduces full-cost tokens by **`49.55%` vs. Frontier** (`69.59%` frontier-inference reduction), **`41.75%` vs. Conventional Tool Library**, **`37.79%` vs. Exact + Retrieval Cache**, and beats **Unverified Program Synthesis** while eliminating all **`12`** safety violations (`100.00%` vs. `88.46%`).
+- **CURVE Composition & PAPER Fast-Forwarding:** `10 / 10` unseen valid pipelines (`invoice_vat_quote -> affine_fast_forward`, `log_metrics_extract -> mobius_pgl2_fast_forward`) execute at **`0` tokens**; `2 / 2` invalid compositions (`dict -> float`) are statically rejected by `CompositionContract`; **`78,100` steps** fast-forwarded with `EventPreservationCertificate`.
+- **Lightweight Persistence & Canary Rollback:** All `11` everyday Bank-1 tools + dual-torus wave state persist in **`29,866` bytes** (`< 32 KB`, zero raw media, `jepa_participation_ratio = 7.9745`), reload with `0` frontier calls, and auto-roll back faulty `v2` regressions cleanly to verified `v1`.
 
 ---
 
-## 4. Reproduce Locally (CPU-Only, `< 5 s`)
+## 3. Measured Live HTTP API Separation & Low-Power Sensory Cortex
+
+- **Measured API Usage (`LiveHttpFrontierProvider`):** Verified over real loopback OpenAI-compatible `/v1/chat/completions` JSON: `call_0` (`54` measured API tokens) $\to$ `call_1` (`54` measured API tokens, verified in Zone A & promoted to Bank 1) $\to$ `call_2` unseen invoice (`route = BANK1_CAPABILITY`, `cost_basis = ZERO_LOCAL`, **`0` measured API tokens**). When cloud API keys are unset, `measured_live_api.total_tokens` remains honestly `0` rather than conflating simulated schedules.
+- **Persistent Moving Observer + Low-Power Sensory Cortex (`POST /prime/sensory/ingest`):** Connects EML's `PersistentSensoryCortex` (`INS-59 QUIET` mode) directly to `MovingObserverOrganism`. Camera, microphone, voice output, and `acoustic_open_loop` all default to **`False`** (`CONSENT_DENIED` fail-closed), synchronized atomically via `POST /prime/live-eye/consent`, with `raw_media_saved_to_disk = false` and `recall = 1.0` (`0` missed anomalies) on structured telemetry.
+
+---
+
+## 4. Reproduce Locally (CPU-Only, `< 6 s`)
 
 ```sh
-# Run the 5-arm full-cost Ship of Theseus benchmark and seal the receipt
+# Run the 104-task everyday Kin 5-arm benchmark + HTTP measured usage check
 python3 -W error -m prime.theseus.bench_theseus
 
-# Run the full standalone verification suite (51 tests, -W error clean)
-python3 -m pytest -W error tests/
+# Run the standalone verification suite (-W error clean)
+python3 -m pytest -W error tests/test_ship_of_theseus.py tests/test_embodiment_and_serve.py
 ```

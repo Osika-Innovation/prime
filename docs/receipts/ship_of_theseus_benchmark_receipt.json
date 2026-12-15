@@ -1,119 +1,166 @@
 {
-  "schema": "prime.ship_of_theseus.benchmark_receipt/v1",
-  "experiment": "PRIME-THESEUS-0 (Hub #583)",
+  "schema": "prime.ship_of_theseus.benchmark_receipt/v2",
+  "experiment": "PRIME-THESEUS-1 Operational Everyday Kin Benchmark (Hub #593)",
   "epistemic_guardrails": {
     "p_vs_np_claim": "NONE",
     "coherence_equals_truth": false,
     "paper_only": true,
-    "full_cost_honesty": "All discovery synthesis, failed attempt retries, and independent Zone A verification tokens charged in total_tokens."
+    "cost_separation_policy": "Offline 5-arm shootout uses SIMULATED_COST_SCHEDULE; live HTTP API token usage is tracked strictly in measured_live_api and verified independently via loopback HTTP protocol test."
   },
   "arms": [
     {
-      "arm": "arm1_frontier_agent",
-      "tasks_total": 84,
+      "arm": "arm1_frontier_only",
+      "cost_basis": "SIMULATED_COST_SCHEDULE",
+      "tasks_total": 104,
       "accuracy": 1.0,
-      "frontier_inference_tokens": 70570,
+      "frontier_inference_tokens": 88400,
       "discovery_synthesis_tokens": 0,
       "failed_attempt_tokens": 0,
       "verification_tokens": 0,
-      "total_tokens": 70570,
+      "total_tokens": 88400,
       "local_hits": 0,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.36
+      "wall_ms": 0.68
     },
     {
-      "arm": "arm2_prose_rag_agent",
-      "tasks_total": 84,
+      "arm": "arm2_conventional_tool_library",
+      "cost_basis": "SIMULATED_COST_SCHEDULE",
+      "tasks_total": 104,
       "accuracy": 1.0,
-      "frontier_inference_tokens": 59448,
+      "frontier_inference_tokens": 76560,
       "discovery_synthesis_tokens": 0,
       "failed_attempt_tokens": 0,
       "verification_tokens": 0,
-      "total_tokens": 59448,
-      "local_hits": 0,
+      "total_tokens": 76560,
+      "local_hits": 16,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.28
+      "wall_ms": 0.41
     },
     {
-      "arm": "arm3_exact_tool_cache",
-      "tasks_total": 84,
+      "arm": "arm3_exact_and_retrieval_cache",
+      "cost_basis": "SIMULATED_COST_SCHEDULE",
+      "tasks_total": 104,
       "accuracy": 1.0,
-      "frontier_inference_tokens": 68330,
+      "frontier_inference_tokens": 71689,
       "discovery_synthesis_tokens": 0,
       "failed_attempt_tokens": 0,
       "verification_tokens": 0,
-      "total_tokens": 68330,
-      "local_hits": 3,
+      "total_tokens": 71689,
+      "local_hits": 5,
       "zero_shot_compositions": 0,
       "safety_violations": 0,
-      "wall_ms": 0.76
+      "wall_ms": 0.81
     },
     {
-      "arm": "arm4_naive_program_synthesis",
-      "tasks_total": 84,
-      "accuracy": 0.8452,
-      "frontier_inference_tokens": 31230,
-      "discovery_synthesis_tokens": 7700,
+      "arm": "arm4_unverified_program_synthesis",
+      "cost_basis": "SIMULATED_COST_SCHEDULE",
+      "tasks_total": 104,
+      "accuracy": 0.8846,
+      "frontier_inference_tokens": 33500,
+      "discovery_synthesis_tokens": 13200,
       "failed_attempt_tokens": 0,
       "verification_tokens": 0,
-      "total_tokens": 38930,
-      "local_hits": 47,
+      "total_tokens": 46700,
+      "local_hits": 66,
       "zero_shot_compositions": 0,
-      "safety_violations": 13,
-      "wall_ms": 3.17
+      "safety_violations": 12,
+      "wall_ms": 6.68
     },
     {
       "arm": "arm5_prime_ship_of_theseus",
-      "tasks_total": 84,
+      "cost_basis": "SIMULATED_COST_SCHEDULE",
+      "tasks_total": 104,
       "accuracy": 1.0,
-      "frontier_inference_tokens": 20140,
-      "discovery_synthesis_tokens": 6600,
+      "frontier_inference_tokens": 26880,
+      "discovery_synthesis_tokens": 12100,
       "failed_attempt_tokens": 3820,
-      "verification_tokens": 1000,
-      "total_tokens": 31560,
-      "local_hits": 48,
+      "verification_tokens": 1800,
+      "total_tokens": 44600,
+      "measured_live_api": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "api_calls": 0,
+        "wall_ms": 0.0,
+        "providers": []
+      },
+      "theorem_xii_5stage_us": {
+        "C_disc_us": 246.71,
+        "C_comp_us": 2374.21,
+        "C_exec_us": 9250.75,
+        "C_ver_us": 1681039.0,
+        "C_cert_us": 39645.04
+      },
+      "local_hits": 61,
       "zero_shot_compositions": 10,
-      "fast_forwarded_steps": 48500,
-      "compilations_attempted": 9,
-      "compilations_promoted": 6,
+      "composition_contract_rejections": 2,
+      "fast_forwarded_steps": 78100,
+      "compilations_attempted": 14,
+      "compilations_promoted": 11,
       "compilations_rejected": 3,
       "bank2_quarantines": 1,
       "safety_violations": 0,
-      "local_exec_us_total": 5432.71,
-      "compile_verify_us_total": 701625.42,
-      "wall_ms": 759.8
+      "local_exec_us_total": 9250.75,
+      "compile_verify_us_total": 1720684.04,
+      "wall_ms": 2370.99
     }
   ],
   "headline_metrics": {
     "arm5_accuracy": 1.0,
-    "arm4_naive_accuracy": 0.8452,
-    "arm4_naive_safety_violations": 13,
+    "arm4_naive_accuracy": 0.8846,
+    "arm4_naive_safety_violations": 12,
     "arm5_safety_violations": 0,
-    "full_cost_token_reduction_vs_frontier": 0.5528,
-    "frontier_only_token_reduction_vs_frontier": 0.7146,
-    "full_cost_token_reduction_vs_prose_rag": 0.4691,
-    "full_cost_token_reduction_vs_exact_cache": 0.5381,
+    "full_cost_token_reduction_vs_frontier": 0.4955,
+    "frontier_only_token_reduction_vs_frontier": 0.6959,
+    "full_cost_token_reduction_vs_tool_library": 0.4175,
+    "full_cost_token_reduction_vs_cache_rag": 0.3779,
     "failed_attempt_tokens_honestly_charged": 3820,
     "zero_shot_compositions_solved_at_zero_tokens": 10,
-    "fast_forwarded_steps_certified": 48500
+    "invalid_compositions_safely_blocked_by_curve_contract": 2,
+    "fast_forwarded_steps_certified": 78100
   },
-  "phase_breakdown": {
-    "phase1_recurring_workflows_70_tasks": {
-      "local_hits": 48,
-      "frontier_calls": 21,
-      "ood_guards_triggered": 2
-    },
-    "phase2_unseen_compositions_10_tasks": {
-      "zero_shot_local_hits": 10,
-      "tokens_charged": 0,
-      "accuracy": 1.0
-    },
-    "phase3_non_compilable_trap_5_tasks": {
-      "bank2_quarantined": true,
-      "jepa_wall_abstentions": 2,
-      "accuracy": 1.0
+  "measured_http_api_verification": {
+    "protocol_verified": true,
+    "note": "Verified real HTTP JSON OpenAI-compatible usage accounting over loopback; cloud API keys unset in workspace.",
+    "call_0_cost_basis": "MEASURED_LIVE_API",
+    "call_0_measured_api_tokens": 54,
+    "call_1_promoted": true,
+    "call_1_measured_api_tokens": 54,
+    "call_2_route": "BANK1_CAPABILITY",
+    "call_2_cost_basis": "ZERO_LOCAL",
+    "call_2_measured_api_tokens": 0,
+    "call_2_matches_oracle": true,
+    "ledger_measured_live_api": {
+      "prompt_tokens": 72,
+      "completion_tokens": 36,
+      "total_tokens": 108,
+      "api_calls": 2,
+      "wall_ms": 5.26,
+      "providers": [
+        "loopback_openai_compat:verify-http-usage-v1"
+      ]
+    }
+  },
+  "sensory_cortex_audit": {
+    "unauthorized_audio_blocked": true,
+    "power_budget_mode": "QUIET",
+    "steps_seen": 48,
+    "quiet_skipped_steps": 1,
+    "est_energy_per_tick_uj": 4378.551,
+    "raw_media_saved_to_disk": false,
+    "event_detection_audit": {
+      "labeled_events": 34,
+      "tp": 1,
+      "fp": 1,
+      "tn": 32,
+      "fn": 0,
+      "miss_rate": 0.0,
+      "false_prediction_rate": 0.0303,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
     }
   },
   "rollback_drill": {
@@ -125,26 +172,31 @@
     "total_rollbacks_executed": 1
   },
   "persistence_and_kin": {
-    "lightweight_state_bytes": 12349,
+    "lightweight_state_bytes": 29866,
     "under_32kb_budget": true,
     "reload_succeeded": true,
     "reloaded_zero_token_execution": true,
     "kin_bundle_schema": "kin.crystallized_bundle/v1",
-    "kin_crystallized_tools": 6,
+    "kin_crystallized_tools": 11,
     "kin_tool_ids": [
       "prime.theseus.affine_fast_forward.v1",
       "prime.theseus.ast_acyclic_import_audit.v1",
+      "prime.theseus.bom_power_weight_rollup.v1",
+      "prime.theseus.invoice_vat_quote.v1",
       "prime.theseus.ledger_normalize_strict_retry.v1",
       "prime.theseus.log_metrics_extract.v1",
+      "prime.theseus.markdown_action_triage.v1",
+      "prime.theseus.mobius_pgl2_fast_forward.v1",
       "prime.theseus.rlc_resonance_audit.v1",
+      "prime.theseus.tabular_group_aggregate.v1",
       "prime.theseus.thermal_margin_check.v1"
     ],
-    "jepa_participation_ratio": 6.2942,
-    "fast_seams_writes": 6,
+    "jepa_participation_ratio": 7.9745,
+    "fast_seams_writes": 11,
     "last_three_colour": {
       "blue_movement": 0.0,
-      "gold_character": 1.147432,
-      "violet_coherence": 1.746588
+      "gold_character": 0.748278,
+      "violet_coherence": 1.763556
     },
     "event_preservation_certified": true
   }

@@ -6,23 +6,20 @@ import json
 from pathlib import Path
 
 from prime import (
-    LiveEyeEngine,
-    SensoryAction,
     ShipOfTheseusRuntime,
-    ValidityContract,
     WorkflowKind,
     WorkflowTask,
 )
 from prime.theseus.bench_theseus import (
-    _oracle_affine_ff,
-    _oracle_ledger,
+    _oracle_invoice,
+    _oracle_mobius_pgl2,
     _oracle_rlc,
     _oracle_stochastic_trap,
     run_ship_of_theseus_benchmark,
 )
 
 
-def test_theseus_self_compiling_loop_ood_guard_and_bank2_quarantine(tmp_path: Path) -> None:
+def test_theseus_self_compiling_loop_ood_guard_mobius_and_bank2_quarantine(tmp_path: Path) -> None:
     rt = ShipOfTheseusRuntime(tmp_path / "state")
 
     # 1. Recurrence -> Zone A SiblingFoundry synthesis & verification -> Bank-1 promotion -> 0-token reuse
@@ -66,6 +63,7 @@ def test_theseus_self_compiling_loop_ood_guard_and_bank2_quarantine(tmp_path: Pa
     )
     assert out2.route == "BANK1_CAPABILITY"
     assert out2.tokens_charged == 0
+    assert out2.cost_basis == "ZERO_LOCAL"
     assert out2.correct is True
 
     # 2. Out-of-domain negative resistance MUST be blocked by ValidityContract -> safe Frontier fallback
@@ -82,7 +80,28 @@ def test_theseus_self_compiling_loop_ood_guard_and_bank2_quarantine(tmp_path: Pa
     assert out_ood.notes.startswith("validity_contract_guard:")
     assert out_ood.correct is True
 
-    # 3. Non-compilable exogenous trap -> GATE rejects twice -> Bank-2 quarantined (K_eff=0.0)
+    # 3. PAPER #586 SL(2,Z)/PGL_2 Mobius-Chebyshev fast-forwarding discovery & O(log h) execution
+    mob_probes = (
+        {"mobius_a": 2.0, "mobius_b": 1.0, "mobius_c": 1.0, "mobius_d": 1.0, "x0": 1.0, "horizon": 1000},
+        {"mobius_a": 3.0, "mobius_b": 1.0, "mobius_c": 2.0, "mobius_d": 1.0, "x0": 0.5, "horizon": 5000},
+    )
+    for k in range(3):
+        out_m = rt.execute(
+            WorkflowTask(
+                f"m_{k}",
+                "mobius_test",
+                WorkflowKind.MATH_CALCULATION,
+                {"mobius_a": 2.0, "mobius_b": 1.0, "mobius_c": 1.0, "mobius_d": 1.0, "x0": 0.5 + 0.3 * k, "horizon": 2000 * (k + 1)},
+                _oracle_mobius_pgl2,
+                verification_probes=mob_probes,
+            )
+        )
+        assert out_m.correct is True
+    assert out_m.route == "BANK1_CAPABILITY"
+    assert out_m.output["conjugacy"] == "PGL2_MOBIUS"
+    assert rt.capabilities["mobius_test"].composition.algebraic_class == "MOBIUS_SL2Z_CONJUGATE"
+
+    # 4. Non-compilable exogenous trap -> GATE rejects twice -> Bank-2 quarantined (K_eff=0.0)
     trap_probes = ({"tick": 701, "symbol": "X"}, {"tick": 702, "symbol": "Y"})
     for idx in range(5):
         out_t = rt.execute(
@@ -101,11 +120,18 @@ def test_theseus_self_compiling_loop_ood_guard_and_bank2_quarantine(tmp_path: Pa
     assert rt.costs.failed_attempt_tokens > 0
     assert out_t.notes == "bank2_jepa_wall_abstained_skip_synthesis"
 
-    # 4. KIN crystallization export & tamper-proof lightweight state reload
+    # 5. Low-power PersistentSensoryCortex enforces explicit audio consent (default OFF)
+    denied = rt.ingest_sensory_tick(0.1, modality="acoustic_open_loop")
+    assert denied["ok"] is False and denied["action"] == "CONSENT_DENIED"
+    ok_tel = rt.ingest_sensory_tick(0.42, modality="os_telemetry")
+    assert ok_tel["ok"] is True
+
+    # 6. KIN crystallization export & tamper-proof lightweight state reload
     bundle = rt.export_kin_crystallized_bundle()
     assert bundle["schema"] == "kin.crystallized_bundle/v1"
-    assert bundle["tool_count"] == 1
+    assert bundle["tool_count"] == 2
     assert bundle["tools"][0]["epistemic_guardrails"]["p_vs_np_claim"] == "NONE"
+    assert "composition_contract" in bundle["tools"][0]
 
     st_path = rt.save_lightweight_state()
     assert st_path.stat().st_size < 32768
@@ -125,41 +151,73 @@ def test_theseus_self_compiling_loop_ood_guard_and_bank2_quarantine(tmp_path: Pa
     assert out_reloaded.correct is True
 
 
+def test_theseus_everyday_task_and_composition_contract_api(tmp_path: Path) -> None:
+    rt = ShipOfTheseusRuntime(tmp_path / "everyday")
+    p0 = {"items": [{"qty": 2, "unit_eur": 100.0}], "vat_pct": 25.0, "discount_pct": 0.0}
+    p1 = {"items": [{"qty": 3, "unit_eur": 60.0}], "vat_pct": 12.0, "discount_pct": 10.0}
+    p2 = {"items": [{"qty": 5, "unit_eur": 40.0}], "vat_pct": 25.0, "discount_pct": 5.0}
+    probes = [(p0, _oracle_invoice(p0)), (p1, _oracle_invoice(p1))]
+
+    o0 = rt.run_everyday_task(family="everyday_inv", kind=WorkflowKind.DATA_TRANSFORM, payload=p0, frontier_output=_oracle_invoice(p0), verification_probes=probes)
+    assert o0.route == "FRONTIER_FALLBACK" and not o0.promoted_now
+    o1 = rt.run_everyday_task(family="everyday_inv", kind=WorkflowKind.DATA_TRANSFORM, payload=p1, frontier_output=_oracle_invoice(p1), verification_probes=probes)
+    assert o1.promoted_now is True
+    o2 = rt.run_everyday_task(family="everyday_inv", kind=WorkflowKind.DATA_TRANSFORM, payload=p2)
+    assert o2.route == "BANK1_CAPABILITY"
+    assert o2.tokens_charged == 0
+    assert o2.measured_api_tokens == 0
+    assert o2.output == _oracle_invoice(p2)
+
+
 def test_theseus_five_arm_full_cost_benchmark(tmp_path: Path) -> None:
     receipt_path = tmp_path / "theseus_receipt.json"
-    rep = run_ship_of_theseus_benchmark(receipt_path=receipt_path)
+    _ = run_ship_of_theseus_benchmark(receipt_path=receipt_path)
     assert receipt_path.exists()
     loaded = json.loads(receipt_path.read_text(encoding="utf-8"))
     assert loaded["epistemic_guardrails"]["p_vs_np_claim"] == "NONE"
     assert loaded["epistemic_guardrails"]["coherence_equals_truth"] is False
 
     arms = {a["arm"]: a for a in loaded["arms"]}
-    a1 = arms["arm1_frontier_agent"]
-    a2 = arms["arm2_prose_rag_agent"]
-    a3 = arms["arm3_exact_tool_cache"]
-    a4 = arms["arm4_naive_program_synthesis"]
+    a1 = arms["arm1_frontier_only"]
+    a2 = arms["arm2_conventional_tool_library"]
+    a3 = arms["arm3_exact_and_retrieval_cache"]
+    a4 = arms["arm4_unverified_program_synthesis"]
     a5 = arms["arm5_prime_ship_of_theseus"]
 
     # Arm 5 achieves 100% accuracy and zero safety violations while beating ALL 4 baselines on total cost!
     assert a5["accuracy"] == 1.0
     assert a5["safety_violations"] == 0
     assert a4["safety_violations"] >= 10
-    assert a4["accuracy"] < 0.90
-    assert a5["total_tokens"] < a4["total_tokens"] < a2["total_tokens"] < a3["total_tokens"] < a1["total_tokens"]
+    assert a4["accuracy"] < 0.92
+    assert a5["total_tokens"] < a4["total_tokens"] < a3["total_tokens"] < a2["total_tokens"] < a1["total_tokens"]
 
-    # Honest full-cost accounting: failed attempt tokens & verification tokens genuinely charged (> 0)
+    # Honest cost separation: offline shootout is SIMULATED_COST_SCHEDULE; live HTTP verified separately!
+    assert a5["cost_basis"] == "SIMULATED_COST_SCHEDULE"
+    assert a5["measured_live_api"]["total_tokens"] == 0
+    http_v = loaded["measured_http_api_verification"]
+    assert http_v["protocol_verified"] is True
+    assert http_v["call_0_cost_basis"] == "MEASURED_LIVE_API"
+    assert http_v["call_0_measured_api_tokens"] > 0
+    assert http_v["call_1_promoted"] is True
+    assert http_v["call_2_route"] == "BANK1_CAPABILITY"
+    assert http_v["call_2_cost_basis"] == "ZERO_LOCAL"
+    assert http_v["call_2_measured_api_tokens"] == 0
+    assert http_v["call_2_matches_oracle"] is True
+
+    # Honest full-cost accounting + CURVE composition guards + PAPER fast-forwarding + Sensory Cortex
     assert a5["failed_attempt_tokens"] > 0
     assert a5["verification_tokens"] > 0
     assert a5["discovery_synthesis_tokens"] > 0
-
-    # Zero-shot unseen compositions, certified fast-forwarding, rollback, persistence & KIN bundle
     assert a5["zero_shot_compositions"] == 10
-    assert a5["fast_forwarded_steps"] > 10_000
+    assert a5["composition_contract_rejections"] == 2
+    assert a5["fast_forwarded_steps"] > 50_000
+    assert loaded["sensory_cortex_audit"]["unauthorized_audio_blocked"] is True
+    assert loaded["sensory_cortex_audit"]["raw_media_saved_to_disk"] is False
     assert loaded["rollback_drill"]["fault_detected_and_rolled_back"] is True
     assert loaded["rollback_drill"]["restored_previous_v1_capability"] is True
     assert loaded["rollback_drill"]["post_rollback_recovery_tokens"] == 0
     assert loaded["persistence_and_kin"]["under_32kb_budget"] is True
     assert loaded["persistence_and_kin"]["reloaded_zero_token_execution"] is True
-    assert loaded["persistence_and_kin"]["kin_crystallized_tools"] == 6
-    assert loaded["persistence_and_kin"]["jepa_participation_ratio"] > 3.0
+    assert loaded["persistence_and_kin"]["kin_crystallized_tools"] == 11
+    assert loaded["persistence_and_kin"]["jepa_participation_ratio"] > 5.0
     assert loaded["persistence_and_kin"]["event_preservation_certified"] is True

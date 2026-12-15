@@ -11,20 +11,28 @@ Closes the full recursive self-compiling loop inside ONE minimal runtime connect
 
 from prime.theseus.runtime import (
     CompiledCapability,
+    CompositionContract,
     ExecutionOutcome,
     FullCostAccount,
+    LiveHttpFrontierProvider,
+    MeasuredApiUsage,
     ShipOfTheseusRuntime,
     ValidityContract,
     WorkflowKind,
     WorkflowTask,
+    verify_composition_contract,
 )
 
 __all__ = [
     "CompiledCapability",
+    "CompositionContract",
     "ExecutionOutcome",
     "FullCostAccount",
+    "LiveHttpFrontierProvider",
+    "MeasuredApiUsage",
     "ShipOfTheseusRuntime",
     "ValidityContract",
     "WorkflowKind",
     "WorkflowTask",
+    "verify_composition_contract",
 ]

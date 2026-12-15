@@ -3,6 +3,7 @@ _site/
 website/node_modules/
 website/.astro/
 .prime_state/
+.theseus_state/
 build/
 dist/
 *.egg-info/

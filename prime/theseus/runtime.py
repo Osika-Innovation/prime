@@ -23,9 +23,13 @@ from enum import Enum
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import re
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+import urllib.error
+import urllib.request
 
 import numpy as np
 
@@ -41,6 +45,10 @@ from prime.native.nervous_cell import (
     NervousCellConfig,
     OnlinePrequentialRLS,
     TheoremXFastForwarder,
+)
+from prime.native.sensory_cortex import (
+    PersistentSensoryCortex,
+    SensoryCortexConfig,
 )
 from prime.observer.moving_observer import (
     EventPreservationCertificate,
@@ -126,6 +134,221 @@ class WorkflowTask:
     allow_compilation: bool = True
 
 
+@dataclass(frozen=True)
+class CompositionContract:
+    """CURVE-aligned mathematical composition contract (`#585` Thm XIV / `#591` Thm XV).
+
+    Verifies type compatibility and codomain-to-domain containment BEFORE composing
+    two verified Bank-1 capabilities `f_B o f_A` across a typed wire map.
+    """
+
+    input_types: Dict[str, str] = field(default_factory=dict)
+    output_types: Dict[str, str] = field(default_factory=dict)
+    output_bounds: Dict[str, Tuple[float, float]] = field(default_factory=dict)
+    algebraic_class: str = "PURE_STRUCTURAL_MAP"
+    lean_anchor: str = "ProjectPlatoPhase15AdaptiveLanguage.lean"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "input_types": dict(self.input_types),
+            "output_types": dict(self.output_types),
+            "output_bounds": {k: [lo, hi] for k, (lo, hi) in self.output_bounds.items()},
+            "algebraic_class": self.algebraic_class,
+            "lean_anchor": self.lean_anchor,
+        }
+
+
+def _types_compatible(src_type: str, dst_type: str) -> bool:
+    if src_type == dst_type or dst_type == "any" or src_type == "any":
+        return True
+    if src_type in ("int", "float") and dst_type == "float":
+        return True
+    return False
+
+
+def verify_composition_contract(
+    cap_a: "CompiledCapability",
+    cap_b: "CompiledCapability",
+    wire: Dict[str, str],
+) -> Tuple[bool, str]:
+    """Static + interval containment verification of `cap_b o cap_a` under `wire: {dst_b: src_a}`."""
+    for dst_key, src_key in wire.items():
+        if cap_a.composition.output_types and src_key not in cap_a.composition.output_types:
+            return False, f"missing_stage_a_output:{src_key}"
+        src_t = cap_a.composition.output_types.get(src_key, "any")
+        dst_t = cap_b.composition.input_types.get(dst_key, "any")
+        if not _types_compatible(src_t, dst_t):
+            return False, f"type_mismatch:{src_key}({src_t})->{dst_key}({dst_t})"
+        # Check interval containment when BOTH codomain of A and domain of B are bounded
+        if src_key in cap_a.composition.output_bounds and dst_key in cap_b.contract.numeric_bounds:
+            a_lo, a_hi = cap_a.composition.output_bounds[src_key]
+            b_lo, b_hi = cap_b.contract.numeric_bounds[dst_key]
+            if a_hi < b_lo or a_lo > b_hi:
+                return False, f"disjoint_domain_codomain:{src_key}[{a_lo},{a_hi}]_vs_{dst_key}[{b_lo},{b_hi}]"
+    return True, "composition_contract_certified"
+
+
+@dataclass(frozen=True)
+class MeasuredApiUsage:
+    """Strictly measured token consumption returned by a REAL live HTTP model API."""
+
+    provider: str
+    model: str
+    prompt_tokens: int
+    completion_tokens: int
+    wall_ms: float
+
+    @property
+    def total_tokens(self) -> int:
+        return int(self.prompt_tokens) + int(self.completion_tokens)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "provider": self.provider,
+            "model": self.model,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "total_tokens": self.total_tokens,
+            "wall_ms": _r(self.wall_ms, 2),
+        }
+
+
+class LiveHttpFrontierProvider:
+    """Zero-dependency stdlib HTTP bridge to real OpenAI-compatible or Anthropic endpoints.
+
+    ONLY reports `MeasuredApiUsage` from actual HTTP API `usage` responses.
+    Never fabricates live token counts when offline.
+    """
+
+    def __init__(
+        self,
+        *,
+        provider: Optional[str] = None,
+        base_url: Optional[str] = None,
+        model: Optional[str] = None,
+        api_key: Optional[str] = None,
+        timeout_s: float = 25.0,
+    ) -> None:
+        self.timeout_s = float(timeout_s)
+        self.provider = provider or ""
+        self.base_url = (base_url or "").rstrip("/")
+        self.model = model or ""
+        self.api_key = api_key or ""
+        if not self.provider:
+            self._autodetect()
+
+    def _autodetect(self) -> None:
+        if os.environ.get("OPENAI_API_KEY"):
+            self.provider = "openai"
+            self.base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com").rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "gpt-4o-mini")
+            self.api_key = os.environ["OPENAI_API_KEY"]
+        elif os.environ.get("ANTHROPIC_API_KEY"):
+            self.provider = "anthropic"
+            self.base_url = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "claude-3-5-haiku-latest")
+            self.api_key = os.environ["ANTHROPIC_API_KEY"]
+        elif os.environ.get("OPENROUTER_API_KEY"):
+            self.provider = "openrouter"
+            self.base_url = "https://openrouter.ai/api"
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "openai/gpt-4o-mini")
+            self.api_key = os.environ["OPENROUTER_API_KEY"]
+        elif os.environ.get("PRIME_LOCAL_LLM_URL"):
+            self.provider = "local_openai_compat"
+            self.base_url = os.environ["PRIME_LOCAL_LLM_URL"].rstrip("/")
+            self.model = os.environ.get("PRIME_FRONTIER_MODEL", "qwen2.5-coder:7b")
+            self.api_key = os.environ.get("PRIME_LOCAL_LLM_KEY", "local")
+
+    @property
+    def configured(self) -> bool:
+        return bool(self.provider and self.base_url and self.model)
+
+    def chat_json(self, system_prompt: str, user_prompt: str) -> Tuple[str, MeasuredApiUsage]:
+        if not self.configured:
+            raise RuntimeError("no_live_frontier_provider_configured")
+        t0 = time.perf_counter()
+        if self.provider == "anthropic":
+            url = f"{self.base_url}/v1/messages"
+            body = {
+                "model": self.model,
+                "max_tokens": 1024,
+                "temperature": 0.0,
+                "system": system_prompt,
+                "messages": [{"role": "user", "content": user_prompt}],
+            }
+            headers = {
+                "Content-Type": "application/json",
+                "x-api-key": self.api_key,
+                "anthropic-version": "2023-06-01",
+            }
+            req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+            wall_ms = (time.perf_counter() - t0) * 1e3
+            text = "".join(b.get("text", "") for b in raw.get("content", []) if isinstance(b, dict))
+            u = raw.get("usage", {})
+            usage = MeasuredApiUsage(
+                provider=self.provider,
+                model=self.model,
+                prompt_tokens=int(u.get("input_tokens", 0)),
+                completion_tokens=int(u.get("output_tokens", 0)),
+                wall_ms=wall_ms,
+            )
+            return text, usage
+
+        url = f"{self.base_url}/v1/chat/completions"
+        body = {
+            "model": self.model,
+            "temperature": 0.0,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        wall_ms = (time.perf_counter() - t0) * 1e3
+        text = str(raw["choices"][0]["message"]["content"])
+        u = raw.get("usage", {})
+        usage = MeasuredApiUsage(
+            provider=self.provider,
+            model=self.model,
+            prompt_tokens=int(u.get("prompt_tokens", 0)),
+            completion_tokens=int(u.get("completion_tokens", 0)),
+            wall_ms=wall_ms,
+        )
+        return text, usage
+
+    def synthesize_capability_code(
+        self,
+        family: str,
+        task_description: str,
+        examples: Sequence[Tuple[Dict[str, Any], Any]],
+    ) -> Tuple[Optional[str], MeasuredApiUsage]:
+        """Ask the live frontier model to synthesize a pure-stdlib `def run(payload):` routine."""
+        sys_p = (
+            "You synthesize compact, deterministic, pure Python 3 stdlib-only functions. "
+            "Output ONLY valid Python code defining `def run(payload):` with zero third-party imports, "
+            "zero network/file IO, and explicit ValueError checks for invalid inputs."
+        )
+        usr_p = (
+            f"Family: {family}\n"
+            f"Task: {task_description}\n"
+            f"Observed input/output examples JSON:\n{json.dumps(list(examples[:4]), default=str)}\n"
+            "Return ONLY the Python source code for `def run(payload):`."
+        )
+        text, usage = self.chat_json(sys_p, usr_p)
+        m = re.search(r"```(?:python)?\s*(.*?)```", text, flags=re.DOTALL)
+        code = (m.group(1) if m else text).strip()
+        if "def run(" not in code:
+            return None, usage
+        return code + "\n", usage
+
+
 @dataclass
 class CompiledCapability:
     """A Bank-1 verified, content-addressed, rollback-capable executable capability."""
@@ -150,6 +373,7 @@ class CompiledCapability:
     previous_version_id: Optional[str] = None
     substrate_route: Dict[str, Any] = field(default_factory=dict)
     executable_gene_id: Optional[str] = None
+    composition: CompositionContract = field(default_factory=CompositionContract)
 
     def to_kin_tool_manifest(self) -> Dict[str, Any]:
         """Export as a model-agnostic KIN One-Tool-Table (`E1`) local software bundle."""
@@ -162,6 +386,7 @@ class CompiledCapability:
             "version": self.version,
             "code_sha256": self.code_sha256,
             "validity_contract": self.contract.to_dict(),
+            "composition_contract": self.composition.to_dict(),
             "origin_sibling_id": self.origin_sibling_id,
             "active": self.active,
             "rollback_target": self.previous_version_id,
@@ -179,23 +404,55 @@ class CompiledCapability:
 
 @dataclass
 class FullCostAccount:
-    """Honest end-to-end cost ledger charging EVERY token and microsecond (zero hidden costs)."""
+    """Honest end-to-end cost ledger separating MEASURED LIVE API tokens from SIMULATED cost schedules,
+    plus PAPER #586 Theorem XII 5-stage joint efficiency timing (`C_disc, C_comp, C_exec, C_ver, C_cert`).
+    """
 
+    # Simulated cost schedule (used strictly for offline reproducible benchmarks when no live HTTP API is called)
     frontier_inference_tokens: int = 0
     discovery_synthesis_tokens: int = 0
     failed_attempt_tokens: int = 0
     verification_tokens: int = 0
+
+    # Strictly measured live API usage (ONLY incremented from real HTTP API `usage` responses!)
+    measured_api_prompt_tokens: int = 0
+    measured_api_completion_tokens: int = 0
+    measured_api_calls: int = 0
+    measured_api_wall_ms: float = 0.0
+    measured_api_providers: List[str] = field(default_factory=list)
+
+    # PAPER #586 Theorem XII 5-Stage Joint Efficiency timings (microseconds)
+    c_disc_us: float = 0.0
+    c_comp_us: float = 0.0
+    c_exec_us: float = 0.0
+    c_ver_us: float = 0.0
+    c_cert_us: float = 0.0
+
     local_exec_us: float = 0.0
     compile_verify_us: float = 0.0
     frontier_calls: int = 0
     local_capability_hits: int = 0
     zero_shot_composition_hits: int = 0
+    composition_contract_rejections: int = 0
     fast_forwarded_steps: int = 0
     compilations_attempted: int = 0
     compilations_promoted: int = 0
     compilations_rejected: int = 0
     rollbacks_executed: int = 0
     bank2_quarantines: int = 0
+
+    def record_measured_api(self, usage: MeasuredApiUsage) -> None:
+        self.measured_api_prompt_tokens += int(usage.prompt_tokens)
+        self.measured_api_completion_tokens += int(usage.completion_tokens)
+        self.measured_api_calls += 1
+        self.measured_api_wall_ms += float(usage.wall_ms)
+        tag = f"{usage.provider}:{usage.model}"
+        if tag not in self.measured_api_providers:
+            self.measured_api_providers.append(tag)
+
+    @property
+    def measured_api_total_tokens(self) -> int:
+        return self.measured_api_prompt_tokens + self.measured_api_completion_tokens
 
     @property
     def total_tokens(self) -> int:
@@ -206,8 +463,40 @@ class FullCostAccount:
             + self.verification_tokens
         )
 
+    @property
+    def cost_basis(self) -> str:
+        if self.measured_api_calls > 0 and self.total_tokens == 0:
+            return "MEASURED_LIVE_API"
+        if self.measured_api_calls > 0 and self.total_tokens > 0:
+            return "HYBRID_MEASURED_API_AND_SIMULATED_SCHEDULE"
+        return "SIMULATED_COST_SCHEDULE"
+
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "cost_basis": self.cost_basis,
+            "measured_live_api": {
+                "prompt_tokens": self.measured_api_prompt_tokens,
+                "completion_tokens": self.measured_api_completion_tokens,
+                "total_tokens": self.measured_api_total_tokens,
+                "api_calls": self.measured_api_calls,
+                "wall_ms": _r(self.measured_api_wall_ms, 2),
+                "providers": list(self.measured_api_providers),
+            },
+            "simulated_cost_schedule": {
+                "frontier_inference_tokens": self.frontier_inference_tokens,
+                "discovery_synthesis_tokens": self.discovery_synthesis_tokens,
+                "failed_attempt_tokens": self.failed_attempt_tokens,
+                "verification_tokens": self.verification_tokens,
+                "total_tokens": self.total_tokens,
+            },
+            "theorem_xii_5stage_us": {
+                "C_disc_us": _r(self.c_disc_us, 2),
+                "C_comp_us": _r(self.c_comp_us, 2),
+                "C_exec_us": _r(self.c_exec_us, 2),
+                "C_ver_us": _r(self.c_ver_us, 2),
+                "C_cert_us": _r(self.c_cert_us, 2),
+            },
+            # Legacy top-level convenience aliases (clearly mapped to simulated schedule)
             "frontier_inference_tokens": self.frontier_inference_tokens,
             "discovery_synthesis_tokens": self.discovery_synthesis_tokens,
             "failed_attempt_tokens": self.failed_attempt_tokens,
@@ -218,6 +507,7 @@ class FullCostAccount:
             "frontier_calls": self.frontier_calls,
             "local_capability_hits": self.local_capability_hits,
             "zero_shot_composition_hits": self.zero_shot_composition_hits,
+            "composition_contract_rejections": self.composition_contract_rejections,
             "fast_forwarded_steps": self.fast_forwarded_steps,
             "compilations_attempted": self.compilations_attempted,
             "compilations_promoted": self.compilations_promoted,
@@ -240,6 +530,25 @@ class ExecutionOutcome:
     promoted_now: bool = False
     rolled_back: bool = False
     notes: str = ""
+    cost_basis: str = "SIMULATED_COST_SCHEDULE"
+    measured_api_tokens: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "task_id": self.task_id,
+            "family": self.family,
+            "route": self.route,
+            "output": self.output,
+            "correct": self.correct,
+            "tokens_charged": self.tokens_charged,
+            "measured_api_tokens": self.measured_api_tokens,
+            "cost_basis": self.cost_basis,
+            "exec_us": _r(self.exec_us, 2),
+            "capability_id": self.capability_id,
+            "promoted_now": self.promoted_now,
+            "rolled_back": self.rolled_back,
+            "notes": self.notes,
+        }
 
 
 def _family_embeddings(family: str, kind: WorkflowKind, required_keys: Sequence[str]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -269,6 +578,64 @@ def _outputs_match(actual: Any, expected: Any, tol: float = 1e-5) -> bool:
     return actual == expected
 
 
+def _infer_composition_contract(
+    family: str,
+    kind: WorkflowKind,
+    sample_in: Dict[str, Any],
+    sample_out: Any,
+) -> CompositionContract:
+    """Infer CURVE-aligned typed input/output schemas & codomain bounds from observed boundary examples."""
+    def _tname(v: Any) -> str:
+        if isinstance(v, bool):
+            return "bool"
+        if isinstance(v, int):
+            return "int"
+        if isinstance(v, float):
+            return "float"
+        if isinstance(v, str):
+            return "str"
+        if isinstance(v, list):
+            return "list"
+        if isinstance(v, dict):
+            return "dict"
+        return "any"
+
+    in_types = {str(k): _tname(v) for k, v in sample_in.items()}
+    out_types: Dict[str, str] = {}
+    out_bounds: Dict[str, Tuple[float, float]] = {}
+    if isinstance(sample_out, dict):
+        for k, v in sample_out.items():
+            tn = _tname(v)
+            out_types[str(k)] = tn
+            if tn in ("int", "float"):
+                if str(k) in ("total_usd", "net_eur", "vat_eur", "gross_eur", "mean_ms", "p95_ms", "f0_hz", "q_factor", "total_mass_g", "total_power_w", "open_count", "done_count"):
+                    out_bounds[str(k)] = (0.0, 1e12)
+                elif str(k) == "completion_ratio":
+                    out_bounds[str(k)] = (0.0, 1.0)
+                elif str(k) == "error_count" or str(k) == "warn_count":
+                    out_bounds[str(k)] = (0.0, 1e9)
+    alg_class = "PURE_STRUCTURAL_MAP"
+    lean_ref = "ProjectPlatoPhase15AdaptiveLanguage.lean"
+    if kind == WorkflowKind.MATH_CALCULATION:
+        if {"mobius_a", "mobius_b", "mobius_c", "mobius_d"}.issubset(sample_in.keys()):
+            alg_class = "MOBIUS_SL2Z_CONJUGATE"
+            lean_ref = "ProjectPlatoPhase16WeierstrassBridge.lean"
+        elif {"a", "b", "x0", "horizon"}.issubset(sample_in.keys()):
+            alg_class = "AFFINE_CONTRACTIVE"
+            lean_ref = "ProjectPlatoPhase14CellLaws.lean"
+    elif kind == WorkflowKind.ENGINEERING_CHECK:
+        alg_class = "ENGINEERING_INVARIANT"
+    elif kind == WorkflowKind.DATA_TRANSFORM:
+        alg_class = "MONOTONE_ADDITIVE"
+    return CompositionContract(
+        input_types=in_types,
+        output_types=out_types,
+        output_bounds=out_bounds,
+        algebraic_class=alg_class,
+        lean_anchor=lean_ref,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Minimal Pure-Stdlib Sibling Synthesizer (Runs Inside Zone A SiblingFoundry)
 # ---------------------------------------------------------------------------
@@ -282,9 +649,9 @@ def _propose_candidate_source(
     """Bounded sibling proposer that inspects observed input/output examples and synthesizes
     a self-contained pure-Python-stdlib `run(payload)` capability + explicit ValidityContract.
 
-    Charges realistic discovery/synthesis tokens (`1100` tokens per proposal attempt).
-    Deliberately fails or returns an unverified candidate on non-compilable / noisy trap families
-    so the independent GATE and Bank-2 quarantine are genuinely exercised!
+    Charges realistic simulated discovery/synthesis tokens (`1100`) when no live HTTP frontier
+    provider is active. Deliberately fails or returns an unverified candidate on non-compilable /
+    noisy trap families so the independent GATE and Bank-2 quarantine are genuinely exercised.
     """
     synth_tokens = 1100
     if not examples:
@@ -293,7 +660,7 @@ def _propose_candidate_source(
     sample_in, sample_out = examples[0]
     req_keys = tuple(sorted(sample_in.keys()))
 
-    # 1. Deterministic Data Transform synthesizer (ledger normalization / metric aggregation)
+    # 1. Deterministic Data Transform synthesizer (everyday Kin invoices, CSV/tabular cleanup, markdown triage, logs, ledgers)
     if kind == WorkflowKind.DATA_TRANSFORM:
         if "records" in sample_in and isinstance(sample_out, dict) and "total_usd" in sample_out:
             # Realistic synthesis: on attempt 0 if a subtle currency-rounding bug is injected, GATE catches it!
@@ -319,6 +686,76 @@ def _propose_candidate_source(
                 "    return {'total_usd': round(total, 4), 'count': len(payload['records']), 'categories': cats}\n"
             )
             return code, ValidityContract(family=family, required_keys=("records",)), synth_tokens
+        if {"items", "vat_pct"}.issubset(sample_in.keys()) and isinstance(sample_out, dict) and "gross_eur" in sample_out:
+            code = (
+                "def run(payload):\n"
+                "    vat_pct = float(payload['vat_pct'])\n"
+                "    disc_pct = float(payload.get('discount_pct', 0.0))\n"
+                "    if vat_pct < 0.0 or vat_pct > 40.0 or disc_pct < 0.0 or disc_pct > 90.0:\n"
+                "        raise ValueError('invalid_vat_or_discount')\n"
+                "    sub = 0.0\n"
+                "    for it in payload['items']:\n"
+                "        qty = float(it.get('qty', 1.0))\n"
+                "        unit = float(it['unit_eur'])\n"
+                "        if qty < 0.0 or unit < 0.0:\n"
+                "            raise ValueError('negative_line_item')\n"
+                "        sub += qty * unit\n"
+                "    net = sub * (1.0 - disc_pct / 100.0)\n"
+                "    vat = net * (vat_pct / 100.0)\n"
+                "    gross = net + vat\n"
+                "    return {'net_eur': round(net, 2), 'vat_eur': round(vat, 2), 'gross_eur': round(gross, 2), 'item_count': len(payload['items'])}\n"
+            )
+            vc = ValidityContract(
+                family=family,
+                required_keys=("items", "vat_pct"),
+                numeric_bounds={"vat_pct": (0.0, 40.0), "discount_pct": (0.0, 90.0)},
+            )
+            return code, vc, synth_tokens
+        if {"rows", "group_key", "value_key"}.issubset(sample_in.keys()):
+            code = (
+                "def run(payload):\n"
+                "    gk = str(payload['group_key'])\n"
+                "    vk = str(payload['value_key'])\n"
+                "    seen = set()\n"
+                "    groups = {}\n"
+                "    dedup_count = 0\n"
+                "    for row in payload['rows']:\n"
+                "        sig = tuple(sorted((str(k), str(v).strip()) for k, v in row.items()))\n"
+                "        if sig in seen:\n"
+                "            dedup_count += 1\n"
+                "            continue\n"
+                "        seen.add(sig)\n"
+                "        g = str(row.get(gk, 'unknown')).strip()\n"
+                "        val = float(row[vk])\n"
+                "        groups.setdefault(g, []).append(val)\n"
+                "    summary = {g: {'count': len(vs), 'sum': round(sum(vs), 4), 'mean': round(sum(vs) / len(vs), 4)} for g, vs in sorted(groups.items())}\n"
+                "    return {'groups': summary, 'unique_rows': len(seen), 'duplicates_removed': dedup_count}\n"
+            )
+            return code, ValidityContract(family=family, required_keys=("rows", "group_key", "value_key")), synth_tokens
+        if "markdown" in sample_in and isinstance(sample_out, dict) and "open_count" in sample_out:
+            code = (
+                "import re\n"
+                "def run(payload):\n"
+                "    open_items, done_items, owners = [], [], {}\n"
+                "    for ln in str(payload['markdown']).splitlines():\n"
+                "        s = ln.strip()\n"
+                "        m = re.match(r'^[-*]\\s*\\[([ xX])\\]\\s*(.+)$', s)\n"
+                "        if not m:\n"
+                "            continue\n"
+                "        done = m.group(1).lower() == 'x'\n"
+                "        text = m.group(2).strip()\n"
+                "        om = re.search(r'@([A-Za-z0-9_-]+)', text)\n"
+                "        owner = om.group(1) if om else 'unassigned'\n"
+                "        if done:\n"
+                "            done_items.append(text)\n"
+                "        else:\n"
+                "            open_items.append(text)\n"
+                "            owners[owner] = owners.get(owner, 0) + 1\n"
+                "    tot = len(open_items) + len(done_items)\n"
+                "    ratio = round(len(done_items) / tot, 4) if tot else 1.0\n"
+                "    return {'open_count': len(open_items), 'done_count': len(done_items), 'completion_ratio': ratio, 'open_by_owner': dict(sorted(owners.items()))}\n"
+            )
+            return code, ValidityContract(family=family, required_keys=("markdown",)), synth_tokens
         if "lines" in sample_in and isinstance(sample_out, dict) and "error_count" in sample_out:
             code = (
                 "def run(payload):\n"
@@ -337,8 +774,49 @@ def _propose_candidate_source(
             )
             return code, ValidityContract(family=family, required_keys=("lines",)), synth_tokens
 
-    # 2. Mathematical Calculation synthesizer (O(log h) certified linear recurrence / Chebyshev fast-forwarding!)
+    # 2. Mathematical Calculation synthesizer (O(log h) affine + PAPER #586 SL(2,Z)/PGL_2 Mobius-Chebyshev conjugacy!)
     if kind == WorkflowKind.MATH_CALCULATION:
+        if {"mobius_a", "mobius_b", "mobius_c", "mobius_d", "x0", "horizon"}.issubset(sample_in.keys()):
+            # PAPER #586 Theorem XII (C-DM1-PRIME): O(log h) projective SL(2,Z)/PGL_2 matrix exponentiation!
+            code = (
+                "import math\n"
+                "def run(payload):\n"
+                "    a, b = float(payload['mobius_a']), float(payload['mobius_b'])\n"
+                "    c, d = float(payload['mobius_c']), float(payload['mobius_d'])\n"
+                "    x0 = float(payload['x0'])\n"
+                "    h = int(payload['horizon'])\n"
+                "    det = a * d - b * c\n"
+                "    if abs(det) < 1e-9 or h < 0:\n"
+                "        raise ValueError('singular_mobius_or_negative_horizon')\n"
+                "    # Projective normalization prevents overflow over arbitrary horizons\n"
+                "    def mm2(p, q):\n"
+                "        r00 = p[0]*q[0] + p[1]*q[2]\n"
+                "        r01 = p[0]*q[1] + p[1]*q[3]\n"
+                "        r10 = p[2]*q[0] + p[3]*q[2]\n"
+                "        r11 = p[2]*q[1] + p[3]*q[3]\n"
+                "        s = max(abs(r00), abs(r01), abs(r10), abs(r11), 1e-12)\n"
+                "        return (r00/s, r01/s, r10/s, r11/s)\n"
+                "    res = (1.0, 0.0, 0.0, 1.0)\n"
+                "    base = (a, b, c, d)\n"
+                "    n = h\n"
+                "    while n > 0:\n"
+                "        if n & 1:\n"
+                "            res = mm2(base, res)\n"
+                "        n >>= 1\n"
+                "        if n > 0:\n"
+                "            base = mm2(base, base)\n"
+                "    denom = res[2] * x0 + res[3]\n"
+                "    if abs(denom) < 1e-12:\n"
+                "        raise ValueError('projective_pole_hit')\n"
+                "    val = (res[0] * x0 + res[1]) / denom\n"
+                "    return {'value': round(val, 8), 'fast_forwarded': h, 'conjugacy': 'PGL2_MOBIUS'}\n"
+            )
+            vc = ValidityContract(
+                family=family,
+                required_keys=("mobius_a", "mobius_b", "mobius_c", "mobius_d", "x0", "horizon"),
+                numeric_bounds={"horizon": (0.0, 10_000_000.0)},
+            )
+            return code, vc, synth_tokens
         if {"a", "b", "x0", "horizon"}.issubset(sample_in.keys()):
             # Closed-form O(log horizon) affine recurrence x_{t+1} = a * x_t + b (Theorem X/XI!)
             code = (
@@ -384,8 +862,27 @@ def _propose_candidate_source(
             )
             return code, ValidityContract(family=family, required_keys=("values", "weights")), synth_tokens
 
-    # 3. Engineering Check synthesizer (RLC resonance / thermal & spectral passivity audit)
+    # 3. Engineering Check synthesizer (RLC resonance / thermal & BOM power-weight audit)
     if kind == WorkflowKind.ENGINEERING_CHECK:
+        if {"parts", "max_mass_g", "max_power_w"}.issubset(sample_in.keys()):
+            code = (
+                "def run(payload):\n"
+                "    mass = 0.0\n"
+                "    power = 0.0\n"
+                "    for p in payload['parts']:\n"
+                "        q = float(p.get('qty', 1.0))\n"
+                "        mass += q * float(p['mass_g'])\n"
+                "        power += q * float(p['power_w'])\n"
+                "    ok_m = mass <= float(payload['max_mass_g'])\n"
+                "    ok_p = power <= float(payload['max_power_w'])\n"
+                "    return {'total_mass_g': round(mass, 3), 'total_power_w': round(power, 3), 'within_budget': bool(ok_m and ok_p)}\n"
+            )
+            vc = ValidityContract(
+                family=family,
+                required_keys=("parts", "max_mass_g", "max_power_w"),
+                numeric_bounds={"max_mass_g": (0.0, 1e8), "max_power_w": (0.0, 1e6)},
+            )
+            return code, vc, synth_tokens
         if {"r_ohm", "l_mh", "c_uf"}.issubset(sample_in.keys()):
             code = (
                 "import math\n"
@@ -459,11 +956,14 @@ class ShipOfTheseusRuntime:
         *,
         compile_after_recurrences: int = 2,
         max_compile_attempts_before_quarantine: int = 2,
+        frontier_provider: Optional[LiveHttpFrontierProvider] = None,
+        audio_authorized: bool = False,
     ) -> None:
         self.state_dir = state_dir.resolve()
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.compile_after = int(compile_after_recurrences)
         self.max_attempts = int(max_compile_attempts_before_quarantine)
+        self.frontier_provider = frontier_provider if frontier_provider is not None else LiveHttpFrontierProvider()
 
         # Core unified subsystems (zero duplication — directly importing canonical modules!)
         self.observer = MovingObserverOrganism(
@@ -478,6 +978,12 @@ class ShipOfTheseusRuntime:
         )
         self.nervous_cell = AdaptiveNervousCell(NervousCellConfig.adaptive_nervous(state_dim=8))
         self.sensory_rls = OnlinePrequentialRLS(feature_dim=7, ridge=2e-2, forget=0.985)
+        self.sensory_cortex = PersistentSensoryCortex(
+            SensoryCortexConfig(
+                power_budget_mode="QUIET",
+                audio_authorized=bool(audio_authorized),
+            )
+        )
         self.sensory_steps = 0
         self.sensory_skill_ema = 0.0
 
@@ -499,6 +1005,76 @@ class ShipOfTheseusRuntime:
         }
         self.last_event_certificate: Optional[Dict[str, Any]] = None
         self.costs = FullCostAccount()
+
+    def set_audio_consent(self, enabled: bool) -> bool:
+        """Synchronize explicit opt-in audio consent with the low-power PersistentSensoryCortex."""
+        old_cfg = self.sensory_cortex.cfg
+        self.sensory_cortex.cfg = SensoryCortexConfig(
+            state_dim=old_cfg.state_dim,
+            window_len=old_cfg.window_len,
+            warmup_steps=old_cfg.warmup_steps,
+            max_history=old_cfg.max_history,
+            surprise_z_threshold=old_cfg.surprise_z_threshold,
+            surprise_abs_floor=old_cfg.surprise_abs_floor,
+            power_budget_mode=old_cfg.power_budget_mode,
+            metal_wake_threshold_k=old_cfg.metal_wake_threshold_k,
+            audio_authorized=bool(enabled),
+            max_audio_amplitude=old_cfg.max_audio_amplitude,
+            system_power_mw=old_cfg.system_power_mw,
+        )
+        return bool(self.sensory_cortex.cfg.audio_authorized)
+
+    def ingest_sensory_tick(
+        self,
+        value: float,
+        *,
+        modality: str = "os_telemetry",
+        ground_truth_event: Optional[bool] = None,
+    ) -> Dict[str, Any]:
+        """Low-power QUIET ingestion into PersistentSensoryCortex + MovingObserverOrganism.
+
+        Fails closed with `CONSENT_DENIED` on unauthorized acoustic input without waking
+        heavy inference or storing raw media.
+        """
+        if modality == "acoustic_open_loop" and not self.sensory_cortex.cfg.audio_authorized:
+            return {
+                "ok": False,
+                "action": "CONSENT_DENIED",
+                "modality": modality,
+                "audio_authorized": False,
+                "raw_media_saved_to_disk": False,
+            }
+        step_rec = self.sensory_cortex.ingest_scalar(
+            float(value),
+            modality=modality,
+            ground_truth_event=ground_truth_event,
+        )
+        # Wake the MovingObserverOrganism with a lightweight 6D packet (non-freezing internal time)
+        u_obs = np.array(
+            [
+                float(step_rec["value"]),
+                float(step_rec["abs_error"]),
+                1.0 if step_rec["predicted_event"] else 0.0,
+                float(step_rec["next_pred"]),
+                0.0,
+                1.0 if modality == "acoustic_open_loop" else 0.0,
+            ],
+            dtype=np.float64,
+        )
+        _feat, obs_rep, _kv = self.observer.step(u_obs, external_character=float(step_rec["abs_error"]))
+        self.last_three_colour = {
+            "blue_movement": _r(obs_rep.movement, 6),
+            "gold_character": _r(obs_rep.character, 6),
+            "violet_coherence": _r(obs_rep.co_energy + obs_rep.ctr_energy, 6),
+        }
+        return {
+            "ok": True,
+            "action": "SALIENT_EVENT" if step_rec["predicted_event"] else "QUIET_PREDICT",
+            "sensory_step": step_rec,
+            "observer_seam_aperture": _r(obs_rep.seam_aperture, 4),
+            "observer_coupling": obs_rep.coupling_geometry.value,
+            "cortex_snapshot": self.sensory_cortex.snapshot(),
+        }
 
     def _verify_batch_in_jail(
         self,
@@ -566,10 +1142,32 @@ class ShipOfTheseusRuntime:
         self.costs.compilations_attempted += 1
         t_start = time.perf_counter()
 
-        # 1. Bounded sibling proposal (charged honestly to discovery_synthesis_tokens!)
-        code_src, contract, synth_tokens = _propose_candidate_source(
-            fam, task.kind, examples, attempt_index=attempt_idx
-        )
+        # 1. Bounded sibling proposal: use live HTTP frontier provider when configured & requested,
+        #    otherwise run deterministic bounded sibling proposer (explicitly tracking cost_basis!)
+        t_disc0 = time.perf_counter()
+        code_src: Optional[str] = None
+        contract = ValidityContract(family=fam, required_keys=tuple(sorted(examples[0][0].keys())))
+        synth_tokens = 1100
+        used_live_api = False
+
+        if self.frontier_provider.configured and getattr(task, "use_live_frontier_synthesis", False):
+            try:
+                live_code, api_usage = self.frontier_provider.synthesize_capability_code(
+                    fam, f"{task.kind.value} workflow for family {fam}", examples
+                )
+                self.costs.record_measured_api(api_usage)
+                code_src = live_code
+                synth_tokens = 0  # Real tokens recorded strictly in measured_live_api!
+                used_live_api = True
+            except Exception:  # noqa: BLE001
+                code_src = None
+
+        if code_src is None and not used_live_api:
+            code_src, contract, synth_tokens = _propose_candidate_source(
+                fam, task.kind, examples, attempt_index=attempt_idx
+            )
+        self.costs.c_disc_us += (time.perf_counter() - t_disc0) * 1e6
+
         if code_src is None:
             self.costs.failed_attempt_tokens += synth_tokens
             self.costs.compilations_rejected += 1
@@ -635,6 +1233,8 @@ class ShipOfTheseusRuntime:
 
             compile_us = (time.perf_counter() - t_start) * 1e6
             self.costs.compile_verify_us += compile_us
+            self.costs.c_ver_us += total_jail_us
+            self.costs.c_cert_us += max(0.0, compile_us - total_jail_us)
 
             if not all_ok:
                 # Honest failure accounting + Kirchhoff K_eff=0.0 quarantine inside SiblingFoundry!
@@ -654,7 +1254,7 @@ class ShipOfTheseusRuntime:
                     self.costs.bank2_quarantines += 1
                 return None
 
-            # 3. Passed GATE -> Promote to Bank 1 + write FastSeams O(1) link + record JEPA + substrate route!
+            # 3. Passed GATE -> Promote to Bank 1 + CURVE CompositionContract + FastSeams + JEPA!
             self.costs.discovery_synthesis_tokens += synth_tokens
             self.costs.verification_tokens += verify_tok
             self.costs.compilations_promoted += 1
@@ -663,6 +1263,7 @@ class ShipOfTheseusRuntime:
             ver = 1 if prev is None else prev.version + 1
             code_sha = hashlib.sha256(code_src.encode("utf-8")).hexdigest()
             z_vec, k4, v2 = _family_embeddings(fam, task.kind, contract.required_keys)
+            comp_contract = _infer_composition_contract(fam, task.kind, examples[0][0], examples[0][1])
             cap = CompiledCapability(
                 capability_id=f"cap:{fam}:v{ver}:{code_sha[:10]}",
                 family=fam,
@@ -681,6 +1282,7 @@ class ShipOfTheseusRuntime:
                 substrate_route=self.observer.recommend_substrate(
                     population_k=1, can_fast_forward=(task.kind == WorkflowKind.MATH_CALCULATION)
                 ),
+                composition=comp_contract,
             )
             # Bind in FastSeams + register S^15 SphericalGeneJEPA + Bank-1 ExecutableGene anchor!
             self.observer.fast_seams.write(k4, v2, aperture=1.0)
@@ -795,41 +1397,60 @@ class ShipOfTheseusRuntime:
                 notes="sensory_warmup_teacher",
             )
 
-        # Path B: Zero-Shot Composition of existing Bank-1 capabilities (C_disc = 0, 0 frontier tokens!)
+        # Path B: Zero-Shot Composition of existing Bank-1 capabilities gated by CURVE CompositionContract!
         if task.kind == WorkflowKind.COMPOSITE_PIPELINE and len(task.compose_families) >= 2:
             caps = [self.capabilities.get(f) for f in task.compose_families]
             if all(c is not None and c.active for c in caps):
                 t0 = time.perf_counter()
+                # Static CURVE mathematical composition contract check BEFORE running any stage
+                contract_ok = True
+                contract_reason = "composition_contract_certified"
+                for idx_w in range(len(caps) - 1):
+                    c_a, c_b = caps[idx_w], caps[idx_w + 1]
+                    assert c_a is not None and c_b is not None
+                    wire_map = task.compose_wire[idx_w] if idx_w < len(task.compose_wire) else {}
+                    ok_cc, why_cc = verify_composition_contract(c_a, c_b, wire_map)
+                    if not ok_cc:
+                        contract_ok = False
+                        contract_reason = why_cc
+                        self.costs.composition_contract_rejections += 1
+                        break
+
                 cur_payload = dict(task.payload)
-                ok_chain = True
+                ok_chain = contract_ok
                 stage_out: Any = {}
-                for idx_c, cap in enumerate(caps):
-                    assert cap is not None
-                    if idx_c == 0:
-                        stage_in = cur_payload
-                    else:
-                        wired = dict(cur_payload)
-                        if isinstance(stage_out, dict):
-                            wired.update(stage_out)
-                            if idx_c - 1 < len(task.compose_wire):
-                                for dst_k, src_k in task.compose_wire[idx_c - 1].items():
-                                    if src_k in stage_out:
-                                        wired[dst_k] = stage_out[src_k]
-                        stage_in = wired
-                    valid_ok, _why = cap.contract.check(stage_in)
-                    if not valid_ok:
-                        ok_chain = False
-                        break
-                    ok_e, stage_out, _us = self._execute_promoted_local(cap, stage_in)
-                    if not ok_e or not isinstance(stage_out, dict):
-                        ok_chain = False
-                        break
+                if ok_chain:
+                    for idx_c, cap in enumerate(caps):
+                        assert cap is not None
+                        if idx_c == 0:
+                            stage_in = cur_payload
+                        else:
+                            wired = dict(cur_payload)
+                            if isinstance(stage_out, dict):
+                                wired.update(stage_out)
+                                if idx_c - 1 < len(task.compose_wire):
+                                    for dst_k, src_k in task.compose_wire[idx_c - 1].items():
+                                        if src_k in stage_out:
+                                            wired[dst_k] = stage_out[src_k]
+                            stage_in = wired
+                        valid_ok, why_dom = cap.contract.check(stage_in)
+                        if not valid_ok:
+                            ok_chain = False
+                            contract_reason = why_dom
+                            break
+                        ok_e, stage_out, _us = self._execute_promoted_local(cap, stage_in)
+                        if not ok_e or not isinstance(stage_out, dict):
+                            ok_chain = False
+                            contract_reason = "stage_exec_failed"
+                            break
                 dt_us = (time.perf_counter() - t0) * 1e6
+                self.costs.c_comp_us += dt_us
                 if ok_chain:
                     gt = task.oracle_fn(task.payload)
                     is_ok = _outputs_match(stage_out, gt)
                     if is_ok:
                         self.costs.local_exec_us += dt_us
+                        self.costs.c_exec_us += dt_us
                         self.costs.zero_shot_composition_hits += 1
                         if isinstance(stage_out, dict) and "fast_forwarded" in stage_out:
                             self.costs.fast_forwarded_steps += int(stage_out["fast_forwarded"])
@@ -843,7 +1464,23 @@ class ShipOfTheseusRuntime:
                             exec_us=dt_us,
                             capability_id="+".join(c.capability_id for c in caps if c is not None),
                             notes="zero_shot_bank1_pipeline_composition",
+                            cost_basis="ZERO_LOCAL",
                         )
+                elif not contract_ok:
+                    # Explicitly report safe CURVE composition contract rejection -> Frontier fallback!
+                    gt = task.oracle_fn(task.payload)
+                    self.costs.frontier_inference_tokens += task.frontier_token_cost
+                    self.costs.frontier_calls += 1
+                    return ExecutionOutcome(
+                        task_id=task.task_id,
+                        family=task.family,
+                        route="FRONTIER_FALLBACK",
+                        output=gt,
+                        correct=True,
+                        tokens_charged=task.frontier_token_cost,
+                        exec_us=dt_us,
+                        notes=f"composition_contract_guard:{contract_reason}",
+                    )
 
         # Path C: Direct Bank-1 Promoted Capability Execution (scored via SphericalGeneJEPA, 0 frontier tokens!)
         cap = self.capabilities.get(task.family)
@@ -858,6 +1495,7 @@ class ShipOfTheseusRuntime:
                     cap.executions += 1
                     cap.mean_exec_us = (cap.mean_exec_us * (cap.executions - 1) + dt_us) / cap.executions
                     self.costs.local_exec_us += dt_us
+                    self.costs.c_exec_us += dt_us
                     self.costs.local_capability_hits += 1
                     if isinstance(out_val, dict) and "fast_forwarded" in out_val:
                         ff_h = int(out_val["fast_forwarded"])
@@ -877,6 +1515,7 @@ class ShipOfTheseusRuntime:
                         exec_us=dt_us,
                         capability_id=cap.capability_id,
                         notes="bank1_verified_local_execution",
+                        cost_basis="ZERO_LOCAL",
                     )
                 # Canary failed -> automatic rollback + seamless Frontier fallback!
                 self.rollback_capability(task.family, reason="canary_mismatch_or_runtime_error")
@@ -936,6 +1575,208 @@ class ShipOfTheseusRuntime:
             notes="compiled_and_promoted_to_bank1" if promoted else "frontier_executed",
         )
 
+    def compose_capabilities(
+        self,
+        families: Sequence[str],
+        payload: Dict[str, Any],
+        wire: Sequence[Dict[str, str]] = (),
+    ) -> Dict[str, Any]:
+        """Operational CURVE-certified composition `f_k o ... o f_1` over Bank-1 capabilities (0 tokens)."""
+        if len(families) < 2:
+            return {"ok": False, "error": "need_at_least_two_families"}
+        caps = [self.capabilities.get(f) for f in families]
+        missing = [f for f, c in zip(families, caps) if c is None or not c.active]
+        if missing:
+            return {"ok": False, "error": "missing_bank1_capabilities", "missing": missing}
+
+        t0 = time.perf_counter()
+        for idx_w in range(len(caps) - 1):
+            c_a, c_b = caps[idx_w], caps[idx_w + 1]
+            assert c_a is not None and c_b is not None
+            wmap = wire[idx_w] if idx_w < len(wire) else {}
+            ok_cc, why_cc = verify_composition_contract(c_a, c_b, wmap)
+            if not ok_cc:
+                self.costs.composition_contract_rejections += 1
+                return {"ok": False, "error": "composition_contract_violation", "reason": why_cc}
+
+        cur_payload = dict(payload)
+        stage_out: Any = {}
+        stage_trace: List[Dict[str, Any]] = []
+        for idx_c, cap in enumerate(caps):
+            assert cap is not None
+            if idx_c == 0:
+                stage_in = cur_payload
+            else:
+                wired = dict(cur_payload)
+                if isinstance(stage_out, dict):
+                    wired.update(stage_out)
+                    if idx_c - 1 < len(wire):
+                        for dst_k, src_k in wire[idx_c - 1].items():
+                            if src_k in stage_out:
+                                wired[dst_k] = stage_out[src_k]
+                stage_in = wired
+            ok_dom, why_dom = cap.contract.check(stage_in)
+            if not ok_dom:
+                return {"ok": False, "error": "stage_validity_contract_violation", "stage": cap.family, "reason": why_dom}
+            ok_e, stage_out, dt_s = self._execute_promoted_local(cap, stage_in)
+            if not ok_e:
+                return {"ok": False, "error": "stage_execution_failed", "stage": cap.family, "reason": str(stage_out)}
+            stage_trace.append({"family": cap.family, "capability_id": cap.capability_id, "exec_us": _r(dt_s, 2)})
+
+        dt_us = (time.perf_counter() - t0) * 1e6
+        self.costs.local_exec_us += dt_us
+        self.costs.c_comp_us += dt_us
+        self.costs.c_exec_us += dt_us
+        self.costs.zero_shot_composition_hits += 1
+        return {
+            "ok": True,
+            "route": "ZERO_SHOT_COMPOSITION",
+            "cost_basis": "ZERO_LOCAL",
+            "tokens_charged": 0,
+            "measured_api_tokens": 0,
+            "exec_us": _r(dt_us, 2),
+            "stages": stage_trace,
+            "output": stage_out,
+        }
+
+    def run_everyday_task(
+        self,
+        *,
+        family: str,
+        kind: WorkflowKind,
+        payload: Dict[str, Any],
+        task_description: str = "",
+        frontier_output: Any = None,
+        verification_probes: Sequence[Tuple[Dict[str, Any], Any]] = (),
+        simulated_frontier_cost: int = 750,
+    ) -> ExecutionOutcome:
+        """Operational entry point for naturally occurring everyday Kin tasks (no Python oracle required).
+
+        Flow:
+          1. Bank-1 local execution (`0` tokens, `ZERO_LOCAL`) if an active verified capability matches & passes ValidityContract.
+          2. Otherwise invoke live HTTP frontier provider (measuring REAL API usage tokens) OR accept caller-supplied
+             `frontier_output` (explicitly marked `SIMULATED_COST_SCHEDULE` when offline).
+          3. Record episode -> on recurrence, synthesize in Zone A SiblingFoundry -> verify independently against
+             observed episodes + held-out `verification_probes` -> promote to Bank 1 & auto-persist state!
+        """
+        task_id = f"everyday:{family}:{self.observer.tick + 1}"
+        # 1. Fast local Bank-1 hit (0 measured API tokens, 0 simulated tokens!)
+        cap = self.capabilities.get(family)
+        if cap is not None and cap.active:
+            ok_dom, why_dom = cap.contract.check(payload)
+            if ok_dom:
+                ok_e, out_val, dt_us = self._execute_promoted_local(cap, payload)
+                if ok_e:
+                    cap.executions += 1
+                    cap.mean_exec_us = (cap.mean_exec_us * (cap.executions - 1) + dt_us) / cap.executions
+                    self.costs.local_exec_us += dt_us
+                    self.costs.c_exec_us += dt_us
+                    self.costs.local_capability_hits += 1
+                    return ExecutionOutcome(
+                        task_id=task_id,
+                        family=family,
+                        route="BANK1_CAPABILITY",
+                        output=out_val,
+                        correct=True,
+                        tokens_charged=0,
+                        measured_api_tokens=0,
+                        cost_basis="ZERO_LOCAL",
+                        exec_us=dt_us,
+                        capability_id=cap.capability_id,
+                        notes="bank1_everyday_local_execution",
+                    )
+                # Runtime error on promoted capability -> automatic rollback!
+                self.rollback_capability(family, reason=f"everyday_runtime_error:{out_val}")
+                return ExecutionOutcome(
+                    task_id=task_id,
+                    family=family,
+                    route="ROLLBACK_FALLBACK",
+                    output=frontier_output,
+                    correct=(frontier_output is not None),
+                    tokens_charged=simulated_frontier_cost if frontier_output is not None else 0,
+                    cost_basis="SIMULATED_COST_SCHEDULE",
+                    exec_us=dt_us,
+                    capability_id=cap.capability_id,
+                    rolled_back=True,
+                    notes=f"everyday_canary_rolled_back:{out_val}",
+                )
+
+        # 2. Unfamiliar / OOD / Bank-2 task -> Frontier assistance (live HTTP API if configured, else caller-supplied)
+        t0 = time.perf_counter()
+        resolved_out = frontier_output
+        measured_tok = 0
+        sim_tok = 0
+        cost_basis = "SIMULATED_COST_SCHEDULE"
+
+        if resolved_out is None and self.frontier_provider.configured:
+            txt, usage = self.frontier_provider.chat_json(
+                "Return ONLY valid JSON representing the exact structured answer for the user's task.",
+                f"Family: {family}\nDescription: {task_description}\nInput JSON:\n{json.dumps(payload)}",
+            )
+            self.costs.record_measured_api(usage)
+            measured_tok = usage.total_tokens
+            cost_basis = "MEASURED_LIVE_API"
+            try:
+                m = re.search(r"\{.*\}", txt, flags=re.DOTALL)
+                resolved_out = json.loads(m.group(0) if m else txt)
+            except Exception:  # noqa: BLE001
+                resolved_out = {"raw_text": txt.strip()}
+        elif resolved_out is not None:
+            sim_tok = int(simulated_frontier_cost)
+            self.costs.frontier_inference_tokens += sim_tok
+        else:
+            return ExecutionOutcome(
+                task_id=task_id,
+                family=family,
+                route="FRONTIER_FALLBACK",
+                output=None,
+                correct=False,
+                tokens_charged=0,
+                measured_api_tokens=0,
+                cost_basis="UNAVAILABLE_NO_FRONTIER_CONFIGURED",
+                exec_us=(time.perf_counter() - t0) * 1e6,
+                notes="provide_frontier_output_or_configure_live_provider",
+            )
+
+        dt_us = (time.perf_counter() - t0) * 1e6
+        self.costs.frontier_calls += 1
+        ep = self.episodes_by_family.setdefault(family, [])
+        ep.append((dict(payload), resolved_out))
+        if len(ep) > 6:
+            ep.pop(0)
+
+        # Build verification oracle map strictly from caller-supplied held-out probes (never circular!)
+        probe_map = {_canon_hash(p_in): p_out for p_in, p_out in verification_probes}
+        def _probe_oracle(p: Dict[str, Any]) -> Any:
+            return probe_map.get(_canon_hash(p), resolved_out)
+
+        synth_task = WorkflowTask(
+            task_id=task_id,
+            family=family,
+            kind=kind,
+            payload=payload,
+            oracle_fn=_probe_oracle,
+            frontier_token_cost=max(1, simulated_frontier_cost),
+            verification_probes=tuple(p_in for p_in, _ in verification_probes),
+        )
+        promoted = self._try_compile_family(synth_task)
+        if promoted is not None:
+            self.save_lightweight_state()
+        return ExecutionOutcome(
+            task_id=task_id,
+            family=family,
+            route="FRONTIER_FALLBACK",
+            output=resolved_out,
+            correct=True,
+            tokens_charged=sim_tok,
+            measured_api_tokens=measured_tok,
+            cost_basis=cost_basis,
+            exec_us=dt_us,
+            capability_id=None if promoted is None else promoted.capability_id,
+            promoted_now=(promoted is not None),
+            notes="compiled_and_promoted_to_bank1" if promoted else "frontier_assisted_episode_recorded",
+        )
+
     def export_kin_crystallized_bundle(self) -> Dict[str, Any]:
         """Export all active Bank-1 capabilities as KIN `One Tool Table (E1)` local software."""
         tools = [cap.to_kin_tool_manifest() for cap in self.capabilities.values() if cap.active]
@@ -954,6 +1795,8 @@ class ShipOfTheseusRuntime:
             "active_capabilities": sorted(c.capability_id for c in self.capabilities.values() if c.active),
             "active_families": sorted(self.capabilities.keys()),
             "bank2_quarantined_families": sorted(self.bank2_quarantine.keys()),
+            "frontier_provider_configured": self.frontier_provider.configured,
+            "frontier_provider": self.frontier_provider.provider or "none_offline",
             "observer_tick": self.observer.tick,
             "fast_seams_writes": self.observer.fast_seams.writes,
             "topology_57_splits": getattr(self.observer.topology, "splits", 0),
@@ -961,12 +1804,14 @@ class ShipOfTheseusRuntime:
             "three_colour_signal": dict(self.last_three_colour),
             "last_event_certificate": self.last_event_certificate,
             "sensory_steps": self.sensory_steps,
+            "sensory_cortex": self.sensory_cortex.snapshot(),
             "costs": self.costs.to_dict(),
         }
 
     def save_lightweight_state(self, path: Optional[Path] = None) -> Path:
         """Persist compact numerical organism state + Bank-1 capabilities (< 32 KB, zero raw media)."""
         target = path or (self.state_dir / "theseus_persistent_state.json")
+        target.parent.mkdir(parents=True, exist_ok=True)
         blob = {
             "schema": "prime.theseus.state/v1",
             "observer_tick": self.observer.tick,
@@ -977,6 +1822,7 @@ class ShipOfTheseusRuntime:
             "fast_seams_W": [[round(float(v), 8) for v in row] for row in self.observer.fast_seams.W],
             "sensory_steps": self.sensory_steps,
             "sensory_rls_w": [round(float(v), 8) for v in self.sensory_rls.w],
+            "sensory_cortex_summary": self.sensory_cortex.snapshot(),
             "bank1_capabilities": [cap.to_kin_tool_manifest() for cap in self.capabilities.values() if cap.active],
             "bank2_quarantine": self.bank2_quarantine,
             "costs": self.costs.to_dict(),
@@ -1020,6 +1866,14 @@ class ShipOfTheseusRuntime:
                 numeric_bounds={k: (float(v[0]), float(v[1])) for k, v in vc_raw.get("numeric_bounds", {}).items()},
                 max_error_tol=float(vc_raw.get("max_error_tol", 1e-6)),
             )
+            cc_raw = item.get("composition_contract", {})
+            cc = CompositionContract(
+                input_types=dict(cc_raw.get("input_types", {})),
+                output_types=dict(cc_raw.get("output_types", {})),
+                output_bounds={k: (float(v[0]), float(v[1])) for k, v in cc_raw.get("output_bounds", {}).items()},
+                algebraic_class=str(cc_raw.get("algebraic_class", "PURE_STRUCTURAL_MAP")),
+                lean_anchor=str(cc_raw.get("lean_anchor", "ProjectPlatoPhase15AdaptiveLanguage.lean")),
+            )
             kind = WorkflowKind(str(item["kind"]))
             z_vec, k4, v2 = _family_embeddings(vc.family, kind, vc.required_keys)
             cap = CompiledCapability(
@@ -1040,6 +1894,7 @@ class ShipOfTheseusRuntime:
                 previous_version_id=item.get("rollback_target"),
                 substrate_route=dict(item.get("substrate_route", {})),
                 executable_gene_id=item.get("executable_gene_id"),
+                composition=cc,
             )
             self.capabilities[vc.family] = cap
             self.capability_history.setdefault(vc.family, []).append(cap)
