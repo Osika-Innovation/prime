@@ -104,6 +104,12 @@
       "title": "Integer Lattice & Factoring Barrier Atlas",
       "url": "atlases/prime_rsa_factoring_atlas.html",
       "description": "Honest complexity-relocation audit across algebraic number fields and bounded tensor networks."
+    },
+    {
+      "id": "adaptive-nervous-system",
+      "title": "PRIME Adaptive Nervous System (NATIVE II)",
+      "url": "atlases/prime_adaptive_nervous_system_atlas.html",
+      "description": "One unified recurrent primitive unifying CIC-2, Toroidal BNC, ESN, and PRIME-URC with Theorem X O(log m) fast-forwarding and Apple M5 energy-aware routing."
     }
   ]
 }

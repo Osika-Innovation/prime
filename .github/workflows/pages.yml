@@ -1,4 +1,4 @@
-name: PRIME Public Documentation & Atlases
+name: PRIME Public Research Website & Interactive Atlases (Astro Starlight)
 
 on:
   push:
@@ -7,7 +7,8 @@ on:
       - 'README.md'
       - 'docs/**'
       - 'site/**'
-      - 'tools/build_site.py'
+      - 'website/**'
+      - 'tools/finalize_site.py'
       - 'tools/audit_public.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -26,12 +27,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build single-source _site/
-        run: python tools/build_site.py
-      - name: Audit public artifacts for leaks and broken links
+      - name: Install Astro Starlight website dependencies
+        working-directory: website
+        run: npm ci
+      - name: Build Astro Starlight research monograph into _site/
+        working-directory: website
+        run: npm run build
+      - name: Sync Interactive Atlases & emit search-index.json / llms.txt
+        run: python tools/finalize_site.py
+      - name: Audit public artifacts for leaks, circular imports, and broken links
         run: python tools/audit_public.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'

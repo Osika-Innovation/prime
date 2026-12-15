@@ -14,10 +14,13 @@ from pathlib import Path
 import posixpath
 import re
 import shutil
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = ROOT / "site"
 OUT_DIR = ROOT / "_site"
+WEBSITE_DIR = ROOT / "website"
 
 
 def esc(val: object) -> str:
@@ -226,6 +229,14 @@ def render_shell(
 
 
 def main() -> int:
+    # Prefer the canonical Astro Starlight website when website/ + npm are available
+    if (WEBSITE_DIR / "package.json").is_file() and shutil.which("npm"):
+        if not (WEBSITE_DIR / "node_modules").is_dir():
+            subprocess.run(["npm", "install"], cwd=str(WEBSITE_DIR), check=True)
+        subprocess.run(["npm", "run", "build"], cwd=str(WEBSITE_DIR), check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools" / "finalize_site.py")], cwd=str(ROOT), check=True)
+        return 0
+
     catalog = json.loads((SITE_DIR / "catalog.json").read_text(encoding="utf-8"))
     template = (SITE_DIR / "theme" / "shell.html").read_text(encoding="utf-8")
     repo_url = catalog["repo_url"]

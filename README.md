@@ -23,12 +23,19 @@ python3 -m pip install -e .
 # 2. Run the standalone verification suite
 python3 -m pytest -W error tests/
 
-# 3. Build and audit the public documentation & Interactive Atlas site (_site/)
-python3 tools/build_site.py
+# 3. Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark (< 2 s on CPU)
+python3 -W error -m prime.ssm.bench_frontier
+
+# 4. Run the standalone :8770 loopback daemon self-check
+python3 -m prime.serve --check-only --state-dir /tmp/prime_check
+
+# 5. Build and audit the Astro Starlight public website & Interactive Atlases (_site/)
+(cd website && npm install && npm run build)
+python3 tools/finalize_site.py
 python3 tools/audit_public.py
 ```
 
-Optional pure-`Init` Lean 4 verification (`0` Mathlib dependencies, `0` `sorry`):
+Optional pure-`Init` Lean 4 verification (`13` modules, `0` Mathlib dependencies, `0` `sorry`):
 
 ```sh
 cd lean && for f in *.lean; do lean "$f"; done

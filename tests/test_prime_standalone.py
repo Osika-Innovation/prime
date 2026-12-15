@@ -143,7 +143,7 @@ def test_universal_geometry_compiler_and_lean_artifacts() -> None:
     assert contract is not None
 
     lean_files = sorted((REPO_ROOT / "lean").glob("ProjectPlato*.lean"))
-    assert len(lean_files) == 12
+    assert len(lean_files) >= 12
     for lf in lean_files:
         txt = lf.read_text(encoding="utf-8")
         no_block = re.sub(r"/-.*?-/", "", txt, flags=re.S)

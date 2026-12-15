@@ -1,0 +1,15 @@
+---
+interface Props {
+  kind: 'proven' | 'measured' | 'simulated' | 'hypothesis' | 'wall';
+  label?: string;
+}
+const { kind, label } = Astro.props;
+const defaults: Record<Props['kind'], string> = {
+  proven: 'PROVEN · Lean 4',
+  measured: 'MEASURED',
+  simulated: 'SIMULATED',
+  hypothesis: 'HYPOTHESIS',
+  wall: 'CERTIFIED WALL',
+};
+---
+<span class={`ep-badge ep-${kind}`}>{label ?? defaults[kind]}</span>

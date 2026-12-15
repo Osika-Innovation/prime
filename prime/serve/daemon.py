@@ -1,0 +1,324 @@
+"""Standalone PRIME HTTP Daemon (`127.0.0.1:8770`) with Mode-0600 Bearer Auth.
+
+Implements the canonical PRIME <-> KIN runtime boundary documented in
+`docs/ECOSYSTEM_AND_INTERFACES.md`:
+  - `GET  /prime/health`            — Unauthenticated liveness + version + gene count
+  - `POST /prime/kernel/step`       — Authenticated multimodal / SSM step
+  - `GET  /prime/foundry/siblings`  — Authenticated Zone A SiblingFoundry roster
+  - `POST /prime/foundry/spawn`     — Authenticated Zone A child spawn with Bank-1 genes mounted
+  - `GET  /prime/observatory/feed`  — Authenticated telemetry, Bank-1 genes & SSM benchmark feed
+
+Zero third-party web frameworks (`http.server.ThreadingHTTPServer` stdlib only),
+strictly bound to `127.0.0.1`, constant-time Bearer token verification (`hmac.compare_digest`),
+and zero cross-repo imports.
+"""
+
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import hmac
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+import threading
+from typing import Any, Dict, Iterator, Optional, Tuple
+
+import numpy as np
+
+from prime.embodiment.live_eye import LiveEyeEngine
+from prime.genes.executable_gene_kernel import (
+    ExecutableGeneStore,
+    mount_inherited_genes_for_sibling,
+)
+from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
+from prime.sandbox.sibling_foundry import SiblingFoundry
+from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
+
+MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
+
+
+def _ensure_auth_token(state_dir: Path, explicit_token: Optional[str] = None) -> str:
+    if explicit_token:
+        return explicit_token.strip()
+    env_tok = os.environ.get("PRIME_AUTH_TOKEN", "").strip()
+    if env_tok:
+        return env_tok
+    state_dir.mkdir(parents=True, exist_ok=True)
+    tok_path = state_dir / ".prime_daemon.token"
+    if tok_path.exists():
+        return tok_path.read_text(encoding="utf-8").strip()
+    tok = secrets.token_urlsafe(32)
+    fd = os.open(str(tok_path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        os.write(fd, (tok + "\n").encode("utf-8"))
+    finally:
+        os.close(fd)
+    return tok
+
+
+class PrimeRuntimeContext:
+    """Thread-safe state container shared across PRIME daemon endpoints."""
+
+    def __init__(self, state_dir: Path, auth_token: Optional[str] = None) -> None:
+        self.state_dir = state_dir.resolve()
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        self.db_path = self.state_dir / "fern_dna.sqlite"
+        self.foundry_dir = self.state_dir / "foundry"
+        self.auth_token = _ensure_auth_token(self.state_dir, auth_token)
+        self.lock = threading.Lock()
+        self.live_eye = LiveEyeEngine()
+        self.ssm = DualTorusCrackedSeamSSM(
+            PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4
+        )
+        # Seed canonical Bank-1 SSM gene if empty so standalone foundry spawns immediately inherit executable DNA
+        with self.open_gene_store() as store:
+            if len(store.load_bank1_genes()) == 0:
+                store.publish_bank1_gene(self.ssm.export_bank1_linear_gene())
+
+    @contextmanager
+    def open_gene_store(self) -> Iterator[ExecutableGeneStore]:
+        reg = SharedFernLogosRegistry(self.db_path)
+        try:
+            yield ExecutableGeneStore(reg)
+        finally:
+            reg.close()
+
+    @contextmanager
+    def open_foundry(self) -> Iterator[SiblingFoundry]:
+        foundry = SiblingFoundry(self.foundry_dir)
+        try:
+            yield foundry
+        finally:
+            foundry.close()
+
+    def check_bearer(self, header_value: Optional[str]) -> bool:
+        if not header_value or not header_value.startswith("Bearer "):
+            return False
+        provided = header_value[7:].strip()
+        return hmac.compare_digest(provided, self.auth_token)
+
+
+def create_prime_server(
+    *,
+    host: str = "127.0.0.1",
+    port: int = 8770,
+    state_dir: Optional[Path] = None,
+    auth_token: Optional[str] = None,
+) -> Tuple[ThreadingHTTPServer, PrimeRuntimeContext]:
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError(f"PRIME daemon is loopback-only; refusing non-loopback host {host!r}")
+    sdir = state_dir or (Path.cwd() / ".prime_state")
+    ctx = PrimeRuntimeContext(sdir, auth_token=auth_token)
+
+    class PrimeRequestHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return  # Quiet structured logs (zero stdout spam under tests)
+
+        def _send_json(self, status: int, payload: Dict[str, Any]) -> None:
+            raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _read_json_body(self) -> Optional[Dict[str, Any]]:
+            length_raw = self.headers.get("Content-Length", "0")
+            try:
+                length = int(length_raw)
+            except ValueError:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_content_length"})
+                return None
+            if length < 0 or length > MAX_REQUEST_BYTES:
+                self._send_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "body_too_large"})
+                return None
+            if length == 0:
+                return {}
+            body = self.rfile.read(length)
+            try:
+                parsed = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "invalid_json"})
+                return None
+            if not isinstance(parsed, dict):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "json_object_required"})
+                return None
+            return parsed
+
+        def _require_auth(self) -> bool:
+            if not ctx.check_bearer(self.headers.get("Authorization")):
+                self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "unauthorized_bearer_required"})
+                return False
+            return True
+
+        def do_GET(self) -> None:  # noqa: N802
+            path = self.path.split("?", 1)[0]
+            if path == "/prime/health":
+                with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
+                    n_genes = len(store.load_bank1_genes())
+                    lineage = foundry.list_lineage()
+                    n_sibs = len(lineage.get("siblings", []))
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "service": "prime-daemon",
+                        "version": "0.1.0",
+                        "p_vs_np_claim": "NONE",
+                        "coherence_equals_truth": False,
+                        "paper_only": True,
+                        "bank1_gene_count": n_genes,
+                        "sibling_count": n_sibs,
+                    },
+                )
+                return
+
+            if not self._require_auth():
+                return
+
+            if path == "/prime/foundry/siblings":
+                with ctx.lock, ctx.open_foundry() as foundry:
+                    lineage = foundry.list_lineage()
+                self._send_json(HTTPStatus.OK, {"ok": True, "lineage": lineage})
+                return
+
+            if path == "/prime/observatory/feed":
+                with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
+                    genes = [
+                        {
+                            "gene_id": g.gene_id,
+                            "family": g.family,
+                            "reduced_rank": int(g.reduced_rank),
+                            "rho_Q": round(float(g.rho_Q), 6),
+                            "lean_anchor": g.lean_anchor,
+                        }
+                        for g in store.load_bank1_genes().values()
+                    ]
+                    eye = ctx.live_eye.status_snapshot()
+                    lineage = foundry.list_lineage()
+                    n_sibs = len(lineage.get("siblings", []))
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "bank1_genes": genes,
+                        "live_eye": eye,
+                        "sibling_count": n_sibs,
+                    },
+                )
+                return
+
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
+
+        def do_POST(self) -> None:  # noqa: N802
+            path = self.path.split("?", 1)[0]
+            if not self._require_auth():
+                return
+            payload = self._read_json_body()
+            if payload is None:
+                return
+
+            if path == "/prime/kernel/step":
+                with ctx.lock:
+                    if "frame" in payload:
+                        frame = np.asarray(payload["frame"], dtype=np.float64)
+                        mic = None if "mic_pcm" not in payload else np.asarray(payload["mic_pcm"], dtype=np.float64)
+                        ref = (
+                            None
+                            if "speaker_ref_pcm" not in payload
+                            else np.asarray(payload["speaker_ref_pcm"], dtype=np.float64)
+                        )
+                        res = ctx.live_eye.observe(
+                            frame,
+                            mic_pcm=mic,
+                            speaker_ref_pcm=ref,
+                            is_speaking=bool(payload.get("is_speaking", False)),
+                        )
+                        ctx.live_eye.purge_ephemeral_buffers()
+                        self._send_json(HTTPStatus.OK, {"ok": True, "mode": "live_eye", "result": res.to_dict()})
+                        return
+                    u = np.asarray(payload.get("u", [0.0, 0.0, 0.0, 0.0]), dtype=np.float64)
+                    if u.shape != (4,):
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"error": "u_must_be_4d_vector"})
+                        return
+                    feat, tel = ctx.ssm.step(u)
+                    self._send_json(
+                        HTTPStatus.OK,
+                        {
+                            "ok": True,
+                            "mode": "dual_torus_ssm",
+                            "telemetry": tel,
+                            "feature_norm": round(float(np.linalg.norm(feat)), 6),
+                        },
+                    )
+                    return
+
+            if path == "/prime/foundry/spawn":
+                name = str(payload.get("name", "prime-worker"))[:48]
+                budget = float(payload.get("kondo_budget", 20.0))
+                with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
+                    sib = foundry.spawn_sibling(name, kondo_budget=budget)
+                    mount = mount_inherited_genes_for_sibling(store, foundry, sib["sibling_id"])
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "sibling_id": sib["sibling_id"],
+                        "mounted_gene_count": mount["mounted_gene_count"],
+                    },
+                )
+                return
+
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
+
+    server = ThreadingHTTPServer((host, port), PrimeRequestHandler)
+    return server, ctx
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8770)
+    ap.add_argument("--state-dir", type=Path, default=Path(".prime_state"))
+    ap.add_argument("--check-only", action="store_true", help="Bind ephemeral port, run self-check, exit.")
+    args = ap.parse_args(argv)
+
+    if args.check_only:
+        srv, ctx = create_prime_server(host="127.0.0.1", port=0, state_dir=args.state_dir)
+        actual_port = srv.server_address[1]
+        with ctx.open_gene_store() as store:
+            n_genes = len(store.load_bank1_genes())
+        srv.server_close()
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "check_only": True,
+                    "bound_port": actual_port,
+                    "bank1_genes": n_genes,
+                }
+            )
+        )
+        return 0
+
+    srv, _ctx = create_prime_server(host=args.host, port=args.port, state_dir=args.state_dir)
+    print(f"PRIME daemon listening on http://{args.host}:{args.port} (Bearer auth active)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

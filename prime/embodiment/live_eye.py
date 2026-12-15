@@ -1,0 +1,273 @@
+"""Standalone PRIME Live Eye — Continuous S^31 Multimodal World Model,
+Thought Economics Selective Reflex, and Chiral Self-Echo Suppression.
+
+Zero cross-repo imports (`holo.*`, `kin.*`, `cad.*`, `twin.*`). Pure NumPy +
+Python stdlib, with optional lazy `cv2` webcam capture when available.
+Privacy-by-construction: raw frames and PCM audio buffers are held only in
+volatile RAM and cleared immediately via `purge_ephemeral_buffers()`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+import math
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+
+from prime.genes.executable_gene_kernel import ExecutableGene, JEPA_DIM
+from prime.genes.quantum_resonator_compression import mv
+from prime.ssm.cracked_seam_ssm import (
+    CrackedSeamConfig,
+    DualTorusCrackedSeamSSM,
+    PRESET_VARIANTS,
+)
+
+LATENT_DIM = 32  # S^31 hypersphere world-model latent manifold
+
+
+class SensoryAction(str, Enum):
+    QUIET = "QUIET"
+    UPDATE_WORLD_MODEL = "UPDATE_WORLD_MODEL"
+    OBSERVE_CLOSER = "OBSERVE_CLOSER"
+    BARGE_IN_INTERRUPT = "BARGE_IN_INTERRUPT"
+    ESCALATE_FRONTIER = "ESCALATE_FRONTIER"
+
+
+@dataclass(frozen=True)
+class LiveEyeConfig:
+    surprise_observe_threshold: float = 0.22
+    surprise_escalate_threshold: float = 0.65
+    audio_barge_in_threshold: float = 0.18
+    ema_predictor_alpha: float = 0.18
+    seed: int = 57611
+
+
+@dataclass(frozen=True)
+class LiveEyeStepResult:
+    step_index: int
+    action: SensoryAction
+    surprise: float
+    motion_energy: float
+    external_voice_energy: float
+    self_echo_suppression_db: float
+    spike_fired_frac: float
+    frontier_tokens_spent: int
+    latent_norm: float
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "step_index": self.step_index,
+            "action": self.action.value,
+            "surprise": round(self.surprise, 6),
+            "motion_energy": round(self.motion_energy, 6),
+            "external_voice_energy": round(self.external_voice_energy, 6),
+            "self_echo_suppression_db": round(self.self_echo_suppression_db, 3),
+            "spike_fired_frac": round(self.spike_fired_frac, 4),
+            "frontier_tokens_spent": self.frontier_tokens_spent,
+            "latent_norm": round(self.latent_norm, 6),
+        }
+
+
+def _unit_sphere(v: np.ndarray) -> np.ndarray:
+    nrm = float(np.linalg.norm(v))
+    if nrm < 1e-12:
+        out = np.zeros_like(v, dtype=np.float64)
+        out[0] = 1.0
+        return out
+    return (v / nrm).astype(np.float64)
+
+
+class LiveEyeEngine:
+    """CPU-efficient embodied multimodal observer on S^31 + Dual-Torus Cracked Seam SSM."""
+
+    def __init__(self, cfg: Optional[LiveEyeConfig] = None) -> None:
+        self.cfg = cfg or LiveEyeConfig()
+        rng = np.random.default_rng(self.cfg.seed)
+        # Frozen deterministic visual-patch encoder (4x4 downsampled luminance -> 32D S^31)
+        self._W_vis = rng.normal(0.0, 1.0 / math.sqrt(16.0), size=(LATENT_DIM, 16))
+        # Linear tangent predictor on S^31 updated online via lightweight residual rule
+        self._W_pred = np.eye(LATENT_DIM, dtype=np.float64)
+        self.z_state = _unit_sphere(np.ones(LATENT_DIM, dtype=np.float64))
+        self.z_pred = self.z_state.copy()
+
+        # Dual-torus cracked-seam SSM for chiral audiovisual reflex & self-echo cancellation
+        self.ssm = DualTorusCrackedSeamSSM(
+            PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4
+        )
+        self._prev_patch: Optional[np.ndarray] = None
+        self._ephemeral_frame: Optional[np.ndarray] = None
+        self._ephemeral_audio: Optional[np.ndarray] = None
+        self.step_count = 0
+        self.speaking = False
+        self.total_frontier_escalations = 0
+        self.history: List[Dict[str, Any]] = []
+
+    def encode_frame_patch(self, frame: np.ndarray) -> np.ndarray:
+        """Downsample any 2D grayscale or 3D RGB array into a 16-cell mean luminance patch."""
+        arr = np.asarray(frame, dtype=np.float64)
+        if arr.ndim == 3:
+            gray = np.mean(arr[..., :3], axis=-1)
+        elif arr.ndim == 2:
+            gray = arr
+        else:
+            flat = arr.reshape(-1)
+            pad = np.zeros(16, dtype=np.float64)
+            n = min(16, flat.size)
+            pad[:n] = flat[:n]
+            return pad
+        h, w = gray.shape
+        if h < 4 or w < 4:
+            flat = gray.reshape(-1)
+            pad = np.zeros(16, dtype=np.float64)
+            n = min(16, flat.size)
+            pad[:n] = flat[:n]
+            return pad
+        # 4x4 spatial grid average (zero OpenCV requirement)
+        bh, bw = h // 4, w // 4
+        trimmed = gray[: 4 * bh, : 4 * bw]
+        grid = trimmed.reshape(4, bh, 4, bw).mean(axis=(1, 3)).reshape(16)
+        # Normalize to [0, 1] if 8-bit image
+        if float(np.max(np.abs(grid))) > 1.5:
+            grid = grid / 255.0
+        return grid.astype(np.float64)
+
+    def _chiral_audio_filter(
+        self, mic_pcm: Optional[np.ndarray], speaker_ref_pcm: Optional[np.ndarray]
+    ) -> Tuple[float, float]:
+        """Cancel outgoing speaker self-echo via phase-coherent quadrature projection.
+
+        Returns `(external_voice_energy, self_echo_suppression_db)`.
+        """
+        if mic_pcm is None or mic_pcm.size == 0:
+            return 0.0, 0.0
+        mic = np.asarray(mic_pcm, dtype=np.float64).reshape(-1)
+        raw_energy = float(np.sqrt(np.mean(mic ** 2)))
+        if speaker_ref_pcm is None or speaker_ref_pcm.size == 0:
+            return raw_energy, 0.0
+        ref = np.asarray(speaker_ref_pcm, dtype=np.float64).reshape(-1)
+        n = min(mic.size, ref.size)
+        if n == 0:
+            return raw_energy, 0.0
+        m, r = mic[:n], ref[:n]
+        r_pow = float(np.dot(r, r))
+        if r_pow < 1e-12:
+            return raw_energy, 0.0
+        # Quadrature pair (r, shifted r) cancels linear + 90-deg phase-shifted acoustic echo
+        r_quad = np.roll(r, 1)
+        r_quad[0] = 0.0
+        gram = np.array(
+            [[float(np.dot(r, r)), float(np.dot(r, r_quad))],
+             [float(np.dot(r_quad, r)), float(np.dot(r_quad, r_quad))]],
+            dtype=np.float64,
+        ) + 1e-8 * np.eye(2, dtype=np.float64)
+        rhs = np.array([float(np.dot(r, m)), float(np.dot(r_quad, m))], dtype=np.float64)
+        alpha = np.linalg.solve(gram, rhs)
+        residual = m - (alpha[0] * r + alpha[1] * r_quad)
+        ext_energy = float(np.sqrt(np.mean(residual ** 2)))
+        supp_db = 20.0 * math.log10(max(raw_energy, 1e-9) / max(ext_energy, 1e-9))
+        return ext_energy, max(0.0, supp_db)
+
+    def observe(
+        self,
+        frame: np.ndarray,
+        *,
+        mic_pcm: Optional[np.ndarray] = None,
+        speaker_ref_pcm: Optional[np.ndarray] = None,
+        is_speaking: bool = False,
+    ) -> LiveEyeStepResult:
+        """Process one multimodal observation with Thought Economics selective escalation."""
+        self.speaking = bool(is_speaking)
+        self._ephemeral_frame = np.asarray(frame, dtype=np.float64)
+        self._ephemeral_audio = None if mic_pcm is None else np.asarray(mic_pcm, dtype=np.float64)
+
+        patch = self.encode_frame_patch(self._ephemeral_frame)
+        if self._prev_patch is None:
+            motion = 0.0
+        else:
+            motion = float(np.linalg.norm(patch - self._prev_patch)) / math.sqrt(16.0)
+        self._prev_patch = patch.copy()
+
+        # Encode visual patch onto S^31 and measure prediction error vs previous JEPA forecast
+        z_obs = _unit_sphere(mv(self._W_vis, patch))
+        surprise = float(np.linalg.norm(z_obs - self.z_pred))
+
+        # Chiral self-echo suppression
+        ext_voice, echo_supp_db = self._chiral_audio_filter(mic_pcm, speaker_ref_pcm)
+
+        # Feed compact 4D sensory packet into the Dual-Torus Cracked Seam SSM
+        u_ssm = np.array(
+            [
+                float(np.mean(patch)) - 0.5,
+                motion,
+                ext_voice - (0.05 if is_speaking else 0.0),
+                surprise,
+            ],
+            dtype=np.float64,
+        )
+        _feat, ssm_tel = self.ssm.step(u_ssm)
+
+        # Online low-cost tangent predictor update (keeps calm scenes at near-zero surprise)
+        err = z_obs - self.z_pred
+        lr = self.cfg.ema_predictor_alpha
+        self._W_pred = (1.0 - 0.02 * lr) * self._W_pred + lr * np.outer(err, self.z_state)
+        # Keep spectral norm <= 1.0 (passive non-exploding world model)
+        smax = float(np.max(np.linalg.svd(self._W_pred, compute_uv=False)))
+        if smax > 1.0:
+            self._W_pred = self._W_pred / smax
+
+        self.z_state = z_obs
+        self.z_pred = _unit_sphere(mv(self._W_pred, self.z_state))
+
+        # Thought Economics decision gate
+        frontier_tokens = 0
+        if is_speaking and ext_voice >= self.cfg.audio_barge_in_threshold:
+            action = SensoryAction.BARGE_IN_INTERRUPT
+            self.speaking = False
+        elif surprise >= self.cfg.surprise_escalate_threshold:
+            action = SensoryAction.ESCALATE_FRONTIER
+            frontier_tokens = 128
+            self.total_frontier_escalations += 1
+        elif surprise >= self.cfg.surprise_observe_threshold or motion >= 0.12:
+            action = SensoryAction.OBSERVE_CLOSER
+        elif ssm_tel["fired_frac"] > 0.0 or ext_voice > 0.05:
+            action = SensoryAction.UPDATE_WORLD_MODEL
+        else:
+            action = SensoryAction.QUIET
+
+        self.step_count += 1
+        res = LiveEyeStepResult(
+            step_index=self.step_count,
+            action=action,
+            surprise=surprise,
+            motion_energy=motion,
+            external_voice_energy=ext_voice,
+            self_echo_suppression_db=echo_supp_db,
+            spike_fired_frac=float(ssm_tel["fired_frac"]),
+            frontier_tokens_spent=frontier_tokens,
+            latent_norm=float(np.linalg.norm(self.z_state)),
+        )
+        self.history.append(res.to_dict())
+        if len(self.history) > 128:
+            self.history = self.history[-128:]
+        return res
+
+    def purge_ephemeral_buffers(self) -> None:
+        """Explicitly wipe volatile frame and PCM audio buffers from memory."""
+        self._ephemeral_frame = None
+        self._ephemeral_audio = None
+
+    def export_bank1_sensory_gene(self) -> ExecutableGene:
+        """Export the certified linear interior of the Live Eye SSM as a Bank-1 ExecutableGene."""
+        return self.ssm.export_bank1_linear_gene(gene_id="exec:prime_live_eye:chiral_reflex_ssm")
+
+    def status_snapshot(self) -> Dict[str, Any]:
+        return {
+            "step_count": self.step_count,
+            "speaking": self.speaking,
+            "latent_dim": LATENT_DIM,
+            "ephemeral_buffers_active": (self._ephemeral_frame is not None or self._ephemeral_audio is not None),
+            "total_frontier_escalations": self.total_frontier_escalations,
+            "last_event": self.history[-1] if self.history else None,
+        }

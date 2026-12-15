@@ -1,0 +1,67 @@
+---
+title: PATCH, GENE, GATE & PINCER
+description: The four irreducible primitives of PRIME and why executable algebraic genes decisively outperform prose RAG on unseen compositions.
+---
+
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+<EpistemicBadge kind="measured" label="MEASURED · 48-Task Curriculum" />
+<EpistemicBadge kind="proven" label="PROVEN · Theorems I, IV, V, X" />
+
+PRIME follows a strict minimality ethos: avoid heavyweight agent wrappers, vector-database prose dumps, and fragile orchestration layers. Every capability in the standalone `prime` package compiles down to **four irreducible primitives**.
+
+---
+
+## 1. Why Prose RAG Fails Cumulative Intelligence
+
+Conventional agent memory stores natural-language summaries or code snippets in a vector database. That helps on exact repeats — but when an agent faces **unseen compositions of previously solved laws** ($Q_2 \circ Q_1$, direct sums $g_1 \oplus g_2$, long horizons $Q^t$, or transfer to an isolated child worker), prose cannot be composed algebraically or executed deterministically.
+
+In PRIME's controlled 48-task cumulative benchmark (`prime.genes.executable_gene_kernel`):
+
+| Architecture | Phase 1: Discovery Frontier Dependence | Phase 2: Unseen Compositions (`12` tasks) | Phase 3: Jailed Sibling Transfer (`12` tasks) | Total External Frontier Tokens | Full-Cost Sibling Speedup |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Stateless Frontier Baseline** | `100.0%` | `100.0%` | `100.0%` | `43,200` | `1.00×` |
+| **Steelmanned Prose RAG** | `70.0%` | `100.0%` | `100.0%` | `44,200` | `0.98×` |
+| **PRIME (`ExecutableGene` + `SphericalGeneJEPA`)** | **`33.3%`** | **`0.0%`** | **`8.33%`** | **`7,200` (`−83.3%`)** | **`13.45×`** |
+
+Notice the sharpest separation in **Phase 2 (Unseen Compositions)**: Prose RAG falls right back to `100.0%` frontier dependence, whereas PRIME composes Bank-1 executable genes directly in latent space at **`0.0%` frontier tokens**.
+
+---
+
+## 2. The Four Irreducible Primitives
+
+### Primitive 1: `PATCH` — Bounded Observation Screen
+**Module:** `prime.genes.TaskProbeCache` (`build_task_probe_cache`)
+
+Instead of repeatedly probing an expensive environment or simulator for every candidate representation, `PATCH` captures a minimal, bounded single-pass observation set $(X_{\text{probe}}, Y_{\text{probe}}, f_{\text{probe}})$ — as few as `3` probes for rank-certified low-dimensional families — together with invariance signatures and energy budgets.
+
+### Primitive 2: `GENE` — Validity-Guarded Executable Intertwiner
+**Module:** `prime.genes.ExecutableGene`
+
+An `ExecutableGene` is a content-addressed algebraic record `(E, Q, D, V, delta, rho_Q, lean_anchor, jepa_z)`:
+- **Encoder $E: \mathbb{R}^N \to \mathbb{R}^r$** ($r \ll N$) maps ambient observations to a compact latent subspace.
+- **Interior Propagator $Q: \mathbb{R}^r \to \mathbb{R}^r$** evolves the reduced state cleanly ($E \circ T = Q \circ E + \Delta$).
+- **Task Readout $D: \mathbb{R}^r \to \mathbb{R}^m$** extracts only the invariant observable ($f = D \circ E$).
+- **Validity Contract $\mathcal{V}$** records exact domain preconditions, conditioning ceiling $\kappa_{\text{bits}}$, spectral radius $\rho(Q)$, and defect bound $\delta$.
+- **Zero-Shot Compositional Closure:**
+  - Sequential composition (`compose_sequential_genes`): $Q_{2 \circ 1} = Q_2 Q_1$ when chart adapters match.
+  - Direct-sum composition (`compose_direct_sum_genes`): $Q_{1 \oplus 2} = \mathrm{diag}(Q_1, Q_2)$.
+  - Fast-forwarding (`eval_query(..., horizon=t)`): repeated squaring $Q^t$ in $O(r^3 \log t)$ instead of $O(N^2 t)$ ambient rollouts.
+- **100% Stdlib Child Inheritance:** `mount_inherited_genes_for_sibling` exports verified Bank-1 genes together with a SHA-256-checked pure-Python-stdlib runtime (`prime_gene_runtime.py`) so jailed workers execute inherited intelligence under `python3 -I` with zero third-party dependencies.
+
+### Primitive 3: `GATE` — Non-Circular Verifier & Dual-Bank Split
+**Modules:** `prime.genes.validate_gene_on_task`, `prime.plato.compile_observed_system`
+
+`GATE` enforces a strict append-only separation inside `ExecutableGeneStore`:
+- **Bank 1 (Verified Laws):** Admitted *only* after passing deterministic out-of-sample probe verification, spectral stability bounds, and full-cost breakeven accounting.
+- **Bank 2 (Obstruction Cones):** When a task hits bulk chaos (e.g. Hénon / percolation $h_{\text{int}} \ge 0.70$), non-Clifford magic proliferation, or `C-INT1` regular-graph indistinguishability (`Chvátal` vs `Bipartite4Reg12`), `GATE` encodes the obstruction direction onto the $S^{15}/S^{31}$ hypersphere and sets Kirchhoff conductance $K_{\text{eff}} = 0.0$ in `< 1 ms`.
+
+### Primitive 4: `PINCER` — Air-Gapped Zone A `SiblingFoundry`
+**Module:** `prime.sandbox.SiblingFoundry`
+
+PRIME's self-improvement loop ("PRIMEs building PRIMEs") executes strictly inside **Zone A**:
+- Subprocesses launch under `python3 -I` (isolated mode) with a stripped environment (`KEY`, `TOKEN`, `SECRET`, `WALLET`, `SSH_`, `DYLD_` variables purged).
+- Symlink-safe path jailing blocks `..`, absolute escapes, and forbidden host paths.
+- macOS `sandbox-exec` Seatbelt profiles (`build_seatbelt_profile`) enforce `(deny default)` at the OS kernel level.
+- Hard anti-fork-bomb ceilings: `MAX_GENERATION_DEPTH = 3`, `MAX_ACTIVE_SIBLINGS = 12`, and per-sibling Kondo compute budgets.
+- Zone A workers can **never** mutate Bank 1 or execute Zone B actions directly; they emit cryptographically hashed `PROMOTION_PROPOSAL` receipts that must clear `GATE` and human/cross-vendor verification.

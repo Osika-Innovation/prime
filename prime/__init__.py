@@ -7,6 +7,12 @@ Four irreducible primitives (TempleOS ethos):
   4. PINCER — Air-gapped Zone A creative sandbox (`SiblingFoundry`) <-> Zone B signed manifest boundary.
 """
 
+from prime.embodiment.live_eye import (
+    LiveEyeConfig,
+    LiveEyeEngine,
+    LiveEyeStepResult,
+    SensoryAction,
+)
 from prime.genes.executable_gene_kernel import (
     ComputationalTask,
     ExecutableGene,
@@ -23,6 +29,15 @@ from prime.genes.executable_gene_kernel import (
 )
 from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
 from prime.minimal.genome import EpistemicGenome, Gene, stable_digest
+from prime.native.nervous_cell import (
+    AdaptiveNervousCell,
+    NervousCellConfig,
+    OnlinePrequentialRLS,
+    SubstrateProfile,
+    SubstrateRouter,
+    TheoremXFastForwarder,
+    export_urc_executable_gene,
+)
 from prime.plato.geometry_compiler import (
     FullCostLedger,
     GeometryChartContract,
@@ -31,23 +46,44 @@ from prime.plato.geometry_compiler import (
     compile_observed_system,
 )
 from prime.sandbox.sibling_foundry import SiblingFoundry, build_seatbelt_profile
+from prime.serve.daemon import PrimeRuntimeContext, create_prime_server
+from prime.ssm.cracked_seam_ssm import (
+    CrackedSeamConfig,
+    DualTorusCrackedSeamSSM,
+    PRESET_VARIANTS,
+    quantize_ternary,
+)
 
 __version__ = "0.1.0"
 
 __all__ = [
+    "AdaptiveNervousCell",
     "ComputationalTask",
+    "CrackedSeamConfig",
+    "DualTorusCrackedSeamSSM",
     "EpistemicGenome",
     "ExecutableGene",
     "ExecutableGeneStore",
     "FullCostLedger",
     "Gene",
     "GeometryChartContract",
+    "LiveEyeConfig",
+    "LiveEyeEngine",
+    "LiveEyeStepResult",
+    "NervousCellConfig",
+    "OnlinePrequentialRLS",
+    "PRESET_VARIANTS",
     "PrimeIntelligenceKernel",
+    "PrimeRuntimeContext",
     "SectorDecomposition",
+    "SensoryAction",
     "SharedFernLogosRegistry",
     "SiblingFoundry",
     "SphericalGeneJEPA",
+    "SubstrateProfile",
+    "SubstrateRouter",
     "TaskProbeCache",
+    "TheoremXFastForwarder",
     "TransformationKind",
     "__version__",
     "build_seatbelt_profile",
@@ -55,8 +91,11 @@ __all__ = [
     "compile_observed_system",
     "compose_direct_sum_genes",
     "compose_sequential_genes",
+    "create_prime_server",
     "discover_executable_gene_from_task",
+    "export_urc_executable_gene",
     "mount_inherited_genes_for_sibling",
+    "quantize_ternary",
     "stable_digest",
     "validate_gene_on_task",
 ]

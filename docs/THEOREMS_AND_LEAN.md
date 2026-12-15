@@ -6,9 +6,9 @@
 
 ## 1. Design Principle: Pure-`Init` Verifiability
 
-All twelve Lean 4 modules in `lean/` depend **exclusively on Lean 4's built-in `Init` prelude**. External collaborators can verify every theorem in seconds using a stock Lean 4 toolchain (`v4.29+`) without downloading multi-gigabyte cache artifacts.
+All thirteen Lean 4 modules in `lean/` depend **exclusively on Lean 4's built-in `Init` prelude**. External collaborators can verify every theorem in seconds using a stock Lean 4 toolchain (`v4.29+`) without downloading multi-gigabyte cache artifacts.
 
-Every formal theorem is paired with an executable Python counterpart in `prime/plato/geometry_compiler.py` or `prime/genes/` so mathematical assumptions and runtime implementations cannot silently diverge.
+Every formal theorem is paired with an executable Python counterpart in `prime/plato/geometry_compiler.py`, `prime/ssm/cracked_seam_ssm.py`, or `prime/genes/` so mathematical assumptions and runtime implementations cannot silently diverge.
 
 ---
 
@@ -24,6 +24,7 @@ Every formal theorem is paired with an executable Python counterpart in `prime/p
 | `ProjectPlatoPhase10IcosianE8.lean` | **Theorem VI** | Cyclotomic `Z[zeta_15]` & icosian `E_8` chart recovery (`Phi = I_8 + L_{zeta_5} + L_{zeta_5}^{-1}`): `14.80x` Gram conditioning improvement and 8-query cyclic chart identification; proves topological equivalence does not imply numerical conditioning (`kappa_2 = Theta(m^2)` under Dehn twists). |
 | `ProjectPlatoPhase11Interstellar.lean` | **Theorem IX** | Coordinate vs. intrinsic hardness: distinguishes removable coordinate singularities (Kruskal-type bad chart choices cured by `compile_observed_system`) from intrinsic curvature/rank invariants that relocate cost into precision or pole count. |
 | `ProjectPlatoPhase12Compiler.lean` | **Theorem X** | Universal Geometry Compiler soundness & `C-INT1` obstruction certification: constructive sector decomposition (`Abelian / Periodic / Nilpotent / Hyperbolic / Incompressible`) with machine-checked abstention on indistinguishable regular expanders. |
+| `BoundaryCaLaws.lean` | **76 Theorems (Cell Laws)** | Boundary CA algebraic closure, reactive skew-symmetric `i*kappa` + chiral `+/- i*Omega_sr` damping (`Thm 67`), odd boundary symmetry, and `K_eff = 0.0` quarantine invariants. |
 
 ---
 

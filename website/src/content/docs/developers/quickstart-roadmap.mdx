@@ -1,0 +1,111 @@
+---
+title: Quickstart, Runtime Contracts & Roadmap
+description: 60-second installation, standalone :8770 loopback daemon API, four-repository ecosystem DAG, release gates, and open research roadmap.
+---
+
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+## 1. Installation & 60-Second Quickstart
+
+PRIME requires only **`Python >= 3.9`** and **`numpy >= 1.24`** (`100%` pure Python stdlib inside jailed Zone A child workers):
+
+```sh
+git clone https://github.com/Osika-Innovation/prime.git
+cd prime
+
+# Editable install
+python3 -m pip install -e .
+
+# Run full strict standalone verification suite
+python3 -m pytest -W error tests/
+
+# Run the 6-arm Dual-Torus Cracked-Seam SSM frontier benchmark
+python3 -W error -m prime.ssm.bench_frontier
+```
+
+### Minimal Python Example: Discover, Compose & Mount an Executable Gene
+
+```python
+import numpy as np
+from prime import (
+    DualTorusCrackedSeamSSM,
+    PRESET_VARIANTS,
+    LiveEyeEngine,
+    compile_observed_system,
+)
+
+# 1. Run PRIME's Dual-Torus Cracked-Seam SSM and export a certified Bank-1 ExecutableGene
+ssm = DualTorusCrackedSeamSSM(PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4)
+feat, telemetry = ssm.step(np.array([1.0, 0.0, 1.0, 1.0]))
+gene = ssm.export_bank1_linear_gene()
+assert gene.verify_integrity() and gene.rho_Q < 1.0
+
+# 2. Blindly compile an observed planar rotation via the Universal Geometry Compiler
+theta = 0.4
+Q = np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]])
+X0 = np.random.default_rng(42).normal(size=(24, 2))
+contract = compile_observed_system(system_tag="planar_so2", X0=X0, X1=X0 @ Q.T)
+
+# 3. Step the S^31 Live Eye multimodal observer with Thought Economics gating
+eye = LiveEyeEngine()
+obs = eye.observe(np.full((32, 32, 3), 128.0))
+eye.purge_ephemeral_buffers()
+```
+
+---
+
+## 2. Standalone `:8770` Loopback Daemon & `PRIME_ROOT` Contracts
+
+When running alongside **KIN Sovereign OS** or a local observatory UI, PRIME exposes a zero-framework stdlib HTTP daemon bound strictly to `127.0.0.1:8770` with constant-time mode-`0600` Bearer authentication (`PRIME_AUTH_TOKEN`):
+
+```sh
+python3 -m prime.serve --port 8770 --state-dir ~/.prime-state
+```
+
+| Endpoint | Auth | Purpose |
+| :--- | :---: | :--- |
+| `GET /prime/health` | Open (loopback) | Liveness, version, Bank-1 gene count, `p_vs_np_claim: "NONE"`, `paper_only: true`. |
+| `POST /prime/kernel/step` | Bearer | Advance `DualTorusCrackedSeamSSM` or `LiveEyeEngine` (with automatic ephemeral buffer purge). |
+| `GET /prime/foundry/siblings` | Bearer | Inspect Zone A `SiblingFoundry` lineage, Kondo budgets, and `K_eff` health. |
+| `POST /prime/foundry/spawn` | Bearer | Spawn a jailed `python3 -I` Zone A worker with all Bank-1 executable genes mounted automatically. |
+| `GET /prime/observatory/feed` | Bearer | Live telemetry feed of certified Bank-1 genes, Live Eye status, and sibling roster. |
+
+**Filesystem Seam (`PRIME_ROOT`):** Sibling consumers (such as KIN) resolve `PRIME_ROOT` directly without importing internal Replicator modules.
+
+---
+
+## 3. Four-Repository Ecosystem (Acyclic Dependency Law)
+
+```text
+  Karma  (Mathematical Foundations & 60+ Lean 4 Complexity/Barrier Proofs)
+    │
+    ▼  [theorems, barrier certificates & non-circular testbench specs]
+  PRIME  (Representation Discovery, Executable Genes, SSMs & Geometry Compiler)
+    │
+    ├───────────────────────────────┐
+    ▼  [PRIME_ROOT / :8770 HTTP]    ▼  [Boundary adapters & wave compilers]
+  KIN    (Sovereign Multimodal OS) Replicator (Physical Wave Engineering & CAD)
+```
+
+AST-enforced CI gates (`tools/audit_public.py`) guarantee **zero circular imports** (`holo.*`, `kin.*`, `cad.*`, `twin.*`) inside `prime/`.
+
+---
+
+## 4. Open-Source Release Gates & Security Hygiene
+
+Every commit and GitHub Pages build must pass `python3 tools/audit_public.py`:
+1. **Zero Secret / Credential Leaks:** Scans every source file and built `_site/` output for API keys, PATs, JWTs, `.env` files, and private keys.
+2. **Zero Local Workstation Paths:** Rejects `/Users/<name>` or machine-specific paths anywhere in source or HTML outputs.
+3. **Zero Private / Internal Material:** Blocks disclosure notes, partner briefs, or private intake terms.
+4. **100% Link & Asset Verification:** Verifies every internal `href` and `src` across all Astro pages and Interactive Atlases resolves inside `_site/`.
+5. **Allowlist-Only Pages Deployment:** `.github/workflows/pages.yml` builds Astro Starlight into `_site/`, runs `tools/finalize_site.py` and `tools/audit_public.py`, and uploads *only* `_site`.
+
+---
+
+## 5. Open Research Roadmap
+
+| Horizon | Focus | Status |
+| :--- | :--- | :---: |
+| **Rung 1 (Complete)** | Standalone `prime` kernel (`PATCH/GENE/GATE/PINCER`), 13 Pure-`Init` Lean 4 modules, 6-arm Dual-Torus SSM benchmark, Live Eye & `:8770` daemon, Astro Starlight website. | <EpistemicBadge kind="measured" label="SHIPPED" /> |
+| **Rung 2 (Active)** | Compositional discovery of unseen mixed-algebra languages, native Apple M5 Metal 4 / ANE kernel packaging (`prime.native`), and multi-agent JEPA fleet gene sharing inside KIN. | <EpistemicBadge kind="simulated" label="IN PROGRESS" /> |
+| **Rung 3 (Frontier)** | High-fidelity phase-register CIM-SSM crossbar co-design, closed-loop Live Eye + acoustic cavity experiments on Desktop Replicator `Rev F2`, and formal complexity-relocation theorems with Karma. | <EpistemicBadge kind="hypothesis" label="OPEN RESEARCH" /> |

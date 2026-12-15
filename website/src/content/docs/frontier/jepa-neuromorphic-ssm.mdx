@@ -1,0 +1,80 @@
+---
+title: Ultimate JEPA & Neuromorphic State-Space Models
+description: Unifying Spherical JEPA, earliest binary neuromorphic PRIME archaeology, and six modern SSM milestones (Mamba-1/2/3, Falcon Mamba, C-SiLIF, CIM-SSM) with a reproducible 4-axis benchmark.
+---
+
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+<EpistemicBadge kind="measured" label="MEASURED · 6-Arm Benchmark" />
+<EpistemicBadge kind="proven" label="PROVEN · BoundaryCaLaws.lean" />
+
+## 1. Ultimate & Spherical JEPA: Predicting Laws, Not Tokens
+
+Instead of predicting noisy pixel values or raw surface tokens, PRIME adopts the Joint-Embedding Predictive Architecture (**JEPA**) philosophy on a normalized hypersphere ($S^{15}$ for Bank-1 gene selection in `SphericalGeneJEPA`, $S^{31}$ for continuous multimodal perception in `LiveEyeEngine`):
+
+- **Collapse Prevention:** Normalization onto $S^{d-1}$ combined with variance-covariance / `SIGReg`-style spread guards prevents representation collapse without negative-pair instability.
+- **StepJEPA & Representation Selection:** Rather than forcing one neural model to simulate every step of a deduction, `SphericalGeneJEPA` maps a task's boundary probe signature onto the hypersphere to **retrieve the matching Bank-1 `ExecutableGene`** — or instantly detect proximity to a **Bank-2 obstruction cone** (`K_eff = 0.0`).
+- **Thought Economics:** Inside `LiveEyeEngine` (`prime/embodiment/live_eye.py`), prediction error $\|z_{\text{obs}} - z_{\text{pred}}\|$ directly governs attention: calm, predictable scenes consume `0` frontier tokens and remain in `QUIET` / `UPDATE_WORLD_MODEL` mode; only genuine out-of-distribution novelty triggers `OBSERVE_CLOSER` or `ESCALATE_FRONTIER`.
+
+---
+
+## 2. Archaeology: Recovering PRIME's Earliest Binary Neuromorphic Vision
+
+Long before PRIME's Lean 4 geometry compiler existed, the programme's earliest essays (*The Binary Neural Computer*, *All You Need Is Intelligence*, and the `Cadence` sparse spiking architecture) asked a bold question:
+
+> *Can an intelligence operate as an ultra-efficient, event-driven binary neuromorphic state-space machine — communicating through sparse binary spikes rather than dense floating-point matrix multiplications?*
+
+That early intuition contained a subtle ambiguity that modern state-space research now lets us dissect with surgical precision. **"Binary neuromorphic SSM"** conflates **four distinct axes**:
+
+1. **Continuous Internal State:** Real diagonal decay vs. complex rotational phase ($e^{i\theta_t}$) vs. dual counter-rotating waves ($\psi_+, \psi_-$).
+2. **Boundary / Inter-Layer Communication:** Dense floating-point activations vs. **sparse binary/ternary spikes** $s_t \in \{-1, 0, +1\}^M$ emitted across a moving cracked seam.
+3. **Weight Representation:** Full-precision weights vs. **quantized ternary crossbar weights** $\{-1, 0, +1\}$ (CIM-SSM / BitNet).
+4. **Genuinely Binary Internal State Dynamics:** Hard `sign()` clamping of the hidden state itself at every tick.
+
+---
+
+## 3. Synthesis of Six Frontier State-Space Milestones
+
+`prime/ssm/cracked_seam_ssm.py` unifies PRIME's dual-torus cracked seam directly with six peer-reviewed SSM milestones:
+
+| Paper | Core Mechanism | Role in PRIME's Unified Architecture |
+| :--- | :--- | :--- |
+| **Mamba-1** (Gu & Dao, [arXiv:2312.00752](https://arxiv.org/abs/2312.00752)) | Input-selective gating $(\Delta_t, B_t, C_t) = f(u_t)$ | Formalizes the **moving cracked seam**: aperture $\Delta_t(u_t)$ opens on informative events and seals tightly during silence/clutter. |
+| **Mamba-2 SSD** (Dao & Gu, [arXiv:2405.21060](https://arxiv.org/abs/2405.21060)) | Structured State-Space Duality (semiseparable matrices $\leftrightarrow$ masked linear attention) | Connects linear-interior propagation to hardware-efficient block-matrix contractions (`Metal TensorOps` / `Accelerate`). |
+| **Mamba-3** (Lahoti et al., [arXiv:2603.15569](https://arxiv.org/abs/2603.15569)) | Complex-valued data-dependent rotations, 2nd-order exponential-trapezoidal discretization & MIMO | Proves why **complex rotational state updates** are required for cyclic state tracking ($\mathbb{Z}/4\mathbb{Z}$, parity) where real positive SSMs fail! |
+| **Falcon Mamba** (Zuo et al., [arXiv:2410.05355](https://arxiv.org/abs/2410.05355)) | Attention-free 7B scaling with strict $O(1)$ inference memory | Validates constant-memory recurrent scaling without quadratic KV-cache blowup — matching PRIME's Three-Shell always-on loop. |
+| **SiLIF / C-SiLIF** (Fabre et al., [arXiv:2506.06374](https://arxiv.org/abs/2506.06374)) | Complex oscillatory diagonal SSM + sparse binary spike communication | The **exact architectural bridge**: continuous complex interior preserves phase; sparse binary spikes cut inter-layer traffic by `> 64%`. |
+| **CIM-SSM** (Zhang & Lu, [Nature Comms 17:1513, 2026](https://doi.org/10.1038/s41467-025-68227-w)) | Compute-in-memory crossbar SSM with quantized weights, shared decays & asynchronous event processing | Maps directly onto PRIME's physical crossbar / memristive / acoustic-wave horizon while highlighting why phase/decay registers need finer precision than matrix weights. |
+
+---
+
+## 4. Reproducible 4-Axis Experimental Separation (`prime.ssm.bench_frontier`)
+
+We tested all **six canonical configurations plus a controlled static-seam ablation** under identical blind inputs, identical feature dimensions (`4M = 48`), and strictly held-out ridge-regularized linear probes (`n_train = 96`, `n_test = 96`, `science_sha256: 83960046e6856d7d...`):
+
+- **Task A (Cyclic Mod-4 Phase Tracking):** Sparse random $\pm\pi/2$ turns embedded in clutter; recover $[\cos \Phi_T, \sin \Phi_T]$.
+- **Task B (Selective Long-Horizon Memory Under 4× Opposite-Helicity Clutter):** Remember an early co-rotating complex packet across 36 steps of 4× stronger counter-rotating interference.
+- **Task C (Blind Untagged Chiral Separation):** Simultaneous co-rotating signal + 3× opposite-helicity clutter with **zero** external gating tag (`u[3] = const`).
+
+| Architecture Variant | Task A $R^2$ | Task A Quad Acc | Task B $R^2$ | Task C $R^2$ | Avg Spike Silence | Latency (`µs/step`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`real_ssm_mamba1`** *(Real diagonal, dense)* | `-0.0317` | `29.17%` | `1.0000` | `0.7878` | `0.00%` | `25.6` |
+| **`complex_rotational_mamba3`** *(Complex + Trapezoidal, dense)* | `0.9956` | **`100.00%`** | `1.0000` | `0.9998` | `0.00%` | `29.3` |
+| **`binary_spike_comm_csilif`** *(Complex interior + binary spikes)* | `0.9953` | **`100.00%`** | `0.9989` | `0.9991` | `64.45%` | `38.8` |
+| **`quantized_weights_cim_ssm`** *(Dual-torus + ternary `{-1,0,+1}` weights)* | `0.3784` | `70.83%` | `0.9996` | `0.9997` | **`76.17%`** | `36.5` |
+| **`genuinely_binary_interior`** *(Hard `sign()` internal state — control)* | `-0.0030` | `30.21%` | `0.3097` | `-0.0684` | `1.56%` | `27.0` |
+| **`prime_dual_torus_cracked_seam`** *(Dual counter-rotating + moving seam + spikes)* | **`0.9954`** | **`100.00%`** | **`0.9997`** | **`0.9996`** | **`71.22%`** | `35.4` |
+| *`prime_static_seam_ablation`* *(Moving seam disabled)* | `0.9753` | `100.00%` | `0.9912` | `0.9998` | `67.52%` | `29.9` |
+
+### Four Sharp Scientific Conclusions
+
+1. **Axis 1 (Complex Rotation vs. Real Diagonal):** `real_ssm_mamba1` drops to chance (`29.17%`) on cyclic phase tracking and degrades to `R² = 0.7878` on blind untagged helicity separation; complex rotational updates jump immediately to **`100.00%`** and **`0.9996+`**.
+2. **Axis 2 (Sparse Binary Spikes Across the Cracked Seam):** Adding sparse ternary spikes `{-1, 0, +1}` across the moving seam preserves **`100.00%`** phase tracking and **`0.9997`** clutter memory while eliminating **`71.22%`** of boundary communication (`+6.77%` sparser than single-torus C-SiLIF because $\mathrm{Re}(\psi_+ - \psi_-)$ cancels common-mode clutter!).
+3. **Axis 3 (Quantized Crossbar Weights — Honest Trade-Off):** Per-column ternary `{-1, 0, +1}` weights retain near-exact selective memory (`0.9996`) and blind chiral filtering (`0.9997`) at `76.17%` silence, while coarse rotation quantization drops Mod-4 phase accuracy to `70.83%` — independently confirming Zhang & Lu (2026) that **rotational phase/decay registers require higher fidelity than synaptic crossbar weights**.
+4. **Axis 4 (Genuinely Binary Internal State Falsified):** Clamping the internal hidden state via `sign()` collapses **all three benchmarks** (`30.21%` Task A, `0.3097` Task B, `-0.0684` Task C). **Verdict:** PRIME's true neuromorphic blueprint is *not* a binary hidden state — it is **a continuous complex rotational toroidal interior communicating through sparse binary events across a moving nonlinear cracked seam**.
+
+Reproduce this benchmark in under 2 seconds on any CPU:
+
+```sh
+python3 -W error -m prime.ssm.bench_frontier
+```

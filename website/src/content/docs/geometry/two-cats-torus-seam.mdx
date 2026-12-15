@@ -1,0 +1,69 @@
+---
+title: Two Cats, Toroidal Latent States & the Cracked Seam
+description: Reciprocal Arnold-cat dynamics, counter-rotating waves on a torus, 5/7 topological defects, and the moving selective cracked seam.
+---
+
+import DualTorusDemo from '../../../components/DualTorusDemo.astro';
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+<EpistemicBadge kind="proven" label="PROVEN · Lean 4 Phase 6, 10 & Cell Laws" />
+<EpistemicBadge kind="measured" label="MEASURED · 6-Arm SSM Benchmark" />
+
+## 1. The Two Cats Identity: Invariant Sum vs. Directional Difference
+
+Arnold's hyperbolic cat map $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})$ appears maximally chaotic on the torus $\mathbb{T}^2$, yet its entire dynamics obeys three exact reciprocal identities (machine-checked in `lean/ProjectPlatoPhase6TwoCatsDelight.lean`):
+
+$$
+A + A^{-1} = 3I, \qquad (A - A^{-1})^2 = 5I, \qquad A A^{-1} = I.
+$$
+
+Furthermore, under the $90^\circ$ symplectic rotation $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, forward evolution conjugates directly into backward/reciprocal evolution:
+
+$$
+J A J^{-1} = A^{-1}, \qquad \lambda_{\pm} = \varphi^{\pm 2} = \frac{3 \pm \sqrt{5}}{2}.
+$$
+
+This splits computation into two complementary geometric sectors:
+- **The Isotropic Invariant Sector ($A + A^{-1} = 3I$):** Scalar conservation and closure.
+- **The Golden-Ratio Directional Sector ($A - A^{-1}$):** Expanding and contracting eigen-directions ($\varphi^2$ and $\varphi^{-2}$) that separate information along dual fibers.
+
+In our **Nonlinear Boundaries, Linear Interior** principle ($F_t = D \circ L^t \circ E$), hyperbolic chaos is *not* an unstructured mystery — once lifted into the proper coordinate chart, an entire chaotic sequence collapses to matrix exponentiation of a compact linear interior surrounded by frozen nonlinear boundary adapters. Equally important, **Project Plato Phase 6–9** proves the sharp precision price: hyperbolic modes amplify floating-point rounding as $\exp(\lambda T)$ (`3.46e12` condition blowup vs `16×` bounded Jordan conditioning), which is why PRIME pairs hyperbolic charts with strict $\kappa_{\text{bits}}$ validity guards.
+
+---
+
+## 2. Counter-Rotating Waves on a Torus ($\psi_+$ and $\psi_-$)
+
+Take a latent state living on a dual torus driven by two complementary complex wave fields:
+
+- **Co-Rotating Field $\psi_+(t) \in \mathbb{C}^M$:** Rotates at $+\theta_t(u_t)$ with low damping $\gamma_{\text{eff}}(+1) = 0.025$ (long coherent phase memory).
+- **Counter-Rotating Field $\psi_-(t) \in \mathbb{C}^M$:** Rotates at $-\theta_t(u_t)$ with strong chiral damping $\gamma_{\text{eff}}(-1) = 0.45$ (rapidly dissipates opposite-helicity clutter and self-echo).
+
+In `lean/BoundaryCaLaws.lean` (Theorem 67, `critical_cell_zeldovich_chiral_damping_and_odd_boundary_symmetry`), the continuous reactive skew-symmetric coupling $i\kappa$ combined with chiral frame-dragging $\pm i\Omega_{\text{sr}}$ produces exact conjugate eigenvalue pairs:
+
+$$
+\lambda = -\gamma \pm \sqrt{\Omega_{\text{sr}}^2 - \kappa^2} \pm i\omega_0.
+$$
+
+This exact algebra explains why **two counter-rotating waves outperform a single unidirectional wave**:
+1. Common-mode clutter cancels directly in the boundary difference potential $\mathrm{Re}(\psi_+ - \psi_-)$.
+2. Co-rotating positive-helicity signals resonate constructively in $\psi_+$ while opposite-helicity clutter is shunted into $\psi_-$ and damped away.
+3. Coupled with an irrational **Golden-Angle modal carrier spectrum** ($\omega_i \propto i(\varphi - 1) \bmod 1$), the torus explores phase space quasiperiodically without locking prematurely into low-order rational resonances.
+
+---
+
+## 3. Topological Dislocations & the Moving Cracked Seam
+
+On a closed, perfectly symmetric toroidal crystal, every site looks identical — no information enters or leaves. Computation happens at the **cracked seam**: a localized topological boundary (analogous to `5/7` pentagon–heptagon dislocation pairs on curved lattices or the dual-Schottky `BAT54S` odd-symmetry nonlinear junction in EML hardware).
+
+A crucial insight from unifying PRIME with selective state-space models (Mamba-1/2/3) is that **the cracked seam should not sit frozen in one static location**:
+
+> **The selective observer $(\Delta_t(u_t), \theta_t(u_t), B_t, C_t)$ *is* the cracked seam moving continuously across the toroidal phase manifold.**
+
+- When an input step is silent or carries opposite-helicity clutter, the moving seam **closes** ($\Delta_t \to 0.015\,\Delta_{\text{base}}$), sealing the toroidal interior so stored phase memory decays almost zero.
+- When an informative transition arrives, the moving seam **opens**, updates the complex phase via a 2nd-order exponential-trapezoidal step, and emits a **sparse ternary/binary spike** $s_t \in \{-1, 0, +1\}^M$ across the boundary *only* on channels crossing threshold $v_{\text{th}}$.
+
+Test this live below — switch between PRIME's Dual-Torus Moving Seam, Mamba-3, Mamba-1 Real, and Binary Interior, and inject **+π/2 Phase Turns** or **4× Counter-Helicity Clutter**:
+
+<DualTorusDemo id="chapter-torus-lab" />
+
+In our reproducible 6-arm benchmark ([Ultimate JEPA & Neuromorphic SSMs](/prime/frontier/jepa-neuromorphic-ssm/)), turning off the moving seam (`prime_static_seam_ablation`) degrades both cyclic phase tracking (`R²: 0.9954 → 0.9753`) and clutter rejection (`R²: 0.9997 → 0.9912`), while lowering spike silence (`71.22% → 67.52%`).

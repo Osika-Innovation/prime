@@ -1,0 +1,236 @@
+{
+  "schema": "prime.ssm.frontier_benchmark/v1",
+  "p_vs_np_claim": "NONE",
+  "epistemic_label": "MEASURED_SYNTHETIC_BENCHMARK",
+  "references": [
+    "Mamba-1 (Gu & Dao, arXiv:2312.00752)",
+    "Mamba-2 SSD (Dao & Gu, arXiv:2405.21060)",
+    "Mamba-3 Complex Rotational & Trapezoidal (Lahoti et al., arXiv:2603.15569)",
+    "Falcon Mamba (Zuo et al., arXiv:2410.05355)",
+    "SiLIF / C-SiLIF Spiking SSM (Fabre et al., arXiv:2506.06374)",
+    "CIM-SSM Crossbar Event SSM (Zhang & Lu, Nature Comms 17:1513, 2026)"
+  ],
+  "variants": {
+    "real_ssm_mamba1": {
+      "axes": {
+        "complex_rotation": false,
+        "trapezoidal_2nd_order": false,
+        "dual_counter_rotating": false,
+        "selective_moving_seam": true,
+        "binary_spike_comm": false,
+        "quantized_ternary_weights": false,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": -0.0317,
+        "quadrant_accuracy": 0.2917,
+        "spike_only_r2": -0.0077,
+        "spike_silence_pct": 0.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 1.0,
+        "sign_accuracy": 1.0,
+        "spike_only_r2": 0.9864,
+        "spike_only_sign_accuracy": 0.9688,
+        "spike_silence_pct": 0.0
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.7878,
+        "sign_accuracy": 0.9062,
+        "spike_silence_pct": 0.0
+      },
+      "timing_us_per_step": 25.636
+    },
+    "complex_rotational_mamba3": {
+      "axes": {
+        "complex_rotation": true,
+        "trapezoidal_2nd_order": true,
+        "dual_counter_rotating": false,
+        "selective_moving_seam": true,
+        "binary_spike_comm": false,
+        "quantized_ternary_weights": false,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": 0.9956,
+        "quadrant_accuracy": 1.0,
+        "spike_only_r2": 0.2326,
+        "spike_silence_pct": 0.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 1.0,
+        "sign_accuracy": 1.0,
+        "spike_only_r2": 0.9852,
+        "spike_only_sign_accuracy": 0.9792,
+        "spike_silence_pct": 0.0
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.9998,
+        "sign_accuracy": 1.0,
+        "spike_silence_pct": 0.0
+      },
+      "timing_us_per_step": 29.338
+    },
+    "binary_spike_comm_csilif": {
+      "axes": {
+        "complex_rotation": true,
+        "trapezoidal_2nd_order": true,
+        "dual_counter_rotating": false,
+        "selective_moving_seam": true,
+        "binary_spike_comm": true,
+        "quantized_ternary_weights": false,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": 0.9953,
+        "quadrant_accuracy": 1.0,
+        "spike_only_r2": -0.003,
+        "spike_silence_pct": 100.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 0.9989,
+        "sign_accuracy": 0.9792,
+        "spike_only_r2": 0.9904,
+        "spike_only_sign_accuracy": 1.0,
+        "spike_silence_pct": 28.91
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.9991,
+        "sign_accuracy": 0.9896,
+        "spike_silence_pct": 9.9
+      },
+      "timing_us_per_step": 38.782
+    },
+    "quantized_weights_cim_ssm": {
+      "axes": {
+        "complex_rotation": true,
+        "trapezoidal_2nd_order": true,
+        "dual_counter_rotating": true,
+        "selective_moving_seam": true,
+        "binary_spike_comm": true,
+        "quantized_ternary_weights": true,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": 0.3784,
+        "quadrant_accuracy": 0.7083,
+        "spike_only_r2": -0.003,
+        "spike_silence_pct": 100.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 0.9996,
+        "sign_accuracy": 1.0,
+        "spike_only_r2": 0.9962,
+        "spike_only_sign_accuracy": 1.0,
+        "spike_silence_pct": 52.34
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.9997,
+        "sign_accuracy": 0.9896,
+        "spike_silence_pct": 18.23
+      },
+      "timing_us_per_step": 36.503
+    },
+    "genuinely_binary_interior": {
+      "axes": {
+        "complex_rotation": false,
+        "trapezoidal_2nd_order": false,
+        "dual_counter_rotating": false,
+        "selective_moving_seam": true,
+        "binary_spike_comm": true,
+        "quantized_ternary_weights": true,
+        "binary_internal_state": true
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": -0.003,
+        "quadrant_accuracy": 0.3021,
+        "spike_only_r2": -0.003,
+        "spike_silence_pct": 0.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 0.3097,
+        "sign_accuracy": 0.8021,
+        "spike_only_r2": 0.3097,
+        "spike_only_sign_accuracy": 0.8021,
+        "spike_silence_pct": 3.12
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": -0.0684,
+        "sign_accuracy": 0.5417,
+        "spike_silence_pct": 0.0
+      },
+      "timing_us_per_step": 27.042
+    },
+    "prime_dual_torus_cracked_seam": {
+      "axes": {
+        "complex_rotation": true,
+        "trapezoidal_2nd_order": true,
+        "dual_counter_rotating": true,
+        "selective_moving_seam": true,
+        "binary_spike_comm": true,
+        "quantized_ternary_weights": false,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": 0.9954,
+        "quadrant_accuracy": 1.0,
+        "spike_only_r2": -0.003,
+        "spike_silence_pct": 100.0
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 0.9997,
+        "sign_accuracy": 0.9896,
+        "spike_only_r2": 0.9967,
+        "spike_only_sign_accuracy": 1.0,
+        "spike_silence_pct": 42.45
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.9996,
+        "sign_accuracy": 0.9896,
+        "spike_silence_pct": 17.71
+      },
+      "timing_us_per_step": 35.376
+    },
+    "prime_static_seam_ablation": {
+      "axes": {
+        "complex_rotation": true,
+        "trapezoidal_2nd_order": true,
+        "dual_counter_rotating": true,
+        "selective_moving_seam": false,
+        "binary_spike_comm": true,
+        "quantized_ternary_weights": false,
+        "binary_internal_state": false
+      },
+      "task_a_phase_tracking": {
+        "heldout_r2": 0.9753,
+        "quadrant_accuracy": 1.0,
+        "spike_only_r2": -0.0099,
+        "spike_silence_pct": 97.92
+      },
+      "task_b_chiral_clutter": {
+        "heldout_r2": 0.9912,
+        "sign_accuracy": 0.9896,
+        "spike_only_r2": 0.962,
+        "spike_only_sign_accuracy": 0.9479,
+        "spike_silence_pct": 37.11
+      },
+      "task_c_untagged_helicity": {
+        "heldout_r2": 0.9998,
+        "sign_accuracy": 0.9792,
+        "spike_silence_pct": 17.97
+      },
+      "timing_us_per_step": 29.944
+    }
+  },
+  "bank1_gene_certificate": {
+    "gene_id": "exec:prime_ssm:dual_torus_cracked_seam",
+    "integrity_ok": true,
+    "reduced_rank": 4,
+    "rho_Q": 0.993769,
+    "delta_intertwine": 1e-12,
+    "h10_power_error": 0.0,
+    "h10_flops": 584,
+    "lean_anchor": "BoundaryCaLaws.critical_cell_zeldovich_chiral_damping_and_odd_boundary_symmetry"
+  },
+  "science_sha256": "83960046e6856d7d739569b7f2d671b4d28c9bc5548b344618cc9ea2481ff130"
+}

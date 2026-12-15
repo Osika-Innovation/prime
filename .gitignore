@@ -1,5 +1,8 @@
 # Build & site artifacts
 _site/
+website/node_modules/
+website/.astro/
+.prime_state/
 build/
 dist/
 *.egg-info/
