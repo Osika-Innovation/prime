@@ -12,9 +12,11 @@ import subprocess
 from pathlib import Path
 
 from prime.plato import (
+    InformationCostWeights,
     atg_wire_cost_lower_bound,
     evaluate_information_cost_geometry,
     planar_convex_hull_half_perimeter,
+    route_information_cost_policy,
     sgf_merge_concept_energy,
 )
 
@@ -94,3 +96,68 @@ def test_05_lean4_phase18_clean_source_and_axioms() -> None:
             assert "sorryAx" not in out
             assert "Quot.sound" not in out
             assert "Classical.choice" not in out
+
+
+def test_06_joint_info_cost_policy_router() -> None:
+    tri = [(0.0, 0.0), (1.0, 0.0), (0.5, math.sqrt(3.0) / 2.0)]
+
+    # 1. Layer-4 LOGOS DNA compilation on recurring exact operators + ATG 64-bit triangle wire check
+    r_dna = route_information_cost_policy(
+        planar_sites=tri,
+        alphabet_size=2,
+        n_bits=64,
+        overlap_dims=4,
+        recurrence_count=4,
+        is_exact_operator=True,
+        eval_ops=16.0,
+    )
+    assert r_dna["route"] == "LAYER4_LOGOS_DNA_COMPILE"
+    assert abs(r_dna["atg_wire_bits"] - 96.0) < 1e-10
+    assert r_dna["dims_saved"] == 4
+    assert r_dna["epistemic_guardrails"]["p_vs_np_claim"] == "NONE"
+
+    # 2. CURVE flat overlap gluing (H^1 = 0, Delta E = 0)
+    r_glue = route_information_cost_policy(
+        k1=[1.0, -0.5, 0.25],
+        m1=2.0,
+        k2=[1.0, -0.5, 0.25],
+        m2=3.0,
+        overlap_dims=4,
+        cocycle_defect=0.0,
+    )
+    assert r_glue["route"] == "CURVE_DESCENT_GLUING"
+    assert r_glue["concept_energy_distortion"] == 0.0
+    assert r_glue["dims_saved"] == 4
+
+    # 3. Cracked seam + orbital on nontrivial H^1 cocycle
+    r_crack = route_information_cost_policy(overlap_dims=4, cocycle_defect=0.5, cracked_seam_bits=0.0)
+    assert r_crack["route"] == "CRACKED_SEAM_AND_LAYER3_ORBITAL"
+    assert r_crack["seam_bits"] >= 1.0
+    assert r_crack["dims_saved"] == 0
+
+    # 4. Layer-3 episodic/orbital relocation (Ward energy = 1.2, H=1024, R=256 => O=768)
+    r_orb = route_information_cost_policy(
+        k1=[0.0, 0.0],
+        m1=2.0,
+        k2=[1.0, 0.0],
+        m2=3.0,
+        exact_history_bits=1024.0,
+        weights=InformationCostWeights(resident_ram_bits=256.0),
+    )
+    assert r_orb["route"] == "LAYER3_EPISODIC_ORBITAL"
+    assert abs(r_orb["concept_energy_distortion"] - 1.2) < 1e-12
+    assert abs(r_orb["orbital_bits_relocated"] - 768.0) < 1e-12
+
+    # 5. Safe Layer-2 S^15 semantic merge within tolerance
+    r_sem = route_information_cost_policy(
+        k1=[1.0, 0.0],
+        m1=2.0,
+        k2=[1.05, 0.0],
+        m2=2.0,
+        exact_history_bits=128.0,
+    )
+    assert r_sem["route"] == "LAYER2_S15_SEMANTIC_MERGE"
+    assert r_sem["concept_energy_distortion"] <= 0.05
+    for res in (r_dna, r_glue, r_crack, r_orb, r_sem):
+        assert all(v is not None for v in res.values())
+        assert all(v is not None for v in res["terms"].values())

@@ -1,0 +1,205 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_multi_modulus_dimensional_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "coherence_equals_truth": false,
+      "heterogeneous_multi_modulus_wins_on_mixed_periods": true,
+      "intra_kernel_blind_spot_audited": true,
+      "mod9_uniquely_fundamental": false,
+      "p_vs_np_claim": "NONE",
+      "single_modulus_universal": false,
+      "zero_gpu_workload": true
+    },
+    "exp1_dimensional_369_ladder": {
+      "coprime_crt_control_3_4_5": {
+        "joint_lcm_period": 60,
+        "max_off_origin_amplitude": 0.7696723315,
+        "moduli": [
+          3,
+          4,
+          5
+        ],
+        "origin_amplitude": 1.0,
+        "per_dim_zero_sum_equilibrium": true,
+        "spectral_gap": 0.2303276685,
+        "unique_base1_peak_mod_lcm": true
+      },
+      "ladder_369_split_and_fiber": {
+        "blind_fiber_bits_on_double_lcm": 1.0,
+        "blind_fiber_count_on_lcm": 1,
+        "blind_fiber_on_double_lcm": [
+          0,
+          18
+        ],
+        "blind_fiber_on_lcm": [
+          0
+        ],
+        "fiber_product_cardinality": 18,
+        "homomorphic_splitting_sections_from_base": {
+          "Z/3Z_to_Z/3Z": 1,
+          "Z/3Z_to_Z/6Z": 1,
+          "Z/3Z_to_Z/9Z": 0
+        },
+        "moduli": [
+          3,
+          6,
+          9
+        ],
+        "split_z6_is_z2_x_z3": true,
+        "z9_units_iso_z6": true
+      },
+      "non_uniqueness_control_5_10_25": {
+        "joint_lcm_period": 50,
+        "max_off_origin_amplitude": 0.7696723315,
+        "moduli": [
+          5,
+          10,
+          25
+        ],
+        "origin_amplitude": 1.0,
+        "per_dim_zero_sum_equilibrium": true,
+        "spectral_gap": 0.2303276685,
+        "unique_base1_peak_mod_lcm": true
+      },
+      "standing_wave_ping_369": {
+        "joint_lcm_period": 18,
+        "max_off_origin_amplitude": 0.5,
+        "moduli": [
+          3,
+          6,
+          9
+        ],
+        "origin_amplitude": 1.0,
+        "per_dim_zero_sum_equilibrium": true,
+        "spectral_gap": 0.5,
+        "unique_base1_peak_mod_lcm": true
+      },
+      "verdict": {
+        "dimensional_369_identities_hold": true,
+        "mod9_uniquely_fundamental": false,
+        "reason": "Controls (5,10,25) and (3,4,5) also exhibit unique Base-1 origin collapse; (3,6,9) has exact 1D/2D/3D algebraic structure on Z/18Z but exhibits a 2-element blind fiber on Z/36Z."
+      }
+    },
+    "exp2_kernel_gated_quiet_observer": {
+      "active_event_recall": 1.0,
+      "active_events_count": 168,
+      "eval_reduction_fraction": 0.554667,
+      "fine_evals_always_on": 3000,
+      "fine_evals_kernel_gated": 1336,
+      "intra_kernel_negative_control": {
+        "even_0_to_6_requires_mod9_or_mod18": true,
+        "mod3_coarse_only_caught": 0,
+        "mod6_planar_caught": 20,
+        "mod9_volumetric_caught": 60,
+        "total_spine_hops": 60
+      },
+      "n_ticks": 1000
+    },
+    "exp3_mixed_radix_spectral_compilation": {
+      "crt_exact_on_all_5_periods": true,
+      "horizon_T": 1000,
+      "mixed_periods_won_by_crt": 4,
+      "periods": [
+        {
+          "coprime_factors": [
+            32
+          ],
+          "crt_ops": 1024,
+          "crt_t1000_max_err": 9.215e-15,
+          "crt_vs_dense_speedup": 1.0,
+          "dense_ops": 1024,
+          "period_N": 32,
+          "radix2_zeropad_t1000_max_err": 0.0,
+          "single_mod9_t1000_max_err": 2.67192552,
+          "winner": "RADIX2_AND_CRT_EQUIVALENT"
+        },
+        {
+          "coprime_factors": [
+            2,
+            9
+          ],
+          "crt_ops": 198,
+          "crt_t1000_max_err": 2.859e-15,
+          "crt_vs_dense_speedup": 1.6364,
+          "dense_ops": 324,
+          "period_N": 18,
+          "radix2_zeropad_t1000_max_err": 2.61689787,
+          "single_mod9_t1000_max_err": 1.2917717,
+          "winner": "MIXED_MODULUS_CRT_WITT"
+        },
+        {
+          "coprime_factors": [
+            4,
+            9
+          ],
+          "crt_ops": 468,
+          "crt_t1000_max_err": 1.131e-14,
+          "crt_vs_dense_speedup": 2.7692,
+          "dense_ops": 1296,
+          "period_N": 36,
+          "radix2_zeropad_t1000_max_err": 3.06152081,
+          "single_mod9_t1000_max_err": 2.57647333,
+          "winner": "MIXED_MODULUS_CRT_WITT"
+        },
+        {
+          "coprime_factors": [
+            3,
+            4,
+            5
+          ],
+          "crt_ops": 720,
+          "crt_t1000_max_err": 2.132e-14,
+          "crt_vs_dense_speedup": 5.0,
+          "dense_ops": 3600,
+          "period_N": 60,
+          "radix2_zeropad_t1000_max_err": 3.04788499,
+          "single_mod9_t1000_max_err": 2.50934558,
+          "winner": "MIXED_MODULUS_CRT_WITT"
+        },
+        {
+          "coprime_factors": [
+            5,
+            8,
+            9
+          ],
+          "crt_ops": 7920,
+          "crt_t1000_max_err": 1.814e-13,
+          "crt_vs_dense_speedup": 16.3636,
+          "dense_ops": 129600,
+          "period_N": 360,
+          "radix2_zeropad_t1000_max_err": 3.57786951,
+          "single_mod9_t1000_max_err": 2.77263143,
+          "winner": "MIXED_MODULUS_CRT_WITT"
+        }
+      ]
+    },
+    "exp4_grid_cell_rns_memory": {
+      "ladder_369_collision_rate": 0.964,
+      "ladder_369_lcm18_unique_slots": 18,
+      "n_entities": 500,
+      "rns_5_7_8_9_plus_11_13": {
+        "bytes_per_key": 6,
+        "capacity": 2520,
+        "collision_rate": 0.0,
+        "corruption_trials": 200,
+        "corruptions_detected": 200,
+        "exact_repairs": 200,
+        "repair_accuracy": 1.0,
+        "s15_float64_bytes_per_key": 128,
+        "total_phase_bins": 53,
+        "unique_slots_observed": 500
+      },
+      "rns_d2_single_check_11_control": {
+        "bytes_per_key": 5,
+        "corruptions_detected": 200,
+        "exact_repairs": 1
+      },
+      "single_mod9_collision_rate": 0.982,
+      "single_mod9_unique_slots": 9
+    },
+    "schema": "prime.plato_multi_modulus_dimensional_study/1.0"
+  },
+  "science_sha256": "8940c1b5d597cdb013ab278e17016596783b1e3a7812570b092ad21a140a3678"
+}

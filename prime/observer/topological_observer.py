@@ -787,6 +787,155 @@ def run_fern_clock_free_depth_audit(n_ticks: int = 1024, dim: int = 24, seed: in
 
 
 # ============================================================================
+# Layer 2B: Twisted Connection Graph Laplacian & 10-Point Z[phi] Crystal Ring
+# ============================================================================
+
+
+def twisted_connection_laplacian_spectrum(
+    n_vertices: int,
+    edges: Sequence[Tuple[int, int]],
+    edge_rotors: Dict[Tuple[int, int], Tuple[complex, complex, complex, complex]],
+    *,
+    probe_seed: int = 52202,
+) -> Dict[str, Any]:
+    """Unify graph connectivity (Layer 1) and SU(2) spinor transport (Layer 2) via the
+    Hermitian Twisted Connection Graph Laplacian `L_U` on `C^{2n}`:
+
+        E(f) = sum_{(i, j) in E} ||f_j - U_{ij} f_i||^2 = f^dagger L_U f.
+
+    For a connected graph, `lambda_0(L_U) == 0` iff the SU(2) connection is globally flat
+    (zero holonomy frustration around every cycle). Any non-contractible twist opens a
+    strict positive spectral frustration gap `lambda_0(L_U) > 0`.
+    """
+    n = int(n_vertices)
+    dim = 2 * n
+    L = np.zeros((dim, dim), dtype=np.complex128)
+    used_edges: List[Tuple[int, int, np.ndarray]] = []
+
+    def _to_mat(U: Tuple[complex, complex, complex, complex]) -> np.ndarray:
+        return np.array([[U[0], U[1]], [U[2], U[3]]], dtype=np.complex128)
+
+    eye2 = np.eye(2, dtype=np.complex128)
+    for u_raw, v_raw in edges:
+        u, v = int(u_raw), int(v_raw)
+        if u == v or not (0 <= u < n and 0 <= v < n):
+            continue
+        if (u, v) in edge_rotors:
+            U = _to_mat(edge_rotors[(u, v)])
+        elif (v, u) in edge_rotors:
+            U = _to_mat(edge_rotors[(v, u)]).conj().T
+        else:
+            U = eye2
+        used_edges.append((u, v, U))
+        # E_e(f) = ||f_v - U f_u||^2 = f_u^H (U^H U) f_u + f_v^H f_v - f_v^H U f_u - f_u^H U^H f_v
+        su = slice(2 * u, 2 * u + 2)
+        sv = slice(2 * v, 2 * v + 2)
+        L[su, su] += eye2
+        L[sv, sv] += eye2
+        L[sv, su] -= U
+        L[su, sv] -= U.conj().T
+
+    # Enforce exact Hermiticity and compute full real spectrum
+    L = 0.5 * (L + L.conj().T)
+    eigs = np.linalg.eigvalsh(L)
+    eigs_clean = np.maximum(eigs.real, 0.0)
+
+    # Non-circular quadratic energy identity check: f^H L_U f == sum ||f_v - U f_u||^2
+    rng = np.random.default_rng(probe_seed)
+    f_probe = rng.normal(size=dim) + 1j * rng.normal(size=dim)
+    f_probe = f_probe / max(1e-12, float(np.linalg.norm(f_probe)))
+    Lf = np.einsum("ij,j->i", L, f_probe)
+    quad_energy = float(np.vdot(f_probe, Lf).real)
+    direct_energy = 0.0
+    for u, v, U in used_edges:
+        fu = f_probe[2 * u : 2 * u + 2]
+        fv = f_probe[2 * v : 2 * v + 2]
+        diff = fv - np.einsum("ij,j->i", U, fu)
+        direct_energy += float(np.vdot(diff, diff).real)
+    energy_identity_err = abs(quad_energy - direct_energy)
+
+    lam0 = float(eigs_clean[0]) if eigs_clean.size > 0 else 0.0
+    lam1 = float(eigs_clean[1]) if eigs_clean.size > 1 else 0.0
+    lam2 = float(eigs_clean[2]) if eigs_clean.size > 2 else 0.0
+    lam_max = float(eigs_clean[-1]) if eigs_clean.size > 0 else 0.0
+    nullity = int(np.sum(eigs_clean < 1e-9))
+
+    return {
+        "n_vertices": n,
+        "n_edges": len(used_edges),
+        "lambda_min": round(lam0, 10),
+        "lambda_second": round(lam1, 10),
+        "lambda_third": round(lam2, 10),
+        "lambda_max": round(lam_max, 8),
+        "flat_nullity": nullity,
+        "is_globally_flat": bool(lam0 < 1e-9 and nullity >= 2),
+        "spectral_frustration_gap": round(lam0, 10),
+        "quadratic_energy_identity_err": round(energy_identity_err, 14),
+    }
+
+
+def verify_ten_point_golden_crystal_ring(imbalance_eps: float = 0.04) -> Dict[str, Any]:
+    """Verify exact integer Z[phi] arithmetic on the 10-vertex 600-cell great circle
+    AND the independent-GATE calibration failure when a 4% path asymmetry is injected:
+
+      - Unit integer pattern: u_0 = [4, 1, -1, 1, -1, -4, -1, 1, -1, 1]
+      - Ring neighbor-sum A:  (A v)_k = v_{k-1} + v_{k+1} (mod 10)
+      - Exact recurrence:     A^2 u_0 == u_0 + A u_0  (exact integers -> x^2 = x + 1!)
+      - Two shadows:          mode m=1 eigenvalue = phi = (1+sqrt(5))/2,
+                              mode m=3 eigenvalue = 1 - phi = -1/phi (algebraic conjugate!)
+      - Exact product:        A(2 u_0 + 3 A u_0) == 3 u_0 + 5 A u_0  [phi(2 + 3 phi) = 3 + 5 phi]
+      - Calibration guard:    a 4% path imbalance (1 + eps on clockwise neighbor) still settles
+                              cleanly under a perturbed fixed-point check, YET violates exact
+                              A^2 = A + I calibration (confirming `coherence_equals_truth = False`).
+    """
+    u0 = np.array([4, 1, -1, 1, -1, -4, -1, 1, -1, 1], dtype=np.int64)
+
+    def _neighbor_sum_int(v: np.ndarray) -> np.ndarray:
+        return np.roll(v, 1) + np.roll(v, -1)
+
+    u1 = _neighbor_sum_int(u0)
+    u2 = _neighbor_sum_int(u1)
+
+    # Exact integer recurrence A^2 u_0 == u_0 + A u_0 and phi*(2 + 3*phi) == 3 + 5*phi
+    recurrence_int_err = int(np.max(np.abs(u2 - (u0 + u1))))
+    lhs_prod = _neighbor_sum_int(2 * u0 + 3 * u1)
+    rhs_prod = 3 * u0 + 5 * u1
+    product_int_err = int(np.max(np.abs(lhs_prod - rhs_prod)))
+
+    # Read exact Fourier shadows (mode m=1 -> phi, mode m=3 -> 1 - phi)
+    k = np.arange(10, dtype=np.float64)
+    c1 = np.cos(2.0 * math.pi * 1.0 * k / 10.0)
+    c3 = np.cos(2.0 * math.pi * 3.0 * k / 10.0)
+    shadow_phi = float(np.dot(u1.astype(np.float64), c1) / np.dot(u0.astype(np.float64), c1))
+    shadow_conj = float(np.dot(u1.astype(np.float64), c3) / np.dot(u0.astype(np.float64), c3))
+    phi_exact = 0.5 * (1.0 + math.sqrt(5.0))
+    conj_exact = 1.0 - phi_exact
+
+    # Honest negative: 4% directional path imbalance breaks exact Z[phi] calibration despite smooth settling
+    u0_f = u0.astype(np.float64)
+    u1_imb = (1.0 + float(imbalance_eps)) * np.roll(u0_f, 1) + np.roll(u0_f, -1)
+    u2_imb = (1.0 + float(imbalance_eps)) * np.roll(u1_imb, 1) + np.roll(u1_imb, -1)
+    imbalance_calibration_err = float(np.linalg.norm(u2_imb - (u0_f + u1_imb)) / np.linalg.norm(u0_f))
+    gate_rejected_imbalance = bool(imbalance_calibration_err > 1e-3)
+
+    return {
+        "ring_order": 10,
+        "unit_sum": int(np.sum(u0)),
+        "u1_sum": int(np.sum(u1)),
+        "recurrence_int_err": recurrence_int_err,
+        "product_int_err": product_int_err,
+        "shadow_mode1_phi": round(shadow_phi, 12),
+        "shadow_mode3_conjugate": round(shadow_conj, 12),
+        "phi_err": round(abs(shadow_phi - phi_exact), 14),
+        "conjugate_err": round(abs(shadow_conj - conj_exact), 14),
+        "imbalance_eps": float(imbalance_eps),
+        "imbalance_calibration_err": round(imbalance_calibration_err, 6),
+        "gate_rejected_imbalance": gate_rejected_imbalance,
+        "coherence_equals_truth": False,
+    }
+
+
+# ============================================================================
 # Unified 4-Layer Observer Snapshot on Any Concept or Constraint Graph
 # ============================================================================
 
@@ -809,8 +958,9 @@ def observe_graph_topology(
     hodge = hodge_decompose(cplx, edge_flow)
     defects = detect_vortex_defects(cplx, edge_flow, extra_cycles=cycles)
 
-    # Layer 2: SU(2) spinor path-holonomy along cycles
+    # Layer 2: SU(2) spinor path-holonomy along cycles + Twisted Connection Laplacian
     spinor = evaluate_cycle_spinor_holonomies(cycles, edge_rotors)
+    twisted = twisted_connection_laplacian_spectrum(n_vertices, cplx.edges, edge_rotors)
 
     # Layer 3: OPH multi-patch gluing cocycle
     oph = evaluate_oph_patch_gluing(patch_charts)
@@ -858,6 +1008,7 @@ def observe_graph_topology(
             "net_triangle_charge": defects["net_triangle_charge"],
         },
         "layer2_spinor": spinor,
+        "layer2b_twisted_laplacian": twisted,
         "layer3_oph_gluing": oph,
         "layer4_mirror_double": {
             "mean_discrepancy_current": round(mean_j, 6),

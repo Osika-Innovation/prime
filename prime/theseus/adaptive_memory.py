@@ -12,6 +12,8 @@ respect to patent-pending external KV-cache interception methods (such as arXiv:
         - Surprisal-gated allocation (`gold_character` / prediction novelty),
         - Spectral anti-monopoly regularization (hard per-slot share cap + Participation Ratio
           `PR = (tr C)^2 / tr(C^2)` diversity floor + minimum angular separation check),
+        - CURVE Ward Concept-Energy merge gating (`sgf_merge_concept_energy`) & overlap
+          chart reconciliation (`DESCENT_GLUING` via `reconcile_local_charts`),
         - Redundant low-surprisal consolidation while preserving rare high-surprisal needles.
   Layer 3 — Retrievable Episodic Memory:
       Compact SQLite disk-backed episode store with content SHA-256, surprisal metadata,
@@ -44,8 +46,10 @@ import numpy as np
 from prime.genes.executable_gene_kernel import JEPA_DIM
 from prime.genes.quantum_resonator_compression import mm, mv
 from prime.observer.moving_observer import FastSeamsMemory
+from prime.plato.adaptive_language import glue_overlapping_charts, sgf_merge_concept_energy
 
 _WORD_RE = re.compile(r"[a-z0-9_.-]{2,}", re.IGNORECASE)
+_KV_SENTINEL_RE = re.compile(r"\b([a-z][a-z0-9_]{2,})=[a-z0-9_.-]+\b", re.IGNORECASE)
 _STOPWORDS = frozenset(
     {
         "the", "and", "for", "with", "that", "this", "from", "into", "your", "have",
@@ -130,8 +134,10 @@ class AdaptiveMemoryConfig:
     semantic_slots: int = 24
     episodic_surprisal_threshold: float = 0.28
     max_prototype_weight_cap: float = 6.0  # Anti-monopoly hard ceiling preventing single-cluster domination
-    monopoly_read_fraction_limit: float = 0.45
+    monopoly_read_fraction_limit: float = 0.25
     merge_cosine_threshold: float = 0.72
+    max_ward_concept_energy: float = 0.56
+    kv_schema_sentinel: bool = True
     system_power_mw: float = 10240.0
 
 
@@ -153,11 +159,16 @@ class AdaptiveResolutionMemory:
         self._next_slot_id = 0
         self.total_semantic_reads = 0
         self.monopoly_releases = 0
+        self.total_concept_energy_absorbed = 0.0
+        self.ward_merge_refusals = 0
+        self.descent_glues_succeeded = 0
+        self.descent_glues_refused = 0
 
         # Layer 3: Retrievable Disk-Backed Episodic Memory (SQLite, versioned history!)
         self.turn_counter = 0
         self.episodic_writes = 0
         self.episodic_updates = 0
+        self.kv_sentinel_triggers = 0
         self.total_ingest_us = 0.0
         self.total_recall_us = 0.0
         self.recall_queries = 0
@@ -230,19 +241,25 @@ class AdaptiveResolutionMemory:
 
         if best_idx >= 0 and best_sim >= self.cfg.merge_cosine_threshold:
             p = self.prototypes[best_idx]
-            # Anti-monopoly rule: cap weight and keep sharper novel text when surprisal is higher!
+            # Anti-monopoly + CURVE Ward Concept-Energy gate: only merge when inertia distortion
+            # is strictly within `max_ward_concept_energy`, otherwise allocate or relocate cleanly.
             eff_w = min(p.weight, self.cfg.max_prototype_weight_cap)
-            alpha = 1.0 / (eff_w + 1.0)
-            merged = (1.0 - alpha) * p.centroid + alpha * z
-            p.centroid = merged / max(1e-12, float(np.linalg.norm(merged)))
-            p.weight = min(self.cfg.max_prototype_weight_cap, p.weight + 1.0)
-            p.last_turn = turn_index
-            if surprisal >= p.peak_surprisal:
-                p.peak_surprisal = surprisal
-                p.summary_text = content[:220]
-            if entity_key and entity_key not in p.entity_keys:
-                p.entity_keys = (p.entity_keys + [entity_key])[-6:]
-            return
+            ward = sgf_merge_concept_energy(p.centroid, eff_w, z, 1.0)
+            delta_e = float(ward["concept_energy_distortion"])
+            if delta_e <= self.cfg.max_ward_concept_energy:
+                alpha = 1.0 / (eff_w + 1.0)
+                merged = (1.0 - alpha) * p.centroid + alpha * z
+                p.centroid = merged / max(1e-12, float(np.linalg.norm(merged)))
+                p.weight = min(self.cfg.max_prototype_weight_cap, p.weight + 1.0)
+                p.last_turn = turn_index
+                self.total_concept_energy_absorbed += delta_e
+                if surprisal >= p.peak_surprisal:
+                    p.peak_surprisal = surprisal
+                    p.summary_text = content[:220]
+                if entity_key and entity_key not in p.entity_keys:
+                    p.entity_keys = (p.entity_keys + [entity_key])[-6:]
+                return
+            self.ward_merge_refusals += 1
 
         # 2. Allocate a new prototype slot if under fixed budget
         if len(self.prototypes) < self.cfg.semantic_slots:
@@ -282,6 +299,8 @@ class AdaptiveResolutionMemory:
         pi, pj = self.prototypes[i], self.prototypes[j]
         wi = min(pi.weight, self.cfg.max_prototype_weight_cap)
         wj = min(pj.weight, self.cfg.max_prototype_weight_cap)
+        pair_ward = sgf_merge_concept_energy(pi.centroid, wi, pj.centroid, wj)
+        self.total_concept_energy_absorbed += float(pair_ward["concept_energy_distortion"])
         combined = wi * pi.centroid + wj * pj.centroid
         combined = combined / max(1e-12, float(np.linalg.norm(combined)))
         # Keep the sharper / higher-surprisal summary
@@ -369,17 +388,25 @@ class AdaptiveResolutionMemory:
         t0 = time.perf_counter()
         self.turn_counter += 1
         turn_idx = self.turn_counter
-        z = _embed_text_s15(content, entity_key=entity_key)
+        effective_entity_key = entity_key.strip()
+        kv_sentinel_triggered = False
+        if not effective_entity_key and self.cfg.kv_schema_sentinel:
+            m_kv = _KV_SENTINEL_RE.search(str(content))
+            if m_kv is not None:
+                effective_entity_key = m_kv.group(1).lower()
+                self.kv_sentinel_triggers += 1
+                kv_sentinel_triggered = True
+        z = _embed_text_s15(content, entity_key=effective_entity_key)
         surp = (
             max(0.0, min(1.0, float(external_surprisal)))
             if external_surprisal is not None
-            else self.compute_surprisal(z, entity_key=entity_key)
+            else self.compute_surprisal(z, entity_key=effective_entity_key)
         )
-        rec_id = f"ep:{turn_idx:06d}:{hashlib.sha256((content + entity_key).encode('utf-8')).hexdigest()[:8]}"
+        rec_id = f"ep:{turn_idx:06d}:{hashlib.sha256((content + effective_entity_key).encode('utf-8')).hexdigest()[:8]}"
         rec = WorkingRecord(
             record_id=rec_id,
             turn_index=turn_idx,
-            entity_key=entity_key.strip(),
+            entity_key=effective_entity_key,
             content=str(content),
             surprisal=surp,
             pinned_anchor=bool(pinned_anchor),
@@ -412,6 +439,8 @@ class AdaptiveResolutionMemory:
         return {
             "record_id": rec_id,
             "turn_index": turn_idx,
+            "entity_key": rec.entity_key,
+            "kv_sentinel_triggered": kv_sentinel_triggered,
             "surprisal": _r(surp, 4),
             "stored_layer1": True,
             "stored_layer2": True,
@@ -568,6 +597,26 @@ class AdaptiveResolutionMemory:
         joined = "\n\n".join(parts)
         return joined[:max_chars]
 
+    def reconcile_local_charts(
+        self,
+        patches: Sequence[Dict[str, Any]],
+        overlap_transitions: Dict[Tuple[int, int], Any],
+        *,
+        tol: float = 1e-8,
+    ) -> Dict[str, Any]:
+        """Reconcile overlapping local linear charts via CURVE DESCENT_GLUING.
+
+        Glues flat Cech overlaps (H^1 = 0) into a verified compact global ExecutableGene
+        without silent centroid averaging; refuses non-trivial H^1 cocycle twists and
+        reports cracked-seam minimum bit bounds.
+        """
+        res = glue_overlapping_charts(patches, overlap_transitions, tol=tol)
+        if res.get("glued"):
+            self.descent_glues_succeeded += 1
+        else:
+            self.descent_glues_refused += 1
+        return res
+
     def semantic_geometry_metrics(self) -> Dict[str, Any]:
         """CURVE-aligned spherical packing geometry metrics on `S^15` (PR, min pairwise angle, monopoly)."""
         n = len(self.prototypes)
@@ -578,6 +627,10 @@ class AdaptiveResolutionMemory:
                 "min_pairwise_angle_deg": 180.0,
                 "max_weight_share": 1.0 if n == 1 else 0.0,
                 "monopoly_releases": self.monopoly_releases,
+                "ward_merge_refusals": int(self.ward_merge_refusals),
+                "total_concept_energy_absorbed": _r(self.total_concept_energy_absorbed, 6),
+                "descent_glues_succeeded": int(self.descent_glues_succeeded),
+                "descent_glues_refused": int(self.descent_glues_refused),
             }
         X = np.vstack([p.centroid for p in self.prototypes])
         Xc = X - np.mean(X, axis=0, keepdims=True)
@@ -597,6 +650,10 @@ class AdaptiveResolutionMemory:
             "min_pairwise_angle_deg": _r(min_angle_deg, 2),
             "max_weight_share": _r(max_w_share, 4),
             "monopoly_releases": self.monopoly_releases,
+            "ward_merge_refusals": int(self.ward_merge_refusals),
+            "total_concept_energy_absorbed": _r(self.total_concept_energy_absorbed, 6),
+            "descent_glues_succeeded": int(self.descent_glues_succeeded),
+            "descent_glues_refused": int(self.descent_glues_refused),
         }
 
     def footprint_metrics(self) -> Dict[str, Any]:
@@ -619,6 +676,7 @@ class AdaptiveResolutionMemory:
             "layer3_episodic_disk_bytes": int(disk_bytes),
             "episodic_writes": self.episodic_writes,
             "episodic_updates": self.episodic_updates,
+            "kv_sentinel_triggers": self.kv_sentinel_triggers,
             "mean_ingest_us": _r(mean_ingest_us, 2),
             "mean_recall_us": _r(mean_recall_us, 2),
             "est_ingest_energy_uj": _r(est_ingest_uj, 3),

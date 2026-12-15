@@ -1,6 +1,6 @@
 ---
 interface Props {
-  plate: 'ship-intertwiner' | 'temporal-pincer-sadl' | 'topological-observer' | 'two-cats-circle';
+  plate: 'ship-intertwiner' | 'temporal-pincer-sadl' | 'topological-observer' | 'two-cats-circle' | 'field-worked-example';
   figureNumber?: string;
   caption?: string;
 }
@@ -437,6 +437,115 @@ const { plate, figureNumber, caption } = Astro.props;
         <text x="704" y="234" text-anchor="middle" class="tk-math-sm">&#x03B8;<tspan dy="2" font-size="8.5">x</tspan></text>
         <text x="698" y="146" text-anchor="middle" class="tk-small-muted">O(M log L) skip</text>
         <text x="612" y="226" text-anchor="middle" class="tk-label-emerald">Disjoint safe: 1 &minus; 2a</text>
+      </svg>
+    )}
+
+    {plate === 'field-worked-example' && (
+      <svg viewBox="0 0 880 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PRIME at a glance: 10-second worked example, 4-pillar pipeline, and universal observer blindness law">
+        <defs>
+          <marker id="fw-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-ink" />
+          </marker>
+          <marker id="fw-arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9 5 L 0 8.8 z" class="tk-fill-navy" />
+          </marker>
+        </defs>
+
+        <!-- Vertical column hairlines (Image-4 3-column archival layout) -->
+        <line x1="292" y1="16" x2="292" y2="328" class="tk-stroke-rule" stroke-width="1" />
+        <line x1="584" y1="16" x2="584" y2="328" class="tk-stroke-rule" stroke-width="1" />
+
+        <!-- COLUMN 1: 10-Second Worked Example (Zero Floats & Zero Tokens) -->
+        <text x="146" y="26" text-anchor="middle" class="tk-panel-title">1. A 10-Second Worked Example</text>
+        <text x="146" y="43" text-anchor="middle" class="tk-small-muted">Exact &#x2124;[&#x03C6;] ring arithmetic &amp; 0-token skills</text>
+
+        <!-- 10-point 600-cell great circle ring -->
+        <circle cx="146" cy="112" r="46" fill="none" class="tk-stroke-navy" stroke-width="1.5" />
+        <!-- 10 nodes spaced every 36 deg around (146, 112) -->
+        <circle cx="146" cy="66" r="4" class="tk-fill-ochre tk-stroke-ink" stroke-width="1" />
+        <circle cx="173" cy="75" r="3.4" class="tk-fill-navy tk-stroke-ink" stroke-width="0.9" />
+        <circle cx="190" cy="98" r="3.4" class="tk-fill-paper tk-stroke-navy" stroke-width="1.2" />
+        <circle cx="190" cy="126" r="3.4" class="tk-fill-navy tk-stroke-ink" stroke-width="0.9" />
+        <circle cx="173" cy="149" r="3.4" class="tk-fill-paper tk-stroke-navy" stroke-width="1.2" />
+        <circle cx="146" cy="158" r="4" class="tk-fill-crimson tk-stroke-ink" stroke-width="1" />
+        <circle cx="119" cy="149" r="3.4" class="tk-fill-paper tk-stroke-navy" stroke-width="1.2" />
+        <circle cx="102" cy="126" r="3.4" class="tk-fill-navy tk-stroke-ink" stroke-width="0.9" />
+        <circle cx="102" cy="98" r="3.4" class="tk-fill-paper tk-stroke-navy" stroke-width="1.2" />
+        <circle cx="119" cy="75" r="3.4" class="tk-fill-navy tk-stroke-ink" stroke-width="0.9" />
+
+        <!-- Node value annotations & central exact recurrence -->
+        <text x="146" y="57" text-anchor="middle" class="tk-mono-sm">+4</text>
+        <text x="146" y="173" text-anchor="middle" class="tk-mono-sm">&minus;4</text>
+        <text x="146" y="108" text-anchor="middle" class="tk-label-navy">A<tspan dy="-3" font-size="8">2</tspan><tspan dy="3"> = A + I</tspan></text>
+        <text x="146" y="124" text-anchor="middle" class="tk-small-muted">10-step ring</text>
+
+        <!-- Compact worked math card -->
+        <rect x="20" y="186" width="252" height="58" rx="4" class="tk-fill-wash tk-stroke-rule" stroke-width="1" />
+        <text x="146" y="203" text-anchor="middle" class="tk-mono-sm">u&#x2080; = [4,1,&minus;1,1,&minus;1,&minus;4,&minus;1,1,&minus;1,1]</text>
+        <text x="146" y="220" text-anchor="middle" class="tk-math-sm">&#x03C6;(2 + 3&#x03C6;) = 3 + 5&#x03C6; (exact integers)</text>
+        <text x="146" y="236" text-anchor="middle" class="tk-label-emerald">Mode 1: &#x03C6; · Mode 3: 1&minus;&#x03C6; (0 floats)</text>
+
+        <!-- Measured Skill Trace + RNS Keys -->
+        <rect x="20" y="256" width="252" height="68" rx="4" class="tk-fill-paper tk-stroke-emerald" stroke-width="1.2" />
+        <text x="146" y="274" text-anchor="middle" class="tk-label-emerald">Same Law in Live Software:</text>
+        <text x="146" y="292" text-anchor="middle" class="tk-mono-sm">Call 1: 54 tok &#x2192; Call 3+: 0 tok</text>
+        <text x="146" y="311" text-anchor="middle" class="tk-small-muted">CURVE RNS: 6 B/key · 100% self-healing</text>
+
+        <!-- COLUMN 2: The 4-Pillar Pipeline -->
+        <text x="438" y="26" text-anchor="middle" class="tk-panel-title">2. The 4-Pillar Pipeline</text>
+        <text x="438" y="43" text-anchor="middle" class="tk-small-muted">E &#x2218; T = Q &#x2218; E + &#x0394; on certified domain &#x1D4B1;</text>
+
+        <!-- Box 1: Observer -->
+        <rect x="316" y="58" width="244" height="50" rx="5" class="tk-fill-paper tk-stroke-navy" stroke-width="1.5" />
+        <text x="330" y="77" class="tk-label-navy">01 · THE OBSERVER</text>
+        <text x="330" y="95" class="tk-small-muted">2-clock waves (&#x03C8;+,&#x03C8;&minus;) · Hodge · L<tspan dy="2" font-size="8">U</tspan><tspan dy="-2"> · SU(2)</tspan></text>
+        <line x1="438" y1="108" x2="438" y2="124" class="tk-stroke-navy" stroke-width="1.5" marker-end="url(#fw-arr-navy)" />
+
+        <!-- Box 2: Pincer -->
+        <rect x="316" y="128" width="244" height="50" rx="5" class="tk-fill-paper tk-stroke-ochre" stroke-width="1.5" />
+        <text x="330" y="147" class="tk-label-ochre">02 · THE PINCER</text>
+        <text x="330" y="165" class="tk-small-muted">Forward F<tspan dy="2" font-size="8">&#x03C6;</tspan><tspan dy="-2"> &#x2194; Inverse G</tspan><tspan dy="2" font-size="8">&#x03B7;</tspan><tspan dy="-2"> · SADL guard</tspan></text>
+        <line x1="438" y1="178" x2="438" y2="194" class="tk-stroke-ink" stroke-width="1.5" marker-end="url(#fw-arr-ink)" />
+
+        <!-- Box 3: Gate -->
+        <rect x="316" y="198" width="244" height="50" rx="5" class="tk-fill-paper tk-stroke-emerald" stroke-width="1.5" />
+        <text x="330" y="217" class="tk-label-emerald">03 · THE GATE</text>
+        <text x="330" y="235" class="tk-small-muted">Zone A proof · Bank 1 (&lt;9 KB) vs. Bank 2</text>
+        <line x1="438" y1="248" x2="438" y2="264" class="tk-stroke-ink" stroke-width="1.5" marker-end="url(#fw-arr-ink)" />
+
+        <!-- Box 4: Compiler -->
+        <rect x="316" y="268" width="244" height="54" rx="5" class="tk-fill-wash tk-stroke-plum" stroke-width="1.5" />
+        <text x="330" y="287" class="tk-label-plum">04 · THE COMPILER</text>
+        <text x="330" y="305" class="tk-small-muted">Ship of Theseus · CRT 16.4&times; · CPU / M5 / Wave</text>
+
+        <!-- COLUMN 3: Why a Quiet Field Can Still Be Wrong -->
+        <text x="732" y="26" text-anchor="middle" class="tk-panel-title">3. Why Quiet &#x2260; True (GATE)</text>
+        <text x="732" y="43" text-anchor="middle" class="tk-small-muted">Four independent proofs of blind kernels</text>
+
+        <!-- Row 1: CURVE mod 3 -->
+        <rect x="602" y="58" width="260" height="48" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="76" class="tk-label-crimson">Coarse mod-3 gating (CURVE #609)</text>
+        <text x="614" y="94" class="tk-small-muted">Misses 60/60 intra-kernel hops &#x2192; mod 9/18</text>
+
+        <!-- Row 2: VFD 4% path bias -->
+        <rect x="602" y="114" width="260" height="48" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="132" class="tk-label-ochre">4% wave asymmetry (Crystal Check)</text>
+        <text x="614" y="150" class="tk-small-muted">Settles quietly, breaks A<tspan dy="-3" font-size="8">2</tspan><tspan dy="3">=A+I &#x2192; GATE rejects</tspan></text>
+
+        <!-- Row 3: SADL BN endpoint PR -->
+        <rect x="602" y="170" width="260" height="48" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="188" class="tk-label-navy">Endpoint-only PR (SADL #605)</text>
+        <text x="614" y="206" class="tk-small-muted">PR<tspan dy="2" font-size="8">Z</tspan><tspan dy="-2">=10.3 hides f</tspan><tspan dy="2" font-size="8">H</tspan><tspan dy="-2">=0.0026 &#x2192; F</tspan><tspan dy="2" font-size="8">exc</tspan><tspan dy="-2"> +47.5 pp</tspan></text>
+
+        <!-- Row 4: SHA-256 non-invertible wall -->
+        <rect x="602" y="226" width="260" height="48" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="244" class="tk-label-plum">One-way hash wall (LOOCV + Brent)</text>
+        <text x="614" y="262" class="tk-small-muted">Ambiguity 1.50 &#x2265; 0.80 &#x2192; 20/20 Bank-2 abstain</text>
+
+        <!-- Bottom invariant stamp -->
+        <rect x="602" y="284" width="260" height="38" rx="4" class="tk-fill-wash tk-stroke-crimson" stroke-width="1.3" stroke-dasharray="4,2" />
+        <text x="732" y="301" text-anchor="middle" class="tk-label-crimson">coherence_equals_truth = false</text>
+        <text x="732" y="315" text-anchor="middle" class="tk-mono-sm">p_vs_np_claim = NONE · 0 silent traps</text>
       </svg>
     )}
   </div>

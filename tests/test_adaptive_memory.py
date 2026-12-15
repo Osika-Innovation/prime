@@ -156,3 +156,66 @@ def test_adaptive_memory_five_arm_benchmark(tmp_path: Path) -> None:
     assert rep["eml_selective_sensory_resolution"]["episodic_write_compression_ratio"] > 0.90
     assert rep["eml_selective_sensory_resolution"]["event_detection_audit"]["recall"] == 1.0
     assert rep["eml_selective_sensory_resolution"]["raw_media_saved_to_disk"] is False
+
+
+def test_hardened_monopoly_calibration_and_kv_schema_sentinel(tmp_path: Path) -> None:
+    cfg = AdaptiveMemoryConfig()
+    assert abs(cfg.monopoly_read_fraction_limit - 0.25) < 1e-12
+    assert cfg.kv_schema_sentinel is True
+
+    mem = AdaptiveResolutionMemory(tmp_path / "hardened.sqlite", cfg=cfg)
+    needles = [
+        ("needle_a", "vault_code=94821 alpha_tier"),
+        ("needle_b", "mirror_offset_um=17.4 interferometer"),
+        ("needle_c", "chvatal_tr4=472 tr5=440 unsat"),
+    ]
+    for ek, txt in needles:
+        mem.remember(txt, entity_key=ek)
+
+    # Routine chatter must NOT trigger the KV schema sentinel
+    for k in range(200):
+        out = mem.remember(f"routine_telemetry cluster_alpha tick_{k % 5} status nominal steady")
+        assert out["kv_sentinel_triggered"] is False
+    assert mem.kv_sentinel_triggers == 0
+
+    # Flood reads on routine chatter -> calibrated 0.25 cap must actively release monopoly while keeping 100% rare-needle recall
+    for _ in range(35):
+        mem.recall("routine telemetry cluster_alpha status", top_k=3)
+    assert mem.monopoly_releases > 0
+    for ek, txt in needles:
+        tok = txt.split()[0]
+        rec = mem.recall(txt, top_k=4, entity_hint=ek)
+        joined = " ".join([h["content"] for h in rec["layer1_working_hits"] + rec["layer3_episodic_hits"]])
+        assert tok in joined
+
+    # Stealth low-surprisal key=value mutation without explicit entity_key -> automatically caught & versioned!
+    w_before = mem.episodic_writes
+    stealth_v1 = mem.remember("heartbeat node_7 status nominal temp 36C wire_limit_mw=42")
+    assert stealth_v1["kv_sentinel_triggered"] is True
+    assert stealth_v1["entity_key"] == "wire_limit_mw"
+    assert stealth_v1["stored_layer3_episodic"] is True
+    assert mem.episodic_writes == w_before + 1
+
+    for _ in range(30):
+        r_ch = mem.remember("heartbeat node_7 status nominal temp 36C phase_lock stable")
+        assert r_ch["kv_sentinel_triggered"] is False
+    assert mem.episodic_writes == w_before + 1  # zero extra chatter writes!
+
+    r_v1 = mem.recall("what is wire_limit_mw for node_7", top_k=4, entity_hint="wire_limit_mw")
+    hits_v1 = " ".join([h["content"] for h in r_v1["layer1_working_hits"] + r_v1["layer3_episodic_hits"]])
+    assert "wire_limit_mw=42" in hits_v1
+
+    # Update same stealth key -> latest recall returns 35, history recall returns both 42 and 35!
+    stealth_v2 = mem.remember("heartbeat node_7 status nominal temp 36C wire_limit_mw=35")
+    assert stealth_v2["kv_sentinel_triggered"] is True
+    assert stealth_v2["superseded_record_id"] is not None
+    r_v2 = mem.recall("wire_limit_mw", top_k=4, entity_hint="wire_limit_mw", include_history=False)
+    latest_texts = [h["content"] for h in r_v2["layer1_working_hits"] + r_v2["layer3_episodic_hits"]]
+    assert any("wire_limit_mw=35" in t for t in latest_texts)
+    assert not any("wire_limit_mw=42" in t for t in latest_texts)
+
+    r_hist = mem.recall("wire_limit_mw", top_k=4, entity_hint="wire_limit_mw", include_history=True)
+    hist_texts = [h["content"] for h in r_hist["layer3_episodic_hits"]]
+    assert any("wire_limit_mw=42" in t for t in hist_texts)
+    assert any("wire_limit_mw=35" in t for t in hist_texts)
+    assert mem.footprint_metrics()["kv_sentinel_triggers"] == 2

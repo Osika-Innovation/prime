@@ -871,6 +871,110 @@ def sgf_merge_concept_energy(
     }
 
 
+@dataclass(frozen=True)
+class InformationCostWeights:
+    """Weights and tolerances for PRIME's joint J(G) information-cost policy router."""
+
+    w_pred: float = 1.0
+    w_info: float = 1.0
+    w_comm: float = 1.0
+    w_eval: float = 1.0
+    merge_energy_tol: float = 0.05
+    cocycle_tol: float = 1e-6
+    compile_recurrence_threshold: int = 4
+    resident_ram_bits: float = 256.0
+
+
+def route_information_cost_policy(
+    *,
+    pred_error: float = 0.0,
+    k1: Optional[Sequence[float]] = None,
+    m1: float = 1.0,
+    k2: Optional[Sequence[float]] = None,
+    m2: float = 1.0,
+    planar_sites: Optional[Sequence[Tuple[float, float]]] = None,
+    alphabet_size: int = 2,
+    n_bits: int = 1,
+    overlap_dims: int = 0,
+    cocycle_defect: float = 0.0,
+    cracked_seam_bits: float = 0.0,
+    exact_history_bits: float = 0.0,
+    has_kv_sentinel: bool = False,
+    recurrence_count: int = 1,
+    is_exact_operator: bool = False,
+    eval_ops: float = 1.0,
+    precision_kappa: float = 1.0,
+    weights: Optional[InformationCostWeights] = None,
+) -> Dict[str, Any]:
+    """Compute the 4-term J(G) ledger and select PRIME's exact-accounting memory/compiler route."""
+    w = weights or InformationCostWeights()
+    if (k1 is not None) and (k2 is not None):
+        delta_e = float(sgf_merge_concept_energy(k1, m1, k2, m2)["concept_energy_distortion"])
+    else:
+        delta_e = 0.0
+
+    if planar_sites is not None and len(planar_sites) >= 2:
+        wire_unit = float(atg_wire_cost_lower_bound(planar_sites, alphabet_size)["wire_cost_bits"])
+        atg_wire_bits = _r(wire_unit * float(max(1, int(n_bits))), 10)
+    else:
+        atg_wire_bits = 0.0
+
+    orbital_reloc = max(0.0, float(exact_history_bits) - float(w.resident_ram_bits))
+    seam_bits = float(cracked_seam_bits)
+
+    ov_dims = max(0, int(overlap_dims))
+    if is_exact_operator and int(recurrence_count) >= int(w.compile_recurrence_threshold):
+        route = "LAYER4_LOGOS_DNA_COMPILE"
+        dims_saved = ov_dims
+        rationale = "Recurring exact operator clears Q* threshold; compile to O(1) Layer-4 LOGOS DNA."
+    elif ov_dims > 0 and float(cocycle_defect) <= float(w.cocycle_tol) and delta_e <= 1e-12:
+        route = "CURVE_DESCENT_GLUING"
+        dims_saved = ov_dims
+        rationale = "Flat Cech overlap (H^1=0) and zero Concept-Energy distortion; exact descent gluing saves overlap dims."
+    elif ov_dims > 0 and float(cocycle_defect) > float(w.cocycle_tol):
+        route = "CRACKED_SEAM_AND_LAYER3_ORBITAL"
+        seam_bits = max(1.0, seam_bits)
+        dims_saved = 0
+        rationale = "Non-trivial H^1 cocycle defect blocks silent blending; emit tracked cracked seam + orbital link."
+    elif has_kv_sentinel or orbital_reloc > 0.0 or delta_e > float(w.merge_energy_tol):
+        route = "LAYER3_EPISODIC_ORBITAL"
+        dims_saved = 0
+        rationale = "Schema sentinel, entropy overflow O >= H - R, or Concept-Energy distortion routes exact state to Layer-3 episodic store."
+    else:
+        route = "LAYER2_S15_SEMANTIC_MERGE"
+        dims_saved = 0
+        rationale = "Low Concept-Energy distortion inside resident capacity admits safe Layer-2 S^15 centroid merge."
+
+    l_pred = max(0.0, float(pred_error))
+    i_loss = max(0.0, delta_e)
+    w_comm = max(0.0, atg_wire_bits) + max(0.0, seam_bits)
+    c_eval = math.log2(max(1.0, float(eval_ops))) + math.log2(max(1.0, float(precision_kappa)))
+    j_total = (w.w_pred * l_pred) + (w.w_info * i_loss) + (w.w_comm * w_comm) + (w.w_eval * c_eval)
+
+    return {
+        "schema": "prime.plato_info_cost_policy/1.0",
+        "route": route,
+        "J_total": _r(j_total, 10),
+        "terms": {
+            "L_pred": _r(l_pred, 10),
+            "I_loss": _r(i_loss, 10),
+            "W_comm": _r(w_comm, 10),
+            "C_eval": _r(c_eval, 10),
+        },
+        "concept_energy_distortion": _r(delta_e, 10),
+        "atg_wire_bits": _r(atg_wire_bits, 10),
+        "orbital_bits_relocated": _r(orbital_reloc, 10),
+        "seam_bits": _r(seam_bits, 10),
+        "dims_saved": int(dims_saved),
+        "rationale": rationale,
+        "epistemic_guardrails": {
+            "p_vs_np_claim": "NONE",
+            "coherence_equals_truth": False,
+            "cleanroom_ip_respected": True,
+        },
+    }
+
+
 def _info_cost_science_payload() -> Dict[str, Any]:
     from prime.plato.benchmark_registry import assert_canonical_graph
     from prime.plato.geometry_compiler import chvatal_12v_edges, compile_selective_solenoid_chart
@@ -974,6 +1078,283 @@ def _info_cost_science_payload() -> Dict[str, Any]:
             "zero_large_sweep": True,
             "zero_gpu_workload": True,
         },
+    }
+
+
+# =============================================================================
+# 8. OpenAI Math Dec 14, 2026 (Family 385) Executable Primitives
+# =============================================================================
+
+
+def _smith_normal_form_diag(int_matrix: Sequence[Sequence[int]]) -> List[int]:
+    """Compute exact integer Smith Normal Form invariant factors d_1 | d_2 | ... | d_q."""
+    rows = len(int_matrix)
+    cols = len(int_matrix[0]) if rows else 0
+    M = [[int(int_matrix[i][j]) for j in range(cols)] for i in range(rows)]
+    diag: List[int] = []
+    t = 0
+    while t < rows and t < cols:
+        # Find minimum positive magnitude nonzero entry in submatrix M[t:, t:]
+        best_pos: Optional[Tuple[int, int]] = None
+        best_val = 0
+        for i in range(t, rows):
+            for j in range(t, cols):
+                v = abs(M[i][j])
+                if v > 0 and (best_pos is None or v < best_val):
+                    best_val = v
+                    best_pos = (i, j)
+        if best_pos is None:
+            break
+        pi, pj = best_pos
+        if pi != t:
+            M[t], M[pi] = M[pi], M[t]
+        if pj != t:
+            for r in range(rows):
+                M[r][t], M[r][pj] = M[r][pj], M[r][t]
+        if M[t][t] < 0:
+            for j in range(t, cols):
+                M[t][j] = -M[t][j]
+
+        changed = False
+        piv = M[t][t]
+        for i in range(t + 1, rows):
+            if M[i][t] != 0:
+                q_int = M[i][t] // piv
+                for j in range(t, cols):
+                    M[i][j] -= q_int * M[t][j]
+                if M[i][t] != 0:
+                    changed = True
+        for j in range(t + 1, cols):
+            if M[t][j] != 0:
+                q_int = M[t][j] // piv
+                for i in range(t, rows):
+                    M[i][j] -= q_int * M[i][t]
+                if M[t][j] != 0:
+                    changed = True
+        if changed:
+            continue
+
+        # Check divisibility across M[t+1:, t+1:]; if violated add offending row to pivot row
+        bad_cell: Optional[Tuple[int, int]] = None
+        for i in range(t + 1, rows):
+            for j in range(t + 1, cols):
+                if M[i][j] % piv != 0:
+                    bad_cell = (i, j)
+                    break
+            if bad_cell is not None:
+                break
+        if bad_cell is not None:
+            bi, _ = bad_cell
+            for j in range(t, cols):
+                M[t][j] += M[bi][j]
+            continue
+
+        diag.append(abs(M[t][t]))
+        t += 1
+    return diag
+
+
+def _factor_primes_dict(n: int) -> Dict[int, int]:
+    rem = abs(int(n))
+    out: Dict[int, int] = {}
+    if rem <= 1:
+        return out
+    d = 2
+    while d * d <= rem:
+        if rem % d == 0:
+            c = 0
+            while rem % d == 0:
+                rem //= d
+                c += 1
+            out[d] = c
+        d += 1 if d == 2 else 2
+    if rem > 1:
+        out[rem] = out.get(rem, 0) + 1
+    return out
+
+
+def atg_soft_direct_sum_price(
+    summand_values: Sequence[float],
+    planar_sites: Sequence[Tuple[float, float]],
+) -> Dict[str, Any]:
+    """OpenAI Dec 14 Definition 1.2: LogSumExp direct-sum pricing soft_{W(S)}(a_1,...,a_m)."""
+    vals = [float(a) for a in summand_values]
+    if not vals:
+        raise ValueError("summand_values must be non-empty")
+    w = float(planar_convex_hull_half_perimeter(planar_sites))
+    a_max = max(vals)
+    m = len(vals)
+    if w <= 1e-15:
+        soft_val = a_max
+    else:
+        exp_sum = sum(math.exp((a - a_max) / w) for a in vals)
+        soft_val = a_max + w * math.log(max(1e-300, exp_sum))
+    upper = a_max + w * math.log(float(m))
+    return {
+        "width_W_S": _r(w, 10),
+        "m_summands": int(m),
+        "max_summand": _r(a_max, 10),
+        "soft_direct_sum_price": _r(soft_val, 10),
+        "ordinary_sum_upper_bound": _r(upper, 10),
+        "sandwich_holds": bool(a_max - 1e-12 <= soft_val <= upper + 1e-12),
+    }
+
+
+def atg_smith_adelic_rank_loss(
+    int_matrix: Sequence[Sequence[int]],
+    *,
+    lam: float = 1.0,
+) -> Dict[str, Any]:
+    """OpenAI Dec 14 Section 1: Exact Smith-factor adelic rank-loss bound sum_p log(q / sum |d_j|_p^lam) <= lam log||T||_F."""
+    rows = len(int_matrix)
+    cols = len(int_matrix[0]) if rows else 0
+    if rows == 0 or cols == 0:
+        raise ValueError("Non-empty matrix required")
+    lam_val = float(lam)
+    if lam_val <= 0.0:
+        raise ValueError("Scale lam > 0 required")
+    smith = _smith_normal_form_diag(int_matrix)
+    q = len(smith)
+    if q == 0:
+        raise ValueError("Zero matrix has rank q = 0")
+
+    frob_sq = sum(int(int_matrix[i][j]) ** 2 for i in range(rows) for j in range(cols))
+    rhs = lam_val * 0.5 * math.log(float(frob_sq))
+
+    prime_sets = [_factor_primes_dict(d) for d in smith]
+    all_primes = sorted({p for pd in prime_sets for p in pd})
+    per_prime_loss: Dict[str, float] = {}
+    lhs = 0.0
+    for p in all_primes:
+        denom = sum((float(p) ** (-lam_val * float(pd.get(p, 0)))) for pd in prime_sets)
+        loss_p = math.log(float(q) / denom)
+        per_prime_loss[str(p)] = _r(loss_p, 10)
+        lhs += loss_p
+
+    return {
+        "shape": [int(rows), int(cols)],
+        "rank_q": int(q),
+        "scale_lambda": _r(lam_val, 6),
+        "smith_factors": [int(d) for d in smith],
+        "is_unimodular": bool(rows == cols == q and all(d == 1 for d in smith)),
+        "per_prime_loss": per_prime_loss,
+        "total_rank_loss_lhs": _r(lhs, 10),
+        "archimedean_rhs": _r(rhs, 10),
+        "margin": _r(rhs - lhs, 10),
+        "bound_holds": bool(lhs <= rhs + 1e-12),
+    }
+
+
+def atg_record_cost_bound(
+    *,
+    same_location: bool,
+    dist_ab: float,
+    alphabet_size: int,
+    h_inf_before: float,
+    h_inf_after: float,
+    lam: float = 1.0,
+) -> Dict[str, Any]:
+    """OpenAI Dec 14 Section 1 'Cost of a record' bounds: local copy free, wire ||a-b|| log q, adelic deviation."""
+    q = max(1, int(alphabet_size))
+    wire_bound = 0.0 if same_location else max(0.0, float(dist_ab)) * math.log(float(q))
+    adelic_dev = max(0.0, float(lam)) * (max(0.0, float(h_inf_before)) + max(0.0, float(h_inf_after)))
+    return {
+        "local_copy_free": bool(same_location),
+        "wire_cost_upper_bound_nats": _r(wire_bound, 10),
+        "height_preserved": bool(abs(float(h_inf_after) - float(h_inf_before)) <= 1e-12),
+        "adelic_deviation_bound": _r(adelic_dev, 10),
+    }
+
+
+def fontaine_two_layer_height_audit(
+    x_desc: str,
+    *,
+    num: int = 1,
+    den: int = 1,
+    rad_int: int = 3,
+    totally_real: bool = True,
+) -> Dict[str, Any]:
+    """Numerical check of OpenAI Dec 14 Absolute Spectral Height Theorem 1.1 on non-rational quadratic x = (num/den)*sqrt(rad_int)."""
+    if den <= 0 or num == 0 or rad_int < 2:
+        raise ValueError("Require den > 0, num != 0, odd square-free rad_int >= 2")
+    g = math.gcd(abs(num), den)
+    num_r = abs(num) // g
+    den_r = den // g
+    p_num = _factor_primes_dict(num_r)
+    p_den = _factor_primes_dict(den_r)
+    p_rad = _factor_primes_dict(rad_int)
+    all_p = sorted(set(p_num) | set(p_den) | set(p_rad))
+
+    x_abs_sq = ((float(num_r) ** 2) * float(rad_int)) / (float(den_r) ** 2)
+    h_inf = 0.5 * math.log(1.0 + x_abs_sq)
+    # Place weights: Galois conjugates tau(x) = +-x have identical |tau(x)|; local weights n_v = 1 for finite primes
+    # (for K = Q(sqrt(rad_int)), finite nonarchimedean denominator height uses -min(0, v_p(x)))
+    h_fin = 0.0
+
+    def _b_T(c_v: float, d_v: float, t_val: float) -> float:
+        d_pos = max(0.0, d_v)
+        arg = math.sqrt(t_val * d_pos) - math.sqrt(max(0.0, 2.0 * c_v - d_v))
+        excess = max(0.0, arg)
+        return d_v - (excess * excess) / (t_val - 1.0)
+
+    sum_b2 = 0.0
+    sum_b3 = 0.0
+    layer2_places: Dict[str, Dict[str, float]] = {}
+
+    for p in all_p:
+        logp = math.log(float(p))
+        vp_rat = p_num.get(p, 0) - p_den.get(p, 0)
+        is_ram = p in p_rad
+        if not is_ram:
+            m = abs(vp_rat)
+            c_v = float(m) * logp
+            if m == 0:
+                d_v = 0.0
+            else:
+                d_v = (float(m) * logp) if (m % p == 0) else (float(m - 1) * logp)
+            if vp_rat < 0:
+                h_fin += float(-vp_rat) * logp
+        else:
+            # Ramified quadratic p || rad_int (Section 1.1: simple v_p = +-1/2 gives d_v = -0.5 log p!)
+            vp_x = float(vp_rat) + 0.5
+            c_v = abs(vp_x) * logp
+            m_half = int(round(abs(vp_x) - 0.5))
+            if vp_x < 0.0:
+                h_fin += abs(vp_x) * logp
+            if p == 2:
+                # Wild ramification fallback bound: conservative lower layer
+                d_v = -0.5 * logp if m_half == 0 else (float(m_half) - 0.5) * logp
+            else:
+                d_v = (-0.5 * logp) if m_half == 0 else (
+                    (float(m_half) + 0.5) * logp if ((2 * m_half + 1) % p == 0) else (float(m_half) - 0.5) * logp
+                )
+
+        b2 = _b_T(c_v, d_v, 2.0)
+        b3 = _b_T(c_v, d_v, 3.0)
+        sum_b2 += b2
+        sum_b3 += b3
+        layer2_places[str(p)] = {"c_v": _r(c_v, 8), "d_v": _r(d_v, 8), "b2": _r(b2, 8), "b3": _r(b3, 8)}
+
+    h2 = h_inf + h_fin
+    bound_2 = 2.0 * h2 - 0.8588
+    bound_3 = 2.0 * h2 - 1.3753
+    holds_2 = bool(sum_b2 < bound_2)
+    holds_3 = bool(sum_b3 < bound_3) if totally_real else True
+
+    return {
+        "x_desc": str(x_desc),
+        "totally_real": bool(totally_real),
+        "h2": _r(h2, 10),
+        "sum_b2": _r(sum_b2, 10),
+        "rhs_b2_bound": _r(bound_2, 10),
+        "margin_b2": _r(bound_2 - sum_b2, 10),
+        "theorem_1_1_b2_holds": holds_2,
+        "sum_b3": _r(sum_b3, 10),
+        "rhs_b3_bound": _r(bound_3, 10),
+        "margin_b3": _r(bound_3 - sum_b3, 10),
+        "theorem_1_1_b3_holds": holds_3,
+        "place_count": len(layer2_places),
+        "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
     }
 
 

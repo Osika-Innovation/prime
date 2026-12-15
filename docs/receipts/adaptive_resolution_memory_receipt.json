@@ -20,9 +20,9 @@
         "fact_update_history": 0.0,
         "in_window_exact": 1.0
       },
-      "mean_ingest_us": 0.03,
-      "mean_recall_us": 1.77,
-      "est_energy_per_turn_uj": 0.339,
+      "mean_ingest_us": 0.04,
+      "mean_recall_us": 1.91,
+      "est_energy_per_turn_uj": 0.434,
       "unseen_compositions_solved_zero_tokens": 0,
       "workflow_llm_tokens_simulated": 16800
     },
@@ -37,9 +37,9 @@
         "fact_update_history": 0.0,
         "in_window_exact": 1.0
       },
-      "mean_ingest_us": 0.07,
-      "mean_recall_us": 1.39,
-      "est_energy_per_turn_uj": 0.702,
+      "mean_ingest_us": 0.08,
+      "mean_recall_us": 1.78,
+      "est_energy_per_turn_uj": 0.848,
       "unseen_compositions_solved_zero_tokens": 0,
       "workflow_llm_tokens_simulated": 16800
     },
@@ -54,9 +54,9 @@
         "fact_update_history": 0.0,
         "in_window_exact": 0.5
       },
-      "mean_ingest_us": 27.72,
-      "mean_recall_us": 29.31,
-      "est_energy_per_turn_uj": 283.887,
+      "mean_ingest_us": 25.91,
+      "mean_recall_us": 30.26,
+      "est_energy_per_turn_uj": 265.311,
       "unseen_compositions_solved_zero_tokens": 0,
       "workflow_llm_tokens_simulated": 16800
     },
@@ -71,9 +71,9 @@
         "fact_update_history": 1.0,
         "in_window_exact": 1.0
       },
-      "mean_ingest_us": 6.63,
-      "mean_recall_us": 134.81,
-      "est_energy_per_turn_uj": 67.846,
+      "mean_ingest_us": 4.72,
+      "mean_recall_us": 179.19,
+      "est_energy_per_turn_uj": 48.337,
       "unseen_compositions_solved_zero_tokens": 0,
       "workflow_llm_tokens_simulated": 13776
     },
@@ -88,9 +88,9 @@
         "fact_update_history": 1.0,
         "in_window_exact": 1.0
       },
-      "mean_ingest_us": 73.34,
-      "mean_recall_us": 275.52,
-      "est_energy_per_turn_uj": 751.047,
+      "mean_ingest_us": 80.03,
+      "mean_recall_us": 266.43,
+      "est_energy_per_turn_uj": 819.504,
       "unseen_compositions_solved_zero_tokens": 6,
       "workflow_llm_tokens_simulated": 5720,
       "semantic_geometry": {
@@ -98,7 +98,11 @@
         "participation_ratio": 8.4548,
         "min_pairwise_angle_deg": 50.12,
         "max_weight_share": 0.2069,
-        "monopoly_releases": 0
+        "monopoly_releases": 0,
+        "ward_merge_refusals": 0,
+        "total_concept_energy_absorbed": 49.198163,
+        "descent_glues_succeeded": 0,
+        "descent_glues_refused": 0
       }
     }
   ],
@@ -155,7 +159,7 @@
       "recall": 1.0,
       "f1": 0.6667
     },
-    "est_energy_per_tick_uj": 2880.502,
+    "est_energy_per_tick_uj": 2645.48,
     "raw_media_saved_to_disk": false
   }
 }

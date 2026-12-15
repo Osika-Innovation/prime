@@ -24,7 +24,9 @@ from prime.observer import (
     observe_graph_topology,
     run_fern_clock_free_depth_audit,
     su2_rotor_2x2,
+    twisted_connection_laplacian_spectrum,
     verify_five_click_pentagonal_double_cover,
+    verify_ten_point_golden_crystal_ring,
 )
 
 
@@ -155,3 +157,40 @@ def test_04_layer4_mirror_double_and_fern_1024_tick_audit() -> None:
     )
     assert snap["chain_b1_b2_err"] == 0.0
     assert snap["layer4_mirror_double"]["dead_core_leak"] == 0.0
+    assert snap["layer2b_twisted_laplacian"]["is_globally_flat"] is True
+
+
+def test_05_twisted_connection_laplacian_and_ten_point_golden_crystal() -> None:
+    edges = [(0, 1), (1, 2), (2, 0)]
+    rot_pos = su2_rotor_2x2((0.0, 0.0, 1.0), 2.0 * math.pi / 3.0)
+    rot_neg = su2_rotor_2x2((0.0, 0.0, 1.0), -2.0 * math.pi / 3.0)
+    rot_id = su2_rotor_2x2((0.0, 0.0, 1.0), 0.0)
+
+    # Consistent gauge (flat connection) -> exact lambda_min == 0, flat_nullity == 2
+    flat = twisted_connection_laplacian_spectrum(
+        3, edges, {(0, 1): rot_pos, (1, 2): rot_neg, (2, 0): rot_id}
+    )
+    assert flat["is_globally_flat"] is True
+    assert flat["lambda_min"] < 1e-12
+    assert flat["flat_nullity"] == 2
+    assert flat["quadratic_energy_identity_err"] < 1e-12
+
+    # Frustrated SU(2) paradox loop (+360 deg = -I) -> strict positive spectral frustration gap!
+    twisted = twisted_connection_laplacian_spectrum(
+        3, edges, {(0, 1): rot_pos, (1, 2): rot_pos, (2, 0): rot_pos}
+    )
+    assert twisted["is_globally_flat"] is False
+    assert twisted["spectral_frustration_gap"] > 0.99
+    assert twisted["flat_nullity"] == 0
+    assert twisted["quadratic_energy_identity_err"] < 1e-12
+
+    # 10-point 600-cell golden crystal ring: exact integer Z[phi] arithmetic + 4% imbalance GATE catch!
+    ring = verify_ten_point_golden_crystal_ring(imbalance_eps=0.04)
+    assert ring["unit_sum"] == 0
+    assert ring["u1_sum"] == 0
+    assert ring["recurrence_int_err"] == 0
+    assert ring["product_int_err"] == 0
+    assert ring["phi_err"] < 1e-13
+    assert ring["conjugate_err"] < 1e-13
+    assert ring["gate_rejected_imbalance"] is True
+    assert ring["coherence_equals_truth"] is False

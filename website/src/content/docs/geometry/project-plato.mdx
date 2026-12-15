@@ -62,6 +62,49 @@ $$
 
 ---
 
+## 4.5 Heterogeneous Multi-Modulus Dimensional Geometry (`1D: Mod 3 · 2D: Mod 6 · 3D: Mod 9` → General CRT + Witt)
+
+Earlier Plato audits (`ProjectPlatoPhase12Compiler.lean`, Figure 51) tested whether **one single modulus (`mod 9`)** is uniquely fundamental across all systems (`mod9_uniquely_fundamental = false`). Revisiting `Sigh-Mod9/UCM`'s multi-dimensional framing (*1D axis $\mathbb{Z}/3\mathbb{Z}$, 2D planar circuit $\mathbb{Z}/6\mathbb{Z}$, 3D field $\mathbb{Z}/9\mathbb{Z}$, collapsing onto Base 1*) tests a sharper question inside [`prime/plato/multi_modulus.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/multi_modulus.py): **does assigning different moduli to different dimensions or structural axes yield measurable engineering gains for PRIME?**
+
+| Experiment | What Is Audited | Exact Measured Result (`-W error` Clean, Dual-Run SHA-256) |
+| :--- | :--- | :--- |
+| **1 · `(3,6,9)` Ladder vs. Controls** | Split/non-split asymmetry, fiber product & standing-wave Base-1 collapse | $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ splits; $\mathbb{Z}/9\mathbb{Z}$ is non-split Witt $W_2(\mathbb{F}_3)$ (`0` sections) with $(\mathbb{Z}/9\mathbb{Z})^\times \cong \mathbb{Z}/6\mathbb{Z}$; fiber product $\mathbb{Z}/6\mathbb{Z} \times_{\mathbb{Z}/3\mathbb{Z}} \mathbb{Z}/9\mathbb{Z} \cong \mathbb{Z}/18\mathbb{Z}$ (`0` blind fiber vs `2`-element `{0, 18}` blind fiber on $\mathbb{Z}/36\mathbb{Z}$). Standing-wave ping hits `+1.0` uniquely at `0 mod 18` (spectral gap `0.50`) — **yet `(5,10,25)` and `(3,4,5)` also collapse uniquely**, confirming `mod 9` is useful structure, *not* uniquely fundamental. |
+| **2 · Kernel-Gated `QUIET` Observer** | Coarse `mod 3` gating on `1,000`-tick stream + intra-kernel spine hops | `100.0%` active-circuit recall with `55.47%` fewer evaluations (`1,336` vs `3,000`), while an honest negative control proves `mod 3` misses `60/60` intra-kernel spine hops and `mod 6` misses both `0→6` and `3→9` (`9 ≡ 3 mod 6`), whereas `mod 9` catches `60/60`. |
+| **3 · `MixedRadixFactorChart` (`T=1000`)** | Good–Thomas CRT factorized DFT vs zero-padded Radix-2 FFT & single `mod 9` | Exact `< 2e-13` error across **all 5 periods** `N ∈ {32, 18, 36, 60, 360}` (`N=360` factors to `[5, 8, 9]` with `16.36×` fewer ops than dense $N^2$), whereas zero-padded Radix-2 matches only at `N=32` (`0.0`) and suffers `2.62–3.58` leakage error on `{18, 36, 60, 360}`. |
+| **4 · `GridCellRNSAddressBook`** | `500` entities + `200` single-channel corruptions | Single `mod 9` (`98.2%` collisions) and pure `3-6-9` (`96.4%`) saturate fast; coprime RNS `(5,7,8,9)+(11,13)` reaches **`0.0%` collisions** (`2,520` capacity in **`6 B/key`**, `53` phase bins) with **`200/200` (`100%`) algebraic error detection & exact single-channel repair** (vs `1/200` unique repair with a single `d_min=2` parity modulus). |
+
+```sh
+python3 -m pytest -W error tests/test_plato_multi_modulus.py
+```
+
+---
+
+## 4.6 Project Mirror — Autonomous Discovery of Computational Inverses
+
+Extending Project Plato without adding a separate framework, [`prime/plato/mirror_inverse.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/mirror_inverse.py) tests whether PRIME can autonomously distinguish genuinely exploitable algebraic inverses from conditioning walls, many-to-one blind fibers, and unstructured one-way maps using **blinded `(train, val, test)` observations with zero family hints**:
+
+| Track | Scope &amp; Guardrails | Exact Measured Result (`-W error` Clean, Dual-Run SHA-256) |
+| :--- | :--- | :--- |
+| **1 · Blinded 8-Task Inverse Curriculum** | `M01`–`M08` covering `MixedRadixFactorChart` (`N=60=[3,4,5]`), Arnold Cat $A^{12}$, nonlinear `log-exp` boundary, CRT `(5,7,8,9)`, ill-conditioned shear ($\kappa_2 \approx 1.77 \times 10^7$), Kummer $x^2 \bmod 97$ + `assert_canonical_graph("Chvatal_12v")` (`472/440`), random $\mathbb{Z}/257\mathbb{Z}$ bijection, and truncated SHA-256 | **`8 / 8`** exact classifications (`0` false promotions, `0` false rejections). `M01`–`M04` achieve **`100.0%` held-out test accuracy** (`M02` Arnold Cat $A^{12}$ recovers exact integer inverse with **`0.0`** error despite $\kappa_2 = 1.075 \times 10^{10}$) and crystallize `4 / 4` signed `ExecutableGene`s in `ExecutableGeneStore`; `M05`–`M08` abstain in **Bank 2 (`K_eff = 0.0`)**. |
+| **2 · Defensive Signature Implementation Audit** | Public-only `(msg_hash, r, s, pubkey)` verification &amp; fault detection on a deliberately non-deployable toy prime-order curve over $\mathbb{F}_{1019}$ (`q = 1013`; **zero** real wallets, **zero** private-key recovery) | Group law &amp; tamper/zero-sig rejection verified; compliant RFC-6979 low-$S$ trace scores **`PASS`** (`31` distinct $r$, `4.9375` Shannon bits), while synthetic `nonce_reuse`, `high_s_malleability`, and `low_entropy_biased_nonce` signers are flagged cleanly without key extraction. |
+| **3 · Exact-Output SHA-256 Midstate Benchmark** | Compares pure-Python FIPS 180-4 reference, fresh `hashlib.sha256`, and `hashlib.copy()` prefix midstate reuse across `2,000` messages (charging setup + clone + digest costs) | **`25 / 25`** pure-Python bit-exact (`263.74×` ARM64 hardware ISA speedup over pure Python); **`2,000 / 2,000`** bit-exact digests across all prefix regimes; eliminates `16` blocks/msg on `1024 B` (**`3.31×`** speedup) and `64` blocks/msg on `4096 B` (**`8.97×`**), while gating OFF (`1.10×`) on the `16 B` (`0` blocks) negative control. |
+
+```sh
+python3 -m pytest -W error tests/test_plato_mirror_inverse.py
+```
+
+### Project Mirror II — Compositional Mathematical Invention & OpenAI Dec 14 (Family 385)
+
+Moving beyond fixed-family selection, [`CompositionalMirrorInventor`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/mirror_inverse.py) searches previously withheld compositions over PRIME's atomic alphabet (`ID`, `LOG`, `ASINH`, `RECIP`), active null-space probes, exact unimodular `Fraction` arithmetic, and four Dec-14 OpenAI Family-385 ATG primitives (`atg_soft_direct_sum_price`, `atg_smith_adelic_rank_loss`, `atg_record_cost_bound`, and `fontaine_two_layer_height_audit` kept strictly in Bank 2 as unformalized numerical checks alongside Lean-checked Beal/FLT):
+
+- **Withheld Compositional Invention (`5 / 5` constructive + `2 / 2` adversarial abstentions):** Autonomously invents exact inverses (`< 5e-15` error) across unseen `exp(A * asinh(x) + b)` (`1.78e-15` vs `1.51–3.22` on linear / poly-deg2 / damped baselines), `sinh(h * x)` over `CRT([2, 9])` (`1.36e-15`), `10`-step `exp(R log x)` dynamical intertwiner (`4.44e-15`), rank-deficient 4D observations repaired via `11` active null-space probes (`1.55e-15` vs `1.44` passive error), and exact `3×3` unimodular `M^8` (`0.0` error at `smith_loss = 0.0` vs `6.16e-4` float lstsq), while crystallizing signed `ExecutableGene`s and abstaining (`K_eff = 0.0`) on rank-2 collision traps and pseudorandom modular walls (`tests/test_plato_mirror2_and_atg_dec14.py`).
+
+```sh
+python3 -m pytest -W error tests/test_plato_mirror2_and_atg_dec14.py
+```
+
+---
+
 ## 5. Forensic Errata & Canonical Graph Benchmark Registry
 
 <EpistemicBadge kind="proven" label="REMEDIATED · assert_canonical_graph()" />

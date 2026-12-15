@@ -49,7 +49,9 @@ from prime.observer.topological_observer import (
     su2_loop_holonomy_trace,
     su2_mul,
     su2_rotor_2x2,
+    twisted_connection_laplacian_spectrum,
     verify_five_click_pentagonal_double_cover,
+    verify_ten_point_golden_crystal_ring,
     wrap_angle,
 )
 
@@ -83,7 +85,9 @@ __all__ = [
     "su2_loop_holonomy_trace",
     "su2_mul",
     "su2_rotor_2x2",
+    "twisted_connection_laplacian_spectrum",
     "verify_five_click_pentagonal_double_cover",
     "verify_metal_kernel_reference_conformance",
+    "verify_ten_point_golden_crystal_ring",
     "wrap_angle",
 ]
