@@ -1,0 +1,597 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_knot_and_mirror_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "coherence_equals_truth": false,
+      "diagonalization_necessary_for_fast_forwarding": false,
+      "free_will_frozen_source_audited": true,
+      "nonsplit_extension_implies_computational_hardness": false,
+      "nontrivial_holonomy_implies_strictly_positive_min_energy": false,
+      "p_vs_np_claim": "NONE",
+      "ramification_implies_nonzero_monodromy": false,
+      "satake_handcoded_in_discoverer": false,
+      "zero_gpu_workload": true
+    },
+    "four_way_separation_taxonomy": {
+      "1_coordinate_removable_defect": [
+        "Coprime CRT factorization (T_m T_n = T_{mn}, 0/75 violations up to 27)",
+        "Unramified Hecke\u2013Satake\u2013Chebyshev recurrence (T_2^2 = T_4 + 2^11 flattened via M(t_2))",
+        "Hyperbolic SL(2,Z) companions M(3) ~ Arnold Cat & M(5) (with precision-bit accounting)",
+        "Flat nonlinear M\u00f6bius triple-overlap cover (0.0 \u010cech defect despite 0.39552 naive Euclidean blend mismatch)"
+      ],
+      "2_nontrivial_extension_still_tractable": [
+        "Parabolic Jordan M(+-2) (non-diagonalizable, kappa->inf, yet O(1) exact at n=10^6 via triangularization)",
+        "Finite-order ramified inertia (conductor f_p>=2, N=0, flattened by degree-m base change)",
+        "Reducible U(2) / SO(3) twisted connection Laplacian (H != I, yet lambda_0 = 0 via invariant-sector block split)",
+        "Non-split Witt Z/9Z & Z/25Z carries (0 splitting sections, yet O(log T) via positional radix lifting)",
+        "Non-split non-Abelian Heisenberg H_3(Z) (non-diagonalizable, yet O(1) via unipotent binomial closure)"
+      ],
+      "3_irreducible_obstruction_or_cost": [
+        "Irreducible SU(2) holonomy with dim(C^2)^{Hol}=0 (strictly positive energy gap lambda_0(L_U) > 0)",
+        "Twisted nonlinear M\u00f6bius triple-overlap knot (H^1 != 0 -> forced cracked seam bits)",
+        "Non-conjugate chaotic logistic map r=3.7 (no low-order linear/conjugate flattening)",
+        "Unstructured pseudorandom bijection mod 65537 (Brent Omega(sqrt(p)) discovery lower bound)",
+        "Canonical 4-chromatic Chvatal_12v (Tr4=472, Tr5=440) + PAPER #614 Theorem XV TT-1..TT-3 fences"
+      ],
+      "4_discovery_complexity_or_alphabet_boundary": [
+        "Upfront 5-stage discovery + certification ops require Q >= Q* queries to amortize over naive execution",
+        "U9 Rational angle-doubling 2x/(1-x^2): supplied arctan solves at 0 err; frozen alphabet {ID,LOG,ASINH,RECIP} honestly abstains in Bank 2"
+      ]
+    },
+    "schema": "prime.plato_knot_and_mirror_study/1.0",
+    "track_a_universal_companion_Mt": {
+      "hecke_satake_chebyshev": {
+        "collision_defect_p2_equals_2_pow_11": true,
+        "collision_defect_p2_tau2sq_minus_tau4": 2048,
+        "collision_defect_p3_equals_3_pow_11": true,
+        "collision_defect_p3_tau3sq_minus_tau9": 177147,
+        "coprime_multiplicative_violations": 0,
+        "coprime_pairs_checked_up_to_27": 75,
+        "satake_basis_cond_p2": 1.312136,
+        "tau_16_exact": 987136,
+        "tau_2_pow_n_exact_int_err_n1_to_14": 0
+      },
+      "hyperbolic_arnold_cat": {
+        "exact_entry_bit_length_at_n40": 56,
+        "exact_int_roundtrip_err": 0,
+        "float64_catastrophic_failure": true,
+        "float64_roundtrip_catastrophic_err": 1000000000.0,
+        "horizon_n": 40,
+        "kappa_bits_required": 111.0787,
+        "sl2z_conjugacy_to_arnold_cat_exact": true
+      },
+      "parabolic_jordan_counterexample": {
+        "diagonalizable": false,
+        "eigenvector_cond_blowup_as_t_to_2": [
+          {
+            "eig_basis_cond": 20.025,
+            "eps": 0.01
+          },
+          {
+            "eig_basis_cond": 200.0025,
+            "eps": 0.0001
+          },
+          {
+            "eig_basis_cond": 2000.0002,
+            "eps": 1e-06
+          },
+          {
+            "eig_basis_cond": 20000.0001,
+            "eps": 1e-08
+          }
+        ],
+        "exact_entry_bit_length_at_1e6": 20,
+        "exact_fast_forward_int_err": 0,
+        "exact_fast_forward_n": 1000000,
+        "exact_jordan_form": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "key_lesson": "Diagonalization fails strictly (rank(M-I)=1, kappa->inf), yet triangularization & recurrence closure fast-forward n=10^6 in O(1) ops & 20 bits with 0 error.",
+        "nilpotent_N_sq_err": 0.0,
+        "rank_M_minus_I": 1
+      },
+      "universal_identities": {
+        "elliptic_ramanujan_p2": {
+          "all_identities_exact": true,
+          "det_one_err": 0.0,
+          "diff_sq_identity_err": 0.0,
+          "discriminant": -3.71875,
+          "reciprocal_conjugacy_err": 0.0,
+          "regime": "ELLIPTIC_SATAKE",
+          "sum_identity_err": 0.0,
+          "t": -0.5303300859
+        },
+        "hyperbolic_arnold_cat_3": {
+          "all_identities_exact": true,
+          "det_one_err": 0.0,
+          "diff_sq_identity_err": 0.0,
+          "discriminant": 5.0,
+          "reciprocal_conjugacy_err": 0.0,
+          "regime": "HYPERBOLIC_CAT",
+          "sum_identity_err": 0.0,
+          "t": 3.0
+        },
+        "parabolic_jordan_minus2": {
+          "all_identities_exact": true,
+          "det_one_err": 0.0,
+          "diff_sq_identity_err": 0.0,
+          "discriminant": 0.0,
+          "reciprocal_conjugacy_err": 0.0,
+          "regime": "PARABOLIC_JORDAN",
+          "sum_identity_err": 0.0,
+          "t": -2.0
+        },
+        "parabolic_jordan_plus2": {
+          "all_identities_exact": true,
+          "det_one_err": 0.0,
+          "diff_sq_identity_err": 0.0,
+          "discriminant": 0.0,
+          "reciprocal_conjugacy_err": 0.0,
+          "regime": "PARABOLIC_JORDAN",
+          "sum_identity_err": 0.0,
+          "t": 2.0
+        }
+      }
+    },
+    "track_b_three_counterexample_audits": {
+      "audit_1_ramification_vs_monodromy": {
+        "cases": {
+          "counterexample_finite_order_ramified": {
+            "base_change_degree": 3,
+            "inertia_nontriviality_frobenius": 2.44949,
+            "is_ramified": true,
+            "monodromy_is_zero": true,
+            "monodromy_norm": 0.0,
+            "post_base_change_inertia_err": 0.0,
+            "resolved_by": "FINITE_BASE_CHANGE_DESCENT"
+          },
+          "steinberg_ramified": {
+            "diagonalizable": false,
+            "fast_forward_t100_err": 0.0,
+            "is_ramified": true,
+            "monodromy_norm": 1.0,
+            "nilpotent_N_sq_norm": 0.0,
+            "resolved_by": "TRIANGULARIZATION"
+          },
+          "unramified": {
+            "diagonalizable": true,
+            "is_ramified": false,
+            "monodromy_norm": 0.0
+          }
+        },
+        "claim_audited": "ramification_implies_nonzero_monodromy",
+        "claim_holds": false
+      },
+      "audit_2_holonomy_vs_min_energy": {
+        "cases": {
+          "connected_su2_irreducible_no_fixed_vec": {
+            "fixed_subspace_dim": 0,
+            "holonomy_dist_from_I": 2.0,
+            "lambda_0": 0.152240935,
+            "strictly_positive": true
+          },
+          "counterexample_A_connected_u2_reducible": {
+            "fixed_subspace_dim": 1,
+            "flat_sector_lambda_0": 0.0,
+            "frustrated_sector_lambda_0": 0.5857864376,
+            "holonomy_dist_from_I": 2.0,
+            "invariant_sector_block_cross_norm": 0.0,
+            "lambda_0": 0.0,
+            "resolved_by": "INVARIANT_SECTOR_BLOCK_DECOMPOSITION"
+          },
+          "counterexample_B_connected_so3_rotation_axis": {
+            "first_nonzero_eig": 0.2679491924,
+            "fixed_subspace_dim": 1,
+            "holonomy_dist_from_I": 2.44949,
+            "lambda_0": 0.0,
+            "resolved_by": "INVARIANT_AXIS_SECTOR"
+          },
+          "counterexample_C_disconnected_mixed_su2": {
+            "frustrated_component_holonomy_dist": 2.828427,
+            "global_lambda_0": 0.0,
+            "resolved_by": "CONNECTED_COMPONENT_DECOMPOSITION",
+            "zero_eigenvalue_multiplicity": 2
+          }
+        },
+        "claim_audited": "nontrivial_holonomy_implies_strictly_positive_min_energy",
+        "claim_holds": false,
+        "exact_criterion_connected_graph": "lambda_0(L_U) > 0 iff dim(C^r)^{Hol(U)} == 0 (no joint invariant vector)."
+      },
+      "audit_3_nonsplit_vs_hardness": {
+        "claim_audited": "nonsplit_extension_implies_computational_hardness",
+        "claim_holds": false,
+        "heisenberg_h3_unipotent": {
+          "diagonalizable": false,
+          "horizon_T": 100000,
+          "non_abelian_commutator_Z_entry": 1,
+          "non_split_central_extension": true,
+          "o1_closed_form_err": 0,
+          "resolved_by": "UPPER_TRIANGULAR_UNIPOTENT_CLOSURE"
+        },
+        "honest_hard_controls": {
+          "brent_mod_65537_verdict": "REFUSED_UNSTRUCTURED_SQRT_P_WALL",
+          "brent_shortcut_allowed": false,
+          "chvatal_12v_tr_A4": 472,
+          "chvatal_12v_tr_A5": 440
+        },
+        "paper_614_repaired_smith_torsion_check": {
+          "diag_1_3_27_L_tilde_1": 1.6296296296,
+          "diag_1_9_9_L_tilde_1": 1.7777777778,
+          "nonzero_torsion_implies_hardness": false,
+          "padded_10_unit_pivots_match_exact": true
+        },
+        "witt_z25_fast_forward": {
+          "exact_err": 0,
+          "fast_forward_ops": 160,
+          "horizon_T": 1000000,
+          "non_split_extension": true,
+          "resolved_by": "TRIANGULAR_RADIX_LIFTING"
+        },
+        "witt_z9_homomorphic_splitting_sections": 0
+      }
+    },
+    "track_c_nonlinear_triple_overlap_gluing": {
+      "flat_mobius_triple_cover": {
+        "bank": "BANK_1_CERTIFIED",
+        "cracked_seam_min_bits": 0.0,
+        "dynamical_equivariance_err": 0.0,
+        "glued": true,
+        "naive_euclidean_blend_err": 0.39552,
+        "obstruction": "NONE",
+        "triple_cocycle_defect": 0.0
+      },
+      "twisted_mobius_h1_knot": {
+        "bank": "BANK_2_OBSTRUCTION",
+        "cracked_seam_min_bits": 23.584963,
+        "dynamical_equivariance_err": 0.3563356096,
+        "glued": false,
+        "naive_euclidean_blend_err": 0.39552,
+        "obstruction": "NONLINEAR_H1_TRIPLE_OVERLAP_KNOT",
+        "triple_cocycle_defect": 0.3563356096
+      }
+    },
+    "track_d_free_will_frozen_discovery": {
+      "autonomous_bank1_discoveries": 7,
+      "false_promotions": 0,
+      "free_will_discoverer_audit": {
+        "forbidden_domain_leaks": [],
+        "frozen_discoverer_source_sha256": "0beaed03811b3b1f93a7db09df3a618e70f06e8dfa05226e6be28fbba027fde0",
+        "source_lines_audited": 514,
+        "zero_handcoded_domain_rules": true
+      },
+      "frozen_alphabet": [
+        "ID",
+        "LOG",
+        "ASINH",
+        "RECIP"
+      ],
+      "honest_bank2_abstentions": 3,
+      "observer_alphabet_gap_cleanly_separated": true,
+      "tasks": [
+        {
+          "autonomous_breakeven_Q": 1,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "cost_5stage": {
+              "cert_ops": 88,
+              "decode_ops": 1,
+              "discovery_ops": 33,
+              "encode_ops": 2,
+              "precision_bits": 77,
+              "propagate_ops": 32
+            },
+            "discovered_coeffs": [
+              -24,
+              -2048
+            ],
+            "k_eff": 1.0,
+            "mechanism": "EXACT_LINEAR_RECURRENCE_ORDER_2",
+            "test_exact": true,
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 900,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 35,
+            "test_max_err": 0.0
+          },
+          "task_id": "U1a_prime_tower_sequence",
+          "taxonomy_class": "COORDINATE_REMOVABLE_DEFECT"
+        },
+        {
+          "autonomous_breakeven_Q": 2,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "coprime_pairs_verified": 75,
+            "coprime_violations": 0,
+            "cost_5stage": {
+              "cert_ops": 54,
+              "decode_ops": 2,
+              "discovery_ops": 232,
+              "encode_ops": 4,
+              "precision_bits": 64,
+              "propagate_ops": 24
+            },
+            "discovered_tower_recurrences": {
+              "2": {
+                "coeffs": [
+                  -24,
+                  -2048
+                ],
+                "exact": true,
+                "mechanism": "EXACT_LINEAR_RECURRENCE_ORDER_2"
+              },
+              "3": {
+                "coeffs": [
+                  252,
+                  -177147
+                ],
+                "exact": true,
+                "mechanism": "EXACT_LINEAR_RECURRENCE_ORDER_2"
+              }
+            },
+            "flat_on_coprime": true,
+            "k_eff": 1.0,
+            "mechanism": "COPRIME_MULTIPLICATIVE_PLUS_TOWER_RECURRENCE",
+            "same_factor_collision_defects": {
+              "2": 2048,
+              "3": 177147,
+              "4": 1179648,
+              "5": 48828125
+            },
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 240,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 30,
+            "test_max_err": 0.0
+          },
+          "task_id": "U1b_coprime_flat_collision_curved_table",
+          "taxonomy_class": "COORDINATE_REMOVABLE_DEFECT"
+        },
+        {
+          "autonomous_breakeven_Q": 2,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "cost_5stage": {
+              "cert_ops": 64,
+              "decode_ops": 12,
+              "discovery_ops": 160,
+              "encode_ops": 4,
+              "precision_bits": 53,
+              "propagate_ops": 16
+            },
+            "discovered_atom": "LOG",
+            "k_eff": 1.0,
+            "mechanism": "INV(LOG) o NILPOTENT_SHIFT_ORD_2 o LOG",
+            "nilpotent_order": 2,
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 240,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 32,
+            "test_max_err": 0.0
+          },
+          "task_id": "U2_warped_parabolic_jordan",
+          "taxonomy_class": "NONTRIVIAL_EXTENSION_STILL_TRACTABLE"
+        },
+        {
+          "autonomous_breakeven_Q": 1,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "cost_5stage": {
+              "cert_ops": 32,
+              "decode_ops": 8,
+              "discovery_ops": 56,
+              "encode_ops": 0,
+              "precision_bits": 75,
+              "propagate_ops": 40
+            },
+            "discovered_atom": "ID",
+            "k_eff": 1.0,
+            "mechanism": "EXACT_INT_COMPANION_BINARY_POWER",
+            "nilpotent_order": 0,
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 240,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 48,
+            "test_max_err": 0.0
+          },
+          "task_id": "U3_unseen_hyperbolic_M5_integer",
+          "taxonomy_class": "COORDINATE_REMOVABLE_DEFECT"
+        },
+        {
+          "autonomous_breakeven_Q": 1,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "cost_5stage": {
+              "cert_ops": 24,
+              "decode_ops": 2,
+              "discovery_ops": 172,
+              "encode_ops": 2,
+              "precision_bits": 8,
+              "propagate_ops": 72
+            },
+            "discovered_affine_ab": [
+              7,
+              3
+            ],
+            "fp_linear_sufficient": false,
+            "k_eff": 1.0,
+            "mechanism": "GENERIC_RADIX_LIFT_MOD_25(lsb_first)",
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 3000,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 76,
+            "test_max_err": 0.0
+          },
+          "task_id": "U4_nonsplit_witt_mod25_carry",
+          "taxonomy_class": "NONTRIVIAL_EXTENSION_STILL_TRACTABLE"
+        },
+        {
+          "autonomous_breakeven_Q": 1,
+          "frozen_autonomous": {
+            "bank": "BANK_1_CERTIFIED",
+            "cost_5stage": {
+              "cert_ops": 72,
+              "decode_ops": 18,
+              "discovery_ops": 189,
+              "encode_ops": 0,
+              "precision_bits": 64,
+              "propagate_ops": 81
+            },
+            "discovered_atom": "ID",
+            "k_eff": 1.0,
+            "mechanism": "EXACT_INT_UNIPOTENT_CLOSURE_NILPOTENT_ORD_3",
+            "nilpotent_order": 3,
+            "test_max_err": 0.0
+          },
+          "naive_ambient_per_query_ops": 9000,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "per_query_ops": 99,
+            "test_max_err": 0.0
+          },
+          "task_id": "U5_scrambled_heisenberg_unipotent",
+          "taxonomy_class": "NONTRIVIAL_EXTENSION_STILL_TRACTABLE"
+        },
+        {
+          "autonomous_breakeven_Q": 9,
+          "frozen_autonomous": {
+            "bank": "BANK_1_FLAT_AND_BANK_2_TWISTED",
+            "cost_5stage": {
+              "cert_ops": 68,
+              "decode_ops": 4,
+              "discovery_ops": 136,
+              "encode_ops": 4,
+              "precision_bits": 53,
+              "propagate_ops": 4
+            },
+            "flat_glued": true,
+            "k_eff": 1.0,
+            "mechanism": "NONLINEAR_CECH_TRIPLE_OVERLAP_CHECK",
+            "test_max_err": 0.0,
+            "twisted_refused": true
+          },
+          "naive_ambient_per_query_ops": 36,
+          "supplied_oracle": {
+            "bank": "BANK_1_FLAT_AND_BANK_2_TWISTED",
+            "discovery_ops": 0,
+            "per_query_ops": 12,
+            "test_max_err": 0.0
+          },
+          "task_id": "U6_nonlinear_triple_overlap_gluing",
+          "taxonomy_class": "COORDINATE_REMOVABLE_VS_IRREDUCIBLE_KNOT"
+        },
+        {
+          "autonomous_breakeven_Q": -1,
+          "frozen_autonomous": {
+            "bank": "BANK_2_WALL",
+            "cost_5stage": {
+              "cert_ops": 0,
+              "decode_ops": 0,
+              "discovery_ops": 148,
+              "encode_ops": 0,
+              "precision_bits": 0,
+              "propagate_ops": 0
+            },
+            "discovered_atom": "NONE",
+            "k_eff": 0.0,
+            "mechanism": "FROZEN_ALPHABET_EXHAUSTED_ABSTAIN",
+            "nilpotent_order": 0,
+            "test_max_err": 1.0
+          },
+          "naive_ambient_per_query_ops": 40,
+          "supplied_oracle": {
+            "bank": "BANK_2_WALL",
+            "discovery_ops": 0,
+            "per_query_ops": 0,
+            "test_max_err": 1.0
+          },
+          "task_id": "U7_non_conjugate_logistic_chaos_3p7",
+          "taxonomy_class": "IRREDUCIBLE_OBSTRUCTION_OR_COST"
+        },
+        {
+          "autonomous_breakeven_Q": -1,
+          "frozen_autonomous": {
+            "bank": "BANK_2_WALL",
+            "cost_5stage": {
+              "cert_ops": 0,
+              "decode_ops": 0,
+              "discovery_ops": 56,
+              "encode_ops": 0,
+              "precision_bits": 0,
+              "propagate_ops": 0
+            },
+            "k_eff": 0.0,
+            "mechanism": "BRENT_DISCOVERY_WALL(REFUSED_UNSTRUCTURED_SQRT_P_WALL)",
+            "required_brent_ops": 256,
+            "test_max_err": 1.0
+          },
+          "naive_ambient_per_query_ops": 32768,
+          "supplied_oracle": {
+            "bank": "BANK_2_WALL",
+            "discovery_ops": 0,
+            "per_query_ops": 0,
+            "test_max_err": 1.0
+          },
+          "task_id": "U8_unstructured_bijection_mod_65537",
+          "taxonomy_class": "IRREDUCIBLE_OBSTRUCTION_OR_COST"
+        },
+        {
+          "alphabet_gap_demonstrated": true,
+          "autonomous_breakeven_Q": -1,
+          "frozen_autonomous": {
+            "bank": "BANK_2_WALL",
+            "cost_5stage": {
+              "cert_ops": 0,
+              "decode_ops": 0,
+              "discovery_ops": 148,
+              "encode_ops": 0,
+              "precision_bits": 0,
+              "propagate_ops": 0
+            },
+            "discovered_atom": "NONE",
+            "k_eff": 0.0,
+            "mechanism": "FROZEN_ALPHABET_EXHAUSTED_ABSTAIN",
+            "nilpotent_order": 0,
+            "test_max_err": 1.0
+          },
+          "naive_ambient_per_query_ops": 24,
+          "supplied_oracle": {
+            "bank": "BANK_1_CERTIFIED",
+            "discovery_ops": 0,
+            "mechanism": "SUPPLIED_TAN_2H_ARCTAN",
+            "per_query_ops": 10,
+            "test_max_err": 0.0
+          },
+          "task_id": "U9_rational_angle_doubling_missing_arctan",
+          "taxonomy_class": "DISCOVERY_COMPLEXITY_OR_ALPHABET_BOUNDARY"
+        }
+      ],
+      "total_unfamiliar_tasks": 10
+    }
+  },
+  "science_sha256": "af3ac51abdcd8ce512d5f874e642ebba4ccd4602adb1bbdd610212dee4bedff5"
+}

@@ -4,6 +4,7 @@ description: Phases I through XVIII (Theorems I–XVII), the Five-Pillar Discove
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+import TikzPlate from '../../../components/TikzPlate.astro';
 
 <EpistemicBadge kind="proven" label="PROVEN · 18 Project Plato Lean 4 Modules (+ BoundaryCaLaws = 19)" />
 <EpistemicBadge kind="measured" label="MEASURED · Blind Geometry Compiler & Canonical Registry" />
@@ -101,6 +102,45 @@ Moving beyond fixed-family selection, [`CompositionalMirrorInventor`](https://gi
 
 ```sh
 python3 -m pytest -W error tests/test_plato_mirror2_and_atg_dec14.py
+```
+
+---
+
+## 4.7 The Adelic Economics of Information (OpenAI Dec 14 · Smith Observer · Fontaine Bridge)
+
+Auditing OpenAI Math Family 385 strictly across **five epistemic tiers** (separating Lean-certified Beal/FLT artifacts, PRIME `-W error` verified numerical laws, unformalized Bank-2 companion theorems, elementary variational consequences, and validated runtime routing), [`prime/plato/adaptive_language.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/adaptive_language.py) and [`prime/theseus/runtime.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/theseus/runtime.py) establish:
+
+- **Variational Gibbs/Shannon Dual & Cost Caveats:** $\operatorname{soft}_{W(S)}(a)$ equals $\max_{p \in \Delta_m} \bigl(\sum_j p_j a_j + W(S)\,H(p)\bigr)$ to **`0.0` duality gap** (`entropic_overhead = 1.3217` at `W = 1.5`, collapsing to `0.0` when co-located), while explicitly enforcing **`local_zero_tensor_cost_implies_zero_physical_cost = false`** and **`wire_upper_bound_is_universal_lower_bound = false`** (`PRIME_ATG_AXIOM_AUDIT`: lossy `S^15` Ward averaging is Bregman distortion, not an integral tensor restriction).
+- **Counted Smith Spectral Observer (`smith_spectral_profile`):** Distinguishes `diag(1, 3, 27)` (`L(1) = 0.7835`, Witt depth `3`) from `diag(1, 9, 9)` (`L(1) = 0.8979`, Witt depth `2`) despite identical $\det = 81$, $\mathrm{rank} = 3$, and $\mathrm{rank}_{\bmod 3} = 1$, AND distinguishes all three `det = 36` rank-2 diagonals while charging exact SNF (`snf_ops`) + factoring (`factor_ops`).
+- **True Quadratic Fontaine $A_{\mathrm{inf}}[1/p]/(\xi^2)$ Observer (`fontaine_ainf_quadratic_observer`):** Models distinct Archimedean conjugate magnitudes ($|\tau_1 x| \neq |\tau_2 x|$ on `1 + 2*sqrt(3)`), Kronecker split/inert/ramified local weights $n_v \in \{1/2, 1\}$, negative ramified second-layer values ($d_v = -\frac{1}{2}\log 3 = -0.5493 < 0$ on `sqrt(3)` missed by ordinary mod-$p^2$ carries), and restricts the tighter `-1.3753` bound strictly to totally real fields (`totally_real = true`), contrasting imaginary quadratic inputs (`sqrt(-5)`, `(1+sqrt(-7))/2`).
+- **Decisive Experiment & Reusable Bank-1 Skill:** On unimodular `M^9` (`Q = 40`), `route_adelic_information_cost_policy` achieves **`0.0` exact error** (vs. `0.03125` float drift), allocates exact Witt depths `3` vs. `2`, skips unnecessary SNF on benign single-shot `4×4` matrices (`28` ops vs. `109` SNF overhead), and compiles into a pure-stdlib Zone A capability (`adelic_smith_route`) inside `ShipOfTheseusRuntime` executing unseen matrices (`diag(1, 5, 25)`) at **`0` frontier tokens** (`tests/test_plato_adelic_economics.py`).
+
+```sh
+python3 -m pytest -W error tests/test_plato_adelic_economics.py
+```
+
+---
+
+## 4.8 The Knot and the Mirror — Universal $M(t)$, Counterexample Audits & Frozen Discovery (`#616`)
+
+Extending Project Plato across arithmetic geometry, topology, and **PROJECT FREE WILL** (`#615`), [`prime/plato/knot_and_mirror.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/knot_and_mirror.py) separates four distinct sources of apparent computational difficulty — **coordinate-removable defects**, **nontrivial yet tractable extensions**, **irreducible obstructions**, and **observer-alphabet discovery boundaries** — and audits three common mathematical overgeneralizations against constructive counterexamples:
+
+<TikzPlate
+  plate="knot-and-mirror"
+  figureNumber="Figure 4"
+  caption="The Knot and the Mirror (#616): the universal det=1 companion family M(t) unifying Hecke–Satake (|t|<2), parabolic Jordan (|t|=2), and Arnold's Cat (t=3); the four-way separation of difficulty; three falsified equivalence slogans; and the source-hashed frozen-code PROJECT FREE WILL autonomous discovery benchmark."
+/>
+
+- **Universal $\det=1$ Companion Family $M(t) = \begin{pmatrix} t & -1 \\ 1 & 0 \end{pmatrix}$:** Satisfies $R M(t) R^{-1} = M(t)^{-1}$, $M(t) + M(t)^{-1} = t I_2$, $(M(t) - M(t)^{-1})^2 = (t^2 - 4)I_2$, and $(M(t)^n)_{00} = U_n(t/2)$ uniformly across all regimes. On Ramanujan's $\Delta$ ($q\prod(1-q^m)^{24}$), coprime indices verify `0/75` multiplicative violations up to `27`, same-prime collisions verify exact defects $\tau(2)^2 - \tau(4) = 2^{11} = 2048$ and $\tau(3)^2 - \tau(9) = 3^{11} = 177147$, and $M(t_2)$ flattens $\tau(2^n)$ (`0` integer error across $n = 1..14$, $\kappa(E_{\text{Satake}}) = 1.3121$). At the **parabolic Jordan boundary ($t = \pm 2$)**, diagonalization is impossible ($\operatorname{rank}(M(2)-I) = 1$, $\kappa(V) \to \infty$), yet triangularization yields exact $O(1)$ fast-forwarding $M(2)^n = I + n(M(2)-I)$ at $n = 10^6$ (`0` error, `20` bits). At **hyperbolic $t = 3$** ($\mathrm{SL}(2,\mathbb{Z})$-conjugate to Arnold's Cat), exact integer powering achieves `0` roundtrip error at $n = 40$ where float64 eigen-diagonalization fails catastrophically ($\kappa_{\text{bits}} = 111.08$).
+- **Three Falsified Equivalence Slogans (`claim_holds = false`):**
+  1. *Ramification $\not\Rightarrow$ nonzero monodromy:* Finite-order inertia $r(\sigma) = \operatorname{diag}(\zeta_3, \zeta_3^{-1})$ is genuinely ramified ($\|r(\sigma)-I\|_F = 2.4495$) yet has $N = 0$ identically and flattens under degree-`3` base change.
+  2. *Nontrivial holonomy $\not\Rightarrow \lambda_0(L_U) > 0$:* Connected $C_4$ with reducible $U(2)$ holonomy $\operatorname{diag}(1, -1)$ or $\mathrm{SO}(3)$ rotation $R_z(2\pi/3)$ yields exact $\lambda_0(L_U) = 0.0$ via invariant-sector block decomposition; on connected $G$, $\lambda_0(L_U) > 0 \iff \dim(\mathbb{C}^r)^{\mathrm{Hol}(U)} = 0$.
+  3. *Non-split extension $\not\Rightarrow$ computational hardness:* Non-split Witt $\mathbb{Z}/9\mathbb{Z}$ (`0` sections) and $\mathbb{Z}/25\mathbb{Z}$ carry maps fast-forward $T = 10^6$ in `160` ops (`0` error), and non-split non-Abelian Heisenberg $H_3(\mathbb{Z})$ fast-forwards $T = 10^5$ in $O(1)$ (`0` error).
+- **Nonlinear Triple-Overlap Gluing:** Extends Phase XVII gluing to nonlinear Möbius transitions on $U_0 \cap U_1 \cap U_2$, certifying a flat nonlinear cover (`0.0` Čech defect vs. `0.3955` naive Euclidean blend error) while refusing a twisted $H^1 \neq 0$ monodromy knot (`0.3563` defect, `23.585` cracked-seam bits).
+- **PROJECT FREE WILL Frozen-Code Benchmark (`0` domain leaks across `514` source-hashed lines, complete 5-stage cost accounting):** Without any hardcoded Satake, Hecke, Ramanujan, Chebyshev, Witt, or Heisenberg formulas, `FrozenGeneralFlatteningDiscoverer` autonomously discovers `7/7` tractable tasks (`0.0` test error, including both Ramanujan prime towers `[-24, -2048]` and `[252, -177147]` from raw integers, warped parabolic Jordan under `exp`, unseen hyperbolic $M(5)$, non-split mod-25 carry lift, scrambled Heisenberg, and Möbius triple overlap) while honestly abstaining (`0` false promotions) on `3/3` Bank-2 controls — including **`U9` (`2x/(1 - x^2) = tan(2 arctan x)`)**, where a supplied `arctan` chart succeeds at `0.0` error while the frozen alphabet `{ID, LOG, ASINH, RECIP}` honestly abstains (`tests/test_plato_knot_and_mirror.py`).
+
+```sh
+python3 -m pytest -W error tests/test_plato_knot_and_mirror.py
 ```
 
 ---

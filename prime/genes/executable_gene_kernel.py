@@ -132,6 +132,8 @@ class ExecutableGene:
     jepa_z: np.ndarray  # shape (JEPA_DIM,), unit vector on S^{15}
     content_sha256: str = ""
     slice_bounds: Optional[Tuple[int, int]] = None  # Optional ambient sector slice (lo, hi)
+    provenance_class: str = "AUTONOMOUS_BLIND_DISCOVERY"
+    runtime_commit: str = ""
 
     def __post_init__(self) -> None:
         self.R_enc = np.asarray(self.R_enc, dtype=np.float64)
@@ -245,6 +247,8 @@ class ExecutableGene:
             "jepa_z": self.jepa_z.tolist(),
             "content_sha256": self.content_sha256,
             "slice_bounds": list(self.slice_bounds) if self.slice_bounds else None,
+            "provenance_class": self.provenance_class,
+            "runtime_commit": self.runtime_commit,
         }
 
     @classmethod
@@ -270,6 +274,8 @@ class ExecutableGene:
             jepa_z=np.asarray(d["jepa_z"], dtype=np.float64),
             content_sha256=str(d["content_sha256"]),
             slice_bounds=sb,
+            provenance_class=str(d.get("provenance_class", "AUTONOMOUS_BLIND_DISCOVERY")),
+            runtime_commit=str(d.get("runtime_commit", "")),
         )
 
 
@@ -591,10 +597,27 @@ def discover_executable_gene_from_task(
     nonlin_res = float(np.linalg.norm(tp2 - 2.0 * tp1) / max(1e-12, float(np.linalg.norm(tp1))))
     disc_flops = 4 * N * N
 
-    # --- Path 1: Linear Observable-Closed Krylov Realization ---
-    if nonlin_res < 1e-8 and task.T_matrix is not None and task.f_vec is not None:
-        T = task.T_matrix
-        f = task.f_vec
+    # --- Path 1: Linear Observable-Closed Krylov Realization (unmasked for black-box step_fn too!) ---
+    T_lin = task.T_matrix
+    f_lin = task.f_vec
+    if nonlin_res < 1e-8 and (T_lin is None or f_lin is None) and N <= 96:
+        # Reconstruct linear operator & linear readout purely from black-box unit-basis probes
+        f0 = float(task.obs_fn(np.zeros(N, dtype=np.float64)))
+        if abs(f0) < 1e-10:
+            T_cols: List[np.ndarray] = []
+            f_entries: List[float] = []
+            for j_col in range(N):
+                ej = np.zeros(N, dtype=np.float64)
+                ej[j_col] = 1.0
+                T_cols.append(np.asarray(task.step_fn(ej), dtype=np.float64))
+                f_entries.append(float(task.obs_fn(ej)))
+            T_lin = np.column_stack(T_cols)
+            f_lin = np.array(f_entries, dtype=np.float64)
+            disc_flops += N * (2 * N * N + 2 * N)
+
+    if nonlin_res < 1e-8 and T_lin is not None and f_lin is not None:
+        T = T_lin
+        f = f_lin
         basis_rows: List[np.ndarray] = []
         v = f.copy()
         n0 = float(np.linalg.norm(v))

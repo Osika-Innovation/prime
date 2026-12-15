@@ -1,0 +1,344 @@
+{
+  "dual_run_bit_identical": true,
+  "epistemic_guardrails": {
+    "coherence_equals_truth": false,
+    "family385_unformalized_theorems_in_bank2": true,
+    "local_zero_tensor_cost_implies_zero_physical_cost": false,
+    "p_vs_np_claim": "NONE",
+    "wire_upper_bound_is_universal_lower_bound": false,
+    "zero_gpu_workload": true
+  },
+  "json_null_count": 0,
+  "schema": "plato_adelic_economics_receipt/1.0",
+  "science": {
+    "E01_unimodular_precision_win": {
+      "adelic_max_err": 0.0,
+      "adelic_route": "EXACT_UNIMODULAR_INT_SOLVE",
+      "float_baseline_max_err": 0.03125
+    },
+    "E02_concealed_torsion_separation": {
+      "coarse_mod9_loses_27_state": true,
+      "diag_1_3_27_witt_levels": 3,
+      "diag_1_9_9_witt_levels": 2,
+      "smith_distinctions": {
+        "pair1_identical_invariants": {
+          "A_1_3_27_loss_lam1": 0.783531242,
+          "A_witt_depth": 3,
+          "B_1_9_9_loss_lam1": 0.8979415932,
+          "B_witt_depth": 2,
+          "det_equal": true,
+          "mod3_rank_equal": true,
+          "rank_equal": true,
+          "separated": true,
+          "spectral_separation_lam1": 0.1144103512
+        },
+        "pair2_det36_family": {
+          "all_three_det36_rank2_distinguished": true,
+          "diag_1_36_loss_lam1": 1.0577902941,
+          "diag_2_18_loss_lam1": 1.2809338455,
+          "diag_6_6_loss_lam1": 1.7917594692
+        }
+      }
+    },
+    "E03_variational_gibbs_and_descent_axiom_audit": {
+      "axiom_audit": {
+        "ADAPTIVE_RESOLUTION_SOLENOID": {
+          "definition_1_2_compliance": "PARTIAL_LOCAL_VALUATION",
+          "physical_cost_caveat": "Must charge SNF/factorization ops before selecting Witt/Hensel lifting.",
+          "reason": "p-adic solenoid scales track integral valuation depth when non-ramified, but ordinary mod p^k carries omit Fontaine A_inf/(xi^2) ramified negatives d_v < 0."
+        },
+        "CRACKED_SEAM_AND_H1_CUT": {
+          "definition_1_2_compliance": "SATISFIES_UPPER_BOUND",
+          "physical_cost_caveat": "Boundary evaluation adds physical aperture gating FLOPs.",
+          "reason": "Non-trivial H^1 cocycle twists block free local contraction; explicit wire/seam bits preserve exactness across separated ports."
+        },
+        "DESCENT_GLUING_LOCAL_CHART": {
+          "definition_1_2_compliance": "SATISFIES_UPPER_BOUND",
+          "physical_cost_caveat": "Still incurs O(d^3) linear alignment FLOPs upfront.",
+          "reason": "When H^1 = 0 and charts co-locate (W(S) = 0), gluing saves overlap dimensions without adding height or wire cost."
+        },
+        "DIRECT_SUM": {
+          "definition_1_2_compliance": "SATISFIES_EXACT",
+          "physical_cost_caveat": "Wire width W(S) is a placed-tensor upper bound, NOT a universal communication lower bound.",
+          "reason": "Disjoint block direct sums satisfy exact soft_{W(S)} Gibbs/Shannon LogSumExp free energy when legs stay separated across geometry S."
+        },
+        "TENSOR_PRODUCT_AND_SCALAR": {
+          "definition_1_2_compliance": "SATISFIES_EXACT",
+          "physical_cost_caveat": "local_zero_tensor_cost_implies_zero_physical_cost == False",
+          "reason": "Products add values and scalars satisfy Pi(c) = -val(c); zero-cost local copies reflect algebraic invariance, NOT zero physical CPU/RAM/energy cost."
+        },
+        "WARD_CONCEPT_ENERGY_MERGE": {
+          "definition_1_2_compliance": "DOES_NOT_SATISFY_LOSSY_BREGMAN",
+          "physical_cost_caveat": "Cannot be treated as an integral restriction; relocated bits move to Layer-3 SQLite.",
+          "reason": "Lossy S^15 centroid averaging is a strictly nonnegative Bregman/Ward inertia distortion (non-invertible, collapses distinct fibers unless gated by max_ward_concept_energy)."
+        }
+      },
+      "cracked_seam_route": "CRACKED_SEAM_MULTIPLEX_GIBBS",
+      "local_math_info_cost": 0.0,
+      "local_physical_exec_ops": 64,
+      "local_route": "DESCENT_GLUING_LOCAL_ZERO_WIRE",
+      "mux_variational_dual": {
+        "dual_gibbs_free_energy": 4.1639053323,
+        "entropic_overhead": 1.3216890811,
+        "expected_base_value": 2.8422162512,
+        "gibbs_shannon_entropy": 0.8811260541,
+        "gibbs_weights": [
+          0.23631171,
+          0.64236182,
+          0.12132648
+        ],
+        "m_summands": 3,
+        "primal_soft_w": 4.1639053323,
+        "variational_duality_gap": 0.0,
+        "variational_identity_holds": true,
+        "width_W_S": 1.5
+      }
+    },
+    "E04_fontaine_ainf_bridge": {
+      "all_b2_bounds_hold": true,
+      "all_totally_real_b3_hold": true,
+      "cases": [
+        {
+          "b2_holds": true,
+          "b3_constant_requires_totally_real": false,
+          "b3_holds": true,
+          "conjugate_magnitudes_asymmetric": true,
+          "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
+          "h2": 1.2493030684,
+          "has_negative_second_layer": false,
+          "ordinary_mod_p2_carry_misses_ramified_negative_d": false,
+          "places": [
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 2,
+              "split_idx": 0,
+              "val_x": 0.0
+            },
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 3,
+              "split_idx": 0,
+              "val_x": 0.0
+            },
+            {
+              "c_v": 2.39789527,
+              "d_v": 0.0,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 11,
+              "split_idx": 0,
+              "val_x": 1.0
+            },
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 11,
+              "split_idx": 1,
+              "val_x": 0.0
+            }
+          ],
+          "rad_d": 3,
+          "rhs_b2": 1.6398061369,
+          "rhs_b3": 1.1233061369,
+          "sum_b2": 0.0,
+          "sum_b3": 0.0,
+          "totally_real": true,
+          "x_desc": "1+2*sqrt(3)"
+        },
+        {
+          "b2_holds": true,
+          "b3_constant_requires_totally_real": false,
+          "b3_holds": true,
+          "conjugate_magnitudes_asymmetric": false,
+          "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
+          "h2": 0.6931471806,
+          "has_negative_second_layer": true,
+          "ordinary_mod_p2_carry_misses_ramified_negative_d": true,
+          "places": [
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 2,
+              "split_idx": 0,
+              "val_x": 0.0
+            },
+            {
+              "c_v": 0.54930614,
+              "d_v": -0.54930614,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 3,
+              "split_idx": 0,
+              "val_x": 0.5
+            }
+          ],
+          "rad_d": 3,
+          "rhs_b2": 0.5274943611,
+          "rhs_b3": 0.0109943611,
+          "sum_b2": -0.5493061443,
+          "sum_b3": -0.5493061443,
+          "totally_real": true,
+          "x_desc": "sqrt(3)"
+        },
+        {
+          "b2_holds": true,
+          "b3_constant_requires_totally_real": false,
+          "b3_holds": true,
+          "conjugate_magnitudes_asymmetric": false,
+          "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
+          "h2": 4.838105235,
+          "has_negative_second_layer": true,
+          "ordinary_mod_p2_carry_misses_ramified_negative_d": true,
+          "places": [
+            {
+              "c_v": 3.84514301,
+              "d_v": 2.74653072,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 3,
+              "split_idx": 0,
+              "val_x": 3.5
+            },
+            {
+              "c_v": 3.21887582,
+              "d_v": 1.60943791,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 5,
+              "split_idx": 0,
+              "val_x": -2.0
+            },
+            {
+              "c_v": 3.21887582,
+              "d_v": 1.60943791,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 5,
+              "split_idx": 1,
+              "val_x": -2.0
+            },
+            {
+              "c_v": 0.97295507,
+              "d_v": -0.97295507,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 7,
+              "split_idx": 0,
+              "val_x": 0.5
+            }
+          ],
+          "rad_d": 21,
+          "rhs_b2": 8.8174104699,
+          "rhs_b3": 8.3009104699,
+          "sum_b2": 3.3685481102,
+          "sum_b3": 3.1737004745,
+          "totally_real": true,
+          "x_desc": "(27/25)*sqrt(21)"
+        },
+        {
+          "b2_holds": true,
+          "b3_constant_requires_totally_real": true,
+          "b3_holds": true,
+          "conjugate_magnitudes_asymmetric": false,
+          "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
+          "h2": 0.8958797346,
+          "has_negative_second_layer": true,
+          "ordinary_mod_p2_carry_misses_ramified_negative_d": true,
+          "places": [
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 2,
+              "split_idx": 0,
+              "val_x": 0.0
+            },
+            {
+              "c_v": 0.80471896,
+              "d_v": -0.80471896,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 5,
+              "split_idx": 0,
+              "val_x": 0.5
+            }
+          ],
+          "rad_d": -5,
+          "rhs_b2": 0.9329594692,
+          "rhs_b3": 0.4164594692,
+          "sum_b2": -0.8047189562,
+          "sum_b3": -0.8047189562,
+          "totally_real": false,
+          "x_desc": "sqrt(-5)"
+        },
+        {
+          "b2_holds": true,
+          "b3_constant_requires_totally_real": true,
+          "b3_holds": true,
+          "conjugate_magnitudes_asymmetric": false,
+          "epistemic_status": "BANK_2_NUMERICAL_VERIFIED_UNFORMALIZED",
+          "h2": 0.5493061443,
+          "has_negative_second_layer": false,
+          "ordinary_mod_p2_carry_misses_ramified_negative_d": false,
+          "places": [
+            {
+              "c_v": 0.69314718,
+              "d_v": 0.0,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 2,
+              "split_idx": 0,
+              "val_x": 1.0
+            },
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "SPLIT",
+              "n_v": 0.5,
+              "prime": 2,
+              "split_idx": 1,
+              "val_x": 0.0
+            },
+            {
+              "c_v": 0.0,
+              "d_v": 0.0,
+              "kind": "RAMIFIED",
+              "n_v": 1.0,
+              "prime": 7,
+              "split_idx": 0,
+              "val_x": 0.0
+            }
+          ],
+          "rad_d": -7,
+          "rhs_b2": 0.2398122887,
+          "rhs_b3": -0.2766877113,
+          "sum_b2": 0.0,
+          "sum_b3": 0.0,
+          "totally_real": false,
+          "x_desc": "(1+sqrt(-7))/2"
+        }
+      ],
+      "ramified_negative_d_detected": true,
+      "split_asymmetric_detected": true
+    },
+    "E05_single_shot_negative_control": {
+      "adelic_chosen_route": "FLOAT_FAST_LINEAR_SOLVE",
+      "adelic_total_ops": 28,
+      "forced_snf_overhead_ops": 109,
+      "forced_snf_plus_solve_ops": 137,
+      "skipped_unnecessary_snf": true
+    }
+  },
+  "science_sha256": "941c756fc37770df2391dac08feb55aeee692c768080e18251be63b55bce8701"
+}

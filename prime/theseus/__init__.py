@@ -15,6 +15,12 @@ from prime.theseus.adaptive_memory import (
     SemanticPrototype,
     WorkingRecord,
 )
+from prime.theseus.free_will_discovery import (
+    GeneOriginClass,
+    GeneProvenance,
+    autonomous_blind_discover_or_compose,
+    get_prime_runtime_identity,
+)
 from prime.theseus.runtime import (
     CompiledCapability,
     CompositionContract,
@@ -52,6 +58,10 @@ __all__ = [
     "CompositionContract",
     "ExecutionOutcome",
     "FullCostAccount",
+    "GeneOriginClass",
+    "GeneProvenance",
+    "autonomous_blind_discover_or_compose",
+    "get_prime_runtime_identity",
     "KinGoalActionPincer",
     "LiveHttpFrontierProvider",
     "MeasuredApiUsage",

@@ -63,6 +63,12 @@ from prime.plato.adaptive_language import (
     AdaptiveMathLanguageEngine,
     brent_discovery_cost_gate,
 )
+from prime.theseus.free_will_discovery import (
+    GeneOriginClass,
+    GeneProvenance,
+    autonomous_blind_discover_or_compose,
+    get_prime_runtime_identity,
+)
 from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.theseus.adaptive_memory import (
     AdaptiveMemoryConfig,
@@ -524,6 +530,13 @@ class CompiledCapability:
     substrate_route: Dict[str, Any] = field(default_factory=dict)
     executable_gene_id: Optional[str] = None
     composition: CompositionContract = field(default_factory=CompositionContract)
+    provenance: GeneProvenance = field(
+        default_factory=lambda: GeneProvenance(
+            origin_class=GeneOriginClass.LEGACY_HANDCODED_SCHEMA_TEMPLATE,
+            discovery_engine="legacy_default",
+            schema_key_hint_free=False,
+        )
+    )
 
     def to_kin_tool_manifest(self) -> Dict[str, Any]:
         """Export as a model-agnostic KIN One-Tool-Table (`E1`) local software bundle."""
@@ -537,6 +550,7 @@ class CompiledCapability:
             "code_sha256": self.code_sha256,
             "validity_contract": self.contract.to_dict(),
             "composition_contract": self.composition.to_dict(),
+            "provenance": self.provenance.to_dict(),
             "origin_sibling_id": self.origin_sibling_id,
             "active": self.active,
             "rollback_target": self.previous_version_id,
@@ -1108,12 +1122,18 @@ class ShipOfTheseusRuntime:
         max_compile_attempts_before_quarantine: int = 2,
         frontier_provider: Optional[LiveHttpFrontierProvider] = None,
         audio_authorized: bool = False,
+        strict_free_will_mode: bool = False,
+        external_synthesizer_fn: Optional[
+            Callable[[str, str, Sequence[Tuple[Dict[str, Any], Any]]], Tuple[Optional[str], int, str]]
+        ] = None,
     ) -> None:
         self.state_dir = state_dir.resolve()
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.compile_after = int(compile_after_recurrences)
         self.max_attempts = int(max_compile_attempts_before_quarantine)
         self.frontier_provider = frontier_provider if frontier_provider is not None else LiveHttpFrontierProvider()
+        self.strict_free_will_mode = bool(strict_free_will_mode)
+        self.external_synthesizer_fn = external_synthesizer_fn
 
         # Core unified subsystems (zero duplication — directly importing canonical modules!)
         self.observer = MovingObserverOrganism(
@@ -1337,15 +1357,60 @@ class ShipOfTheseusRuntime:
         self.costs.compilations_attempted += 1
         t_start = time.perf_counter()
 
-        # 1. Bounded sibling proposal: use live HTTP frontier provider when configured & requested,
-        #    otherwise run deterministic bounded sibling proposer (explicitly tracking cost_basis!)
+        # 1. Synthesis Pipeline (PROJECT FREE WILL causal provenance order):
+        #    (a) First: 100% local, zero-token, schema-key-blind autonomous discovery or Bank-1 pipeline composition!
+        #        (Skip only when a legacy retry benchmark explicitly injects an attempt-0 fault via `_strict_retry`.)
+        #    (b) Second: Real bounded external frontier synthesis (LiveHttpFrontierProvider or cross-vendor callback).
+        #    (c) Third: Quarantined legacy schema-keyed templates ONLY when `strict_free_will_mode == False`!
         t_disc0 = time.perf_counter()
         code_src: Optional[str] = None
         contract = ValidityContract(family=fam, required_keys=tuple(sorted(examples[0][0].keys())))
-        synth_tokens = 1100
+        synth_tokens = 0
         used_live_api = False
+        commit_sha = str(get_prime_runtime_identity()["git_commit"])
+        provenance: Optional[GeneProvenance] = None
 
-        if self.frontier_provider.configured and getattr(task, "use_live_frontier_synthesis", False):
+        if not (not self.strict_free_will_mode and attempt_idx == 0 and fam.endswith("_strict_retry")):
+            auto_code, auto_prov = autonomous_blind_discover_or_compose(
+                examples, self.capabilities, self._execute_promoted_local
+            )
+            if auto_code is not None and auto_prov is not None:
+                code_src = auto_code
+                provenance = auto_prov
+                synth_tokens = 0
+
+        if code_src is None and self.external_synthesizer_fn is not None:
+            ext_code, ext_toks, ext_engine = self.external_synthesizer_fn(
+                fam, f"{task.kind.value} workflow", examples
+            )
+            if ext_code is not None:
+                code_src = ext_code
+                synth_tokens = 0
+                used_live_api = True
+                self.costs.record_measured_api(
+                    MeasuredApiUsage(
+                        provider=ext_engine,
+                        model="cross_vendor_external",
+                        prompt_tokens=max(1, int(ext_toks) // 2),
+                        completion_tokens=max(1, int(ext_toks) - int(ext_toks) // 2),
+                        wall_ms=0.0,
+                    )
+                )
+                provenance = GeneProvenance(
+                    origin_class=GeneOriginClass.BOUNDED_FRONTIER_SYNTHESIS,
+                    discovery_engine=ext_engine,
+                    frontier_calls_used=1,
+                    measured_api_tokens=int(ext_toks),
+                    candidates_evaluated=1,
+                    schema_key_hint_free=True,
+                    runtime_git_commit=commit_sha,
+                )
+
+        if (
+            code_src is None
+            and self.frontier_provider.configured
+            and (self.strict_free_will_mode or getattr(task, "use_live_frontier_synthesis", False))
+        ):
             try:
                 live_code, api_usage = self.frontier_provider.synthesize_capability_code(
                     fam, f"{task.kind.value} workflow for family {fam}", examples
@@ -1354,13 +1419,31 @@ class ShipOfTheseusRuntime:
                 code_src = live_code
                 synth_tokens = 0  # Real tokens recorded strictly in measured_live_api!
                 used_live_api = True
+                provenance = GeneProvenance(
+                    origin_class=GeneOriginClass.BOUNDED_FRONTIER_SYNTHESIS,
+                    discovery_engine=f"live_http_frontier:{self.frontier_provider.provider}:{self.frontier_provider.model}",
+                    frontier_calls_used=1,
+                    measured_api_tokens=api_usage.total_tokens,
+                    candidates_evaluated=1,
+                    schema_key_hint_free=True,
+                    runtime_git_commit=commit_sha,
+                )
             except Exception:  # noqa: BLE001
                 code_src = None
 
-        if code_src is None and not used_live_api:
+        if code_src is None and not used_live_api and not self.strict_free_will_mode:
             code_src, contract, synth_tokens = _propose_candidate_source(
                 fam, task.kind, examples, attempt_index=attempt_idx
             )
+            if code_src is not None:
+                provenance = GeneProvenance(
+                    origin_class=GeneOriginClass.LEGACY_HANDCODED_SCHEMA_TEMPLATE,
+                    discovery_engine="legacy_quarantined_schema_switchboard",
+                    frontier_calls_used=0,
+                    candidates_evaluated=1,
+                    schema_key_hint_free=False,
+                    runtime_git_commit=commit_sha,
+                )
         self.costs.c_disc_us += (time.perf_counter() - t_disc0) * 1e6
 
         if code_src is None:
@@ -1472,6 +1555,12 @@ class ShipOfTheseusRuntime:
             code_sha = hashlib.sha256(code_src.encode("utf-8")).hexdigest()
             z_vec, k4, v2 = _family_embeddings(fam, task.kind, contract.required_keys)
             comp_contract = _infer_composition_contract(fam, task.kind, examples[0][0], examples[0][1])
+            eff_prov = provenance or GeneProvenance(
+                origin_class=GeneOriginClass.LEGACY_HANDCODED_SCHEMA_TEMPLATE,
+                discovery_engine="fallback_unclassified",
+                schema_key_hint_free=False,
+                runtime_git_commit=commit_sha,
+            )
             cap = CompiledCapability(
                 capability_id=f"cap:{fam}:v{ver}:{code_sha[:10]}",
                 family=fam,
@@ -1491,6 +1580,7 @@ class ShipOfTheseusRuntime:
                     population_k=1, can_fast_forward=(task.kind == WorkflowKind.MATH_CALCULATION)
                 ),
                 composition=comp_contract,
+                provenance=eff_prov,
             )
             # Bind in FastSeams + register S^15 SphericalGeneJEPA + Bank-1 ExecutableGene anchor!
             self.observer.fast_seams.write(k4, v2, aperture=1.0)
@@ -1499,6 +1589,8 @@ class ShipOfTheseusRuntime:
             try:
                 store = ExecutableGeneStore(reg)
                 gene = self.observer.export_bank1_gene(gene_id=f"exec:theseus:{fam}:v{ver}")
+                gene.provenance_class = eff_prov.origin_class.value
+                gene.runtime_commit = commit_sha
                 store.publish_bank1_gene(gene)
                 cap.executable_gene_id = gene.gene_id
             finally:
@@ -2015,11 +2107,76 @@ class ShipOfTheseusRuntime:
             "tools": tools,
         }
 
+    def register_seed_primitive(
+        self,
+        *,
+        family: str,
+        kind: WorkflowKind,
+        code_source: str,
+        contract: ValidityContract,
+        sample_in: Dict[str, Any],
+        sample_out: Any,
+        discovery_engine: str = "prime.inherited_seed_library",
+    ) -> CompiledCapability:
+        """Explicitly register an authored mathematical or software seed primitive in Bank 1
+        with honest `INHERITED_SEED_PRIMITIVE` provenance (never conflated with autonomous discovery).
+        """
+        ast_ok, ast_why = validate_bank1_ast_safety(code_source)
+        if not ast_ok:
+            raise ValueError(f"Seed primitive failed AST safety check: {ast_why}")
+        code_sha = hashlib.sha256(code_source.encode("utf-8")).hexdigest()
+        z_vec, k4, v2 = _family_embeddings(family, kind, contract.required_keys)
+        comp_contract = _infer_composition_contract(family, kind, sample_in, sample_out)
+        commit_sha = str(get_prime_runtime_identity()["git_commit"])
+        prov = GeneProvenance(
+            origin_class=GeneOriginClass.INHERITED_SEED_PRIMITIVE,
+            discovery_engine=discovery_engine,
+            parent_capability_ids=(),
+            frontier_calls_used=0,
+            candidates_evaluated=0,
+            schema_key_hint_free=False,
+            runtime_git_commit=commit_sha,
+        )
+        cap = CompiledCapability(
+            capability_id=f"cap:{family}:v1:{code_sha[:10]}",
+            family=family,
+            kind=kind,
+            version=1,
+            code_source=code_source,
+            code_sha256=code_sha,
+            contract=contract,
+            jepa_z=z_vec,
+            key_4d=k4,
+            val_2d=v2,
+            origin_sibling_id="seed_primitive_registry",
+            compilation_tokens=0,
+            verification_us=0.0,
+            composition=comp_contract,
+            provenance=prov,
+        )
+        self.capabilities[family] = cap
+        self.capability_history.setdefault(family, []).append(cap)
+        self.jepa.register_bank1_signature(cap.capability_id, z_vec)
+        return cap
+
+    def provenance_summary(self) -> Dict[str, int]:
+        counts = {oc.value: 0 for oc in GeneOriginClass}
+        for cap in self.capabilities.values():
+            if cap.active:
+                counts[cap.provenance.origin_class.value] = counts.get(cap.provenance.origin_class.value, 0) + 1
+        return counts
+
     def status_snapshot(self) -> Dict[str, Any]:
         """Compact JSON telemetry snapshot for KIN / `:8770` daemon observatory."""
         return {
             "schema": "prime.theseus.status/v1",
+            "runtime_identity": get_prime_runtime_identity(),
+            "strict_free_will_mode": self.strict_free_will_mode,
+            "gene_provenance_summary": self.provenance_summary(),
             "active_capabilities": sorted(c.capability_id for c in self.capabilities.values() if c.active),
+            "active_capability_provenance": {
+                fam: cap.provenance.to_dict() for fam, cap in sorted(self.capabilities.items()) if cap.active
+            },
             "active_families": sorted(self.capabilities.keys()),
             "bank2_quarantined_families": sorted(self.bank2_quarantine.keys()),
             "frontier_provider_configured": self.frontier_provider.configured,
@@ -2063,7 +2220,7 @@ class ShipOfTheseusRuntime:
             "bank2_quarantine": self.bank2_quarantine,
             "costs": self.costs.to_dict(),
         }
-        target.write_text(json.dumps(blob, indent=2) + "\n", encoding="utf-8")
+        target.write_text(json.dumps(blob, separators=(",", ":")) + "\n", encoding="utf-8")
         return target
 
     def load_lightweight_state(self, path: Optional[Path] = None) -> bool:
@@ -2138,6 +2295,7 @@ class ShipOfTheseusRuntime:
                 substrate_route=dict(item.get("substrate_route", {})),
                 executable_gene_id=item.get("executable_gene_id"),
                 composition=cc,
+                provenance=GeneProvenance.from_dict(item.get("provenance")),
             )
             self.capability_history.setdefault(vc.family, []).append(cap)
             if cap.capability_id in active_ids:

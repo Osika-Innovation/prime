@@ -1,6 +1,6 @@
 ---
 interface Props {
-  plate: 'ship-intertwiner' | 'temporal-pincer-sadl' | 'topological-observer' | 'two-cats-circle' | 'field-worked-example';
+  plate: 'ship-intertwiner' | 'temporal-pincer-sadl' | 'topological-observer' | 'two-cats-circle' | 'field-worked-example' | 'knot-and-mirror';
   figureNumber?: string;
   caption?: string;
 }
@@ -546,6 +546,102 @@ const { plate, figureNumber, caption } = Astro.props;
         <rect x="602" y="284" width="260" height="38" rx="4" class="tk-fill-wash tk-stroke-crimson" stroke-width="1.3" stroke-dasharray="4,2" />
         <text x="732" y="301" text-anchor="middle" class="tk-label-crimson">coherence_equals_truth = false</text>
         <text x="732" y="315" text-anchor="middle" class="tk-mono-sm">p_vs_np_claim = NONE · 0 silent traps</text>
+      </svg>
+    )}
+
+    {plate === 'knot-and-mirror' && (
+      <svg viewBox="0 0 880 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Knot and the Mirror: Universal M(t) companion family, 4-way separation of difficulty, and three falsified equivalence slogans">
+        <!-- Vertical column hairlines -->
+        <line x1="292" y1="16" x2="292" y2="336" class="tk-stroke-rule" stroke-width="1" />
+        <line x1="584" y1="16" x2="584" y2="336" class="tk-stroke-rule" stroke-width="1" />
+
+        <!-- COLUMN 1: Universal Companion Family M(t) -->
+        <text x="146" y="26" text-anchor="middle" class="tk-panel-title">1. Universal Family M(t)</text>
+        <text x="146" y="43" text-anchor="middle" class="tk-small-muted">det = 1 · &#x0394;(t) = t<tspan dy="-3" font-size="8">2</tspan><tspan dy="3"> &minus; 4 · (M(t)</tspan><tspan dy="-3" font-size="8">n</tspan><tspan dy="3">)</tspan><tspan dy="2" font-size="8">00</tspan><tspan dy="-2"> = U</tspan><tspan dy="2" font-size="8">n</tspan><tspan dy="-2">(t/2)</tspan></text>
+
+        <!-- Discriminant axis diagram -->
+        <line x1="24" y1="86" x2="268" y2="86" class="tk-stroke-ink" stroke-width="1.4" />
+        <!-- Elliptic interior segment |t| < 2 -->
+        <line x1="84" y1="86" x2="208" y2="86" class="tk-stroke-navy" stroke-width="4.2" />
+        <!-- Parabolic transition points t = -2, +2 -->
+        <circle cx="84" cy="86" r="5" class="tk-fill-ochre tk-stroke-ink" stroke-width="1.2" />
+        <circle cx="208" cy="86" r="5" class="tk-fill-ochre tk-stroke-ink" stroke-width="1.2" />
+        <!-- Sample points: Ramanujan t2, Arnold Cat t=3 -->
+        <circle cx="130" cy="86" r="3.6" class="tk-fill-emerald tk-stroke-ink" stroke-width="1" />
+        <circle cx="246" cy="86" r="3.6" class="tk-fill-crimson tk-stroke-ink" stroke-width="1" />
+        <text x="84" y="74" text-anchor="middle" class="tk-mono-sm">&minus;2</text>
+        <text x="208" y="74" text-anchor="middle" class="tk-mono-sm">+2</text>
+        <text x="130" y="74" text-anchor="middle" class="tk-label-emerald">t&#x2082;</text>
+        <text x="246" y="74" text-anchor="middle" class="tk-label-crimson">3</text>
+        <text x="146" y="104" text-anchor="middle" class="tk-small-muted">Elliptic |t|&lt;2 · Parabolic |t|=2 · Hyp |t|&gt;2</text>
+
+        <!-- Regime cards -->
+        <rect x="20" y="116" width="252" height="50" rx="4" class="tk-fill-paper tk-stroke-navy" stroke-width="1.2" />
+        <text x="30" y="134" class="tk-label-navy">Elliptic · Hecke&#x2013;Satake (|t| &lt; 2)</text>
+        <text x="30" y="152" class="tk-small-muted">T<tspan dy="2" font-size="8">2</tspan><tspan dy="-5" font-size="8">2</tspan><tspan dy="3">=T</tspan><tspan dy="2" font-size="8">4</tspan><tspan dy="-2">+2</tspan><tspan dy="-3" font-size="8">11</tspan><tspan dy="3"> · 0/75 coprime errs · &#x03BA;=1.31</tspan></text>
+
+        <rect x="20" y="174" width="252" height="52" rx="4" class="tk-fill-paper tk-stroke-ochre" stroke-width="1.3" />
+        <text x="30" y="192" class="tk-label-ochre">Parabolic · Jordan Shear (|t| = 2)</text>
+        <text x="30" y="210" class="tk-small-muted">Non-diag (&#x03BA;&#x2192;&#x221E;), yet M(2)<tspan dy="-3" font-size="8">n</tspan><tspan dy="3">=I+nN exact (10</tspan><tspan dy="-3" font-size="8">6</tspan><tspan dy="3">)</tspan></text>
+
+        <rect x="20" y="234" width="252" height="50" rx="4" class="tk-fill-paper tk-stroke-crimson" stroke-width="1.2" />
+        <text x="30" y="252" class="tk-label-crimson">Hyperbolic · Arnold Cat (t = 3)</text>
+        <text x="30" y="270" class="tk-small-muted">SL(2,&#x2124;) conj · int 0 err vs f64 blowup (n=40)</text>
+
+        <!-- Universal reciprocal stamp -->
+        <rect x="20" y="292" width="252" height="44" rx="4" class="tk-fill-wash tk-stroke-rule" stroke-width="1.1" />
+        <text x="146" y="309" text-anchor="middle" class="tk-math-sm">(M &minus; M<tspan dy="-3" font-size="8">&minus;1</tspan><tspan dy="3">)</tspan><tspan dy="-3" font-size="8">2</tspan><tspan dy="3"> = (t</tspan><tspan dy="-3" font-size="8">2</tspan><tspan dy="3"> &minus; 4) I&#x2082;</tspan></text>
+        <text x="146" y="328" text-anchor="middle" class="tk-small-muted">R M R<tspan dy="-3" font-size="8">&minus;1</tspan><tspan dy="3"> = M</tspan><tspan dy="-3" font-size="8">&minus;1</tspan><tspan dy="3"> across all 3 regimes</tspan></text>
+
+        <!-- COLUMN 2: Four-Way Separation of Difficulty -->
+        <text x="438" y="26" text-anchor="middle" class="tk-panel-title">2. Four-Way Separation</text>
+        <text x="438" y="43" text-anchor="middle" class="tk-small-muted">Object vs. Representation vs. Observer</text>
+
+        <rect x="310" y="58" width="256" height="62" rx="5" class="tk-fill-paper tk-stroke-emerald" stroke-width="1.4" />
+        <text x="322" y="77" class="tk-label-emerald">01 · Coordinate-Removable Defect</text>
+        <text x="322" y="94" class="tk-small-muted">CRT, Satake torus, flat M&#x00F6;bius cover</text>
+        <text x="322" y="110" class="tk-mono-sm">Bank 1 · &#x0394;=0.0 (vs 0.396 naive)</text>
+
+        <rect x="310" y="128" width="256" height="62" rx="5" class="tk-fill-paper tk-stroke-navy" stroke-width="1.4" />
+        <text x="322" y="147" class="tk-label-navy">02 · Nontrivial Yet Tractable Extension</text>
+        <text x="322" y="164" class="tk-small-muted">Jordan, Witt mod 25, H&#x2083;(&#x2124;), U(2) split</text>
+        <text x="322" y="180" class="tk-mono-sm">Triangular / descent &#x2192; 0.0 err</text>
+
+        <rect x="310" y="198" width="256" height="62" rx="5" class="tk-fill-paper tk-stroke-crimson" stroke-width="1.4" />
+        <text x="322" y="217" class="tk-label-crimson">03 · Irreducible Obstruction / Cost</text>
+        <text x="322" y="234" class="tk-small-muted">Twisted M&#x00F6;bius H<tspan dy="-3" font-size="8">1</tspan><tspan dy="3">&#x2260;0 · irred &#x03BB;</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2">&gt;0 · Brent</tspan></text>
+        <text x="322" y="250" class="tk-mono-sm">Bank 2 · 23.6b seam · Chv&#x00E1;tal 472</text>
+
+        <rect x="310" y="268" width="256" height="66" rx="5" class="tk-fill-wash tk-stroke-plum" stroke-width="1.4" />
+        <text x="322" y="287" class="tk-label-plum">04 · Discovery / Alphabet Boundary</text>
+        <text x="322" y="304" class="tk-small-muted">U9: 2x/(1&minus;x<tspan dy="-3" font-size="8">2</tspan><tspan dy="3">) needs arctan &#x2209; frozen set</tspan></text>
+        <text x="322" y="321" class="tk-mono-sm">Supplied: 0 err · Frozen: Bank 2</text>
+
+        <!-- COLUMN 3: Three Falsified Slogans + Project Free Will -->
+        <text x="732" y="26" text-anchor="middle" class="tk-panel-title">3. Audited Counterexamples</text>
+        <text x="732" y="43" text-anchor="middle" class="tk-small-muted">Falsified slogans &amp; Free Will discovery</text>
+
+        <rect x="602" y="58" width="260" height="58" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="75" class="tk-label-crimson">Ramified &#x21CF; Monodromy N &#x2260; 0</text>
+        <text x="614" y="92" class="tk-small-muted">Finite-order &#x03B6;&#x2083; inertia has N = 0 exact;</text>
+        <text x="614" y="108" class="tk-small-muted">degree-3 base change flattens cleanly</text>
+
+        <rect x="602" y="124" width="260" height="60" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="141" class="tk-label-ochre">Holonomy H &#x2260; I &#x21CF; &#x03BB;&#x2080;(L<tspan dy="2" font-size="8">U</tspan><tspan dy="-2">) &gt; 0</tspan></text>
+        <text x="614" y="158" class="tk-small-muted">U(2) diag(1,&minus;1) &amp; SO(3) R<tspan dy="2" font-size="8">z</tspan><tspan dy="-2"> give &#x03BB;</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2"> = 0.0</tspan></text>
+        <text x="614" y="176" class="tk-small-muted">Exact law: &#x03BB;&#x2080;&gt;0 &#x21D4; dim(&#x2102;<tspan dy="-3" font-size="8">r</tspan><tspan dy="3">)</tspan><tspan dy="-3" font-size="8">Hol</tspan><tspan dy="3"> = 0</tspan></text>
+
+        <rect x="602" y="192" width="260" height="58" rx="4" class="tk-fill-paper tk-stroke-rule" stroke-width="1.1" />
+        <text x="614" y="209" class="tk-label-navy">Non-Split &#x21CF; Computational Wall</text>
+        <text x="614" y="226" class="tk-small-muted">Witt &#x2124;/25&#x2124; (0 sections) &amp; H&#x2083;(&#x2124;)</text>
+        <text x="614" y="242" class="tk-small-muted">fast-forward T=10<tspan dy="-3" font-size="8">5</tspan><tspan dy="3">..10</tspan><tspan dy="-3" font-size="8">6</tspan><tspan dy="3"> with 0 exact error</tspan></text>
+
+        <!-- Project Free Will Verified Frozen-Code Stamp -->
+        <rect x="602" y="258" width="260" height="78" rx="4" class="tk-fill-wash tk-stroke-emerald" stroke-width="1.3" />
+        <text x="732" y="276" text-anchor="middle" class="tk-label-emerald">FREE WILL · Frozen Discoverer (#616)</text>
+        <text x="732" y="294" text-anchor="middle" class="tk-mono-sm">514 LOC hashed · 0 domain leaks</text>
+        <text x="732" y="311" text-anchor="middle" class="tk-small-muted">7/7 Bank 1 (finds &#x03C4;(2<tspan dy="-3" font-size="8">n</tspan><tspan dy="3">), &#x03C4;(3</tspan><tspan dy="-3" font-size="8">n</tspan><tspan dy="3">) blind)</tspan></text>
+        <text x="732" y="327" text-anchor="middle" class="tk-small-muted">3/3 Bank 2 (U7, U8, U9) · 0 false promos</text>
       </svg>
     )}
   </div>

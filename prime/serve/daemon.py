@@ -49,44 +49,74 @@ from prime.genes.genesis_dna_runtime import SharedFernLogosRegistry
 from prime.observer.moving_observer import MovingObserverConfig, MovingObserverOrganism
 from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
+from prime.theseus.free_will_discovery import get_prime_runtime_identity
 from prime.theseus.runtime import ShipOfTheseusRuntime, WorkflowKind
 
 MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
 
 
-def _ensure_auth_token(state_dir: Path, explicit_token: Optional[str] = None) -> str:
+def _ensure_auth_token(
+    state_dir: Path,
+    explicit_token: Optional[str] = None,
+    *,
+    sync_kin_token: bool = False,
+) -> str:
+    tok: str = ""
     if explicit_token:
-        return explicit_token.strip()
-    env_tok = os.environ.get("PRIME_AUTH_TOKEN", "").strip()
-    if env_tok:
-        return env_tok
-    state_dir.mkdir(parents=True, exist_ok=True)
-    tok_path = state_dir / ".prime_daemon.token"
-    if tok_path.exists():
-        return tok_path.read_text(encoding="utf-8").strip()
-    tok = secrets.token_urlsafe(32)
-    fd = os.open(str(tok_path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    try:
-        os.write(fd, (tok + "\n").encode("utf-8"))
-    finally:
-        os.close(fd)
+        tok = explicit_token.strip()
+    elif os.environ.get("PRIME_AUTH_TOKEN", "").strip():
+        tok = os.environ["PRIME_AUTH_TOKEN"].strip()
+    else:
+        state_dir.mkdir(parents=True, exist_ok=True)
+        tok_path = state_dir / ".prime_daemon.token"
+        kin_tok_path = Path.home() / ".prime-serve" / "token"
+        if tok_path.exists():
+            tok = tok_path.read_text(encoding="utf-8").strip()
+        elif sync_kin_token and kin_tok_path.exists():
+            tok = kin_tok_path.read_text(encoding="utf-8").strip()
+        else:
+            tok = secrets.token_urlsafe(32)
+        fd = os.open(str(tok_path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            os.write(fd, (tok + "\n").encode("utf-8"))
+        finally:
+            os.close(fd)
+    if sync_kin_token and tok:
+        kin_dir = Path.home() / ".prime-serve"
+        kin_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+        kin_tok = kin_dir / "token"
+        fd_k = os.open(str(kin_tok), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            os.write(fd_k, (tok + "\n").encode("utf-8"))
+        finally:
+            os.close(fd_k)
     return tok
 
 
 class PrimeRuntimeContext:
     """Thread-safe state container shared across PRIME daemon endpoints."""
 
-    def __init__(self, state_dir: Path, auth_token: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        state_dir: Path,
+        auth_token: Optional[str] = None,
+        *,
+        strict_free_will_mode: bool = True,
+        sync_kin_token: bool = False,
+    ) -> None:
         self.state_dir = state_dir.resolve()
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = self.state_dir / "fern_dna.sqlite"
         self.foundry_dir = self.state_dir / "foundry"
-        self.auth_token = _ensure_auth_token(self.state_dir, auth_token)
+        self.auth_token = _ensure_auth_token(self.state_dir, auth_token, sync_kin_token=sync_kin_token)
         self.lock = threading.Lock()
         self.live_eye = LiveEyeEngine()
         self.live_eye_state_path = self.state_dir / "live_eye_persistent_state.json"
         self.live_eye.load_lightweight_state(self.live_eye_state_path)
-        self.theseus = ShipOfTheseusRuntime(self.state_dir / "theseus")
+        self.theseus = ShipOfTheseusRuntime(
+            self.state_dir / "theseus",
+            strict_free_will_mode=strict_free_will_mode,
+        )
         self.theseus.load_lightweight_state()
         self.observer = MovingObserverOrganism(
             MovingObserverConfig(name="prime_daemon_moving_observer")
@@ -128,11 +158,18 @@ def create_prime_server(
     port: int = 8770,
     state_dir: Optional[Path] = None,
     auth_token: Optional[str] = None,
+    strict_free_will_mode: bool = False,
+    sync_kin_token: bool = False,
 ) -> Tuple[ThreadingHTTPServer, PrimeRuntimeContext]:
     if host not in ("127.0.0.1", "localhost", "::1"):
         raise ValueError(f"PRIME daemon is loopback-only; refusing non-loopback host {host!r}")
     sdir = state_dir or (Path.cwd() / ".prime_state")
-    ctx = PrimeRuntimeContext(sdir, auth_token=auth_token)
+    ctx = PrimeRuntimeContext(
+        sdir,
+        auth_token=auth_token,
+        strict_free_will_mode=strict_free_will_mode,
+        sync_kin_token=sync_kin_token,
+    )
 
     class PrimeRequestHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -186,12 +223,22 @@ def create_prime_server(
                     n_genes = len(store.load_bank1_genes())
                     lineage = foundry.list_lineage()
                     n_sibs = len(lineage.get("siblings", []))
+                    prov_sum = ctx.theseus.provenance_summary()
+                    n_caps = len([c for c in ctx.theseus.capabilities.values() if c.active])
+                rt_id = get_prime_runtime_identity()
                 self._send_json(
                     HTTPStatus.OK,
                     {
                         "ok": True,
                         "service": "prime-daemon",
-                        "version": "0.1.0",
+                        "version": "0.2.0-free-will",
+                        "runtime_identity": rt_id,
+                        "git_commit": rt_id["git_commit"],
+                        "git_dirty": rt_id["git_dirty"],
+                        "pid": rt_id["pid"],
+                        "strict_free_will_mode": ctx.theseus.strict_free_will_mode,
+                        "gene_provenance_summary": prov_sum,
+                        "theseus_capability_count": n_caps,
                         "p_vs_np_claim": "NONE",
                         "coherence_equals_truth": False,
                         "paper_only": True,
@@ -246,6 +293,8 @@ def create_prime_server(
                             "reduced_rank": int(g.reduced_rank),
                             "rho_Q": round(float(g.rho_Q), 6),
                             "lean_anchor": g.lean_anchor,
+                            "provenance_class": g.provenance_class,
+                            "runtime_commit": g.runtime_commit,
                         }
                         for g in store.load_bank1_genes().values()
                     ]
@@ -253,10 +302,12 @@ def create_prime_server(
                     theseus_snap = ctx.theseus.status_snapshot()
                     lineage = foundry.list_lineage()
                     n_sibs = len(lineage.get("siblings", []))
+                rt_id = get_prime_runtime_identity()
                 self._send_json(
                     HTTPStatus.OK,
                     {
                         "ok": True,
+                        "runtime_identity": rt_id,
                         "bank1_genes": genes,
                         "live_eye": eye,
                         "theseus": theseus_snap,
@@ -539,12 +590,20 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8770)
-    ap.add_argument("--state-dir", type=Path, default=Path(".prime_state"))
+    ap.add_argument("--state-dir", type=Path, default=Path.home() / ".prime-serve" / "state")
+    ap.add_argument("--allow-legacy-templates", action="store_true", help="Disable strict Free Will mode (for legacy mock tests only).")
+    ap.add_argument("--no-sync-kin-token", action="store_true", help="Do not sync Bearer token to ~/.prime-serve/token.")
     ap.add_argument("--check-only", action="store_true", help="Bind ephemeral port, run self-check, exit.")
     args = ap.parse_args(argv)
 
     if args.check_only:
-        srv, ctx = create_prime_server(host="127.0.0.1", port=0, state_dir=args.state_dir)
+        srv, ctx = create_prime_server(
+            host="127.0.0.1",
+            port=0,
+            state_dir=args.state_dir,
+            strict_free_will_mode=not args.allow_legacy_templates,
+            sync_kin_token=False,
+        )
         actual_port = srv.server_address[1]
         with ctx.open_gene_store() as store:
             n_genes = len(store.load_bank1_genes())
@@ -556,12 +615,19 @@ def main(argv: Optional[list[str]] = None) -> int:
                     "check_only": True,
                     "bound_port": actual_port,
                     "bank1_genes": n_genes,
+                    "runtime_identity": get_prime_runtime_identity(),
                 }
             )
         )
         return 0
 
-    srv, _ctx = create_prime_server(host=args.host, port=args.port, state_dir=args.state_dir)
+    srv, _ctx = create_prime_server(
+        host=args.host,
+        port=args.port,
+        state_dir=args.state_dir,
+        strict_free_will_mode=not args.allow_legacy_templates,
+        sync_kin_token=not args.no_sync_kin_token,
+    )
     print(f"PRIME daemon listening on http://{args.host}:{args.port} (Bearer auth active)")
     try:
         srv.serve_forever()
