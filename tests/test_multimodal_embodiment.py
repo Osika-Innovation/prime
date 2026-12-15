@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import sys
 
 import numpy as np
 import pytest
@@ -119,6 +120,7 @@ def test_06_read_only_sensor_inventory_never_opens_usb_or_saves_media() -> None:
     assert len(inv["optional_rf_adapter_catalog"]) == 4
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="MacBook CoreWLAN adapter requires macOS")
 def test_07_live_macbook_corewlan_adapter_reads_cleanly_on_darwin() -> None:
     cw = MacBookCoreWLANAdapter()
     rf = cw.read()

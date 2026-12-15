@@ -68,6 +68,10 @@ from prime.theseus.adaptive_memory import (
     AdaptiveMemoryConfig,
     AdaptiveResolutionMemory,
 )
+from prime.theseus.temporal_pincer import (
+    KinGoalActionPincer,
+    SADLDemandSupplyMonitor,
+)
 
 
 def _r(v: float, digits: int = 6) -> float:
@@ -1136,6 +1140,8 @@ class ShipOfTheseusRuntime:
 
         self.jepa = SphericalGeneJEPA(dim=JEPA_DIM)
         self.math_engine = AdaptiveMathLanguageEngine()
+        self.pincer = KinGoalActionPincer(state_dim=8, max_actions=16)
+        self.sadl_monitor = SADLDemandSupplyMonitor()
         self.db_path = self.state_dir / "theseus_fern.sqlite"
         self.memory_db_path = self.state_dir / "theseus_adaptive_memory.sqlite"
         self.memory = AdaptiveResolutionMemory(self.memory_db_path)
@@ -2027,6 +2033,8 @@ class ShipOfTheseusRuntime:
             "sensory_steps": self.sensory_steps,
             "sensory_cortex": self.sensory_cortex.snapshot(),
             "adaptive_memory": self.memory.footprint_metrics(),
+            "temporal_pincer": self.pincer.operator.status_snapshot(),
+            "sadl_jepa": self.jepa.sadl_demand_supply_report(),
             "costs": self.costs.to_dict(),
         }
 

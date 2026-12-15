@@ -223,6 +223,20 @@ def create_prime_server(
                 self._send_json(HTTPStatus.OK, {"ok": True, "memory": mem_summary})
                 return
 
+            if path == "/prime/pincer/status":
+                with ctx.lock:
+                    pincer_snap = ctx.theseus.pincer.operator.status_snapshot()
+                    sadl_jepa = ctx.theseus.jepa.sadl_demand_supply_report()
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "temporal_pincer": pincer_snap,
+                        "sadl_jepa": sadl_jepa,
+                    },
+                )
+                return
+
             if path == "/prime/observatory/feed":
                 with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
                     genes = [
@@ -457,6 +471,29 @@ def create_prime_server(
                         "layer4_bank1_capabilities": sorted(ctx.theseus.capabilities.keys()),
                     },
                 )
+                return
+
+            if path == "/prime/pincer/diagnose":
+                raw_h = payload.get("H")
+                raw_z = payload.get("Z")
+                if not isinstance(raw_h, list) or not isinstance(raw_z, list):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "H_and_Z_2d_lists_required"})
+                    return
+                try:
+                    H_arr = np.asarray(raw_h, dtype=np.float64)
+                    Z_arr = np.asarray(raw_z, dtype=np.float64)
+                    amb = float(payload.get("non_invertible_ambiguity", 0.0))
+                    with ctx.lock:
+                        rep = ctx.theseus.sadl_monitor.evaluate(
+                            H_arr,
+                            Z_arr,
+                            non_invertible_ambiguity=amb,
+                            forward_verify_failed=bool(payload.get("forward_verify_failed", False)),
+                        )
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                self._send_json(HTTPStatus.OK, {"ok": True, "sadl": rep.to_dict()})
                 return
 
             if path == "/prime/theseus/save-state":

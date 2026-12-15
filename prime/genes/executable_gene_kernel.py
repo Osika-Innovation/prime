@@ -772,6 +772,7 @@ class SphericalGeneJEPA:
         self.bank1_sigs: Dict[str, np.ndarray] = {}
         self.bank2_wall_sigs: List[np.ndarray] = []
         self.seen_embeddings: List[np.ndarray] = []
+        self.seen_raw_features: List[np.ndarray] = []
 
     def embed_from_probes(
         self, task: ComputationalTask, cache: TaskProbeCache
@@ -811,6 +812,7 @@ class SphericalGeneJEPA:
         )
         z = mv(self.proj, raw)
         z = z / max(1e-12, float(np.linalg.norm(z)))
+        self.seen_raw_features.append(raw.copy())
         self.seen_embeddings.append(z.copy())
         # Tiny 16 x 14 projection only (ZERO extra ambient matvecs!)
         return z, int(2 * self.dim * 14)
@@ -868,6 +870,37 @@ class SphericalGeneJEPA:
         if tr2 <= 1e-18:
             return 1.0
         return float((tr * tr) / tr2)
+
+    def sadl_demand_supply_report(
+        self,
+        *,
+        H_override: Optional[np.ndarray] = None,
+        Z_override: Optional[np.ndarray] = None,
+        non_invertible_ambiguity: float = 0.0,
+    ) -> Dict[str, Any]:
+        """SADL Demand-Supply diagnostic (arXiv:2611.21596) guarding raw H -> spherical Z."""
+        from prime.theseus.temporal_pincer import SADLDemandSupplyMonitor
+
+        if H_override is not None and Z_override is not None:
+            H = np.asarray(H_override, dtype=np.float64)
+            Z = np.asarray(Z_override, dtype=np.float64)
+        else:
+            n = min(len(self.seen_raw_features), len(self.seen_embeddings))
+            if n < 2:
+                return {
+                    "available": False,
+                    "reason": "insufficient_samples_need_at_least_2",
+                    "sample_count": n,
+                    "endpoint_pr": _r(self.participation_ratio(), 4),
+                }
+            H = np.vstack(self.seen_raw_features[-n:])
+            Z = np.vstack(self.seen_embeddings[-n:])
+        mon = SADLDemandSupplyMonitor()
+        rep = mon.evaluate(H, Z, non_invertible_ambiguity=non_invertible_ambiguity)
+        out = rep.to_dict()
+        out["available"] = True
+        out["sample_count"] = int(H.shape[0])
+        return out
 
 
 # =============================================================================
