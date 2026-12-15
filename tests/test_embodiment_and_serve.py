@@ -89,6 +89,7 @@ def test_prime_daemon_loopback_auth_and_endpoints(tmp_path: Path) -> None:
         with pytest.raises(urllib.error.HTTPError) as exc_info:
             urllib.request.urlopen(f"{base}/prime/observatory/feed", timeout=3)
         assert exc_info.value.code == 401
+        exc_info.value.close()
 
         auth_headers = {
             "Authorization": f"Bearer {ctx.auth_token}",
