@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
+import platform
+import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -103,6 +108,28 @@ def test_04_grid_cell_rns_zero_collisions_and_100pct_error_repair() -> None:
     assert rns_metrics["repair_accuracy"] == 1.0
 
 
+def _assert_cross_blas_science_match(expected: Any, actual: Any, path: str = "science") -> None:
+    assert type(expected) is type(actual), f"{path}: type mismatch {type(expected)} vs {type(actual)}"
+    if isinstance(expected, dict):
+        assert set(expected.keys()) == set(actual.keys()), f"{path}: key mismatch"
+        for k in expected:
+            _assert_cross_blas_science_match(expected[k], actual[k], f"{path}.{k}")
+    elif isinstance(expected, list):
+        assert len(expected) == len(actual), f"{path}: len mismatch"
+        for i, (e_i, a_i) in enumerate(zip(expected, actual)):
+            _assert_cross_blas_science_match(e_i, a_i, f"{path}[{i}]")
+    elif isinstance(expected, float):
+        leaf = path.rsplit(".", 1)[-1]
+        if leaf == "crt_t1000_max_err" and expected < 1e-11:
+            assert actual < 1e-11, f"{path}: expected machine-epsilon <1e-11, got {actual}"
+        else:
+            assert math.isclose(expected, actual, rel_tol=1e-6, abs_tol=1e-12), (
+                f"{path}: float mismatch {expected} vs {actual}"
+            )
+    else:
+        assert expected == actual, f"{path}: value mismatch {expected!r} vs {actual!r}"
+
+
 def test_05_dual_run_receipt_bit_identical_zero_nulls_and_guardrails() -> None:
     out = evaluate_multi_modulus_dimensional_study(write_receipt=False)
     assert out["dual_run_bit_identical"] is True
@@ -122,7 +149,13 @@ def test_05_dual_run_receipt_bit_identical_zero_nulls_and_guardrails() -> None:
     )
     if receipt_path.exists():
         committed = json.loads(receipt_path.read_text(encoding="utf-8"))
-        assert committed["science_sha256"] == out["science_sha256"]
+        committed_sha = hashlib.sha256(
+            json.dumps(committed["science"], sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        assert committed["science_sha256"] == committed_sha
+        _assert_cross_blas_science_match(committed["science"], out["science"])
+        if sys.platform == "darwin" and platform.machine() == "arm64":
+            assert committed["science_sha256"] == out["science_sha256"]
 
 
 def test_06_chart_validation_errors() -> None:
