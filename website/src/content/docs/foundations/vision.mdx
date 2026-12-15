@@ -1,61 +1,69 @@
 ---
-title: Vision & Epistemic Contract
-description: First-principles thesis behind PRIME, strict epistemic labeling, complexity honesty, and transparent terminology audit.
+title: Vision & Concept Compression Map
+description: Why PRIME aims to be a fundamentally better AI architecture built on compression into verified law, and how 30+ research terms collapse cleanly into 1 law and 4 orthogonal pillars.
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
 
-## 1. The Core Thesis: Converting Experience Into Heritable Mathematics
+<EpistemicBadge kind="proven" label="19 Pure-Init Lean 4 Proofs · 1 Law · 4 Pillars" />
 
-Most modern AI systems treat memory as an expanding pile of text or opaque floating-point weights. When an agent encounters a composite task built from two laws it already solved individually, a text-based retrieval system (RAG) can only paste prose hints into a prompt and hope a large autoregressive model re-derives the answer from scratch.
+## 1. The Ambition: Why Scaling Frozen Weights Is Not the Ultimate AI
 
-**PRIME** pursues a fundamentally different principle:
+Why build a new intelligence architecture from first principles when massive language models already exist? Because **scaling frozen weight matrices hits four structural walls that more parameters alone cannot fix**:
 
-> **Recursive self-improvement is the conversion of learned intelligence into certified, composable, substrate-independent mathematical laws — and knowing precisely when no such law exists.**
+| Architecture | How It Solves a Recurring Law | Long-Horizon Memory | Truth &amp; Failure Behavior | Deployment &amp; Autonomy |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cloud Frontier LLM** | Re-derives from scratch every prompt, paying per-token compute forever | Replays giant context windows at rising latency and cost | Optimizes fluent likelihood (`coherence` masquerades as truth) | Off-device API, recurring bills, private data leaves machine |
+| **Naive Local Small LLM** | Fixed speed and error rate forever; never compiles experience into skills | Sliding windows / H2O drop rare facts to `0%` recall under chatter | Silent hallucinations on out-of-distribution inputs | Local weights, but hits unified-RAM walls quickly |
+| **PRIME (Self-Compiling AI)** | **Discovers the exact law once, proves it in Zone A, and runs it forever at `0` tokens** | **`100.0%` recall in `< 9 KB` RAM** (`Ward` + `DESCENT_GLUING` + versioned history) | **Independent `GATE` + honest `Bank-2` abstention** (`K_eff = 0`) | **100% local-first today (CPU / Apple Silicon / `MLX` / `llama.cpp` / `Ollama`), wave hardware tomorrow** |
 
-Instead of memorizing trajectories, PRIME discovers compact **observable intertwiners** — a nonlinear boundary encoder $E$, a compact linear or structured interior propagator $Q$, a task-specific readout $D$, and an explicit validity contract $\mathcal{V}$:
+**PRIME's thesis is simple:**
+
+> **The ultimate AI is not a bigger frozen lookup table — it is a living mathematical compiler that continuously compresses experience into verified, composable, substrate-independent executable laws, and knows precisely when no shortcut exists.**
+
+---
+
+## 2. The Compression Map: 1 Law + 4 Pillars (Eliminating Vocabulary Overlap)
+
+Over twelve months of experiments spanning wave physics, algebraic geometry, state-space models, world models, and Lean 4 formalization, the same four core mechanisms appeared under many different working names. From a compression perspective, **all 30+ research terms collapse cleanly into ONE law and FOUR orthogonal pillars**:
 
 $$
 E(T(x)) = Q(E(x)) + \Delta \quad \text{for } x \in \mathcal{V}, \qquad f(x) = D(E(x)), \qquad \dim(Z) = r \ll \dim(X) = N.
 $$
 
-This architecture operates through **Crystallize-Before-Evict**:
-1. **Plastic exploration** (neural / JEPA observers, active probing) explores an unfamiliar system.
-2. **Semiosis & Compilation** (`prime.plato.compile_observed_system`) identifies the governing symmetry, algebraic sector, or invariant boundary state.
-3. **Deterministic Certification (`GATE`)** checks out-of-sample probe trajectories, numerical conditioning $\kappa_{\text{bits}}$, and spectral stability $\rho(Q)$ — *without* trusting model fluency.
-4. **Inheritance (`LOGOS DNA`)** stores the verified operator in **Bank 1** so unseen operator compositions ($Q_2 \circ Q_1$, $g_1 \oplus g_2$, $Q^t$) and jailed child agents execute it at **zero rediscovery cost** ($C_{\text{disc}} = 0$).
-5. **Honest Abstention (`Bank 2`)** records certified obstructions (chaotic bulk, non-Clifford magic walls, indistinguishable regular expanders) with Kirchhoff conductance $K_{\text{eff}} = 0.0$ so future sessions abstain in $< 1\text{ ms}$.
+*Find a compact coordinate view $E$ where a complex process $T$ becomes a simple, verifiable evolution $Q$ on domain $\mathcal{V}$, and preserve the task observable $f = D \circ E$.*
+
+| Pillar | Single Unified Role | Collapsed Research Terms &amp; Modules |
+| :--- | :--- | :--- |
+| **01 · The Observer** | Perceives continuous streams with two decoupled clocks (non-freezing counter-rotating waves $\psi_+, \psi_-$ + selective moving seam) and topological consistency checks. | *Moving Observer, Cracked Seam, Two Cats, Heart–Mind, Three Shells, Topological Observer (Hodge / `SU(2)` / Čech / Mirror Double), FastSeams, `5/7` Defects, Live Eye* · `prime.observer`, `BoundaryCaLaws` (Thms 25–29, 67) |
+| **02 · The Pincer** | Connects **forward prediction** ($F_\phi$) with **goal-to-action inversion** ($G_\eta$) in one shared operator, using demand–supply geometry to expand representations before collapse. | *Learned Temporal Pincer (`INTACT`), `SADL` Demand–Supply Geometry, Spherical / Ultimate JEPA, Active Observation, Crystallize-Before-Evict, Concept Energy* · `prime.theseus.temporal_pincer`, `SphericalGeneJEPA` |
+| **03 · The Gate** | Enforces **`coherence ≠ truth`**. Tests every candidate rule in an air-gapped OS sandbox before promoting it to **Bank 1** (`< 9 KB` 4-layer memory + `FERN` anchor) and sealing dead ends in **Bank 2** ($K_{\text{eff}} = 0$). | *`GATE`, Zone A `SiblingFoundry`, `FERN` Dual-Bank (`-ln 2`), 4-Layer Adaptive Memory, CURVE Ward Concept-Energy, `DESCENT_GLUING`, Hat-Matrix LOOCV Wall* · `prime.sandbox`, `prime.theseus.adaptive_memory` |
+| **04 · The Compiler** | Progressively replaces expensive neural inference with permanent, composable executable programs — running the *exact same* law on Python stdlib, Apple M5 Metal 4, or future wave chambers. | *Ship of Theseus, `ExecutableGene`, `LOGOS DNA`, Universal Geometry Compiler, Project Plato (Phases I–XVIII), Nonlinear Boundaries / Linear Interior, Project Native, EML / Replicator* · `prime.theseus`, `prime.plato`, `prime.native`, `ProjectPlato*.lean` |
+
+Whenever you read any chapter of this monograph or open any of the 8 interactive atlases, every mathematical device maps back to one of those four rows.
 
 ---
 
-## 2. Strict Epistemic Badges Used Throughout This Site
+## 3. Epistemic Discipline &amp; Guardrails
 
-Every claim in PRIME's monograph, code, and interactive atlases carries an explicit verification tier:
+Ambition without epistemic rigor produces hype. Every claim across PRIME's code, Lean 4 proofs, and monograph carries an explicit verification tier and three hard machine-enforced invariants:
 
 | Badge | Verification Standard |
 | :--- | :--- |
-| <EpistemicBadge kind="proven" /> | Machine-checked in Lean 4 (`lean/*.lean`, zero `sorry`, zero Mathlib dependencies, audited axioms). |
-| <EpistemicBadge kind="measured" label="MEASURED · Hardware" /> | Directly benchmarked on real Apple M5 silicon (Metal 4, ARM64 NEON/Accelerate, Core ML ANE, or bounded MacBook acoustics). |
+| <EpistemicBadge kind="proven" /> | Machine-checked in pure-`Init` Lean 4 (`lean/*.lean`, `0` Mathlib, `0 sorry`, audited axioms). |
+| <EpistemicBadge kind="measured" label="MEASURED · Hardware" /> | Directly benchmarked on real Apple M5 silicon (Metal 4, ARM64 NEON, Core ML ANE, or bounded acoustics). |
 | <EpistemicBadge kind="measured" label="MEASURED · Synthetic" /> | Reproducible blinded CPU experiment with frozen oracle, non-circular baselines, negative controls, and SHA-256 receipt. |
 | <EpistemicBadge kind="simulated" /> | Deterministic physics or dynamical-system simulation grounded in explicit equations and full-cost accounting. |
-| <EpistemicBadge kind="wall" /> | Formally or empirically falsified route archived in Bank 2 to prevent repeated pursuit of dead ends. |
-| <EpistemicBadge kind="hypothesis" /> | Active open research conjecture explicitly quarantined from production runtime assumptions until certified. |
+| <EpistemicBadge kind="wall" /> | Formally or empirically falsified route archived in Bank 2 so future sessions abstain in `< 1 ms`. |
+| <EpistemicBadge kind="hypothesis" /> | Active research conjecture explicitly quarantined from production runtime assumptions until certified. |
+
+- **`p_vs_np_claim = "NONE"`** — PRIME neither assumes $\mathrm{P} \neq \mathrm{NP}$ nor claims $\mathrm{P} = \mathrm{NP}$. Speedups come from amortized discovery ($C_{\text{disc}}/(K \cdot Q) \to 0$) and low-rank algebraic structure, never from collapsing worst-case single-shot NP-hard search or breaking one-way cryptography.
+- **`coherence_equals_truth = false`** — Phase locking, low neural loss, or eloquent text never promotes a skill to Bank 1. Only out-of-sample deterministic verification clears `GATE`.
+- **`paper_only = true`** — Zone A sandboxes carry zero live credentials, zero network access, and zero live financial or actuator authority.
 
 ---
 
-## 3. Complexity & Verification Guardrails
+## 4. Public Audits: Terminology &amp; Forensic Errata
 
-PRIME ships with hard machine-enforced epistemic invariants inside every `SiblingFoundry` manifest and Lean 4 guardrail theorem:
-
-- **`p_vs_np_claim = "NONE"`** — PRIME neither assumes $\mathrm{P} \neq \mathrm{NP}$ nor claims $\mathrm{P} = \mathrm{NP}$. Structured algebraic speedups (such as $1.44 \times 10^{17}\times$ on 64-qubit Clifford/Stabilizer circuits or $0.0\%$ frontier tokens on unseen Phase-2 compositions) arise from **amortized discovery** ($C_{\text{disc}} / (K \cdot Q) \to 0$) and **low-rank algebraic structure**, never from collapsing worst-case single-shot NP-hard search.
-- **`coherence_equals_truth = false`** — Phase locking, low neural loss, or eloquent chain-of-thought never promotes a gene to Bank 1. Only out-of-sample deterministic verification clears `GATE`.
-- **`paper_only = true`** — Zone A research sandboxes carry zero live credentials, zero external network access, and zero live financial or actuator authority.
-
----
-
-## 4. Transparent Terminology Audit (Why We Never Invent Acronyms)
-
-During repository graduation, an earlier dictated research prompt briefly referenced an abbreviation `GPM` in connection with early binary neuromorphic PRIME models. Before publishing this open-source repository, we ran a forensic audit across all ten sister repositories, git histories, coordination databases, and archival design documents:
-
-- **Finding:** Zero architectural specification or codebase definition of `GPM` exists anywhere in the programme's history (aside from unrelated units such as `g/min/W` and third-party library filenames). The three letters originated as a speech-to-text transcription artifact (most likely referencing either `P = NP` or `JEPA` / neuromorphic state-space models).
-- **Policy:** Rather than retroactively inventing a backronym, PRIME documents this transparently here and anchors the neuromorphic frontier directly to verified historical artifacts (`The Binary Neural Computer`, `All You Need Is Intelligence`, `Cadence`) and six peer-reviewed state-space architectures in [Ultimate JEPA & Neuromorphic SSMs](/prime/frontier/jepa-neuromorphic-ssm/).
+- **Zero Invented Acronyms (`GPM` Audit):** An earlier dictated prompt briefly mentioned `GPM` near early binary neuromorphic PRIME notes. A full audit across all sister repositories confirmed zero architectural definition of `GPM` (a speech-to-text artifact for `P = NP` or `JEPA`/SSM). Rather than inventing a backronym, PRIME documents this openly and links directly to verified artifacts in [JEPA &amp; Neuromorphic SSMs](/prime/frontier/jepa-neuromorphic-ssm/).
+- **Canonical Graph Registry (`472 / 440` Chvátal Errata):** Under Project Unravel, a cross-session ground-truth check caught a contaminated historical 12-vertex Chvátal fixture ($\operatorname{Tr}(A^4)=488$, 3-colorable) and replaced it with SHA-256 hash-locked canonical fixtures ($\operatorname{Tr}(A^4)=472, \operatorname{Tr}(A^5)=440$, chromatic-4) in `prime/plato/benchmark_registry.py` (`0` genuine solvers falsely rejected). See [Project Plato &amp; Errata](/prime/geometry/project-plato/).

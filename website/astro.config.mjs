@@ -15,8 +15,8 @@ export default defineConfig({
     starlight({
       title: 'PRIME',
       description:
-        'PRIME is an open-source intelligence architecture that discovers verified mathematical laws, compiles recurring work into local zero-token skills, and runs adaptive 4-layer memory across software, Apple Silicon, and physical wave systems.',
-      tagline: 'Intelligence That Learns by Building Skills',
+        'PRIME is an open-source effort to build the ultimate AI architecture from first principles: intelligence as compression into verified, composable, zero-cost executable laws running across local hardware and physical wave substrates.',
+      tagline: 'Toward the Ultimate AI Architecture',
       social: [
         {
           icon: 'github',
@@ -30,62 +30,47 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Foundations',
+          label: 'Start Here',
           items: [
-            { label: 'Vision & Epistemic Contract', slug: 'foundations/vision' },
+            { label: 'Vision & Concept Compression Map', slug: 'foundations/vision' },
+            { label: 'Quickstart, :8770 API & Roadmap', slug: 'developers/quickstart-roadmap' },
           ],
         },
         {
-          label: 'Core Architecture',
+          label: 'The Four Pillars',
           items: [
-            { label: 'PATCH, GENE, GATE & PINCER', slug: 'architecture/four-primitives' },
-            { label: 'Heart–Mind, Three Shells, FERN & LOGOS DNA', slug: 'architecture/heart-mind-fern' },
+            { label: '01 · Observer, FERN & Topology', slug: 'architecture/heart-mind-fern' },
+            { label: '01B · Moving Observer Organism', slug: 'frontier/moving-observer-organism' },
+            { label: '02–04 · Pincer, Memory & Ship of Theseus', slug: 'frontier/ship-of-theseus' },
+            { label: 'Kernel Primitives (PATCH · GENE · GATE · PINCER)', slug: 'architecture/four-primitives' },
           ],
         },
         {
-          label: 'Geometric Dynamics',
+          label: 'Mathematical Foundations',
           items: [
-            { label: 'Two Cats, Toroidal States & Cracked Seam', slug: 'geometry/two-cats-torus-seam' },
-            { label: 'Project Plato, E8, Hopf & Cyclotomics', slug: 'geometry/project-plato' },
+            { label: 'Two Cats, Torus & Cracked Seam', slug: 'geometry/two-cats-torus-seam' },
+            { label: 'Project Plato (Phases I–XVIII)', slug: 'geometry/project-plato' },
+            { label: 'JEPA & Neuromorphic SSMs', slug: 'frontier/jepa-neuromorphic-ssm' },
           ],
         },
         {
-          label: 'Architectural Frontier',
+          label: 'Hardware, Proofs & Atlases',
           items: [
-            { label: 'The Ship of Theseus (Self-Compiling Loop)', slug: 'frontier/ship-of-theseus' },
-            { label: 'The Moving Observer Organism', slug: 'frontier/moving-observer-organism' },
-            { label: 'Ultimate JEPA & Neuromorphic SSMs', slug: 'frontier/jepa-neuromorphic-ssm' },
-          ],
-        },
-        {
-          label: 'Embodiment & Silicon',
-          items: [
-            { label: 'Physical PRIME, EML, M5 & Replicator', slug: 'physical/eml-replicator-native' },
-          ],
-        },
-        {
-          label: 'Observatory & Proofs',
-          items: [
-            { label: 'Interactive Atlases, Demos & Lean 4', slug: 'demos/interactive-atlas' },
-          ],
-        },
-        {
-          label: 'Developers',
-          items: [
-            { label: 'Quickstart, Contracts & Roadmap', slug: 'developers/quickstart-roadmap' },
+            { label: 'Apple M5, Live Eye & Replicator', slug: 'physical/eml-replicator-native' },
+            { label: '8 Live Atlases & 19 Lean 4 Proofs', slug: 'demos/interactive-atlas' },
           ],
         },
       ],
       head: [
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#070a12' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#fbfaf6' } },
         { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
         { tag: 'meta', attrs: { property: 'og:site_name', content: 'PRIME · Osika Innovation' } },
-        { tag: 'meta', attrs: { property: 'og:title', content: 'PRIME — Intelligence That Learns by Building Verified Skills' } },
-        { tag: 'meta', attrs: { property: 'og:description', content: 'Open-source intelligence architecture: Ship of Theseus self-compiling loop, 4-layer adaptive memory, Dual-Torus Moving Observer, 19 Pure-Init Lean 4 proofs & 8 live interactive atlases.' } },
+        { tag: 'meta', attrs: { property: 'og:title', content: 'PRIME — Toward the Ultimate AI Architecture' } },
+        { tag: 'meta', attrs: { property: 'og:description', content: 'Intelligence built from compression and proof, not blind weight scaling: 1 Law, 4 Pillars, <9 KB adaptive memory, 0-token verified skills, 19 Pure-Init Lean 4 proofs & 8 live atlases.' } },
         { tag: 'meta', attrs: { property: 'og:url', content: 'https://osika-innovation.github.io/prime/' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-        { tag: 'meta', attrs: { name: 'twitter:title', content: 'PRIME — Intelligence That Learns by Building Verified Skills' } },
-        { tag: 'meta', attrs: { name: 'twitter:description', content: 'Discover the law, prove it in a sealed sandbox, and run it locally forever at zero AI token cost.' } },
+        { tag: 'meta', attrs: { name: 'twitter:title', content: 'PRIME — Toward the Ultimate AI Architecture' } },
+        { tag: 'meta', attrs: { name: 'twitter:description', content: 'Perceive continuously, discover the governing law, prove it in a sealed sandbox, and run it forever at zero token cost.' } },
       ],
     }),
   ],

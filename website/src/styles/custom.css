@@ -108,12 +108,24 @@
 }
 
 /* Hide Starlight's empty splash hero block ONLY (never the parent .content-panel!) */
+.hero:has(h1:empty),
 [data-page-type='splash'] .hero {
   display: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-[data-page-type='splash'] .content-panel {
-  padding-top: 1rem !important;
+[data-page-type='splash'] .main-pane,
+[data-page-type='splash'] .content-panel,
+[data-page-type='splash'] .sl-markdown-content {
+  padding-top: 0.75rem !important;
+  margin-top: 0 !important;
+}
+
+/* Allow long code identifiers inside narrow markdown tables to wrap cleanly */
+.sl-markdown-content table td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Prevent long identifiers in the right-hand TOC from clipping */
@@ -315,12 +327,7 @@ main > footer:has(.pagination-links:empty) {
 }
 
 .sl-markdown-content table th {
-  white-space: nowrap;
-}
-
-.sl-markdown-content table td code {
-  white-space: nowrap;
-  word-break: keep-all;
+  white-space: normal;
 }
 
 a.prime-card:hover {
@@ -758,4 +765,89 @@ a.prime-card:hover {
   margin: 0.45rem 0 0 !important;
   font-size: 0.84rem;
   color: var(--sl-color-gray-3);
+}
+
+/* Subtle compression note inside Pillar cards showing unified historical concepts */
+.prime-aka {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--tk-rule);
+  font-family: var(--sl-font-mono);
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: var(--tk-muted);
+}
+
+/* Compact 2-Column Complete Index (replaces 16 sprawling homepage cards) */
+.prime-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: 1.25rem 0 2.2rem !important;
+}
+
+@media (max-width: 820px) {
+  .prime-index-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prime-index-col {
+  background: var(--tk-paper);
+  border: 1px solid var(--tk-rule);
+  border-radius: 6px;
+  padding: 1.15rem 1.25rem;
+  margin-top: 0 !important;
+}
+
+.prime-index-col h3 {
+  margin: 0 0 0.75rem !important;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--tk-rule);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tk-navy);
+}
+
+.prime-index-col ul {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.prime-index-col li {
+  margin: 0 !important;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--tk-muted);
+}
+
+.prime-index-col li a {
+  color: var(--tk-ink);
+  text-decoration: none;
+}
+
+.prime-index-col li a:hover {
+  color: var(--tk-navy);
+  text-decoration: underline;
+}
+
+/* Highlighted comparison card for PRIME's optimal local open-source AI mission */
+.prime-card-highlight {
+  border-color: var(--prime-emerald) !important;
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.22);
+}
+
+.prime-card-highlight .prime-card-tag {
+  color: var(--prime-emerald);
+}
+
+.prime-card-tag-warn {
+  color: var(--prime-gold) !important;
 }
