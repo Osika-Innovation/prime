@@ -367,10 +367,10 @@ def analyze_golden_winding_and_cat() -> Dict[str, Any]:
     A = np.array([[2.0, 1.0], [1.0, 1.0]], dtype=np.float64)
     A_inv = np.array([[1.0, -1.0], [-1.0, 2.0]], dtype=np.float64)
     J = np.array([[1.0, 0.0], [-1.0, -1.0]], dtype=np.float64)
-    evals = np.linalg.eigvals(A)
+    evals = np.linalg.eigvalsh(A)
     conj_err = float(np.max(np.abs(_fmm(_fmm(J, A), J) - A_inv)))
     j_sq_err = float(np.max(np.abs(_fmm(J, J) - np.eye(2))))
-    lyapunov_exp = float(math.log(max(evals)))
+    lyapunov_exp = float(math.log(float(np.max(evals))))
 
     # Discrete torus period on Z/N Z x Z/N Z (shows Poincare recurrence vs chaotic mixing)
     cat_periods: Dict[str, int] = {}
