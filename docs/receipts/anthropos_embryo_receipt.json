@@ -1,0 +1,52 @@
+{
+  "arms": {
+    "A_embryonic_pinched_torus": {
+      "active_seam_or_xpoint_fraction": 0.0176,
+      "blackout_rmse": 0.38841,
+      "conductance_cv": 0.09895,
+      "cpu_ms_per_step": 0.1068,
+      "gate_freeze_verified": true,
+      "overall_rmse": 0.25192,
+      "throat_to_equator_blackout_energy_ratio": 0.5992
+    },
+    "B_unpinched_flat_torus": {
+      "active_seam_or_xpoint_fraction": 0.0176,
+      "blackout_rmse": 0.38816,
+      "conductance_cv": 0.09902,
+      "cpu_ms_per_step": 0.1033,
+      "gate_freeze_verified": true,
+      "overall_rmse": 0.2518,
+      "throat_to_equator_blackout_energy_ratio": 0.2204
+    },
+    "C_frozen_embryo_no_morph": {
+      "active_seam_or_xpoint_fraction": 0.0147,
+      "blackout_rmse": 0.38832,
+      "conductance_cv": 0.0,
+      "cpu_ms_per_step": 0.0994,
+      "gate_freeze_verified": true,
+      "overall_rmse": 0.25287,
+      "throat_to_equator_blackout_energy_ratio": 0.7693
+    },
+    "D_hand_designed_anthropos": {
+      "active_seam_or_xpoint_fraction": 0.7986,
+      "blackout_rmse": 0.4629,
+      "conductance_cv": 0.0,
+      "cpu_ms_per_step": 2.1602,
+      "gate_freeze_verified": true,
+      "overall_rmse": 0.2409,
+      "throat_to_equator_blackout_energy_ratio": 1.0
+    }
+  },
+  "epistemic_flags": {
+    "coherence_equals_truth": false,
+    "p_vs_np_claim": "NONE"
+  },
+  "findings": {
+    "embryo_beats_hand_designed_on_blackout_rmse": true,
+    "morphogenesis_differentiates_from_uniform_birth": true,
+    "pinched_beats_unpinched_on_blackout_rmse": false,
+    "pinched_throat_preserves_blackout_energy_over_equator": false
+  },
+  "schema": "prime.anthropos.embryo_receipt/v1",
+  "science_sha256": "c8822da744f431b1e84f17a00c21f058c60b77cc78e92b2688d605785e9a740d"
+}

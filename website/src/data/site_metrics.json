@@ -1,7 +1,8 @@
 {
-  "lean_module_count": 20,
+  "lean_module_count": 21,
   "lean_modules": [
     "BoundaryCaLaws.lean",
+    "EmbryonicPinchedTorus.lean",
     "ProjectAnthroposInvariants.lean",
     "ProjectPlatoFoundations.lean",
     "ProjectPlatoPhase10IcosianE8.lean",

@@ -26,6 +26,7 @@ Every formal theorem is paired with an executable Python counterpart in `prime/p
 | `ProjectPlatoPhase12Compiler.lean` | **Theorem X** | Universal Geometry Compiler soundness & `C-INT1` obstruction certification: constructive sector decomposition (`Abelian / Periodic / Nilpotent / Hyperbolic / Incompressible`) with machine-checked abstention on indistinguishable regular expanders. |
 | `BoundaryCaLaws.lean` | **76 Theorems (Cell Laws)** | Boundary CA algebraic closure, reactive skew-symmetric `i*kappa` + chiral `+/- i*Omega_sr` damping (`Thm 67`), odd boundary symmetry, and `K_eff = 0.0` quarantine invariants. |
 | `ProjectAnthroposInvariants.lean` | **Theorems T1–T9 (Anthropos)** | Skew-symmetric zero work (`T1`), contractive patch uniqueness (`T2`), coupled Heart–Mind small-gain margin (`T3`), coherence $\neq$ truth (`T4`), Euler Sphere=`12` vs Torus=`0` defect law (`T5`), Arnold Cat involution (`T6`), Plato's Key similarity IO equivalence (`T7`), and change-proportional work bound (`T8`). |
+| `EmbryonicPinchedTorus.lean` | **Theorems E1–E5 (Embryo)** | Skew magnetic reconnection zero work (`E1`), strict pinched horn-torus throat separation (`E2`), aligned flux zero shear (`E3`), and GATE freeze of false morphogenesis (`E4`). |
 
 ---
 

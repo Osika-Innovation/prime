@@ -467,10 +467,11 @@ class PlatoNeuralCore:
         ]
         if enable_skydive:
             sys_parts.append(
-                "You also have non-blocking Skydive background hands that can read files, search workspaces, write markdown notes, check Kin status, or fetch URLs while you talk. "
-                "When the user asks you to check/read/search/write/research something concrete, reply naturally in 1-2 spoken sentences saying you are looking into it right now, "
-                "and append ONE tag on a final new line in the exact JSON format:\n"
-                "[SKYDIVE:{\"tool\":\"search_workspace|read_file|write_note|kin_status|web_research|list_files\",\"arg\":\"...\"}]"
+                "You have real asynchronous Skydive background tools (search_workspace, read_file, write_note, kin_status, web_research, list_files). "
+                "NEVER claim you already read or checked a file unless its contents appear under Completed background Skydive findings below! "
+                "Whenever the user asks you to read, check, search, list, write, or research something, say warmly in 1-2 short sentences that you are checking it right now, "
+                "and ALWAYS end your reply with a new line containing the exact tag:\n"
+                "[SKYDIVE:{\"tool\":\"read_file|search_workspace|write_note|kin_status|web_research|list_files\",\"arg\":\"...\"}]"
             )
         if resonant:
             mem_lines = [f"- Earlier (turn {ep.turn_id}): User asked '{ep.user_text[:90]}' -> You said '{ep.assistant_text[:90]}'" for ep in resonant]
@@ -555,6 +556,18 @@ class PlatoNeuralCore:
         full_raw = "".join(raw_chunks)
         full_spoken = sanitize_for_speech(full_raw)
         skydive_calls = extract_skydive_calls(full_raw) if enable_skydive else []
+        if enable_skydive and not skydive_calls:
+            # Safety-net Skydive trigger if model spoke naturally about a requested doc/URL without tagging
+            m_url = re.search(r"(https?://\S+)", clean_user)
+            m_doc = re.search(r"([A-Za-z0-9_/\-]+\.(?:md|py|ts|tsx|json|html|txt))", clean_user)
+            ul = clean_user.lower()
+            if m_url:
+                skydive_calls = [{"tool": "web_research", "arg": m_url.group(1)}]
+            elif m_doc:
+                skydive_calls = [{"tool": "read_file", "arg": m_doc.group(1)}]
+            elif any(w in ul for w in ("search the workspace", "search workspace", "look up", "research", "check kin")):
+                topic = " ".join(clean_user.split()[-4:])
+                skydive_calls = [{"tool": "kin_status" if "kin" in ul else "search_workspace", "arg": topic}]
 
         self.history.append({"role": "user", "content": clean_user})
         if full_spoken:

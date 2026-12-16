@@ -39,6 +39,13 @@ _EXPORTS = {
     "PlatoSpectralFastWeightMemory": ("prime.viva.neural_plato_core", "PlatoSpectralFastWeightMemory"),
     "KokoroVoiceEngine": ("prime.viva.neural_voice", "KokoroVoiceEngine"),
     "SkydiveAsyncExecutor": ("prime.viva.skydive_agent", "SkydiveAsyncExecutor"),
+    "AffectiveHeartState": ("prime.viva.vocal_organ", "AffectiveHeartState"),
+    "ContinuousPresenceOrganism": ("prime.viva.vocal_organ", "ContinuousPresenceOrganism"),
+    "CoupledVocalTractResonator": ("prime.viva.vocal_organ", "CoupledVocalTractResonator"),
+    "MoshiMlxAdapterSpec": ("prime.viva.vocal_organ", "MoshiMlxAdapterSpec"),
+    "RespiratoryHeartOscillator": ("prime.viva.vocal_organ", "RespiratoryHeartOscillator"),
+    "benchmark_vocal_organ": ("prime.viva.vocal_organ", "benchmark_vocal_organ"),
+    "LivePresenceHub": ("prime.viva.full_duplex_ws", "LivePresenceHub"),
 }
 
 __all__ = list(_EXPORTS.keys())

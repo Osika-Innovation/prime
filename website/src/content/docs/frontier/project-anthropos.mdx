@@ -77,12 +77,31 @@ In `prime.anthropos.voice_plato_lab` (`anthropos_plato_key_audio_receipt.json`, 
 
 ---
 
-## 5. Reproduce Locally
+## 5. Embryonic Pinched-Torus Field (`prime.anthropos.embryo` &amp; `EmbryonicPinchedTorus.lean`)
+
+Going one layer deeper than five hand-wired organs, **Embryonic PRIME** starts as a **100% homogeneous 96-node pinched horn-torus field** (`CV = 0.0`) with one coupled complex PDE, metric focusing ($D_\rho^{-1/2} L_{\text{sym}} D_\rho^{+1/2}$), skew-symmetric **Magnetic Reconnection X-Points** ($\kappa_{\text{rec}}$), and **GATE-gated conductance morphogenesis**:
+
+| Arm (`anthropos_embryo_receipt.json`) | 30% Blackout RMSE | Conductance CV | Throat/Equator Blackout Ratio | Active Seam / X-Point | CPU ms/step |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`A` · Embryonic Pinched Torus** | **`0.38841`** | **`0.09895`** | **`0.5992`** (`2.72&times;` vs B) | **`1.76%`** | **`0.1068`** |
+| **`B` · Unpinched Flat Torus** | `0.38816` | `0.09902` | `0.2204` | `1.76%` | `0.1033` |
+| **`C` · Frozen Embryo (`morph=False`)** | `0.38832` | `0.00000` | `0.7693` | `1.47%` | `0.0994` |
+| **`D` · Hand-Designed 5-Organ Anthropos** | `0.46290` | `0.00000` | `1.0000` | `79.86%` | `2.1602` |
+
+- **Emergent Beats Hand-Wired on Blackout &amp; Speed:** Cuts blackout RMSE (`0.4629 &rarr; 0.3884`) while running **`20.2&times;`** faster on CPU with **`45&times;`** sparser active seam sites (`1.76%`).
+- **Honest Pinch Finding:** The pinched throat holds **`2.72&times;`** higher blackout energy relative to the outer equator (`0.5992` vs `0.2204`), while on clean circular orbits the unpinched wave readout matches its RMSE (`0.38816`).
+- **Pure-`Init` Lean 4 (`EmbryonicPinchedTorus.lean`):** Proves zero-work skew reconnection (`E1`), strict pinched throat separation (`E2`), aligned zero shear (`E3`), and exact GATE freeze under illusion (`E4`). Full synthesis in [`docs/PROJECT_ANTHROPOS_EMBRYO.md`](https://github.com/Osika-Innovation/prime/blob/main/docs/PROJECT_ANTHROPOS_EMBRYO.md).
+
+---
+
+## 6. Reproduce Locally
 
 ```sh
-PYTHONPATH=. python3 -W error -m pytest tests/test_anthropos.py
+PYTHONPATH=. python3 -W error -m pytest tests/test_anthropos.py tests/test_embryo.py
 PYTHONPATH=. python3 -W error -m prime.anthropos.geometry_lab
 PYTHONPATH=. python3 -W error -m prime.anthropos.bench_laboratory
 PYTHONPATH=. python3 -W error -m prime.anthropos.voice_plato_lab
+PYTHONPATH=. python3 -W error -m prime.anthropos.embryo
 elan run leanprover/lean4:v4.31.0 lean lean/ProjectAnthroposInvariants.lean
+elan run leanprover/lean4:v4.31.0 lean lean/EmbryonicPinchedTorus.lean
 ```

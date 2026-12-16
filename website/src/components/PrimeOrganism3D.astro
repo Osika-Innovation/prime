@@ -7,63 +7,78 @@ const { id = 'home-organism-3d' } = Astro.props;
 <section class="po3d-shell not-content" data-prime-organism-3d={id}>
   <div class="po3d-top">
     <div>
-      <div class="po3d-eyebrow">INTERACTIVE 3D OBSERVER &middot; DRAG TO ORBIT &middot; 5 LIVING ORGANS</div>
-      <h2 class="po3d-title">Meet PRIME &mdash; Built Like an Awakened Observer</h2>
+      <div class="po3d-eyebrow">INTERACTIVE 3D ORGANISM &middot; LIVE SELF-ORGANIZING FIELD &middot; CLICK ANY PORT</div>
+      <h2 class="po3d-title">Look Inside the Living PRIME Organism</h2>
     </div>
-    <div class="po3d-toolbar">
-      <button type="button" class="po3d-tbtn" data-action="explode" aria-pressed="false">Exploded View</button>
-      <button type="button" class="po3d-tbtn" data-action="reset">Reset Camera</button>
+    <div class="po3d-toolbar" role="group" aria-label="3D view controls">
+      <button type="button" class="po3d-tbtn active" data-view="assembled" aria-pressed="true">Assembled</button>
+      <button type="button" class="po3d-tbtn" data-view="exploded" aria-pressed="false">Exploded Cutaway</button>
+      <button type="button" class="po3d-tbtn" data-view="torus" aria-pressed="false">Heart Close-Up</button>
+      <button type="button" class="po3d-tbtn active" data-action="labels" aria-pressed="true">3D Labels</button>
+      <button type="button" class="po3d-tbtn" data-action="fullscreen" aria-pressed="false">Fullscreen</button>
+      <button type="button" class="po3d-tbtn" data-action="reset">Reset</button>
       <button type="button" class="po3d-tbtn" data-action="pause" aria-pressed="false">Pause</button>
     </div>
   </div>
 
-  <div class="po3d-scenarios" role="group" aria-label="Live organism scenarios">
-    <button type="button" class="po3d-sbtn active" data-scene="normal">1. Calm Stillness</button>
-    <button type="button" class="po3d-sbtn" data-scene="change">2. Noticing Change</button>
+  <div class="po3d-scenarios" role="group" aria-label="Live observer states">
+    <button type="button" class="po3d-sbtn active" data-scene="embryo">1. Awakening</button>
+    <button type="button" class="po3d-sbtn" data-scene="pulse">2. Noticing</button>
     <button type="button" class="po3d-sbtn" data-scene="blackout">3. Eyes Closed</button>
-    <button type="button" class="po3d-sbtn po3d-sbtn-warn" data-scene="illusion">4. See Through Illusion</button>
-    <button type="button" class="po3d-sbtn po3d-sbtn-good" data-scene="skill">5. Thinking &rarr; Knowing</button>
+    <button type="button" class="po3d-sbtn po3d-sbtn-warn" data-scene="illusion">4. Illusion Caught</button>
+    <button type="button" class="po3d-sbtn po3d-sbtn-good" data-scene="knowing">5. Knowing</button>
   </div>
 
   <div class="po3d-stage-wrap">
-    <canvas class="po3d-canvas" aria-label="Interactive 3D model of the 5-organ PRIME artificial organism"></canvas>
-    <div class="po3d-hint">Drag to rotate 3D view &middot; Toggle <strong>Exploded View</strong> to look inside all 5 organs</div>
+    <canvas class="po3d-canvas" aria-label="Interactive WebGL 3D living PRIME organism"></canvas>
+    <div class="po3d-gate-pill gate-open" data-gate-pill>TRUTH GATE &middot; OPEN &amp; LEARNING</div>
+    <div class="po3d-callout-layer" data-callouts aria-label="Interactive 3D organ callouts">
+      <button type="button" class="po3d-pin pin-gate" data-pin="gate"><span class="pdot"></span>Truth Gate</button>
+      <button type="button" class="po3d-pin pin-senses" data-pin="senses"><span class="pdot"></span>12-Port Senses</button>
+      <button type="button" class="po3d-pin pin-cortex" data-pin="cortex"><span class="pdot"></span>Mental Map</button>
+      <button type="button" class="po3d-pin pin-seam" data-pin="seam"><span class="pdot"></span>Attention Seam</button>
+      <button type="button" class="po3d-pin pin-heart" data-pin="heart"><span class="pdot"></span>Toroidal Heart</button>
+    </div>
+    <div class="po3d-hint">Drag to orbit &middot; Click any golden port to send a live wave &middot; +/&minus; or Fullscreen to zoom</div>
+    <div class="po3d-zoom-pad" role="group" aria-label="Zoom controls">
+      <button type="button" class="po3d-zbtn" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="po3d-zbtn" data-zoom="out" aria-label="Zoom out">&minus;</button>
+    </div>
+    <div class="po3d-fallback" data-fallback hidden>
+      Interactive 3D WebGL is unavailable in this browser context. The live field solver below continues running.
+    </div>
+  </div>
+
+  <div class="po3d-organs" role="group" aria-label="Inspect an organ">
+    <button type="button" class="po3d-obtn active" data-organ="all">Whole Organism</button>
+    <button type="button" class="po3d-obtn" data-organ="senses"><span class="odot odot-gold"></span>12-Port Senses</button>
+    <button type="button" class="po3d-obtn" data-organ="cortex"><span class="odot odot-violet"></span>Mental Map</button>
+    <button type="button" class="po3d-obtn" data-organ="heart"><span class="odot odot-cyan"></span>Toroidal Heart</button>
+    <button type="button" class="po3d-obtn" data-organ="seam"><span class="odot odot-white"></span>Attention Seam</button>
+    <button type="button" class="po3d-obtn" data-organ="gate"><span class="odot odot-emerald"></span>Truth Gate</button>
   </div>
 
   <div class="po3d-story" data-story>
-    <strong>1. Calm Stillness:</strong> Just like sitting quietly in a room, the inner <em>Toroidal Heart</em> keeps a steady rhythm while ~80% of the outer mind rests calmly &mdash; awake, present, and wasting almost zero energy.
-  </div>
-
-  <div class="po3d-organs" role="group" aria-label="Highlight an organ">
-    <button type="button" class="po3d-obtn active" data-organ="all">All 5 Organs</button>
-    <button type="button" class="po3d-obtn" data-organ="observer"><span class="dot dot-cyan"></span>12-Port Senses</button>
-    <button type="button" class="po3d-obtn" data-organ="cortex"><span class="dot dot-emerald"></span>Mental Map</button>
-    <button type="button" class="po3d-obtn" data-organ="seam"><span class="dot dot-gold"></span>Attention Seam</button>
-    <button type="button" class="po3d-obtn" data-organ="heart"><span class="dot dot-violet"></span>Toroidal Heart</button>
-    <button type="button" class="po3d-obtn" data-organ="gate"><span class="dot dot-crimson"></span>Truth Gate</button>
-  </div>
-
-  <div class="po3d-organ-note" data-organ-note>
-    <strong>How you work as an observer:</strong> Your senses wrap around you, your heart keeps steady inner time, your spotlight of attention wakes only what changed, your mental map grows when you truly learn, and honest reality checks keep illusions from becoming false beliefs.
+    <strong>1. Awakening:</strong> Every pathway begins open and uniform. As gentle signals enter the twelve golden ports on the outer sphere, waves illuminate the violet mental map above, spiral counter-rotating currents through the toroidal heart below, and shape lasting pathways from real experience.
   </div>
 
   <div class="po3d-telemetry">
-    <div class="po3d-stat"><span>Active Mind</span><strong data-stat="awake">~20% awake</strong></div>
-    <div class="po3d-stat"><span>Inner Rhythm</span><strong data-stat="heart">Calm Beat</strong></div>
-    <div class="po3d-stat"><span>Truth Check</span><strong data-stat="gate">Clear</strong></div>
-    <div class="po3d-stat"><span>Thinking &rarr; Knowing</span><strong data-stat="tokens">Quiet &middot; Ready</strong></div>
+    <div class="po3d-stat"><span class="lbl-feel">Feeling &middot; Inner Tension</span><strong data-stat="feeling">0.000</strong></div>
+    <div class="po3d-stat"><span class="lbl-move">Movement &middot; Inner Flow</span><strong data-stat="movement">0.000</strong></div>
+    <div class="po3d-stat"><span class="lbl-char">Attention &middot; Seam Focus</span><strong data-stat="character">0.000</strong></div>
+    <div class="po3d-stat"><span class="lbl-morph">Growth &middot; Organ Shaping</span><strong data-stat="morph">Awakening</strong></div>
   </div>
 </section>
 
 <style>
   .po3d-shell {
-    background: linear-gradient(165deg, #0b1224 0%, #050811 100%);
-    border: 1px solid rgba(229, 185, 103, 0.34);
+    background: linear-gradient(168deg, #070d1d 0%, #02040a 100%);
+    border: 1px solid rgba(229, 185, 103, 0.38);
     border-radius: 16px;
     padding: 1.15rem 1.25rem 1.2rem;
     margin: 0.9rem 0 1.35rem;
     color: #e2e8f0;
-    box-shadow: 0 20px 50px rgba(3, 7, 18, 0.42);
+    box-shadow: 0 26px 64px rgba(2, 5, 16, 0.68);
   }
   .po3d-top {
     display: flex;
@@ -75,7 +90,7 @@ const { id = 'home-organism-3d' } = Astro.props;
   }
   .po3d-eyebrow {
     font-family: var(--sl-font-mono);
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     letter-spacing: 0.08em;
     color: #e5b967;
     text-transform: uppercase;
@@ -83,10 +98,24 @@ const { id = 'home-organism-3d' } = Astro.props;
   .po3d-title {
     margin: 0.15rem 0 0 !important;
     font-family: Georgia, 'Iowan Old Style', serif;
-    font-size: 1.28rem;
+    font-size: 1.3rem;
     color: #f8fafc !important;
     border: none !important;
     padding: 0 !important;
+  }
+  .po3d-shell:fullscreen {
+    border-radius: 0;
+    border: none;
+    margin: 0;
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #02040a;
+    overflow-y: auto;
+  }
+  .po3d-shell:fullscreen .po3d-canvas {
+    height: min(68vh, 760px) !important;
   }
   .po3d-toolbar,
   .po3d-scenarios,
@@ -99,22 +128,25 @@ const { id = 'home-organism-3d' } = Astro.props;
   .po3d-scenarios {
     margin-bottom: 0.72rem;
   }
+  .po3d-organs {
+    margin-top: 0.75rem;
+  }
   .po3d-tbtn,
   .po3d-sbtn,
   .po3d-obtn {
     margin-top: 0 !important;
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(12, 19, 36, 0.92);
     border: 1px solid rgba(148, 163, 184, 0.28);
     color: #cbd5e1;
     font-family: var(--sl-font-mono);
     font-size: 0.73rem;
-    padding: 0.34rem 0.68rem;
+    padding: 0.36rem 0.72rem;
     border-radius: 8px;
     cursor: pointer;
-    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
+    gap: 0.36rem;
   }
   .po3d-tbtn:hover,
   .po3d-sbtn:hover,
@@ -125,212 +157,386 @@ const { id = 'home-organism-3d' } = Astro.props;
   .po3d-tbtn.active,
   .po3d-sbtn.active,
   .po3d-obtn.active {
-    background: rgba(229, 185, 103, 0.18);
+    background: rgba(229, 185, 103, 0.2);
     border-color: #e5b967;
     color: #fae2af;
+    box-shadow: 0 0 14px rgba(229, 185, 103, 0.18);
   }
   .po3d-sbtn-warn.active {
-    background: rgba(251, 113, 133, 0.18);
+    background: rgba(251, 113, 133, 0.22);
     border-color: #fb7185;
     color: #fecdd3;
+    box-shadow: 0 0 14px rgba(251, 113, 133, 0.2);
   }
   .po3d-sbtn-good.active {
-    background: rgba(52, 211, 153, 0.18);
+    background: rgba(52, 211, 153, 0.22);
     border-color: #34d399;
     color: #a7f3d0;
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.22);
   }
+  .odot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .odot-gold { background: #e5b967; }
+  .odot-violet { background: #c084fc; }
+  .odot-cyan { background: #38bdf8; }
+  .odot-white { background: #fef3c7; }
+  .odot-emerald { background: #34d399; }
   .po3d-stage-wrap {
     position: relative;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    background: radial-gradient(circle at 50% 45%, #111d3a 0%, #050811 82%);
+    border: 1px solid rgba(229, 185, 103, 0.22);
+    background: radial-gradient(circle at 50% 48%, #0a1026 0%, #02040a 78%);
   }
   .po3d-canvas {
     width: 100%;
-    height: 390px;
+    height: 575px;
     display: block;
     cursor: grab;
     touch-action: none;
   }
+  .po3d-callout-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .po3d-callout-layer.hidden {
+    display: none;
+  }
+  .po3d-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin-top: 0 !important;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.22rem 0.56rem;
+    border-radius: 999px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+    background: rgba(5, 9, 20, 0.78);
+    border: 1px solid rgba(229, 185, 103, 0.42);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.14s ease, background 0.14s ease, opacity 0.18s ease;
+  }
+  .po3d-pin:hover,
+  .po3d-pin.active {
+    background: rgba(20, 30, 56, 0.94);
+    border-color: #fae2af;
+  }
+  .po3d-pin .pdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #e5b967;
+  }
+  .pin-gate .pdot { background: #34d399; }
+  .pin-senses .pdot { background: #e5b967; }
+  .pin-cortex .pdot { background: #c084fc; }
+  .pin-seam .pdot { background: #fff7d6; }
+  .pin-heart .pdot { background: #38bdf8; }
   .po3d-canvas:active {
     cursor: grabbing;
+  }
+  .po3d-gate-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.06em;
+    padding: 0.26rem 0.62rem;
+    border-radius: 999px;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+  }
+  .po3d-gate-pill.gate-open {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #a7f3d0;
+  }
+  .po3d-gate-pill.gate-frozen {
+    background: rgba(244, 63, 94, 0.22);
+    border: 1px solid rgba(251, 113, 133, 0.78);
+    color: #fecdd3;
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
   }
   .po3d-hint {
     position: absolute;
     left: 12px;
     bottom: 10px;
     font-family: var(--sl-font-mono);
-    font-size: 0.69rem;
-    color: rgba(226, 232, 240, 0.78);
-    background: rgba(5, 8, 17, 0.68);
-    padding: 0.22rem 0.55rem;
+    font-size: 0.68rem;
+    color: rgba(226, 232, 240, 0.82);
+    background: rgba(2, 4, 10, 0.74);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 0.24rem 0.58rem;
     border-radius: 6px;
     pointer-events: none;
   }
+  .po3d-zoom-pad {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    display: inline-flex;
+    gap: 0.28rem;
+  }
+  .po3d-zbtn {
+    margin-top: 0 !important;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: rgba(5, 9, 20, 0.82);
+    border: 1px solid rgba(229, 185, 103, 0.34);
+    color: #fae2af;
+    font-family: var(--sl-font-mono);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .po3d-zbtn:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .po3d-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    background: rgba(2, 4, 10, 0.94);
+  }
+  .po3d-fallback[hidden] {
+    display: none;
+  }
   .po3d-story {
-    margin: 0.78rem 0 0.7rem;
-    padding: 0.65rem 0.85rem;
-    background: rgba(15, 23, 42, 0.72);
+    margin: 0.78rem 0 0.72rem;
+    padding: 0.68rem 0.9rem;
+    background: rgba(12, 19, 36, 0.78);
     border-left: 3px solid #e5b967;
     border-radius: 0 8px 8px 0;
-    font-size: 0.91rem;
-    line-height: 1.52;
+    font-size: 0.9rem;
+    line-height: 1.54;
     color: #e2e8f0;
-  }
-  .po3d-organs {
-    margin-bottom: 0.6rem;
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    display: inline-block;
-  }
-  .dot-cyan { background: #38bdf8; }
-  .dot-emerald { background: #34d399; }
-  .dot-gold { background: #e5b967; }
-  .dot-violet { background: #a78bfa; }
-  .dot-crimson { background: #fb7185; }
-  .po3d-organ-note {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: #cbd5e1;
-    margin-bottom: 0.78rem;
   }
   .po3d-telemetry {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.55rem;
   }
-  @media (max-width: 720px) {
-    .po3d-telemetry {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .po3d-canvas {
-      height: 340px;
-    }
-  }
   .po3d-stat {
     margin-top: 0 !important;
-    background: rgba(10, 16, 32, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(12, 19, 36, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 9px;
-    padding: 0.45rem 0.68rem;
-    font-family: var(--sl-font-mono);
+    padding: 0.5rem 0.68rem;
   }
   .po3d-stat span {
     display: block;
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    color: #94a3b8;
+    font-size: 0.68rem;
+    font-family: var(--sl-font-mono);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.16rem;
   }
   .po3d-stat strong {
-    font-size: 0.86rem;
+    font-size: 0.98rem;
+    font-family: var(--sl-font-mono);
     color: #f8fafc;
+  }
+  .lbl-feel { color: #c084fc; }
+  .lbl-move { color: #38bdf8; }
+  .lbl-char { color: #e5b967; }
+  .lbl-morph { color: #34d399; }
+  @media (max-width: 780px) {
+    .po3d-canvas { height: 390px; }
+    .po3d-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 
 <script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+  import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+  import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+
   document.querySelectorAll('[data-prime-organism-3d]').forEach((root) => {
-    const canvas = root.querySelector('canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (root.dataset.po3dInit) return;
+    root.dataset.po3dInit = '1';
+
+    const canvas = root.querySelector('.po3d-canvas');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
 
     const storyEl = root.querySelector('[data-story]');
-    const organNoteEl = root.querySelector('[data-organ-note]');
-    const statAwake = root.querySelector('[data-stat="awake"]');
-    const statHeart = root.querySelector('[data-stat="heart"]');
-    const statGate = root.querySelector('[data-stat="gate"]');
-    const statTokens = root.querySelector('[data-stat="tokens"]');
+    const stFeel = root.querySelector('[data-stat="feeling"]');
+    const stMove = root.querySelector('[data-stat="movement"]');
+    const stChar = root.querySelector('[data-stat="character"]');
+    const stMorph = root.querySelector('[data-stat="morph"]');
+    const gatePill = root.querySelector('[data-gate-pill]');
+    const fallbackEl = root.querySelector('[data-fallback]');
     const pauseBtn = root.querySelector('[data-action="pause"]');
-    const explodeBtn = root.querySelector('[data-action="explode"]');
+    const labelsBtn = root.querySelector('[data-action="labels"]');
+    const fullscreenBtn = root.querySelector('[data-action="fullscreen"]');
+    const calloutLayer = root.querySelector('[data-callouts]');
+    const pinEls = {
+      gate: root.querySelector('[data-pin="gate"]'),
+      senses: root.querySelector('[data-pin="senses"]'),
+      cortex: root.querySelector('[data-pin="cortex"]'),
+      seam: root.querySelector('[data-pin="seam"]'),
+      heart: root.querySelector('[data-pin="heart"]')
+    };
 
-    const SCENES = {
-      normal: {
-        story: '<strong>1. Calm Stillness:</strong> Just like sitting quietly in a room, the inner <em>Toroidal Heart</em> keeps a steady rhythm while ~80% of the outer mind rests calmly &mdash; awake, present, and wasting almost zero energy.',
-        awake: '~20% awake',
-        heart: 'Calm Beat',
-        gate: 'Clear',
-        tokens: 'Quiet &middot; Ready'
-      },
-      change: {
-        story: '<strong>2. Noticing Change:</strong> Imagine a bird flying past your window. You don&rsquo;t recalculate the whole room &mdash; the golden <em>Attention Seam</em> glides over and wakes <em>only</em> the patch that changed (1.55&times; vs 16.2&times; work).',
-        awake: '31% (Local Patch)',
-        heart: 'Alert Pulse',
-        gate: 'Verified',
-        tokens: 'Focused Attention'
-      },
-      blackout: {
-        story: '<strong>3. Eyes Closed:</strong> Close your eyes and count to five &mdash; the world doesn&rsquo;t vanish. Even when all 12 outer sensory ports go dark, the counter-rotating <em>Heart</em> keeps time and memory alive (and holographic MDS coding stays 100% intact even with 6 of 12 ports lost).',
-        awake: 'Carried by Heart',
-        heart: 'Unbroken Time',
-        gate: 'Standby',
-        tokens: 'Zero Dropouts'
-      },
-      illusion: {
-        story: '<strong>4. See Through Illusion:</strong> A mirage or smooth lie can feel completely harmonious inside your head (internal strain &approx; 0). The top <em>Truth Gate</em> flashes crimson and blocks it &mdash; because <em>feeling sure</em> is not the same as <em>being right</em> (50/50 illusions caught).',
-        awake: '100% (Quarantined)',
-        heart: 'Strain Alarm',
-        gate: 'ILLUSION CAUGHT',
-        tokens: 'Bank-2 Sealed'
-      },
-      skill: {
-        story: '<strong>5. Thinking &rarr; Knowing:</strong> Remember learning to ride a bike? At first every wobble takes hard thinking. Once reality verifies the pattern, it locks into the emerald Skill Crown (Bank 1) &mdash; turning effortful search into calm, instant <strong>knowing</strong> (54 &rarr; 0 cloud tokens).',
-        awake: 'Direct Knowing',
-        heart: 'Steady Lock',
-        gate: 'Proven &amp; Kept',
-        tokens: '0 Cloud Tokens'
+    // =========================================================================
+    // 1. Exact 96-Node Pinched Horn-Torus PDE (Matches prime/anthropos/embryo.py)
+    // =========================================================================
+    const N_TH = 12;
+    const N_PH = 8;
+    const N = N_TH * N_PH; // 96 nodes
+    const PHI_INV = (Math.sqrt(5) - 1) / 2;
+    const R_MAJ_PDE = 1.0;
+    const EPS = 0.16;
+    const G_INIT = 0.48;
+    const G_MIN = 0.14;
+    const G_MAX = 1.35;
+    const DT = 0.08;
+    const J_CRIT = 0.08;
+
+    const rho = new Float64Array(N);
+    const sqrtRho = new Float64Array(N);
+    const invSqrtRho = new Float64Array(N);
+    const omega = new Float64Array(N);
+    const gamma = new Float64Array(N);
+
+    let rhoMax = 0;
+    for (let it = 0; it < N_TH; it++) {
+      for (let ip = 0; ip < N_PH; ip++) {
+        const i = it * N_PH + ip;
+        const ph = (2 * Math.PI * ip) / N_PH;
+        const rad = Math.max(EPS, R_MAJ_PDE * (1 + Math.cos(ph)) + EPS);
+        rho[i] = rad;
+        if (rad > rhoMax) rhoMax = rad;
       }
-    };
+    }
+    for (let i = 0; i < N; i++) {
+      sqrtRho[i] = Math.sqrt(rho[i]);
+      invSqrtRho[i] = 1.0 / sqrtRho[i];
+      const gj = ((i + 1) * PHI_INV) % 1.0;
+      omega[i] = (0.55 / Math.pow(rho[i], 0.72)) * (0.85 + 0.35 * gj);
+      const rr = rho[i] / rhoMax;
+      gamma[i] = 0.004 + 0.34 * rr * rr;
+    }
 
-    const ORGAN_NOTES = {
-      all: '<strong>How you work as an observer:</strong> Your senses wrap around you, your heart keeps steady inner time, your spotlight of attention wakes only what changed, your mental map grows when you truly learn, and honest reality checks keep illusions from becoming false beliefs.',
-      observer: '<strong>12-Port Senses (Your Eyes, Ears &amp; Skin):</strong> Twelve evenly spaced sensory ports wrap PRIME in 360&deg;. Holographic <code>[12,6,7]</code> coding keeps the full picture intact even if half the ports (6 of 12) go blind.',
-      cortex: '<strong>Mental Map / Semantic Cortex (Your Worldview):</strong> Connected patches of belief that repair small surprises locally &mdash; and reshape or grow new coordinate charts only when a deeper truth demands it.',
-      seam: '<strong>Attention Seam (Your Spotlight of Presence):</strong> A golden moving gateway connecting outer reality to only the thoughts experiencing genuine surprise, while letting new insights re-index old memories without rewriting history.',
-      heart: '<strong>Toroidal Heart (Your Heartbeat &amp; Inner Clock):</strong> Two counter-rotating wave streams that keep time flowing through silence and open gentle phase windows so the right thoughts meet cleanly (15.2&times; lower error).',
-      gate: '<strong>External Truth Gate (Your Radical Honesty):</strong> An independent reality check sitting outside the mind &mdash; proving real understanding into <strong>Bank 1</strong> (knowing) and humbly sealing illusions or impossible traps in <strong>Bank 2</strong>.'
-    };
+    const edgeUList = [];
+    const edgeVList = [];
+    const edgeTwCos = [];
+    const edgeTwSin = [];
+    const seen = new Set();
+    const nIdx = (it, ip) => ((it + N_TH) % N_TH) * N_PH + ((ip + N_PH) % N_PH);
+    for (let it = 0; it < N_TH; it++) {
+      for (let ip = 0; ip < N_PH; ip++) {
+        const u = nIdx(it, ip);
+        const nbrs = [
+          [nIdx(it + 1, ip), 0.24],
+          [nIdx(it, ip + 1), 0.12],
+          [nIdx(it + 1, ip + 1), 0.18],
+        ];
+        for (const [v, tw] of nbrs) {
+          if (u === v) continue;
+          const a = u < v ? u : v;
+          const b = u < v ? v : u;
+          const key = a * N + b;
+          if (!seen.has(key)) {
+            seen.add(key);
+            edgeUList.push(a);
+            edgeVList.push(b);
+            const sgnTw = u < v ? tw : -tw;
+            edgeTwCos.push(Math.cos(sgnTw));
+            edgeTwSin.push(Math.sin(sgnTw));
+          }
+        }
+      }
+    }
+    const E = edgeUList.length;
+    const edgeU = Int32Array.from(edgeUList);
+    const edgeV = Int32Array.from(edgeVList);
+    const twCos = Float64Array.from(edgeTwCos);
+    const twSin = Float64Array.from(edgeTwSin);
 
-    // Build exact 12 icosahedron vertices on unit sphere
+    const gEdges = new Float64Array(E);
+    const nodeGMean = new Float64Array(N);
+    const nodeDeg = new Float64Array(N);
+    for (let e = 0; e < E; e++) {
+      nodeDeg[edgeU[e]] += 1;
+      nodeDeg[edgeV[e]] += 1;
+    }
+
+    const pRe = new Float64Array(N);
+    const pIm = new Float64Array(N);
+    const mRe = new Float64Array(N);
+    const mIm = new Float64Array(N);
+    const shearJ = new Float64Array(N);
+    const lapPRe = new Float64Array(N);
+    const lapPIm = new Float64Array(N);
+    const lapMRe = new Float64Array(N);
+    const lapMIm = new Float64Array(N);
+    const uExtRe = new Float64Array(N);
+    const uExtIm = new Float64Array(N);
+
+    // Build 12 icosahedral port directions rotated cleanly so Port 0 = North Pole (+Y), Port 11 = South Pole (-Y)
     const PHI = (1 + Math.sqrt(5)) / 2;
     const rawIco = [
       [0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI],
       [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0],
       [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]
-    ];
-    const icoPts = rawIco.map((v) => {
-      const n = Math.hypot(v[0], v[1], v[2]);
-      return [v[0] / n, v[1] / n, v[2] / n];
-    });
-    const icoEdges = [];
-    for (let i = 0; i < icoPts.length; i++) {
-      for (let j = i + 1; j < icoPts.length; j++) {
-        const d = Math.hypot(icoPts[i][0] - icoPts[j][0], icoPts[i][1] - icoPts[j][1], icoPts[i][2] - icoPts[j][2]);
-        if (d < 1.15) icoEdges.push([i, j]);
+    ].map((v) => new THREE.Vector3(v[0], v[1], v[2]).normalize());
+    const rotToPole = new THREE.Quaternion().setFromUnitVectors(rawIco[0], new THREE.Vector3(0, 1, 0));
+    const portDirs = rawIco.map((v) => v.clone().applyQuaternion(rotToPole).normalize());
+    // Map each meridian it = 0..11 to a port direction
+    const icoPts = portDirs.map((v) => [v.x, v.y, v.z]);
+
+    function resetEmbryo() {
+      gEdges.fill(G_INIT);
+      for (let i = 0; i < N; i++) {
+        pRe[i] = 0.03 * Math.sin(i * 1.73);
+        pIm[i] = 0.03 * Math.cos(i * 2.11);
+        mRe[i] = 0.03 * Math.cos(i * 1.37);
+        mIm[i] = -0.03 * Math.sin(i * 1.91);
       }
     }
+    resetEmbryo();
 
-    // 16 Semantic Cortex patch nodes in two tilted orbital rings
-    const cortexPts = [];
-    for (let i = 0; i < 16; i++) {
-      const ang = (i / 16) * Math.PI * 2;
-      const tilt = (i % 2 === 0 ? 0.24 : -0.24);
-      cortexPts.push([Math.cos(ang), Math.sin(ang) * Math.sin(tilt), Math.sin(ang) * Math.cos(tilt)]);
-    }
-
-    let scene = 'normal';
+    let sceneMode = 'embryo';
+    let viewMode = 'assembled'; // 'assembled' | 'exploded' | 'torus'
     let focusOrgan = 'all';
-    let exploded = false;
+    let showLabels = true;
+    let pulseBurst = 0;
+    const portPulse = new Float32Array(N_TH);
     let explodeMix = 0;
-    let yaw = 0.55;
-    let pitch = 0.34;
-    let dragActive = false;
-    let lastX = 0;
-    let lastY = 0;
+    let explodedTarget = 0;
+    let knowingMix = 0;
     let simTime = 0;
+    let stepTick = 0;
     let lastFrameTs = performance.now();
 
     const prefersReduced =
@@ -338,6 +544,22 @@ const { id = 'home-organism-3d' } = Astro.props;
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let paused = Boolean(prefersReduced);
+
+    const STORIES = {
+      embryo: '<strong>1. Awakening:</strong> Every pathway begins open and uniform. As gentle signals enter the twelve golden ports on the outer sphere, waves illuminate the violet mental map above, spiral counter-rotating currents through the toroidal heart below, and shape lasting pathways from real experience.',
+      pulse: '<strong>2. Noticing:</strong> Imagine a bird crossing your window. A sharp signal strikes the outer ports &mdash; instead of recalculating the whole mind, the blazing white-gold <em>Attention Seam</em> glides right to the surprise and channels energy up the central helix.',
+      blackout: '<strong>3. Eyes Closed:</strong> Close your eyes and count to five. Even when all twelve outer ports go dark, the counter-rotating <em>Toroidal Heart</em> keeps beating steadily &mdash; carrying your inner sense of time and memory unbroken through total silence.',
+      illusion: '<strong>4. Illusion Caught:</strong> A smooth mirage can feel completely peaceful inside your head. The top <em>Truth Gate</em> flares crimson and freezes structural growth before a false story can harden into belief &mdash; because feeling sure is never the same as being right.',
+      knowing: '<strong>5. From Thinking Into Knowing:</strong> Remember riding a bicycle once you truly understood balance? The <em>Truth Gate</em> glows serene emerald, verified golden crystal pathways lock into place inside the core, turbulence softens into quiet harmony, and effortful searching becomes calm, direct knowing.'
+    };
+
+    const ORGAN_STORIES = {
+      senses: '<strong>12-Port Senses (Your Eyes, Ears &amp; Skin):</strong> Twelve machined golden ports surround the organism in 360&deg;. Reality enters holographically &mdash; so even if half the senses are obscured, the inner picture holds together. <em>Try clicking any golden port on the sphere!</em>',
+      cortex: '<strong>Mental Map (Your Worldview):</strong> The luminous violet canopy feels tension whenever expectations disagree with reality. When an old map truly runs out of room, PRIME reshapes its geometry rather than forcing the wrong framing harder.',
+      heart: '<strong>Toroidal Heart (Your Heartbeat &amp; Inner Clock):</strong> Two counter-rotating gold and cyan wave streams keep continuous time alive in silence and open rhythmic phase windows so the right thoughts meet cleanly without noise.',
+      seam: '<strong>Attention Seam (Your Spotlight of Presence):</strong> The blazing white-gold arc tracks the exact meridian where surprise is sharpest &mdash; waking only what changed while keeping the rest of the mind calm and still.',
+      gate: '<strong>External Truth Gate (Your Radical Honesty):</strong> Sitting cleanly outside the mind, this independent check certifies real understanding into permanent knowing and humbly seals off illusions or dead ends.'
+    };
 
     function syncPause() {
       if (!pauseBtn) return;
@@ -347,333 +569,1596 @@ const { id = 'home-organism-3d' } = Astro.props;
     }
     syncPause();
 
-    function applySceneUI() {
-      const sc = SCENES[scene];
-      if (storyEl) storyEl.innerHTML = sc.story;
-      if (statAwake) statAwake.innerHTML = sc.awake;
-      if (statHeart) statHeart.innerHTML = sc.heart;
-      if (statGate) statGate.innerHTML = sc.gate;
-      if (statTokens) statTokens.innerHTML = sc.tokens;
-    }
-    applySceneUI();
+    function stepPDE() {
+      stepTick += 1;
+      const isBlackout = sceneMode === 'blackout';
+      const isKnowing = sceneMode === 'knowing';
+      const gateOk = sceneMode !== 'illusion';
+      uExtRe.fill(0);
+      uExtIm.fill(0);
+      if (!isBlackout) {
+        const t = stepTick * (isKnowing ? 0.09 : 0.14);
+        const ampScale = isKnowing ? 0.58 : 1.0;
+        const x3 = 0.65 * Math.sin(t) * ampScale;
+        const y3 = 0.65 * Math.cos(t) * ampScale;
+        const z3 = 0.35 * Math.sin(0.55 * t + 0.5) * ampScale;
+        const sgn = sceneMode === 'illusion' ? -1.0 : 1.0;
+        for (let it = 0; it < N_TH; it++) {
+          const p = icoPts[it];
+          const drv = sgn * (p[0] * x3 + p[1] * y3 + p[2] * z3);
+          const idx = it * N_PH;
+          uExtRe[idx] = 1.45 * drv;
+          uExtIm[idx] = 0.45 * sgn * Math.cos(t + it * 0.5) * ampScale;
+          if (pulseBurst > 0.05 && (it === 2 || it === 8)) {
+            uExtRe[idx] += 2.6 * pulseBurst * (it === 2 ? 1 : -1);
+            uExtIm[idx] += 1.9 * pulseBurst;
+          }
+          if (portPulse[it] > 0.02) {
+            uExtRe[idx] += 3.1 * portPulse[it];
+            uExtIm[idx] += 2.1 * portPulse[it];
+          }
+        }
+      } else {
+        for (let it = 0; it < N_TH; it++) {
+          if (portPulse[it] > 0.02) {
+            const idx = it * N_PH;
+            uExtRe[idx] += 2.8 * portPulse[it];
+            uExtIm[idx] += 1.8 * portPulse[it];
+          }
+        }
+      }
+      pulseBurst *= 0.92;
+      for (let it = 0; it < N_TH; it++) portPulse[it] *= 0.91;
 
-    root.querySelectorAll('[data-scene]').forEach((btn) => {
+      lapPRe.fill(0); lapPIm.fill(0); lapMRe.fill(0); lapMIm.fill(0);
+      for (let e = 0; e < E; e++) {
+        const u = edgeU[e], v = edgeV[e], g = gEdges[e];
+        const c = twCos[e], s = twSin[e];
+
+        const svpRe = sqrtRho[v] * pRe[v], svpIm = sqrtRho[v] * pIm[v];
+        const supRe = sqrtRho[u] * pRe[u], supIm = sqrtRho[u] * pIm[u];
+        const rotVpRe = c * svpRe - s * svpIm, rotVpIm = c * svpIm + s * svpRe;
+        const rotUpRe = c * supRe + s * supIm, rotUpIm = c * supIm - s * supRe;
+        lapPRe[u] += g * (rotVpRe - supRe); lapPIm[u] += g * (rotVpIm - supIm);
+        lapPRe[v] += g * (rotUpRe - svpRe); lapPIm[v] += g * (rotUpIm - svpIm);
+
+        const svmRe = sqrtRho[v] * mRe[v], svmIm = sqrtRho[v] * mIm[v];
+        const sumRe = sqrtRho[u] * mRe[u], sumIm = sqrtRho[u] * mIm[u];
+        const rotVmRe = c * svmRe + s * svmIm, rotVmIm = c * svmIm - s * svmRe;
+        const rotUmRe = c * sumRe - s * sumIm, rotUmIm = c * sumIm + s * sumRe;
+        lapMRe[u] += g * (rotVmRe - sumRe); lapMIm[u] += g * (rotVmIm - sumIm);
+        lapMRe[v] += g * (rotUmRe - svmRe); lapMIm[v] += g * (rotUmIm - svmIm);
+      }
+
+      let maxJ = 0, sumJ = 0, xCount = 0;
+      let peakShearNode = 0;
+      for (let i = 0; i < N; i++) {
+        const mp = Math.hypot(pRe[i], pIm[i]);
+        const mm = Math.hypot(mRe[i], mIm[i]);
+        const cosAl = (pRe[i] * mRe[i] + pIm[i] * mIm[i]) / (mp * mm + 1e-9);
+        const en = mp * mp + mm * mm;
+        const ji = 0.5 * (1.0 - cosAl) * en;
+        shearJ[i] = ji;
+        sumJ += ji;
+        if (ji > maxJ) {
+          maxJ = ji;
+          peakShearNode = i;
+        }
+        if (ji >= J_CRIT) xCount += 1;
+
+        const kap = 0.90 / (1.0 + Math.exp(-10.0 * (ji - J_CRIT)));
+        const lpRe = lapPRe[i] * invSqrtRho[i], lpIm = lapPIm[i] * invSqrtRho[i];
+        const lmRe = lapMRe[i] * invSqrtRho[i], lmIm = lapMIm[i] * invSqrtRho[i];
+
+        const dpRe = -gamma[i] * pRe[i] - omega[i] * pIm[i] + lpRe + kap * mRe[i] + uExtRe[i];
+        const dpIm = -gamma[i] * pIm[i] + omega[i] * pRe[i] + lpIm + kap * mIm[i] + uExtIm[i];
+        const dmRe = -gamma[i] * mRe[i] + omega[i] * mIm[i] + lmRe - kap * pRe[i] - uExtRe[i];
+        const dmIm = -gamma[i] * mIm[i] - omega[i] * mRe[i] + lmIm - kap * pIm[i] + uExtIm[i];
+
+        let npRe = pRe[i] + DT * dpRe, npIm = pIm[i] + DT * dpIm;
+        let nmRe = mRe[i] + DT * dmRe, nmIm = mIm[i] + DT * dmIm;
+        const nmp = Math.hypot(npRe, npIm), nmm = Math.hypot(nmRe, nmIm);
+        if (nmp > 3.2) { npRe *= 3.2 / nmp; npIm *= 3.2 / nmp; }
+        if (nmm > 3.2) { nmRe *= 3.2 / nmm; nmIm *= 3.2 / nmm; }
+        pRe[i] = npRe; pIm[i] = npIm;
+        mRe[i] = nmRe; mIm[i] = nmIm;
+      }
+
+      nodeGMean.fill(0);
+      let tensionSum = 0, poyntingSum = 0, gSum = 0;
+      for (let e = 0; e < E; e++) {
+        const u = edgeU[e], v = edgeV[e], g = gEdges[e];
+        const dp2 = (pRe[u] - pRe[v]) ** 2 + (pIm[u] - pIm[v]) ** 2;
+        tensionSum += g * dp2;
+        const pyP = pRe[u] * pIm[v] - pIm[u] * pRe[v];
+        const pyM = mRe[u] * mIm[v] - mIm[u] * mRe[v];
+        poyntingSum += g * Math.abs(pyP - pyM);
+
+        if (gateOk && !isBlackout) {
+          const align = Math.max(0, pRe[u] * pRe[v] + pIm[u] * pIm[v] + mRe[u] * mRe[v] + mIm[u] * mIm[v]);
+          const dg = DT * (0.95 * align - 0.04 * (g - G_MIN));
+          gEdges[e] = Math.max(G_MIN, Math.min(G_MAX, g + dg));
+        }
+        gSum += gEdges[e];
+        nodeGMean[u] += gEdges[e];
+        nodeGMean[v] += gEdges[e];
+      }
+      for (let i = 0; i < N; i++) {
+        nodeGMean[i] /= Math.max(1, nodeDeg[i]);
+      }
+
+      const gMean = gSum / E;
+      let gVar = 0;
+      for (let e = 0; e < E; e++) gVar += (gEdges[e] - gMean) ** 2;
+      const gCV = Math.sqrt(gVar / E) / Math.max(1e-9, gMean);
+
+      const feel = tensionSum / E + sumJ / N;
+      const move = poyntingSum / E;
+      const xPct = (xCount / N) * 100;
+
+      if (stFeel) stFeel.textContent = isKnowing ? `${feel.toFixed(2)} · Calm` : feel.toFixed(2);
+      if (stMove) stMove.textContent = isBlackout ? `${move.toFixed(2)} · Unbroken` : move.toFixed(2);
+      if (stChar) stChar.textContent = maxJ > 0.14 ? `${maxJ.toFixed(2)} · Active` : `${maxJ.toFixed(2)} · Quiet`;
+      if (stMorph) {
+        if (!gateOk) {
+          stMorph.textContent = 'Protected · Frozen';
+        } else if (isKnowing) {
+          stMorph.textContent = 'Crystallized';
+        } else if (gCV > 0.35) {
+          stMorph.textContent = 'Organs Formed';
+        } else {
+          stMorph.textContent = 'Self-Organizing';
+        }
+      }
+      if (gatePill) {
+        gatePill.textContent = !gateOk
+          ? 'TRUTH GATE · ILLUSION BLOCKED'
+          : (isKnowing ? 'TRUTH GATE · VERIFIED KNOWING' : 'TRUTH GATE · OPEN & LEARNING');
+        gatePill.classList.toggle('gate-open', gateOk);
+        gatePill.classList.toggle('gate-frozen', !gateOk);
+      }
+
+      const peakTheta = (Math.floor(peakShearNode / N_PH) / N_TH) * Math.PI * 2;
+      return { feel, move, maxJ, xPct, gCV, gateOk, peakTheta };
+    }
+
+    // =========================================================================
+    // 2. WebGL / Three.js Cinema-Grade Organism Stage
+    // =========================================================================
+    let renderer, composer, bloomPass, controls, camera, scene;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.02;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+    } catch (err) {
+      if (fallbackEl) fallbackEl.hidden = false;
+      return;
+    }
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x02040a);
+    scene.fog = new THREE.FogExp2(0x02040a, 0.032);
+
+    const rect0 = canvas.getBoundingClientRect();
+    const initW = Math.max(300, Math.round(rect0.width || 900));
+    const initH = initW < 580 ? 400 : 575;
+    camera = new THREE.PerspectiveCamera(40, initW / initH, 0.1, 80);
+    camera.position.set(0.0, 0.58, 8.05);
+
+    controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.065;
+    controls.enablePan = false;
+    controls.enableZoom = false;
+    controls.minDistance = 2.4;
+    controls.maxDistance = 18.5;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.38;
+    controls.target.set(0, 0.06, 0);
+
+    let camAnimating = false;
+    const camGoalPos = camera.position.clone();
+    const camGoalTarget = controls.target.clone();
+    controls.addEventListener('start', () => {
+      camAnimating = false;
+    });
+
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.48, 0.36, 0.58);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    function handleResize() {
+      const r = canvas.getBoundingClientRect();
+      const w = Math.max(280, Math.round(r.width || 900));
+      const isFS = document.fullscreenElement === root;
+      const h = isFS ? Math.max(420, Math.round(window.innerHeight * 0.68)) : (w < 580 ? 400 : 575);
+      canvas.style.height = `${h}px`;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+    }
+    handleResize();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => handleResize()).observe(canvas);
+    }
+
+    // Procedural soft glowing orb texture (zero external image files)
+    function makeGlowTexture(innerHex, midHex) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(64, 64, 1, 64, 64, 64);
+      grad.addColorStop(0.0, innerHex);
+      grad.addColorStop(0.22, midHex);
+      grad.addColorStop(0.55, 'rgba(0,0,0,0.12)');
+      grad.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const goldGlowTex = makeGlowTexture('rgba(255,252,235,1)', 'rgba(255,198,86,0.72)');
+    const cyanGlowTex = makeGlowTexture('rgba(240,253,255,1)', 'rgba(56,216,255,0.72)');
+    const violetGlowTex = makeGlowTexture('rgba(252,235,255,1)', 'rgba(182,102,255,0.72)');
+    const whiteGlowTex = makeGlowTexture('rgba(255,255,255,1)', 'rgba(255,236,178,0.85)');
+
+    // Lights for metallic machined ports & crystals
+    scene.add(new THREE.AmbientLight(0x1e293b, 0.9));
+    const keyLight = new THREE.PointLight(0xffcf70, 5.5, 22);
+    keyLight.position.set(4.5, 5.2, 5.5);
+    scene.add(keyLight);
+    const rimCyanLight = new THREE.PointLight(0x38bdf8, 3.8, 20);
+    rimCyanLight.position.set(-5.0, -3.5, -3.5);
+    scene.add(rimCyanLight);
+    const coreVioletLight = new THREE.PointLight(0xa855f7, 3.2, 16);
+    coreVioletLight.position.set(0, 1.5, 0);
+    scene.add(coreVioletLight);
+
+    // Subtle deep-space starfield backdrop
+    {
+      const starCount = 320;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const rad = 12 + Math.random() * 18;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        starPos[i * 3] = rad * Math.sin(ph) * Math.cos(th);
+        starPos[i * 3 + 1] = rad * Math.cos(ph);
+        starPos[i * 3 + 2] = rad * Math.sin(ph) * Math.sin(th);
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      const starMat = new THREE.PointsMaterial({
+        size: 0.14,
+        map: goldGlowTex,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      scene.add(new THREE.Points(starGeo, starMat));
+    }
+
+    // Master Organism Root
+    const organismRoot = new THREE.Group();
+    scene.add(organismRoot);
+
+    // =========================================================================
+    // 3. Outer 12-Port Translucent Hex-Glass Sphere (Upper & Lower Domes)
+    // =========================================================================
+    const R_SPHERE = 2.62;
+    const upperDomeGroup = new THREE.Group();
+    const lowerDomeGroup = new THREE.Group();
+    organismRoot.add(upperDomeGroup, lowerDomeGroup);
+
+    const sphereShaderUniforms = {
+      uTime: { value: 0 },
+      uBlackout: { value: 0 },
+      uGateOk: { value: 1.0 }
+    };
+
+    function createHexDomeMaterial() {
+      return new THREE.ShaderMaterial({
+        uniforms: sphereShaderUniforms,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          varying vec3 vNormalW;
+          varying vec3 vPosW;
+          varying vec3 vLocal;
+          void main() {
+            vLocal = position;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vPosW = wp.xyz;
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uBlackout;
+          uniform float uGateOk;
+          varying vec3 vNormalW;
+          varying vec3 vPosW;
+          varying vec3 vLocal;
+
+          float hexDist(vec2 p) {
+            p = abs(p);
+            float c = dot(p, normalize(vec2(1.0, 1.7320508)));
+            return max(c, p.x);
+          }
+
+          vec2 hexEdgeMask(vec2 uv) {
+            vec2 r = vec2(1.0, 1.7320508);
+            vec2 h = r * 0.5;
+            vec2 a = mod(uv, r) - h;
+            vec2 b = mod(uv - h, r) - h;
+            vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+            float d = 0.5 - hexDist(gv);
+            float line = 1.0 - smoothstep(0.008, 0.026, d);
+            float glow = 1.0 - smoothstep(0.0, 0.08, d);
+            return vec2(line, glow);
+          }
+
+          void main() {
+            vec3 N = normalize(vNormalW);
+            vec3 V = normalize(cameraPosition - vPosW);
+            float fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 3.0);
+
+            vec3 dir = normalize(vLocal);
+            float az = atan(dir.z, dir.x);
+            float lat = asin(clamp(dir.y, -0.999, 0.999));
+            vec2 hexUV = vec2(az * 2.75, lat * 5.2);
+            vec2 hx = hexEdgeMask(hexUV);
+
+            // Fade hex pinching smoothly right near exact poles where metal ports sit
+            float poleFade = smoothstep(0.05, 0.34, 1.0 - abs(dir.y));
+            float rimCut = 1.0 - smoothstep(0.0, 0.028, abs(dir.y));
+
+            vec3 goldCol = vec3(0.96, 0.72, 0.30);
+            vec3 cyanCol = vec3(0.24, 0.74, 0.98);
+            vec3 tint = mix(cyanCol, goldCol, 0.58 + 0.42 * sin(az * 3.0 + uTime * 0.6));
+
+            float signalBoost = mix(1.0, 0.35, uBlackout);
+            float hexSignal = (hx.x * 0.42 + hx.y * 0.07) * poleFade;
+            vec3 col = tint * hexSignal * (0.30 + 0.65 * fresnel) * signalBoost;
+            col += vec3(0.20, 0.46, 0.90) * fresnel * 0.22 * signalBoost;
+            col += goldCol * rimCut * 0.22;
+            if (uGateOk < 0.5) {
+              col = mix(col, vec3(0.95, 0.20, 0.38) * (fresnel * 0.45 + hexSignal * 0.35), 0.42);
+            }
+
+            float alpha = clamp(hexSignal * 0.36 + fresnel * 0.24 + rimCut * 0.20, 0.0, 0.46);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `
+      });
+    }
+
+    const domeMat = createHexDomeMaterial();
+    const upperHemGeo = new THREE.SphereGeometry(R_SPHERE, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    const lowerHemGeo = new THREE.SphereGeometry(R_SPHERE, 64, 32, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5);
+    upperDomeGroup.add(new THREE.Mesh(upperHemGeo, domeMat));
+    lowerDomeGroup.add(new THREE.Mesh(lowerHemGeo, domeMat));
+
+    // Delicate geodesic rim rings at equator cut of each dome
+    const rimMat = new THREE.MeshBasicMaterial({
+      color: 0xe5b967,
+      transparent: true,
+      opacity: 0.18,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const upperEquaRim = new THREE.Mesh(new THREE.TorusGeometry(R_SPHERE, 0.011, 10, 88), rimMat);
+    upperEquaRim.rotation.x = Math.PI * 0.5;
+    upperDomeGroup.add(upperEquaRim);
+    const lowerEquaRim = new THREE.Mesh(new THREE.TorusGeometry(R_SPHERE, 0.011, 10, 88), rimMat);
+    lowerEquaRim.rotation.x = Math.PI * 0.5;
+    lowerDomeGroup.add(lowerEquaRim);
+
+    // 12 Machined Golden Icosahedral Ports
+    const portGoldBezelGeo = new THREE.TorusGeometry(0.275, 0.042, 16, 40);
+    const portInnerRingGeo = new THREE.TorusGeometry(0.185, 0.016, 12, 32);
+    const portLensGeo = new THREE.CircleGeometry(0.18, 28);
+    const portOuterMat = new THREE.MeshStandardMaterial({
+      color: 0xf5c869,
+      metalness: 0.86,
+      roughness: 0.2,
+      emissive: 0x6b450f,
+      emissiveIntensity: 0.55
+    });
+    const portLensMat = new THREE.MeshBasicMaterial({
+      color: 0x091428,
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide
+    });
+
+    const portEntries = [];
+    const clickablePortMeshes = [];
+    const filamentEntries = [];
+    const filamentGroup = new THREE.Group();
+    organismRoot.add(filamentGroup);
+
+    portDirs.forEach((dir, idx) => {
+      const pHolder = new THREE.Group();
+      pHolder.position.copy(dir).multiplyScalar(R_SPHERE + 0.01);
+      pHolder.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+
+      const bezel = new THREE.Mesh(portGoldBezelGeo, portOuterMat);
+      const innerMat = new THREE.MeshBasicMaterial({
+        color: 0xffe49e,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending
+      });
+      const innerRing = new THREE.Mesh(portInnerRingGeo, innerMat);
+      innerRing.position.z = 0.01;
+      const lens = new THREE.Mesh(portLensGeo, portLensMat);
+      lens.position.z = -0.01;
+
+      // Invisible generous hit-target disc so visitors can effortlessly click any port
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 10, 10),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.userData.portIdx = idx;
+      clickablePortMeshes.push(hitMesh);
+
+      const glowSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: goldGlowTex,
+          color: 0xffd578,
+          transparent: true,
+          opacity: 0.55,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      glowSprite.scale.set(0.68, 0.68, 0.68);
+      glowSprite.position.z = 0.025;
+
+      pHolder.add(bezel, innerRing, lens, glowSprite, hitMesh);
+      if (dir.y >= -0.05) {
+        upperDomeGroup.add(pHolder);
+      } else {
+        lowerDomeGroup.add(pHolder);
+      }
+      portEntries.push({ idx, holder: pHolder, dir, innerMat, glowSprite });
+
+      // Curved translucent nerve filament bridging outer port -> inner cortex/heart core
+      const startPt = dir.clone().multiplyScalar(R_SPHERE - 0.05);
+      const midPt = dir.clone().multiplyScalar(R_SPHERE * 0.56).add(new THREE.Vector3(0, dir.y >= 0 ? 0.32 : -0.26, 0));
+      const endPt = new THREE.Vector3(dir.x * 0.55, dir.y >= 0 ? 0.85 : -0.68, dir.z * 0.55);
+      const fCurve = new THREE.QuadraticBezierCurve3(startPt, midPt, endPt);
+      const fMat = new THREE.MeshBasicMaterial({
+        color: dir.y >= 0 ? 0xffe49e : 0x56dcf8,
+        transparent: true,
+        opacity: 0.05,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const fMesh = new THREE.Mesh(new THREE.TubeGeometry(fCurve, 22, 0.0085, 6, false), fMat);
+      filamentGroup.add(fMesh);
+      const pulseOrb = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: whiteGlowTex,
+          color: 0xffe9a8,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      pulseOrb.scale.set(0.24, 0.24, 0.24);
+      filamentGroup.add(pulseOrb);
+      filamentEntries.push({ idx, curve: fCurve, mat: fMat, orb: pulseOrb });
+    });
+
+    // External Truth GATE Zenith Ring (attaches to upper dome zenith)
+    const gateGroup = new THREE.Group();
+    gateGroup.position.set(0, R_SPHERE + 0.22, 0);
+    gateGroup.rotation.x = Math.PI * 0.5;
+    upperDomeGroup.add(gateGroup);
+
+    const gateMainMat = new THREE.MeshBasicMaterial({
+      color: 0x34d399,
+      transparent: true,
+      opacity: 0.78,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const gateHaloMat = new THREE.MeshBasicMaterial({
+      color: 0xe5b967,
+      transparent: true,
+      opacity: 0.45,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    gateGroup.add(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.015, 12, 48), gateMainMat));
+    gateGroup.add(new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.009, 10, 48), gateHaloMat));
+
+    // =========================================================================
+    // 4. Upper Hemisphere: Volumetric Violet Semantic Cortex Nebula + Geodesic Lattice
+    // =========================================================================
+    const cortexGroup = new THREE.Group();
+    cortexGroup.position.set(0, 0.88, 0);
+    organismRoot.add(cortexGroup);
+
+    // Sculpt organic cortical geometry + store morph positions for geodesic cutaway mode
+    const cortexBaseGeo = new THREE.IcosahedronGeometry(1.12, 4);
+    const cPos = cortexBaseGeo.attributes.position;
+    const organicPos = new Float32Array(cPos.array.length);
+    const geoSpherePos = new Float32Array(cPos.array.length);
+    const currentCortexPos = cPos.array;
+
+    for (let i = 0; i < cPos.count; i++) {
+      const vx = cPos.getX(i), vy = cPos.getY(i), vz = cPos.getZ(i);
+      const r = Math.hypot(vx, vy, vz);
+      const nx = vx / r, ny = vy / r, nz = vz / r;
+      // Wide bilateral cortical lobes slightly flattened beneath
+      const sulci = 1.0 + 0.08 * Math.sin(nx * 7.2 + nz * 4.5) * Math.cos(ny * 5.8 - nx * 3.1)
+                       + 0.045 * Math.cos(nz * 9.0 + ny * 6.0);
+      const lobeW = 1.18 * sulci;
+      const lobeH = ny > 0 ? 0.78 * sulci : 0.44 * sulci;
+      const ox = nx * lobeW;
+      const oy = ny * lobeH;
+      const oz = nz * 1.02 * sulci;
+      organicPos[i * 3] = ox;
+      organicPos[i * 3 + 1] = oy;
+      organicPos[i * 3 + 2] = oz;
+
+      // Exploded cutaway geodesic sphere radius 0.76
+      geoSpherePos[i * 3] = nx * 0.76;
+      geoSpherePos[i * 3 + 1] = ny * 0.76;
+      geoSpherePos[i * 3 + 2] = nz * 0.76;
+
+      currentCortexPos[i * 3] = ox;
+      currentCortexPos[i * 3 + 1] = oy;
+      currentCortexPos[i * 3 + 2] = oz;
+    }
+    cortexBaseGeo.computeVertexNormals();
+
+    const cortexUniforms = {
+      uTime: { value: 0 },
+      uFeeling: { value: 0.35 },
+      uExplode: { value: 0.0 }
+    };
+
+    const cortexShaderMat = new THREE.ShaderMaterial({
+      uniforms: cortexUniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec3 vN;
+        varying vec3 vW;
+        varying vec3 vL;
+        void main() {
+          vL = position;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vW = wp.xyz;
+          vN = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uFeeling;
+        uniform float uExplode;
+        varying vec3 vN;
+        varying vec3 vW;
+        varying vec3 vL;
+        void main() {
+          vec3 N = normalize(vN);
+          vec3 V = normalize(cameraPosition - vW);
+          float fres = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 1.9);
+          float neb = 0.5 + 0.5 * sin(vL.x * 5.2 + uTime * 1.1) * cos(vL.z * 5.5 - uTime * 0.8);
+          vec3 deepViolet = vec3(0.32, 0.08, 0.78);
+          vec3 brightLavender = vec3(0.74, 0.34, 1.0);
+          vec3 col = mix(deepViolet, brightLavender, 0.40 * neb + 0.60 * fres);
+          float energy = clamp(0.45 + uFeeling * 0.65, 0.38, 1.05);
+          float alpha = clamp((0.08 + 0.34 * fres + 0.09 * neb) * (0.72 + 0.28 * uExplode), 0.0, 0.46);
+          gl_FragColor = vec4(col * energy, alpha);
+        }
+      `
+    });
+    const cortexCloudMesh = new THREE.Mesh(cortexBaseGeo, cortexShaderMat);
+    cortexGroup.add(cortexCloudMesh);
+
+    // Geodesic synaptic cage + 42 glowing cortical hub sprites driven by equatorial PDE energy
+    const cortexLatticeGeo = new THREE.IcosahedronGeometry(0.92, 2);
+    const cortexWire = new THREE.LineSegments(
+      new THREE.WireframeGeometry(cortexLatticeGeo),
+      new THREE.LineBasicMaterial({
+        color: 0xc084fc,
+        transparent: true,
+        opacity: 0.44,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    cortexWire.scale.set(1.16, 0.76, 1.02);
+    cortexGroup.add(cortexWire);
+
+    const cortexNodes = [];
+    {
+      const latPos = cortexLatticeGeo.attributes.position;
+      const seenV = new Set();
+      for (let i = 0; i < latPos.count; i++) {
+        const vx = latPos.getX(i), vy = latPos.getY(i), vz = latPos.getZ(i);
+        const key = `${vx.toFixed(2)},${vy.toFixed(2)},${vz.toFixed(2)}`;
+        if (seenV.has(key)) continue;
+        seenV.add(key);
+        const spMat = new THREE.SpriteMaterial({
+          map: violetGlowTex,
+          color: 0xe8b4ff,
+          transparent: true,
+          opacity: 0.6,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const sp = new THREE.Sprite(spMat);
+        sp.position.set(vx, vy, vz);
+        sp.scale.set(0.19, 0.19, 0.19);
+        cortexWire.add(sp);
+        cortexNodes.push({ sprite: sp, pdeIdx: (cortexNodes.length * 2) % N });
+      }
+    }
+
+    // =========================================================================
+    // 5. Lower Hemisphere: Luminous Hexagonal Pinched Torus + Waves + 5/7 + Seam
+    // =========================================================================
+    const torusGroup = new THREE.Group();
+    torusGroup.position.set(0, -0.68, 0);
+    organismRoot.add(torusGroup);
+
+    const T_R = 1.24;
+    const T_rBase = 0.41;
+    function torusPoint(theta, phi, extraRadius = 0) {
+      // Pinched throat: inner radius shrinks softly (pinch factor), vertical oval ratio 0.90
+      const pinch = 0.84 + 0.16 * Math.cos(phi);
+      const rTube = (T_rBase + extraRadius) * pinch;
+      const rad = Math.max(0.24, T_R + rTube * Math.cos(phi));
+      return new THREE.Vector3(
+        rad * Math.cos(theta),
+        0.92 * rTube * Math.sin(phi),
+        rad * Math.sin(theta)
+      );
+    }
+
+    // Build smooth parametric pinched torus geometry
+    const SEG_TH = 120;
+    const SEG_PH = 44;
+    const torusGeo = new THREE.BufferGeometry();
+    {
+      const verts = [];
+      const uvs = [];
+      const indices = [];
+      for (let it = 0; it <= SEG_TH; it++) {
+        const u = it / SEG_TH;
+        const th = u * Math.PI * 2;
+        for (let ip = 0; ip <= SEG_PH; ip++) {
+          const v = ip / SEG_PH;
+          const ph = v * Math.PI * 2;
+          const pt = torusPoint(th, ph);
+          verts.push(pt.x, pt.y, pt.z);
+          uvs.push(u, v);
+        }
+      }
+      for (let it = 0; it < SEG_TH; it++) {
+        for (let ip = 0; ip < SEG_PH; ip++) {
+          const a = it * (SEG_PH + 1) + ip;
+          const b = (it + 1) * (SEG_PH + 1) + ip;
+          const c = (it + 1) * (SEG_PH + 1) + (ip + 1);
+          const d = it * (SEG_PH + 1) + (ip + 1);
+          indices.push(a, b, d, b, c, d);
+        }
+      }
+      torusGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      torusGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      torusGeo.setIndex(indices);
+      torusGeo.computeVertexNormals();
+    }
+
+    // Live 12x8 PDE state texture (R = gEdges, G = |psi+|, B = |psi-|, A = shearJ)
+    const pdeData = new Uint8Array(N_TH * N_PH * 4);
+    const pdeTex = new THREE.DataTexture(pdeData, N_TH, N_PH, THREE.RGBAFormat);
+    pdeTex.magFilter = THREE.LinearFilter;
+    pdeTex.minFilter = THREE.LinearFilter;
+    pdeTex.wrapS = THREE.RepeatWrapping;
+    pdeTex.wrapT = THREE.RepeatWrapping;
+    pdeTex.needsUpdate = true;
+
+    const torusUniforms = {
+      uPDE: { value: pdeTex },
+      uTime: { value: 0 },
+      uBlackout: { value: 0 }
+    };
+
+    const torusShaderMat = new THREE.ShaderMaterial({
+      uniforms: torusUniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vN;
+        varying vec3 vW;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vW = wp.xyz;
+          vN = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uPDE;
+        uniform float uTime;
+        uniform float uBlackout;
+        varying vec2 vUv;
+        varying vec3 vN;
+        varying vec3 vW;
+
+        float hexDist(vec2 p) {
+          p = abs(p);
+          float c = dot(p, normalize(vec2(1.0, 1.7320508)));
+          return max(c, p.x);
+        }
+
+          vec2 hexMask(vec2 uv) {
+          vec2 r = vec2(1.0, 1.7320508);
+          vec2 h = r * 0.5;
+          vec2 a = mod(uv, r) - h;
+          vec2 b = mod(uv - h, r) - h;
+          vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+          float d = 0.5 - hexDist(gv);
+          float edge = 1.0 - smoothstep(0.010, 0.042, d);
+          float halo = 1.0 - smoothstep(0.0, 0.10, d);
+          return vec2(edge, halo);
+        }
+
+        void main() {
+          vec3 N = normalize(vN);
+          vec3 V = normalize(cameraPosition - vW);
+          float fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.3);
+
+          // Sample live PDE field (g, |psi+|, |psi-|, shearJ)
+          vec4 pde = texture2D(uPDE, vUv);
+          float gNorm = pde.r;
+          float ampP = pde.g;
+          float ampM = pde.b;
+          float shear = pde.a;
+
+          // Tile crisp hexagonal lattice cleanly around torus (24 toroidal x 8 poloidal)
+          vec2 hx = hexMask(vec2(vUv.x * 24.0, vUv.y * 9.0));
+
+          vec3 baseGold = vec3(0.95, 0.68, 0.22);
+          vec3 cyanCol = vec3(0.14, 0.80, 0.98);
+          vec3 hotWhite = vec3(1.0, 0.92, 0.72);
+
+          // Pathway thickness grows brighter in gold as morphogenesis gNorm rises
+          float hexLine = hx.x * (0.36 + 0.78 * gNorm) + hx.y * (0.06 + 0.18 * gNorm);
+          vec3 hexColor = mix(baseGold * 0.68, vec3(0.98, 0.78, 0.34), gNorm);
+          hexColor = mix(hexColor, cyanCol, 0.28 * clamp(ampM - ampP + 0.25, 0.0, 1.0));
+          hexColor += hotWhite * shear * 0.82;
+
+          float rimMult = mix(1.0, 0.45, uBlackout);
+          vec3 col = hexColor * hexLine * (0.48 + 0.52 * fresnel)
+                   + vec3(0.18, 0.45, 0.85) * fresnel * 0.22 * rimMult
+                   + vec3(0.98, 0.76, 0.38) * shear * 0.38;
+
+          float alpha = clamp(hexLine * 0.55 + fresnel * 0.24 + shear * 0.24, 0.0, 0.68);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const torusShellMesh = new THREE.Mesh(torusGeo, torusShaderMat);
+    torusGroup.add(torusShellMesh);
+
+    // Rich dark obsidian inner torus occluder so foreground waves & 5/7 defects stay razor-sharp
+    const innerObsidianMat = new THREE.MeshBasicMaterial({
+      color: 0x020510,
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: true
+    });
+    torusGroup.add(new THREE.Mesh(torusGeo, innerObsidianMat));
+
+    // Signature 5/7 Topological Defect Pair (Glowing Cyan Pentagon beside Bright Gold Heptagon on outer torus rim)
+    function makeSurfacePolygonDefect(sides, centerTheta, centerPhi, angRadius, colorHex, glowTex) {
+      const grp = new THREE.Group();
+      const pts = [];
+      for (let k = 0; k < sides; k++) {
+        const a = (k / sides) * Math.PI * 2 + (sides === 5 ? 0.15 : -0.1);
+        const th = centerTheta + angRadius * Math.cos(a) * 0.92;
+        const ph = centerPhi + angRadius * Math.sin(a) * 1.55;
+        const p = torusPoint(th, ph, 0.022);
+        pts.push(p);
+
+        const orb = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color: colorHex,
+            transparent: true,
+            opacity: 0.95,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        orb.position.copy(p);
+        orb.scale.set(0.11, 0.11, 0.11);
+        grp.add(orb);
+      }
+      pts.push(pts[0].clone());
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.1);
+      const tubeGeo = new THREE.TubeGeometry(curve, sides * 10, 0.014, 8, false);
+      const tubeMat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: 0.98,
+        blending: THREE.AdditiveBlending
+      });
+      grp.add(new THREE.Mesh(tubeGeo, tubeMat));
+      return grp;
+    }
+
+    const defect5Group = makeSurfacePolygonDefect(5, 0.46, 0.16, 0.17, 0x22d3ee, cyanGlowTex);
+    const defect7Group = makeSurfacePolygonDefect(7, 0.80, 0.22, 0.21, 0xffcc4d, goldGlowTex);
+    torusGroup.add(defect5Group, defect7Group);
+
+    // Counter-Rotating Braided Wave Ribbons (psi_+ Gold & psi_- Cyan standing wave envelopes + orbiting beads)
+    function buildWaveStream(windSign, colorHex, glowTex, phaseShift) {
+      const grp = new THREE.Group();
+      const STEPS = 180;
+      const strandPts = [];
+      for (let s = 0; s < STEPS; s++) {
+        const u = s / STEPS;
+        const th = u * Math.PI * 2;
+        const ph = windSign * u * Math.PI * 6 + phaseShift;
+        strandPts.push(torusPoint(th, ph, 0.032));
+      }
+      const curve = new THREE.CatmullRomCurve3(strandPts, true);
+      const ribbonTube = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 220, 0.017, 8, true),
+        new THREE.MeshBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      grp.add(ribbonTube);
+
+      // Standing-wave glowing packet nodes along the helix (echoing reference image wave envelopes!)
+      const BEADS = 36;
+      const beads = [];
+      for (let b = 0; b < BEADS; b++) {
+        const u = b / BEADS;
+        const th = u * Math.PI * 2;
+        const ph = windSign * u * Math.PI * 6 + phaseShift;
+        const pos = torusPoint(th, ph, 0.038);
+        const sp = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color: colorHex,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        sp.position.copy(pos);
+        const env = 0.09 + 0.14 * Math.abs(Math.sin(u * Math.PI * 9));
+        sp.scale.set(env, env, env);
+        grp.add(sp);
+        beads.push({
+          sprite: sp,
+          u,
+          pdeIdx: (Math.floor(u * N_TH) * N_PH + (b % N_PH)) % N
+        });
+      }
+      return { grp, beads, ribbonTube };
+    }
+
+    const goldWaveStream = buildWaveStream(1, 0xffc64b, goldGlowTex, 0.0);
+    const cyanWaveStream = buildWaveStream(-1, 0x22e3ff, cyanGlowTex, Math.PI * 0.45);
+    torusGroup.add(goldWaveStream.grp, cyanWaveStream.grp);
+
+    // 220 Orbiting Counter-Rotating Helical Stream Sparks around the Torus
+    const TORUS_PARTICLES = 220;
+    const tPartPos = new Float32Array(TORUS_PARTICLES * 3);
+    const tPartCol = new Float32Array(TORUS_PARTICLES * 3);
+    const tPartMeta = [];
+    for (let i = 0; i < TORUS_PARTICLES; i++) {
+      const sign = i % 2 === 0 ? 1 : -1;
+      tPartMeta.push({
+        u: Math.random(),
+        speed: sign * (0.045 + Math.random() * 0.045),
+        phOff: Math.random() * Math.PI * 2,
+        rOff: 0.02 + Math.random() * 0.045,
+        sign
+      });
+      if (sign > 0) {
+        tPartCol[i * 3] = 1.0; tPartCol[i * 3 + 1] = 0.82; tPartCol[i * 3 + 2] = 0.36;
+      } else {
+        tPartCol[i * 3] = 0.20; tPartCol[i * 3 + 1] = 0.90; tPartCol[i * 3 + 2] = 1.0;
+      }
+    }
+    const tPartGeo = new THREE.BufferGeometry();
+    tPartGeo.setAttribute('position', new THREE.BufferAttribute(tPartPos, 3));
+    tPartGeo.setAttribute('color', new THREE.BufferAttribute(tPartCol, 3));
+    const tPartPoints = new THREE.Points(
+      tPartGeo,
+      new THREE.PointsMaterial({
+        size: 0.095,
+        map: whiteGlowTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    torusGroup.add(tPartPoints);
+
+    // Blazing White-Gold Cracked Moving Seam (tracks live PDE peak shearJ theta!)
+    const seamGroup = new THREE.Group();
+    torusGroup.add(seamGroup);
+    const seamCurvePts = [];
+    for (let k = 0; k < 44; k++) {
+      const ph = (k / 44) * Math.PI * 2;
+      seamCurvePts.push(torusPoint(0, ph, 0.036));
+    }
+    const seamCurve = new THREE.CatmullRomCurve3(seamCurvePts, true);
+    const seamCoreMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.98,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const seamHaloMat = new THREE.MeshBasicMaterial({
+      color: 0xffd166,
+      transparent: true,
+      opacity: 0.65,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    seamGroup.add(new THREE.Mesh(new THREE.TubeGeometry(seamCurve, 64, 0.020, 10, true), seamCoreMat));
+    seamGroup.add(new THREE.Mesh(new THREE.TubeGeometry(seamCurve, 64, 0.056, 10, true), seamHaloMat));
+
+    const seamFlareA = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: whiteGlowTex,
+        color: 0xfff8dc,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    seamFlareA.position.copy(torusPoint(0, 0.25, 0.04));
+    seamFlareA.scale.set(0.65, 0.65, 0.65);
+    seamGroup.add(seamFlareA);
+
+    const seamFlareB = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: goldGlowTex,
+        color: 0xffc857,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    seamFlareB.position.copy(torusPoint(0, -1.35, 0.04));
+    seamFlareB.scale.set(0.5, 0.5, 0.5);
+    seamGroup.add(seamFlareB);
+
+    // =========================================================================
+    // 6. Central Vertical Axis: Golden Merkaba + Double-Helix + Kathara Spine
+    // =========================================================================
+    const merkabaGroup = new THREE.Group();
+    merkabaGroup.position.set(0, -0.35, 0);
+    organismRoot.add(merkabaGroup);
+
+    const MERK_R = 0.54;
+    const tetUp = [
+      new THREE.Vector3(0, MERK_R, 0),
+      new THREE.Vector3(MERK_R * 0.943, -MERK_R * 0.333, 0),
+      new THREE.Vector3(-MERK_R * 0.471, -MERK_R * 0.333, MERK_R * 0.816),
+      new THREE.Vector3(-MERK_R * 0.471, -MERK_R * 0.333, -MERK_R * 0.816)
+    ];
+    const tetDown = tetUp.map((v) => new THREE.Vector3(v.x, -v.y, -v.z));
+    const merkGoldMat = new THREE.MeshBasicMaterial({
+      color: 0xf7cf74,
+      transparent: true,
+      opacity: 0.94,
+      blending: THREE.AdditiveBlending
+    });
+    const merkCyanMat = new THREE.MeshBasicMaterial({
+      color: 0x7be8ff,
+      transparent: true,
+      opacity: 0.62,
+      blending: THREE.AdditiveBlending
+    });
+
+    function addTetraEdges(verts, mat) {
+      for (let i = 0; i < 4; i++) {
+        for (let j = i + 1; j < 4; j++) {
+          const lineCurve = new THREE.LineCurve3(verts[i], verts[j]);
+          merkabaGroup.add(new THREE.Mesh(new THREE.TubeGeometry(lineCurve, 4, 0.011, 6, false), mat));
+        }
+        const orb = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: goldGlowTex,
+            color: 0xffe9aa,
+            transparent: true,
+            opacity: 0.88,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        orb.position.copy(verts[i]);
+        orb.scale.set(0.15, 0.15, 0.15);
+        merkabaGroup.add(orb);
+      }
+    }
+    addTetraEdges(tetUp, merkGoldMat);
+    addTetraEdges(tetDown, merkCyanMat);
+
+    // Radiant Core Sun at center of Merkaba / Pinched Throat
+    const coreSunSprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: whiteGlowTex,
+        color: 0xfff5d6,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    coreSunSprite.scale.set(0.68, 0.68, 0.68);
+    merkabaGroup.add(coreSunSprite);
+
+    // Kathara Fractal Skill Crystal Branches (subtle when assembled, unfold cleanly in Exploded Cutaway!)
+    const katharaBranchesGroup = new THREE.Group();
+    merkabaGroup.add(katharaBranchesGroup);
+    const kCrysMatCyan = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.72,
+      wireframe: true,
+      blending: THREE.AdditiveBlending
+    });
+    const kCrysMatViolet = new THREE.MeshBasicMaterial({
+      color: 0xc084fc,
+      transparent: true,
+      opacity: 0.72,
+      wireframe: true,
+      blending: THREE.AdditiveBlending
+    });
+    for (const sideSign of [-1, 1]) {
+      const armCurve = new THREE.LineCurve3(
+        new THREE.Vector3(sideSign * 0.45, 0, 0),
+        new THREE.Vector3(sideSign * 1.48, 0, 0)
+      );
+      katharaBranchesGroup.add(
+        new THREE.Mesh(new THREE.TubeGeometry(armCurve, 4, 0.009, 6, false), merkGoldMat)
+      );
+      for (let tier = 0; tier < 3; tier++) {
+        const xOff = sideSign * (0.76 + tier * 0.34);
+        const ySpan = 0.18 + tier * 0.11;
+        for (const ySign of [-1, 0, 1]) {
+          if (tier === 0 && ySign === 0) continue;
+          const sz = Math.max(0.06, 0.16 - tier * 0.035);
+          const crystal = new THREE.Mesh(
+            new THREE.OctahedronGeometry(sz, 0),
+            (tier + Math.abs(ySign)) % 2 === 0 ? kCrysMatCyan : kCrysMatViolet
+          );
+          crystal.position.set(xOff, ySign * ySpan, 0);
+          katharaBranchesGroup.add(crystal);
+        }
+      }
+    }
+
+    // Central Vertical Double-Helix Axial Bridge (links bottom port -> Merkaba throat -> Violet Cortex)
+    const axialHelixGroup = new THREE.Group();
+    organismRoot.add(axialHelixGroup);
+    {
+      const H_STEPS = 88;
+      const ptsA = [];
+      const ptsB = [];
+      for (let k = 0; k <= H_STEPS; k++) {
+        const u = k / H_STEPS;
+        const yy = -2.25 + u * 4.35;
+        const env = 0.055 + 0.095 * Math.sin(u * Math.PI);
+        const ang = u * Math.PI * 10;
+        ptsA.push(new THREE.Vector3(env * Math.cos(ang), yy, env * Math.sin(ang)));
+        ptsB.push(new THREE.Vector3(-env * Math.cos(ang), yy, -env * Math.sin(ang)));
+      }
+      const helixAMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsA), 120, 0.015, 6, false),
+        new THREE.MeshBasicMaterial({
+          color: 0xfff2cc,
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      const helixBMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsB), 120, 0.013, 6, false),
+        new THREE.MeshBasicMaterial({
+          color: 0x70e4ff,
+          transparent: true,
+          opacity: 0.78,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      const coreBeamMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.018, 4.4, 8, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      axialHelixGroup.add(helixAMesh, helixBMesh, coreBeamMesh);
+    }
+
+    // Vertical Architectural Alignment Hairlines (visible in Exploded Cutaway like reference image)
+    const guideMat = new THREE.LineBasicMaterial({
+      color: 0xe5b967,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false
+    });
+    const guidePositions = [];
+    for (let k = 0; k < 6; k++) {
+      const ang = (k / 6) * Math.PI * 2;
+      const rx = 2.15 * Math.cos(ang);
+      const rz = 2.15 * Math.sin(ang);
+      guidePositions.push(rx, 2.75, rz, rx, -2.75, rz);
+    }
+    guidePositions.push(0, 4.2, 0, 0, -4.2, 0);
+    const guideGeo = new THREE.BufferGeometry();
+    guideGeo.setAttribute('position', new THREE.Float32BufferAttribute(guidePositions, 3));
+    const guideLines = new THREE.LineSegments(guideGeo, guideMat);
+    organismRoot.add(guideLines);
+
+    // =========================================================================
+    // 7. Interactive View Presets, Scenarios & Live Frame Loop
+    // =========================================================================
+    function setOrganFocus(organKey) {
+      focusOrgan = organKey;
+      root.querySelectorAll('[data-organ]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-organ') === organKey);
+      });
+      Object.entries(pinEls).forEach(([k, el]) => {
+        if (el) el.classList.toggle('active', k === organKey);
+      });
+      if (organKey === 'all') {
+        if (storyEl) storyEl.innerHTML = STORIES[sceneMode];
+        applyViewPreset('assembled');
+        return;
+      }
+      if (storyEl && ORGAN_STORIES[organKey]) storyEl.innerHTML = ORGAN_STORIES[organKey];
+      controls.autoRotate = false;
+      if (organKey === 'senses') {
+        explodedTarget = 0.0;
+        camGoalPos.set(3.4, 2.2, 5.2);
+        camGoalTarget.set(0.0, 0.35, 0.0);
+      } else if (organKey === 'cortex') {
+        explodedTarget = 0.0;
+        camGoalPos.set(0.5, 2.05, 4.15);
+        camGoalTarget.set(0.0, 0.88, 0.0);
+      } else if (organKey === 'heart') {
+        explodedTarget = 0.0;
+        camGoalPos.set(2.35, 1.15, 3.45);
+        camGoalTarget.set(0.15, -0.68, 0.12);
+      } else if (organKey === 'seam') {
+        explodedTarget = 0.0;
+        camGoalPos.set(-2.25, 0.45, 3.65);
+        camGoalTarget.set(0.0, -0.35, 0.0);
+      } else if (organKey === 'gate') {
+        explodedTarget = 0.25;
+        camGoalPos.set(0.0, 3.85, 4.4);
+        camGoalTarget.set(0.0, 2.35, 0.0);
+      }
+      camAnimating = true;
+    }
+
+    function applyViewPreset(mode) {
+      viewMode = mode;
+      root.querySelectorAll('[data-view]').forEach((b) => {
+        const active = b.getAttribute('data-view') === mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (mode === 'exploded') {
+        explodedTarget = 1.0;
+        camGoalPos.set(0.0, 0.12, 13.8);
+        camGoalTarget.set(0.0, 0.0, 0.0);
+        controls.autoRotate = false;
+      } else if (mode === 'torus') {
+        explodedTarget = 0.0;
+        camGoalPos.set(2.35, 1.25, 3.35);
+        camGoalTarget.set(0.20, -0.68, 0.15);
+        controls.autoRotate = false;
+      } else {
+        explodedTarget = 0.0;
+        camGoalPos.set(0.0, 0.58, 8.05);
+        camGoalTarget.set(0.0, 0.06, 0.0);
+        controls.autoRotate = !paused;
+      }
+      camAnimating = true;
+    }
+
+    root.querySelectorAll('[data-view]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        root.querySelectorAll('[data-scene]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        scene = btn.getAttribute('data-scene') || 'normal';
-        applySceneUI();
+        focusOrgan = 'all';
+        root.querySelectorAll('[data-organ]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-organ') === 'all'));
+        Object.values(pinEls).forEach((el) => el && el.classList.remove('active'));
+        applyViewPreset(btn.getAttribute('data-view') || 'assembled');
       });
     });
 
     root.querySelectorAll('[data-organ]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        root.querySelectorAll('[data-organ]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        focusOrgan = btn.getAttribute('data-organ') || 'all';
-        if (organNoteEl) organNoteEl.innerHTML = ORGAN_NOTES[focusOrgan] || ORGAN_NOTES.all;
+        setOrganFocus(btn.getAttribute('data-organ') || 'all');
       });
     });
 
-    if (explodeBtn) {
-      explodeBtn.addEventListener('click', () => {
-        exploded = !exploded;
-        explodeBtn.classList.toggle('active', exploded);
-        explodeBtn.setAttribute('aria-pressed', exploded ? 'true' : 'false');
-      });
-    }
-    root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
-      yaw = 0.55;
-      pitch = 0.34;
+    Object.entries(pinEls).forEach(([k, el]) => {
+      el?.addEventListener('click', () => setOrganFocus(k));
     });
+
+    labelsBtn?.addEventListener('click', () => {
+      showLabels = !showLabels;
+      labelsBtn.classList.toggle('active', showLabels);
+      labelsBtn.setAttribute('aria-pressed', showLabels ? 'true' : 'false');
+      calloutLayer?.classList.toggle('hidden', !showLabels);
+    });
+
+    fullscreenBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === root) {
+          await document.exitFullscreen();
+        } else if (root.requestFullscreen) {
+          await root.requestFullscreen();
+        }
+      } catch (_) {}
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const isFS = document.fullscreenElement === root;
+      controls.enableZoom = isFS;
+      if (fullscreenBtn) {
+        fullscreenBtn.textContent = isFS ? 'Exit Fullscreen' : 'Fullscreen';
+        fullscreenBtn.classList.toggle('active', isFS);
+        fullscreenBtn.setAttribute('aria-pressed', isFS ? 'true' : 'false');
+      }
+      handleResize();
+    });
+
+    root.querySelectorAll('[data-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = btn.getAttribute('data-zoom') === 'in' ? 0.82 : 1.22;
+        const offset = camera.position.clone().sub(controls.target);
+        const nextDist = Math.max(controls.minDistance, Math.min(controls.maxDistance, offset.length() * dir));
+        offset.setLength(nextDist);
+        camGoalPos.copy(controls.target).add(offset);
+        camGoalTarget.copy(controls.target);
+        camAnimating = true;
+      });
+    });
+
+    root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+      setOrganFocus('all');
+    });
+
     pauseBtn?.addEventListener('click', () => {
       paused = !paused;
       syncPause();
+      if (viewMode === 'assembled' && focusOrgan === 'all') controls.autoRotate = !paused;
     });
 
-    // Pointer orbit controls
+    root.querySelectorAll('[data-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('[data-scene]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        sceneMode = btn.getAttribute('data-scene') || 'embryo';
+        focusOrgan = 'all';
+        root.querySelectorAll('[data-organ]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-organ') === 'all'));
+        Object.values(pinEls).forEach((el) => el && el.classList.remove('active'));
+        if (sceneMode === 'embryo') resetEmbryo();
+        if (sceneMode === 'pulse') pulseBurst = 1.0;
+        if (storyEl) storyEl.innerHTML = STORIES[sceneMode];
+      });
+    });
+
+    // Raycaster: click any of the 12 golden ports directly to send a live thought wave inside!
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    let downX = 0, downY = 0;
     canvas.addEventListener('pointerdown', (e) => {
-      dragActive = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      downX = e.clientX;
+      downY = e.clientY;
     });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!dragActive) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      yaw += dx * 0.008;
-      pitch = Math.max(-1.15, Math.min(1.15, pitch + dy * 0.008));
-    });
-    const endDrag = () => { dragActive = false; };
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
-
-    // Responsive HiDPI sizing
-    let cssW = 860;
-    let cssH = 390;
-    function resize() {
+    canvas.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
       const rect = canvas.getBoundingClientRect();
-      cssW = Math.max(280, Math.round(rect.width || 860));
-      cssH = cssW < 560 ? 340 : 390;
-      canvas.style.height = `${cssH}px`;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(() => resize()).observe(canvas);
+      pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(clickablePortMeshes, false);
+      if (hits.length > 0) {
+        const pIdx = hits[0].object.userData.portIdx;
+        if (typeof pIdx === 'number') {
+          portPulse[pIdx] = 1.0;
+          if (storyEl) {
+            storyEl.innerHTML = `<strong>Sensory Port ${pIdx + 1} Touched:</strong> A live golden wave just traveled from outer port #${pIdx + 1} into the violet mental map and toroidal heart &mdash; watch the blazing <em>Attention Seam</em> swing toward your signal in real time.`;
+          }
+        }
+      }
+    });
+
+    const projVec = new THREE.Vector3();
+    function update3DPin(el, worldPos, w, h) {
+      if (!el || !showLabels) return;
+      projVec.copy(worldPos).project(camera);
+      const visible = projVec.z >= -1 && projVec.z <= 1;
+      if (!visible) {
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+        return;
+      }
+      const sx = (projVec.x * 0.5 + 0.5) * w;
+      const sy = (-projVec.y * 0.5 + 0.5) * h;
+      const inBounds = sx > 52 && sx < w - 52 && sy > 26 && sy < h - 34;
+      el.style.left = `${sx.toFixed(1)}px`;
+      el.style.top = `${sy.toFixed(1)}px`;
+      el.style.opacity = inBounds ? '0.94' : '0';
+      el.style.pointerEvents = inBounds ? 'auto' : 'none';
     }
 
-    function project3D(x, y, z, scale) {
-      const cy = Math.cos(yaw), sy = Math.sin(yaw);
-      const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const x1 = x * cy - z * sy;
-      const z1 = x * sy + z * cy;
-      const y2 = y * cp - z1 * sp;
-      const z2 = y * sp + z1 * cp;
-      const dist = 4.4;
-      const persp = dist / Math.max(1.4, dist - z2);
-      return {
-        sx: cssW * 0.5 + x1 * scale * persp,
-        sy: cssH * 0.52 + y2 * scale * persp,
-        z: z2,
-        p: persp
-      };
-    }
+    let smoothedSeamTheta = 0.3;
 
-    function organAlpha(name) {
-      return focusOrgan === 'all' || focusOrgan === name ? 1.0 : 0.22;
-    }
-
-    function render(now) {
+    function animate(now) {
+      requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastFrameTs) / 1000.0);
       lastFrameTs = now;
+
+      let feel = 0.22;
+      let move = 0.08;
+      let maxJ = 0.08;
+      let gateOk = sceneMode !== 'illusion';
+      let peakTheta = smoothedSeamTheta;
+
       if (!paused) {
         simTime += dt;
-        if (!dragActive) yaw += dt * 0.22;
+        const st = stepPDE();
+        feel = st.feel;
+        move = st.move;
+        maxJ = st.maxJ;
+        gateOk = st.gateOk;
+        peakTheta = st.peakTheta;
       }
-      explodeMix += ((exploded ? 1.0 : 0.0) - explodeMix) * 0.12;
 
-      ctx.clearRect(0, 0, cssW, cssH);
-      const baseScale = Math.min(cssW, cssH) * 0.29;
-      const scale = baseScale * (1.0 - 0.17 * explodeMix);
-      const yGate = -0.22 - 0.62 * explodeMix;
-      const yObs = 0.0 - 0.22 * explodeMix;
-      const yCortex = 0.0 + 0.18 * explodeMix;
-      const ySeam = 0.0 + 0.56 * explodeMix;
-      const yHeart = 0.0 + 0.95 * explodeMix;
+      // Smooth Exploded Cutaway interpolation & Cortex organic -> geodesic sphere morph
+      explodeMix += (explodedTarget - explodeMix) * 0.1;
+      const blackoutAmt = sceneMode === 'blackout' ? 1.0 : 0.0;
 
-      const drawList = [];
+      upperDomeGroup.position.y = THREE.MathUtils.lerp(0.0, 2.25, explodeMix);
+      lowerDomeGroup.position.y = THREE.MathUtils.lerp(0.0, -2.15, explodeMix);
+      cortexGroup.position.y = THREE.MathUtils.lerp(0.86, 1.28, explodeMix);
+      torusGroup.position.y = THREE.MathUtils.lerp(-0.68, 0.05, explodeMix);
+      merkabaGroup.position.y = THREE.MathUtils.lerp(-0.35, -1.22, explodeMix);
 
-      // 1. Toroidal Heart (3D parametric torus + counter-rotating waves)
-      const aHeart = organAlpha('heart');
-      const R_t = 0.44, r_t = 0.14;
-      const uSteps = 22, vSteps = 10;
-      for (let i = 0; i < uSteps; i++) {
-        const u = (i / uSteps) * Math.PI * 2;
-        for (let j = 0; j < vSteps; j++) {
-          const v = (j / vSteps) * Math.PI * 2;
-          const x = (R_t + r_t * Math.cos(v)) * Math.cos(u);
-          const z = (R_t + r_t * Math.cos(v)) * Math.sin(u);
-          const y = r_t * Math.sin(v) + yHeart;
-          const pr = project3D(x, y, z, scale);
-          const wavePlus = 0.5 + 0.5 * Math.sin(u * 2 - simTime * 3.4 + v);
-          const waveMinus = 0.5 + 0.5 * Math.sin(u * 2 + simTime * 3.1 - v);
-          const isPlus = wavePlus >= waveMinus;
-          drawList.push({
-            z: pr.z,
-            draw: () => {
-              ctx.fillStyle = isPlus
-                ? `rgba(56, 189, 248, ${(0.28 + 0.55 * wavePlus) * aHeart})`
-                : `rgba(167, 139, 250, ${(0.28 + 0.55 * waveMinus) * aHeart})`;
-              ctx.beginPath();
-              ctx.arc(pr.sx, pr.sy, (2.2 + 1.8 * Math.max(wavePlus, waveMinus)) * pr.p, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          });
+      // Show crystalline knowing branches both in Exploded Cutaway AND gently unfolded in 5. Knowing!
+      knowingMix += ((sceneMode === 'knowing' ? 1.0 : 0.0) - knowingMix) * 0.08;
+      const kReveal = Math.max(explodeMix, knowingMix * 0.72);
+      const kScale = THREE.MathUtils.lerp(0.18, 0.96, kReveal);
+      katharaBranchesGroup.scale.set(kScale, kScale, kScale);
+      katharaBranchesGroup.visible = kReveal > 0.08;
+      guideMat.opacity = 0.18 * explodeMix;
+      filamentGroup.visible = explodeMix < 0.35;
+
+      // Morph cortex between organic lobe & clean geodesic polyhedral sphere in cutaway
+      const posAttr = cortexBaseGeo.attributes.position;
+      const arr = posAttr.array;
+      for (let i = 0; i < arr.length; i++) {
+        arr[i] = organicPos[i] + (geoSpherePos[i] - organicPos[i]) * explodeMix;
+      }
+      posAttr.needsUpdate = true;
+      const wx = THREE.MathUtils.lerp(1.16, 0.78, explodeMix);
+      const wy = THREE.MathUtils.lerp(0.76, 0.78, explodeMix);
+      const wz = THREE.MathUtils.lerp(1.02, 0.78, explodeMix);
+      cortexWire.scale.set(wx, wy, wz);
+
+      // Push live 96-node PDE texture to GPU torus shader
+      for (let it = 0; it < N_TH; it++) {
+        for (let ip = 0; ip < N_PH; ip++) {
+          const i = it * N_PH + ip;
+          const texIdx = (ip * N_TH + it) * 4;
+          const gn = Math.max(0, Math.min(1, (nodeGMean[i] - G_MIN) / (G_MAX - G_MIN)));
+          const ap = Math.max(0, Math.min(1, Math.hypot(pRe[i], pIm[i]) * 0.55));
+          const am = Math.max(0, Math.min(1, Math.hypot(mRe[i], mIm[i]) * 0.55));
+          const sj = Math.max(0, Math.min(1, shearJ[i] * 2.2));
+          pdeData[texIdx] = Math.round(gn * 255);
+          pdeData[texIdx + 1] = Math.round(ap * 255);
+          pdeData[texIdx + 2] = Math.round(am * 255);
+          pdeData[texIdx + 3] = Math.round(sj * 255);
+        }
+      }
+      pdeTex.needsUpdate = true;
+
+      // Update uniforms & glow modulation
+      sphereShaderUniforms.uTime.value = simTime;
+      sphereShaderUniforms.uBlackout.value += (blackoutAmt - sphereShaderUniforms.uBlackout.value) * 0.08;
+      sphereShaderUniforms.uGateOk.value = gateOk ? 1.0 : 0.0;
+
+      cortexUniforms.uTime.value = simTime;
+      cortexUniforms.uFeeling.value += (feel - cortexUniforms.uFeeling.value) * 0.1;
+      cortexUniforms.uExplode.value = explodeMix;
+
+      torusUniforms.uTime.value = simTime;
+      torusUniforms.uBlackout.value = sphereShaderUniforms.uBlackout.value;
+
+      // Animate 12 Ports & Curved Signal Filaments with External Drive + Direct Port Touch
+      for (const pe of portEntries) {
+        const pp = portPulse[pe.idx];
+        const drv = sceneMode === 'blackout'
+          ? (0.08 + pp * 1.9)
+          : Math.min(2.2, Math.abs(uExtRe[pe.idx * N_PH]) * 0.7 + 0.3 + pp * 1.8);
+        const s = 0.48 + 0.34 * drv;
+        pe.glowSprite.scale.set(s, s, s);
+        pe.glowSprite.material.opacity = sceneMode === 'blackout' && pp < 0.05 ? 0.22 : Math.min(0.98, 0.38 + 0.45 * drv);
+        pe.innerMat.opacity = sceneMode === 'blackout' && pp < 0.05 ? 0.32 : Math.min(1.0, 0.6 + 0.35 * drv);
+
+        const fe = filamentEntries[pe.idx];
+        if (fe) {
+          fe.mat.opacity = Math.min(0.85, 0.04 + pp * 0.78 + (sceneMode === 'pulse' && (pe.idx === 2 || pe.idx === 8) ? pulseBurst * 0.65 : 0));
+          if (pp > 0.04) {
+            const uTrav = Math.min(1.0, 1.0 - pp);
+            fe.orb.position.copy(fe.curve.getPoint(uTrav));
+            fe.orb.material.opacity = Math.min(0.95, pp * 1.4);
+          } else {
+            fe.orb.material.opacity = 0.0;
+          }
         }
       }
 
-      // 2. Semantic Cortex (16 belief patch nodes)
-      const aCortex = organAlpha('cortex');
-      const activePatchSet = new Set(
-        scene === 'change' ? [2, 3, 4, 10] :
-        scene === 'illusion' ? Array.from({ length: 16 }, (_, i) => i) :
-        scene === 'skill' ? [0, 4, 8, 12] : [2, 3, 11]
-      );
-      const cortexProj = cortexPts.map((pt, idx) => {
-        const rad = 0.72;
-        return { idx, pr: project3D(pt[0] * rad, pt[1] * rad + yCortex, pt[2] * rad, scale) };
-      });
-      for (let i = 0; i < 16; i++) {
-        const a = cortexProj[i];
-        const b = cortexProj[(i + 1) % 16];
-        const c = cortexProj[(i + 8) % 16];
-        drawList.push({
-          z: (a.pr.z + b.pr.z) * 0.5 - 0.05,
-          draw: () => {
-            ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * aCortex})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(b.pr.sx, b.pr.sy); ctx.stroke();
-            if (i < 8) {
-              ctx.strokeStyle = `rgba(167, 139, 250, ${0.15 * aCortex})`;
-              ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(c.pr.sx, c.pr.sy); ctx.stroke();
-            }
-          }
-        });
-        const awake = activePatchSet.has(i);
-        drawList.push({
-          z: a.pr.z,
-          draw: () => {
-            let fill = `rgba(100, 116, 139, ${0.42 * aCortex})`;
-            let rad = 3.8 * a.pr.p;
-            if (awake) {
-              fill = scene === 'illusion'
-                ? `rgba(251, 113, 133, ${0.92 * aCortex})`
-                : (scene === 'skill'
-                  ? `rgba(52, 211, 153, ${0.95 * aCortex})`
-                  : `rgba(52, 211, 153, ${0.88 * aCortex})`);
-              rad = (5.4 + 1.1 * Math.sin(simTime * 4 + i)) * a.pr.p;
-            }
-            ctx.fillStyle = fill;
-            ctx.beginPath(); ctx.arc(a.pr.sx, a.pr.sy, rad, 0, Math.PI * 2); ctx.fill();
-          }
-        });
+      // Gate Zenith Halo Status (Calm Emerald-Gold, Radiant Emerald in Knowing, Blazing Crimson on Illusion)
+      if (gateOk) {
+        const isKnow = sceneMode === 'knowing';
+        gateMainMat.color.setHex(isKnow ? 0x4ade80 : 0x34d399);
+        gateMainMat.opacity = isKnow ? (0.85 + 0.12 * Math.sin(simTime * 2.5)) : 0.72;
+        gateHaloMat.color.setHex(isKnow ? 0x34d399 : 0xe5b967);
+        gateHaloMat.opacity = isKnow ? 0.68 : 0.42;
+        kCrysMatCyan.color.setHex(isKnow ? 0x34d399 : 0x38bdf8);
+      } else {
+        const flash = 0.65 + 0.35 * Math.sin(simTime * 11.0);
+        gateMainMat.color.setHex(0xfb385a);
+        gateMainMat.opacity = flash;
+        gateHaloMat.color.setHex(0xff5270);
+        gateHaloMat.opacity = 0.75 * flash;
+        kCrysMatCyan.color.setHex(0xfb7185);
       }
 
-      // 3. Moving Seam (Golden selective aperture orbiting & connecting active port to patch)
-      const aSeam = organAlpha('seam');
-      const seamAngle = scene === 'change' ? 0.95 : (simTime * 0.85);
-      const seamPts = [];
-      for (let k = 0; k < 20; k++) {
-        const a = seamAngle + (k / 20) * Math.PI * 1.1 - 0.55;
-        const sr = 0.88;
-        seamPts.push(project3D(sr * Math.cos(a), 0.14 * Math.sin(a * 2) + ySeam, sr * Math.sin(a), scale));
+      // Animate Violet Cortex Synaptic Hub Sparkles
+      for (const cn of cortexNodes) {
+        const idx = cn.pdeIdx;
+        const amp = Math.hypot(pRe[idx], pIm[idx]) + Math.hypot(mRe[idx], mIm[idx]);
+        const s = 0.14 + Math.min(0.18, amp * 0.08);
+        cn.sprite.scale.set(s, s, s);
+        cn.sprite.material.opacity = Math.min(0.95, 0.35 + amp * 0.28);
       }
-      drawList.push({
-        z: 0.2,
-        draw: () => {
-          ctx.strokeStyle = `rgba(229, 185, 103, ${(scene === 'blackout' ? 0.32 : 0.92) * aSeam})`;
-          ctx.lineWidth = 3.0;
-          ctx.beginPath();
-          seamPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-          ctx.stroke();
-          const head = seamPts[Math.floor(seamPts.length / 2)];
-          ctx.fillStyle = `rgba(250, 226, 175, ${0.95 * aSeam})`;
-          ctx.beginPath(); ctx.arc(head.sx, head.sy, 6.2 * head.p, 0, Math.PI * 2); ctx.fill();
+
+      // Counter-rotate Wave Streams & Orbiting Sparks proportional to live Movement Flux
+      const fluxOmega = (0.35 + Math.min(1.6, move * 1.4)) * (1.0 - 0.55 * blackoutAmt);
+      goldWaveStream.grp.rotation.y = simTime * fluxOmega;
+      cyanWaveStream.grp.rotation.y = -simTime * fluxOmega;
+
+      for (const b of goldWaveStream.beads) {
+        const amp = Math.hypot(pRe[b.pdeIdx], pIm[b.pdeIdx]);
+        const sc = 0.075 + Math.min(0.14, amp * 0.07) * (0.65 + 0.35 * Math.sin(b.u * Math.PI * 10 - simTime * 4));
+        b.sprite.scale.set(sc, sc, sc);
+      }
+      for (const b of cyanWaveStream.beads) {
+        const amp = Math.hypot(mRe[b.pdeIdx], mIm[b.pdeIdx]);
+        const sc = 0.075 + Math.min(0.14, amp * 0.07) * (0.65 + 0.35 * Math.cos(b.u * Math.PI * 10 + simTime * 4));
+        b.sprite.scale.set(sc, sc, sc);
+      }
+
+      // Update Orbiting Torus Sparks
+      const pAttr = tPartGeo.attributes.position;
+      const pArr = pAttr.array;
+      for (let i = 0; i < TORUS_PARTICLES; i++) {
+        const m = tPartMeta[i];
+        if (!paused) {
+          m.u = (m.u + dt * m.speed * (0.65 + fluxOmega * 1.35) + 1.0) % 1.0;
         }
-      });
-
-      // 4. Outer 12-Port Observer Sphere (Icosahedron)
-      const aObs = organAlpha('observer');
-      const obsR = 1.12;
-      const obsProj = icoPts.map((pt, idx) => ({
-        idx,
-        pr: project3D(pt[0] * obsR, pt[1] * obsR + yObs, pt[2] * obsR, scale)
-      }));
-      icoEdges.forEach(([i, j]) => {
-        const p1 = obsProj[i].pr, p2 = obsProj[j].pr;
-        drawList.push({
-          z: (p1.z + p2.z) * 0.5 - 0.08,
-          draw: () => {
-            ctx.strokeStyle = scene === 'blackout'
-              ? `rgba(71, 85, 105, ${0.22 * aObs})`
-              : `rgba(56, 189, 248, ${0.24 * aObs})`;
-            ctx.lineWidth = 1.0;
-            ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
-          }
-        });
-      });
-      obsProj.forEach((o) => {
-        const hit = (scene === 'change' && (o.idx === 0 || o.idx === 8)) || (scene !== 'blackout' && o.idx === Math.floor(simTime * 1.5) % 12);
-        drawList.push({
-          z: o.pr.z,
-          draw: () => {
-            const col = scene === 'blackout'
-              ? `rgba(100, 116, 139, ${0.45 * aObs})`
-              : (hit ? `rgba(229, 185, 103, ${0.98 * aObs})` : `rgba(56, 189, 248, ${0.85 * aObs})`);
-            ctx.fillStyle = col;
-            ctx.beginPath(); ctx.arc(o.pr.sx, o.pr.sy, (hit ? 6.5 : 4.5) * o.pr.p, 0, Math.PI * 2); ctx.fill();
-            if (hit && scene !== 'blackout') {
-              ctx.strokeStyle = `rgba(229, 185, 103, ${0.55 * aObs})`;
-              ctx.lineWidth = 1.4;
-              ctx.beginPath(); ctx.arc(o.pr.sx, o.pr.sy, (9.5 + 3 * Math.sin(simTime * 6)) * o.pr.p, 0, Math.PI * 2); ctx.stroke();
-            }
-          }
-        });
-      });
-
-      // 5. External Truth GATE & Skill Crown (Floating above organism)
-      const aGate = organAlpha('gate');
-      const gateY = -1.32 + yGate;
-      const gateCenter = project3D(0, gateY, 0, scale);
-      const gateRing = [];
-      for (let k = 0; k <= 24; k++) {
-        const a = (k / 24) * Math.PI * 2;
-        gateRing.push(project3D(0.56 * Math.cos(a), gateY, 0.56 * Math.sin(a), scale));
+        const th = m.u * Math.PI * 2;
+        const ph = m.sign * m.u * Math.PI * 6 + m.phOff;
+        const pt = torusPoint(th, ph, m.rOff);
+        pArr[i * 3] = pt.x;
+        pArr[i * 3 + 1] = pt.y;
+        pArr[i * 3 + 2] = pt.z;
       }
-      drawList.push({
-        z: gateCenter.z + 0.1,
-        draw: () => {
-          const isIllusion = scene === 'illusion';
-          const isSkill = scene === 'skill';
-          ctx.strokeStyle = isIllusion
-            ? `rgba(251, 113, 133, ${0.95 * aGate})`
-            : (isSkill ? `rgba(52, 211, 153, ${0.95 * aGate})` : `rgba(229, 185, 103, ${0.72 * aGate})`);
-          ctx.lineWidth = isIllusion || isSkill ? 2.6 : 1.7;
-          ctx.beginPath();
-          gateRing.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-          ctx.stroke();
-          if (isSkill) {
-            for (let c = 0; c < 4; c++) {
-              const ca = simTime * 0.7 + (c * Math.PI) / 2;
-              const cp = project3D(0.42 * Math.cos(ca), gateY - 0.08, 0.42 * Math.sin(ca), scale);
-              ctx.fillStyle = `rgba(52, 211, 153, ${aGate})`;
-              ctx.beginPath(); ctx.arc(cp.sx, cp.sy, 5 * cp.p, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-          ctx.fillStyle = isIllusion ? `rgba(254, 205, 211, ${aGate})` : `rgba(226, 232, 240, ${0.9 * aGate})`;
-          ctx.font = 'bold 11px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(
-            isIllusion ? 'TRUTH GATE: ILLUSION CAUGHT' : (isSkill ? 'BANK 1 KNOWING (0 TOKENS)' : 'EXTERNAL TRUTH GATE'),
-            gateCenter.sx,
-            gateCenter.sy - 18
-          );
+      pAttr.needsUpdate = true;
+
+      // Track Blazing Magnetic-Reconnection Moving Seam to Live PDE peak shearJ azimuth!
+      let dTh = peakTheta - smoothedSeamTheta;
+      while (dTh > Math.PI) dTh -= Math.PI * 2;
+      while (dTh < -Math.PI) dTh += Math.PI * 2;
+      smoothedSeamTheta += dTh * 0.07;
+      seamGroup.rotation.y = -smoothedSeamTheta;
+
+      const seamBright = Math.min(1.0, 0.35 + maxJ * 2.2);
+      seamCoreMat.opacity = 0.55 + 0.45 * seamBright;
+      seamHaloMat.opacity = 0.28 + 0.52 * seamBright;
+      const flS = 0.38 + 0.42 * seamBright;
+      seamFlareA.scale.set(flS, flS, flS);
+      seamFlareB.scale.set(flS * 0.82, flS * 0.82, flS * 0.82);
+
+      // Twist Central Axial Double-Helix & Slowly Rotate Merkaba
+      axialHelixGroup.rotation.y = simTime * (1.2 + move * 2.4);
+      axialHelixGroup.scale.y = THREE.MathUtils.lerp(1.0, 1.48, explodeMix);
+      merkabaGroup.rotation.y = simTime * 0.34;
+      const sunScale = 0.52 + Math.min(0.45, move * 0.6 + feel * 0.25);
+      coreSunSprite.scale.set(sunScale, sunScale, sunScale);
+
+      // Smooth Camera Preset Transition (stops immediately on user drag)
+      if (camAnimating) {
+        camera.position.lerp(camGoalPos, 0.09);
+        controls.target.lerp(camGoalTarget, 0.09);
+        if (camera.position.distanceTo(camGoalPos) < 0.02) {
+          camera.position.copy(camGoalPos);
+          controls.target.copy(camGoalTarget);
+          camAnimating = false;
         }
-      });
-
-      // Depth-sort and render all primitives
-      drawList.sort((a, b) => a.z - b.z).forEach((item) => item.draw());
-
-      // Exploded view layer labels on right margin
-      if (explodeMix > 0.25) {
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, explodeMix);
-        ctx.font = 'bold 11px monospace';
-        ctx.textAlign = 'right';
-        const lx = cssW - 16;
-        [
-          ['Truth Gate', project3D(0, gateY, 0, scale).sy, '#fb7185'],
-          ['12-Port Senses', project3D(0, yObs, 0, scale).sy, '#38bdf8'],
-          ['Mental Map', project3D(0, yCortex, 0, scale).sy, '#34d399'],
-          ['Attention Seam', project3D(0, ySeam, 0, scale).sy, '#e5b967'],
-          ['Toroidal Heart', project3D(0, yHeart, 0, scale).sy, '#a78bfa']
-        ].forEach(([lbl, ly, col]) => {
-          ctx.fillStyle = col;
-          ctx.fillText(lbl, lx, ly + 4);
-        });
-        ctx.restore();
       }
+      controls.update();
+      composer.render();
 
-      requestAnimationFrame(render);
+      // Project live 3D organ callouts cleanly onto viewport
+      if (showLabels) {
+        const cw = canvas.clientWidth || 900;
+        const ch = canvas.clientHeight || 575;
+        const seamAngle = -smoothedSeamTheta;
+        update3DPin(pinEls.gate, new THREE.Vector3(0, R_SPHERE + 0.34 + upperDomeGroup.position.y, 0), cw, ch);
+        update3DPin(pinEls.senses, new THREE.Vector3(R_SPHERE * 0.92, 0.68 + upperDomeGroup.position.y * 0.6, R_SPHERE * 0.35), cw, ch);
+        update3DPin(pinEls.cortex, new THREE.Vector3(-1.25, cortexGroup.position.y + 0.28, 0.45), cw, ch);
+        update3DPin(pinEls.seam, new THREE.Vector3(1.52 * Math.cos(seamAngle), torusGroup.position.y + 0.25, 1.52 * Math.sin(seamAngle)), cw, ch);
+        update3DPin(pinEls.heart, new THREE.Vector3(-1.42, torusGroup.position.y - 0.38, 0.62), cw, ch);
+      }
     }
 
-    requestAnimationFrame(render);
+    requestAnimationFrame(animate);
   });
 </script>

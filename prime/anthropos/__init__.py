@@ -1,9 +1,10 @@
 """PROJECT ANTHROPOS — The Computational Anatomy of PRIME (`prime.anthropos`).
 
 Clean-room Apache-2.0 CPU implementation of the Heart-Mind-Observer organism,
-geometric derivations, 6-arm experimental laboratory, and Plato's Key streaming
-voice embodiment. Uses PEP 562 lazy attribute export so `-W error -m ...`
-invocations remain warning-free.
+Embryonic Pinched-Torus self-differentiating field, geometric derivations,
+6-arm experimental laboratory, and Plato's Key streaming voice embodiment.
+Uses PEP 562 lazy attribute export so `-W error -m ...` invocations remain
+warning-free.
 """
 
 from __future__ import annotations
@@ -21,6 +22,9 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "OrganismStepResult": ("prime.anthropos.core", "OrganismStepResult"),
     "ToroidalHeart": ("prime.anthropos.core", "ToroidalHeart"),
     "TwelvePortObserver": ("prime.anthropos.core", "TwelvePortObserver"),
+    "EmbryoConfig": ("prime.anthropos.embryo", "EmbryoConfig"),
+    "EmbryonicPinchedTorus": ("prime.anthropos.embryo", "EmbryonicPinchedTorus"),
+    "run_embryo_morphogenesis_lab": ("prime.anthropos.embryo", "run_embryo_morphogenesis_lab"),
     "analyze_golden_winding_and_cat": ("prime.anthropos.geometry_lab", "analyze_golden_winding_and_cat"),
     "analyze_tiling_euler_defects": ("prime.anthropos.geometry_lab", "analyze_tiling_euler_defects"),
     "evaluate_port_geometry": ("prime.anthropos.geometry_lab", "evaluate_port_geometry"),

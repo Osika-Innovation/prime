@@ -984,3 +984,106 @@ a.prime-card:hover {
 :root[data-theme='light'] .prime-ascent-step p {
   color: #334155;
 }
+
+/* Serene First-Principles North Star & Doorways */
+.prime-northstar {
+  background: var(--prime-card-bg);
+  border: 1px solid var(--prime-card-border);
+  border-left: 3px solid var(--prime-gold);
+  border-radius: 12px;
+  padding: 1.45rem 1.6rem;
+  margin: 1.4rem 0 1.8rem !important;
+}
+
+.prime-northstar p {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.06rem;
+  line-height: 1.68;
+  margin: 0 0 0.85rem !important;
+  color: var(--sl-color-gray-1);
+}
+
+.prime-northstar p:last-child {
+  margin-bottom: 0 !important;
+}
+
+:root[data-theme='light'] .prime-northstar p {
+  color: #1e2430;
+}
+
+.prime-doors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2.4rem !important;
+  align-items: stretch;
+}
+
+@media (max-width: 820px) {
+  .prime-doors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Architectural Vision Gallery */
+.prime-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.15rem 0 2rem !important;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .prime-vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prime-vision-card {
+  margin: 0 !important;
+  background: #070b17;
+  border: 1px solid rgba(229, 185, 103, 0.3);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 34px rgba(2, 6, 18, 0.35);
+}
+
+.prime-vision-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid rgba(229, 185, 103, 0.22);
+}
+
+.prime-vision-card figcaption {
+  padding: 0.9rem 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #e2e8f0;
+}
+
+.prime-vision-tag {
+  font-family: var(--sl-font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e5b967;
+}
+
+.prime-vision-card h3 {
+  margin: 0 !important;
+  font-size: 1rem;
+  color: #f8fafc !important;
+}
+
+.prime-vision-card p {
+  margin: 0 !important;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}

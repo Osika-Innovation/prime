@@ -21,6 +21,7 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 import html
 import json
+import os
 from pathlib import Path
 import re
 import threading
@@ -84,7 +85,7 @@ class SkydiveAsyncExecutor:
         self.notes_dir = (notes_dir or (self.roots[0] / "viva_notes")).resolve()
         self.kin_base_url = str(kin_base_url).rstrip("/")
         self._pool = ThreadPoolExecutor(max_workers=int(max_workers), thread_name_prefix="viva_skydive")
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
         self._tasks: Dict[str, SkydiveTaskRecord] = {}
         self._order: List[str] = []
         self._futures: Dict[str, Future[Any]] = {}
@@ -154,7 +155,13 @@ class SkydiveAsyncExecutor:
                         except Exception:
                             pass
                     if len(name_hits) >= 8 and len(content_hits) >= 6:
+                        dirnames.clear()
                         break
+                    if scanned_files >= 500:
+                        dirnames.clear()
+                        break
+            if scanned_files >= 500 or (len(name_hits) >= 8 and len(content_hits) >= 6):
+                break
         summary = f"Found {len(name_hits)} matching files and {len(content_hits)} content matches for '{q}' across {scanned_files} scanned docs."
         detail = "\n".join(name_hits[:6] + content_hits[:5])
         return summary, detail, name_hits[:6]

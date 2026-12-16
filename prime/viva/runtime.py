@@ -45,6 +45,7 @@ from prime.viva.causal_mechanics import CausalStateMachine, ComputationalDnaGeno
 from prime.viva.neural_plato_core import DEFAULT_PRIMARY_MODEL, PlatoNeuralCore
 from prime.viva.neural_voice import DEFAULT_KOKORO_VOICE, KokoroVoiceEngine
 from prime.viva.skydive_agent import SkydiveAsyncExecutor
+from prime.viva.vocal_organ import ContinuousPresenceOrganism
 from prime.viva.continual_learning import (
     VivaContinualLearner,
     compute_knowledge_mdl_bits,
@@ -157,6 +158,7 @@ class VivaLivingVoiceRuntime:
         )
         notes_path = None if state_dir is None else (state_dir / "viva_notes")
         self.skydive = SkydiveAsyncExecutor(notes_dir=notes_path)
+        self.vocal_organ = ContinuousPresenceOrganism()
         self._cancel_lock = threading.Lock()
         self._active_cancel: Optional[threading.Event] = None
 
@@ -278,6 +280,7 @@ class VivaLivingVoiceRuntime:
         """Interrupt active speech output cleanly while preserving Heart-Mind continuity."""
         t0 = time.perf_counter()
         self.is_speaking = False
+        self.vocal_organ.is_speaking = False
         self.barge_in_count += 1
         self.last_barge_in_via = str(via)
         with self._cancel_lock:
@@ -634,6 +637,7 @@ class VivaLivingVoiceRuntime:
 
         self.turn_count += 1
         self.is_speaking = bool(speak)
+        self.vocal_organ.is_speaking = bool(speak)
         t_start = time.perf_counter()
         first_audio_ms: Optional[float] = None
         chunk_idx = 0
@@ -668,9 +672,11 @@ class VivaLivingVoiceRuntime:
                 if etype == "text_delta":
                     yield ("text_delta", {"turn": self.turn_count, "delta": ev["text"]})
                 elif etype == "sentence" and speak and self.consent.voice_output_enabled and not cancel.is_set():
+                    affect_speed = float(self.vocal_organ.heart.state.speaking_speed)
                     tts = self.voice_engine.synthesize_sentence(
                         ev["text"],
                         voice=voice,
+                        speed=affect_speed,
                         cancel_event=cancel,
                         allow_system_fallback=allow_system_tts,
                     )
@@ -711,6 +717,7 @@ class VivaLivingVoiceRuntime:
                         yield ("skydive_task", td)
         finally:
             self.is_speaking = False
+            self.vocal_organ.is_speaking = False
             with self._cancel_lock:
                 if self._active_cancel is cancel:
                     self._active_cancel = None
@@ -881,6 +888,18 @@ class VivaLivingVoiceRuntime:
             },
             "skydive": {
                 "tasks": self.skydive.list_tasks(limit=8),
+            },
+            "vocal_organ": {
+                "listening_mode": self.vocal_organ.listening_mode,
+                "proactive_enabled": self.vocal_organ.proactive_enabled,
+                "affect": self.vocal_organ.heart.state.to_dict(),
+                "formants_hz": list(self.vocal_organ.resonator.current_formants),
+                "inner_monologue": self.vocal_organ.inner_monologue_hint,
+                "counters": {
+                    "soft_yields": self.vocal_organ.soft_yield_count,
+                    "backchannels": self.vocal_organ.backchannel_triggers,
+                    "proactive_speaks": self.vocal_organ.proactive_speaks,
+                },
             },
             "transcript": list(self.transcript_history[-10:]),
             "provenance_catalog": PROVENANCE_CATALOG,

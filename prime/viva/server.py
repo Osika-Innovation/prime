@@ -265,6 +265,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8772)
     ap.add_argument("--state-dir", type=Path, default=Path.home() / ".prime-serve" / "viva_state")
+    ap.add_argument("--ws-port", type=int, default=8773)
     ap.add_argument("--headless-mock", action="store_true", help="Disable real Kokoro/MLX neural weights")
     args = ap.parse_args(argv)
     srv, rt = create_viva_server(
@@ -274,9 +275,17 @@ def main(argv: Optional[list[str]] = None) -> int:
         use_real_neural=not args.headless_mock,
     )
     if rt.use_real_neural:
-        # Warm Kokoro-82M immediately in background so first spoken reply has near-zero cold-load stall
+        # Warm Kokoro-82M immediately in background so first spoken reply & backchannels have near-zero stall
         import threading as _th
         _th.Thread(target=rt.voice_engine.ensure_loaded, daemon=True).start()
+    try:
+        from prime.viva.full_duplex_ws import LivePresenceHub
+
+        ws_hub = LivePresenceHub(rt, host=args.host, port=args.ws_port)
+        ws_hub.start_background_thread()
+        print(f"PRIME VIVA Full-Duplex WebSocket listening on ws://{args.host}:{args.ws_port}")
+    except Exception:
+        pass
     print(f"PRIME VIVA Voice Server listening on http://{args.host}:{args.port} (real_neural={rt.use_real_neural})")
     try:
         srv.serve_forever()
