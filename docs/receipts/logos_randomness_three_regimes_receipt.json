@@ -1,0 +1,184 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "logos_randomness_three_regimes_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "cell_probe_bound_transfers_to_p_vs_np": false,
+      "coherence_equals_truth": false,
+      "golden_angle_or_chaos_equals_independent_randomness": false,
+      "p_vs_np_claim": "NONE",
+      "zero_gpu_workload": true
+    },
+    "headroom_phase_diagram": {
+      "long_keys_N256_w256": {
+        "amortized_lower_bound_form": "O(1) deterministic possible",
+        "headroom_phi": 1.0,
+        "log2_n": 8.0,
+        "n_keys": 256,
+        "regime": "LONG_KEYS_DETERMINISTIC_O1_POSSIBLE",
+        "word_bits": 256
+      },
+      "peak_headroom_N1048576_w40": {
+        "amortized_lower_bound_form": "Omega(log log Phi)",
+        "headroom_phi": 3.758,
+        "log2_n": 20.0,
+        "n_keys": 1048576,
+        "regime": "HIGH_HEADROOM_RANDOMNESS_NECESSARY",
+        "word_bits": 40
+      },
+      "peak_headroom_N256_w16": {
+        "amortized_lower_bound_form": "O(1) deterministic possible",
+        "headroom_phi": 2.0,
+        "log2_n": 8.0,
+        "n_keys": 256,
+        "regime": "SHORT_KEYS_DETERMINISTIC_O1_POSSIBLE",
+        "word_bits": 16
+      },
+      "short_keys_N1024_w12": {
+        "amortized_lower_bound_form": "O(1) deterministic possible",
+        "headroom_phi": 0.5579,
+        "log2_n": 10.0,
+        "n_keys": 1024,
+        "regime": "SHORT_KEYS_DETERMINISTIC_O1_POSSIBLE",
+        "word_bits": 12
+      }
+    },
+    "paper_reference": {
+      "arxiv_id": "arXiv:2612.15100v1",
+      "authors": "Sorrachai Yingchareonthawornchai (ETH Zurich), Goran Zuzic (Google Research)",
+      "main_theorems": {
+        "section_1_5_appendix_b": "Automated proof search under light human steering + 5-step Lean 4 verification (Challenge.lean 358L locked read-only vs Solution 19,672L, 0 sorry, independent vacuity & faithfulness auditors).",
+        "theorem_1_1": "No deterministic O(N)-cell dictionary for w=2 log2 N keys achieves O(1) amortized time; lower bound Omega(N log log log N).",
+        "theorem_1_2": "d-probe lookups force N^{1 + 2^{-O(2^d)}} cell changes across <= N insertions.",
+        "theorem_1_3": "Exact phase boundary via headroom Phi = log_w min(N, 2^w/N): deterministic O(1) iff Phi = O(1), else Omega(log log Phi)."
+      },
+      "register_id": "R523",
+      "title": "Constant-Time Dynamic Dictionaries Need Randomness"
+    },
+    "prime_subsystem_audit": {
+      "AdaptiveResolutionMemory_and_SGF": {
+        "adversarial_flood_turns": 30,
+        "deterministic_adaptive_mem_recalled_target": false,
+        "diagnosis": "Deterministic _embed_text_s15 + fixed working window can drop low-surprisal non-kv unfamiliar keys under adaptive flood; fronting unfamiliar arrivals with HybridFrontierStaticDictionary closes the gap in O(1) probes.",
+        "randomized_frontier_lookup_probes": 2,
+        "randomized_frontier_recalled_target": true,
+        "target_persisted_to_episodic": false,
+        "target_surprisal": 0.1403
+      },
+      "CASTLE_DualKeyLookahead": "Exact O(td) arbitrary-lag rank-one reinterpretation (not O(1) lookup); deterministic SWL window fails at adversarial lag W+1.",
+      "GridCellRNSAddressBook": "Periodic deterministic static core (exact O(1) CRT + 1-channel RRNS repair inside [0, 2520)); collapses 100% under multiples of 2520 in high-headroom dynamic universes.",
+      "ShipOfTheseus_LOGOS_DNA": "Ideal Regime 1 static crystallized core (deterministic O(1) verified dispatch, 0 tokens once promoted) when fronted by Regime 3 randomized adaptive frontier."
+    },
+    "proof_methodology_bridge": {
+      "chase_and_replay_vs_theorem_xiv_xv": "Theorem XIV (R < H forces external relocation) and Family 385 Cost-of-a-Record collapsed under free co-location; chase-and-replay defeats free advice/pointer rerouting by pinning snapshots across r escapes and replaying on M^(0) with one-sided validity.",
+      "free_will_upgrade_from_sec1_5_app_b": "Adopt locked read-only specification surface + witness non-vacuity check + explicit 'Verified vs. Not Verified' faithfulness ledger directly into PROJECT FREE WILL.",
+      "strict_p_vs_np_fence": "Cell-probe lower bound (free computation, adaptive online adversary) does NOT transfer to static P vs NP; static FKS dictionaries already run in O(1) deterministic probes.",
+      "transfer_to_adaptive_representation_discovery": "Applies directly to online deterministic atlas/chart dictionaries over high-headroom spaces (forbids O(1) amortized deterministic chart switching without randomness or N^{eps_d} reorganization)."
+    },
+    "three_regimes_adversarial_benchmark": {
+      "chaos_is_not_adversarial_randomness_verified": true,
+      "golden_angle_is_not_adversarial_randomness_verified": true,
+      "hybrid_after_post_crystallization_arrivals": {
+        "frontier_keys": 32,
+        "insert_probes": 393,
+        "insert_writes": 512,
+        "lookup_queries": 2592,
+        "max_lookup_probes": 4,
+        "mean_lookup_probes": 2.0174,
+        "peak_memory_cells": 1088,
+        "random_bits_consumed": 488,
+        "rebuild_and_crystallize_ops": 960,
+        "static_core_keys": 256,
+        "verification_checks": 256
+      },
+      "hybrid_static_fks_crystallized_10x_queries": {
+        "fks_build_ops": 512,
+        "fks_memory_cells": 768,
+        "fks_verification_checks": 256,
+        "fks_worst_case_probes_le_2": true,
+        "frontier_keys": 0,
+        "insert_probes": 361,
+        "insert_writes": 480,
+        "lookup_queries": 2560,
+        "max_lookup_probes": 2,
+        "mean_lookup_probes": 2.0,
+        "peak_memory_cells": 1024,
+        "random_bits_consumed": 488,
+        "rebuild_and_crystallize_ops": 960,
+        "static_core_keys": 256,
+        "verification_checks": 256
+      },
+      "regime_1_deterministic_mod_adversarial": {
+        "collision_collapse_ratio": 1.0,
+        "m_buckets": 512,
+        "max_chain_len": 256,
+        "mean_lookup_probes": 129.5,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 257
+      },
+      "regime_1_deterministic_mod_benign": {
+        "collision_collapse_ratio": 0.0156,
+        "m_buckets": 512,
+        "max_chain_len": 4,
+        "mean_lookup_probes": 2.2461,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 5
+      },
+      "regime_1_gridcell_rns2520_adversarial": {
+        "collision_collapse_ratio": 1.0,
+        "m_buckets": 2520,
+        "max_chain_len": 256,
+        "mean_lookup_probes": 129.5,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 257
+      },
+      "regime_2_chaotic_logistic_adversarial_collapse": {
+        "collision_collapse_ratio": 1.0,
+        "m_buckets": 512,
+        "max_chain_len": 256,
+        "mean_lookup_probes": 129.5,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 257
+      },
+      "regime_2_chaotic_logistic_benign": {
+        "collision_collapse_ratio": 0.0391,
+        "m_buckets": 512,
+        "max_chain_len": 10,
+        "mean_lookup_probes": 2.668,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 11
+      },
+      "regime_2_golden_angle_adversarial_collapse": {
+        "collision_collapse_ratio": 1.0,
+        "m_buckets": 512,
+        "max_chain_len": 256,
+        "mean_lookup_probes": 129.5,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 257
+      },
+      "regime_2_golden_angle_benign": {
+        "collision_collapse_ratio": 0.0117,
+        "m_buckets": 512,
+        "max_chain_len": 3,
+        "mean_lookup_probes": 2.2227,
+        "n_keys": 256,
+        "worst_case_lookup_probes": 4
+      },
+      "regime_3_randomized_frontier_vs_adversary": {
+        "frontier_keys": 256,
+        "insert_probes": 308,
+        "insert_writes": 480,
+        "lookup_queries": 256,
+        "max_lookup_probes": 3,
+        "mean_lookup_probes": 2.1836,
+        "peak_memory_cells": 1024,
+        "random_bits_consumed": 488,
+        "rebuild_and_crystallize_ops": 448,
+        "static_core_keys": 0,
+        "verification_checks": 0
+      }
+    }
+  },
+  "science_sha256": "300795a183890f1da844d3492aba82b66bc5d2780d89dce5cf52e045f1253ee4"
+}

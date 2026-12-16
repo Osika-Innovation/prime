@@ -1,0 +1,88 @@
+---
+title: "Project Anthropos — The Computational Anatomy of PRIME"
+description: "From Artificial Intelligence to Artificial Organism: Heart-Mind-Observer synthesis, clean-room Cadence v0.110.1 integration, 9 Pure-Init Lean 4 proofs, 6-arm CPU lab receipts, and the 15-plate interactive observatory."
+---
+
+import EpistemicBadge from '../../../components/EpistemicBadge.astro';
+
+<EpistemicBadge kind="proven" label="PROVEN · 9 Pure-Init Lean 4 Theorems" />
+<EpistemicBadge kind="measured" label="MEASURED · 6-Arm CPU Lab & Voice Barge-In" />
+
+> **Can we replace much of the repeated computation of conventional AI with the ongoing dynamics of a persistent artificial organism — where perception, thought, memory, and action arise from selective reconciliation across computational boundaries?**
+
+Project Anthropos integrates biological systems engineering, **Bernard M&uuml;ller's Cadence (`v0.110.1`)**, and PRIME's four-pillar architecture (`Observer · Pincer · Gate · Compiler`) into a single minimal, CPU-verified artificial organism (`prime.anthropos`).
+
+<div class="prime-cta-row">
+  <a class="prime-btn prime-btn-primary" href="/prime/atlases/prime_anthropos_atlas.html">Launch 15-Plate Project Anthropos Observatory &rarr;</a>
+  <a class="prime-btn prime-btn-secondary" href="https://github.com/Osika-Innovation/prime/blob/main/docs/PROJECT_ANTHROPOS_TREATISE.md">Read Full Research Treatise</a>
+  <a class="prime-btn prime-btn-secondary" href="https://github.com/Osika-Innovation/prime/blob/main/docs/PROJECT_ANTHROPOS_CADENCE_ASSESSMENT.md">Cadence v0.110.1 Assessment</a>
+</div>
+
+---
+
+## 1. The Five-Organ Minimal Computational Organism
+
+Rather than forcing the counter-rotating toroidal wave SSM to carry every semantic memory, Project Anthropos assigns each dynamical role to its natural mathematical substrate inside PRIME's four pillars:
+
+| Organ | Module (`prime.anthropos.core`) | Dynamical Law & Timescale | Verified Invariant |
+| :--- | :--- | :--- | :--- |
+| **1. Boundary Observer** | `TwelvePortObserver` | Tight-frame $S^2$ projection (`12` icosahedral ports) + self-echo subtraction | Minimal spherical 5-design (`cond = 1.0`, `obs_rank = 8/8`) |
+| **2. Autonomic Heart** | `ToroidalHeart` | Counter-rotating $(\psi_+, \psi_-)$ with passive $J = -J^\top$, damping $d_h$, endogenous arousal | Zero-work coupling (`Lean T1`), bounded ISS (`2,000` steps) |
+| **3. Selective Seam** | `MovingSeamGate` | Wakes *only* patches crossing change + strain + Heart vigilance (`O(c(D+1))`) | **`1.555&times;`** updates at `K=128` vs `16.223&times;` full settle (`Lean T8`) |
+| **4. Semantic Cortex &amp; Sleep** | `EquilibriumSemanticCortex` | Clean-room Apache-2.0 contractive patches ($q_m < 1$) + local contrastive learning + grounded sleep | Unique equilibria (`Lean T2`), `+0.0146` sleep recovery (`exp4`) |
+| **5. External Truth Gate** | `ExternalTruthGate` | Independent oracle / probe verifier (`coherence_equals_truth = false`) | **`50/50`** silent false equilibria caught (`ECE 0.50 &rarr; 0.025`, `Lean T4`) |
+
+Coupled stability between the persistent oscillatory Heart and contractive Mind is guaranteed by the explicit small-gain inequality (`Lean T3`):
+$$\gamma_{hm}\gamma_{mh} < (1 - d_h)(1 - q_m) \qquad (0.0088 < 0.021336 \text{ measured, } q_{\text{mind}} = 0.6444).$$
+
+---
+
+## 2. Clean-Room Cadence Assessment (`muellerberndt/cadence v0.110.1`)
+
+- **License Boundary:** `Cadence v0.110.1` is **GPLv3** whereas `PRIME` is **Apache-2.0**. `prime.anthropos` implements an original clean-room Apache-2.0 `EquilibriumSemanticCortex` and exposes a typed runtime `CadenceAdapterContract` protocol with zero GPLv3 code copied.
+- **Mutual Gains:** PRIME's `MovingSeamGate` cuts `K=8 &rarr; 128` patch update scaling from **`16.223&times;`** (full-cortex `Arm B`) down to **`1.555&times;`** (`Arm D`), while Cadence's separation between fast state reconciliation, slow two-phase / centred three-factor learning, and episodic `RecordHeads` supplies the missing semantic world model for PRIME's waves.
+- **Open System 2 Frontier:** Cadence's own Hampton (2001) metamemory benchmark (`0.686` System 2 vs `0.684` fixed recall-match threshold) shows recursive self-observation beyond the recall signal remains open.
+
+---
+
+## 3. Controlled CPU Laboratory Results &amp; Honest Negatives
+
+All experiments ran across 5 pre-registered held-out seeds (`[101, 202, 303, 404, 505]`, receipt `anthropos_benchmark_receipt.json`, `science_sha256 = 53ce923d...0df3`):
+
+| Arm | `K=16` CPU ms/step | `K=8&rarr;128` Updates Ratio | Overall RMSE | 30% Blackout RMSE | Awake Duty |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`A` · Conventional Real SSM** | `0.0548` | `16.000&times;` | `0.27753` | `0.40006` | `100%` |
+| **`B` · Cadence-Style Full Settle** | `6.3553` | `16.223&times;` | `0.23888` | `0.46234` | `100%` |
+| **`C` · PRIME Dual-Torus Wave** | `0.0725` | &mdash; | `0.24890` | **`0.37298`** | `100%` |
+| **`D` · Anthropos Heart&ndash;Mind** | `5.1489` | **`1.555&times;`** | `0.24796` | `0.48020` | `79.4%` |
+| **`E` · Matched EMA Scheduler** | `4.7303` | `2.329&times;` | `0.24439` | `0.47317` | `81.4%` |
+| **`F1` · 6-Port Octahedron** | `4.9554` | &mdash; | `0.24855` | `0.48127` | `79.3%` |
+| **`F2` · Random Wake Control** | `4.9568` | &mdash; | `0.24067` | `0.45959` | `25.0%` |
+
+### Four Honest Negative Findings (`NEG-1..4`)
+1. **`NEG-1` (Small-$K$ Overhead):** At small `K=16`, Python patch-graph settling (`5.15 ms/step`) is `~71&times;` slower than vectorized waves (`0.0725 ms/step`). Sparse seam routing wins only at larger `K >= 128` or with fused Metal/C kernels.
+2. **`NEG-2` (Blackout &amp; EMA Parity):** Contractive patch cortices decay toward zero during `30%` sensory blackouts (`0.480` RMSE) whereas pure oscillatory waves (`Arm C`, `0.373` RMSE) preserve phase velocity; at `K=16` on smooth streams, an EMA scheduler (`Arm E`) matches `Arm D`.
+3. **`NEG-3` (Coherence &ne; Truth):** Without `ExternalTruthGate`, adversarial self-consistent corruption causes `50/100` silent false equilibria (`ECE = 0.50`).
+4. **`NEG-4` (Ungrounded Imagination Penalty):** Running counterfactual rollouts through random untrained couplings `W` degrades planning (`0.44612` vs greedy `0.36182`, `-0.0843`).
+
+---
+
+## 4. Spoken Embodiment &amp; Plato's Key Audit
+
+In `prime.anthropos.voice_plato_lab` (`anthropos_plato_key_audio_receipt.json`, `science_sha256 = b0412a4c...`):
+- **Exact LTI Similarity (`Lean T7`):** Diagonalizing a 16-state (8-formant) dense audio SSM preserves exact audio output to **`1e-14`** (`289` dense params &rarr; `97` diagonal IO params, or `609` if retaining full change-of-basis matrices).
+- **Hankel Balanced Truncation:** Truncating to `r=8` (`81` params) achieves `3.67e-5` max error (inside `5.15e-4` Hankel bound); `r=4` (`25` params) stays inside `0.4217`.
+- **Nonlinear Boundary:** Input-gated `tanh` dynamics yield `0.1857` RMSE against any fixed linear similarity torus (`arbitrary_nonlinear_to_small_linear_torus_possible = false`).
+- **Streaming Voice (`16 kHz`, `10 ms` / `40 ms`):** Achieves **`177.13 dB`** self-echo subtraction and **`10.0 ms`** barge-in interruption latency while preserving persistent belief state.
+
+---
+
+## 5. Reproduce Locally
+
+```sh
+PYTHONPATH=. python3 -W error -m pytest tests/test_anthropos.py
+PYTHONPATH=. python3 -W error -m prime.anthropos.geometry_lab
+PYTHONPATH=. python3 -W error -m prime.anthropos.bench_laboratory
+PYTHONPATH=. python3 -W error -m prime.anthropos.voice_plato_lab
+elan run leanprover/lean4:v4.31.0 lean lean/ProjectAnthroposInvariants.lean
+```

@@ -69,4 +69,74 @@ Reproduced in `< 4 s` on CPU via `python3 -W error -m prime.observer.bench_movin
   - Conventional 12-tap Linear NLMS AEC: `F1 = 1.00`, `24.32 dB` suppression.
   - **PRIME Chiral Multi-Lag + Odd-Cubic Observer:** **`F1 = 1.00`, `0.0%` false barge-in, `24.85 dB` suppression** — plus **`+95.42%` prequential skill** over persistence on real non-synthetic local OS telemetry streams!
 
-Explore the live interactive simulator and complete 2026 provenance timeline in the **[Moving Observer & 2026 Evolution Atlas](/prime/atlases/prime_moving_observer_2026_atlas.html)**.
+---
+
+## 5. Minimal Single-Law Synthesis: `FEEL · MOVE · REMAP` (`arXiv:2601.14096`, `#619`)
+
+Drawing directly on Hartl, Pio-Lopez, Fields &amp; Levin (2026), *"Remapping and navigation of an embedding space via error minimization"* (`arXiv:2601.14096v2`), [`prime/observer/minimal_organism.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/observer/minimal_organism.py) distills PRIME's Moving Observer, Universal Geometry Compiler, Three-Colour Observer, Two Cats, INTACT-JEPA, SADL, and Ship of Theseus into **one minimal two-timescale error-minimization law** over fast state $s$ and slow smooth invertible chart $\theta = (\alpha, Q, b)$:
+
+- **FEEL:** Evaluates navigation residual $\nabla_s \mathcal{F}$, chart-linearity strain $r_t$, and velocity-damped homeostatic stress $\sigma_t$ (Three-Colour + SADL).
+- **MOVE:** Fast state navigation inside the current embedding space with passive skew-symmetric reciprocal saddle escape $J$ (`0` remapping steps on familiar linear worlds: `W1`, `0.0` error).
+- **REMAP:** When `MOVE` stalls under persistent disagreement, stress $\sigma_t$ unlocks a transient near-criticality gate $g_{\text{crit}}(\sigma_t)$ that continuously deforms a **purely algebraic, globally invertible diffeomorphism** $\phi'_\alpha(u) = \frac{1}{2}(p + \sqrt{p^2 + 4}) > 0$ — containing **zero transcendental functions** (`0` `atan`/`tan`/`log`/`exp`/`asinh`/`sinh`/`sin`/`cos`, source-hashed `2697b5d2...` under PROJECT FREE WILL).
+- **Verified Experience-Driven Invention, Memory &amp; Collective Scaling (`tests/test_minimal_organism.py`):**
+  - **Resolves `#616 U9` without hardcoded `arctan`:** Starting from pure identity on $f(x) = \frac{2x}{1 - x^2}$, `REMAP` autonomously invents `arctan(x)` to `7.96 × 10⁻⁵` fidelity in `12` steps (`Q = 2.000167`, `test_err = 1.19 × 10⁻⁴`, **Bank 1**); on unseen power and hyperbolic warps, the same organism autonomously invents `ln(1 + x)` (`7.27 × 10⁻⁴`) and `asinh(x)` (`4.58 × 10⁻⁴`).
+  - **Bioelectric Pattern Memory (`W5A`):** Recalls the crystallized `W2` attractor in **`0` remap steps** (`test_err = 1.03 × 10⁻⁴`) on novel perturbed starting states.
+  - **Collective Cognitive Light Cone (`W5B`):** On a 2D coupled nonlinear `arctan` × `ln(1 + x)` $35^\circ$ rotation, isolated 1D cells fail (`0.255` &amp; `0.475` error, Bank 2), while two gap-junction-coupled cells jointly remap both axes and collapse held-out error **`80,988.1×`** to **`5.86 × 10⁻⁶`** (`Q = [[0.81915, -0.57358], [0.57357, 0.81915]]`, Bank 1).
+  - **Epistemic Complexity Fence (`W6A`/`W6B`):** Biological inspiration does **not** break complexity bounds (`biological_inspiration_implies_complexity_breakthrough = false`, `coherence_equals_truth = false`, `p_vs_np_claim = "NONE"`); chaotic logistic $r = 3.7$ and unstructured mod-`65537` bijections remain strictly quarantined in **Bank 2 (`K_eff = 0.0`)**.
+
+```sh
+python3 -m pytest -W error tests/test_minimal_organism.py
+```
+
+---
+
+## 6. Dual-Key Lookahead Memory (`CASTLE`, `arXiv:2509.07301v2`, `#623`): Immutable Provenance &amp; Retrospective Law Reinterpretation
+
+Extending the same [`prime/observer/minimal_organism.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/observer/minimal_organism.py) module (with no separate standalone subsystem), `DualKeyLookaheadMemory` unifies CASTLE's minimal $O(t d)$ rank-one lookahead update (Eq. 13 `UQ-KV` cache) with PRIME's immutable episodic provenance, `FastSeamsMemory` wave-SSM dual, and `FEEL · MOVE · REMAP` law discovery:
+
+- **Immutable History + Evolving Interpretation:** Every record $s$ seals its raw evidence $(K^C_s, V^C_s, Q^U_s, t_{\text{rec}} = s)$ with SHA-256 (`0` mutations across all $t > s$), while lookahead keys $U^t$ evolve strictly inside the causal cone $[1, t]$ via one outer product $U^t_{1:t-1} = U^{t-1} + \sigma(Q^U_{t-1}(k^U_t)^\top / \sqrt{d_u} + M^U_{:,t}) v^U_t$, $u^t_t = \mathbf{0}$, read out through CASTLE's bounded-boost subtractive falsification gate $p_t = \operatorname{softmax}(s^C_t - \operatorname{SiLU}(s^U_t))$ ($\operatorname{SiLU} \ge -0.2785$).
+- **Exact Theorem 1 Equivalence &amp; Zero-Retrocausality Proof:** Parallel CASTLE (Eqs. 11–12) matches recurrent `UQ-KV` (Eq. 13) to `&lt; 1e-12` (`0.0` at 10 decimals) on both full CASTLE and `CASTLE-SWL`. Perturbing all future tokens $s &gt; 17$ by $100\times$ noise yields **`0.0` bit-identical diff** on $1 \dots 17$ (`retrocausality_or_future_leakage = false`).
+- **5-Arm Equal-Budget Benchmark (`tests/test_castle_lookahead_memory.py`):**
+  - *Short lag, low load:* CASTLE (`100%`), sparse `CASTLE-SWL` (`100%`, `3.1×` cheaper), `FastSeams` Wave-SSM (`100%`, `0.59×` RAM), and full re-encode (`100%`, `17.8×` slower) all succeed; static retrieval fails (`0.0%` unresolved ties).
+  - *Long lag beyond `SWL` window ($W = 12$):* `CASTLE-SWL` hits its window wall (`0.0%`), while CASTLE (`100%`, `40.2×` fewer FLOPs than full re-encode) and `FastSeams` Wave-SSM (`100%`, `0.29×` RAM) hold.
+  - *Long lag, high concurrency ($24$ pairs $&gt; d = 16$):* `FastSeams` Wave-SSM hits its honest rank-$d$ superposition wall (`56.25%` at constant `10.2 KB` RAM) and equal-FLOP-budget full re-encoding collapses to `0.0%`, while `CASTLE` rank-one matches unbounded full re-encoding exactly (`98.7%`, `&lt; 1e-12` diff, `42.2×` fewer FLOPs).
+- **Free-Will Law-Triggered Retrospective Reinterpretation:** Recording 12 early experiments with only naive linear static keys $K^C$ and universal 120-dim algebraic Chebyshev moments $Q^U$ (`0` hardcoded laws, source SHA-256 `2834ceb8...`), pre-discovery static retrieval is fooled by adversarial linear decoys (`Precision@3 = 66.7%`). When frozen `FeelMoveRemapOrganism` later invents `W2` (`~arctan`) at $t = 13$ and `W3` (`~ln(1+x)`) at $t = 14$, **one CASTLE rank-one broadcast** (`75.0×` fewer FLOPs than raw-trajectory chart re-encoding, independent of sample count $N_s$) lifts cross-regime retrieval to **`100%` Precision@3 (`99.93%` / `99.90%` attention mass)** with **`0` raw record mutations** and **`0.0` retrocausal leak** from $t = 14$ into $t = 13$.
+
+```sh
+python3 -m pytest -W error tests/test_castle_lookahead_memory.py
+```
+
+---
+
+## 7. Preserving &amp; Deepening the Minimal Kernel: `LivingMinimalOrganism` (`#624`)
+
+Rather than proliferating specialized modules, `LivingMinimalOrganism(FeelMoveRemapOrganism)` inside [`prime/observer/minimal_organism.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/observer/minimal_organism.py) preserves the same single-law kernel (`1,003` audited lines, frozen source SHA-256 `3d24e37b...`, **zero transcendental functions, zero `pi`, zero domain hints**) and evaluates four deeper questions on brand-new post-freeze dynamical systems against Deep Koopman Autoencoders (`arXiv:1712.09707`), SINDy-style Autoencoders (`arXiv:1904.02107`), NARX polynomial identification, and fixed-basis symbolic regression:
+
+- **Honest Invertibility &amp; Branch Audit (`FW0`):** Positive derivative alone does **not** establish surjectivity onto $\mathbb{R}$ (`unclipped g_+(-s^2) > 0` integrates to finite `1.748`; `SmoothDiffeoChart`'s $\mathbb{R}$-bijectivity comes strictly from its `0.033296` clipping floor, so its honest contract is a certified **local diffeomorphism** on $[u_{\min}, u_{\max}]$). On $f(x) = \frac{2x}{1-x^2}$, $\arctan$ conjugacy holds strictly inside $|x| &lt; 1$ and jumps by exact $-\pi$ across the poles $x = \pm 1$.
+- **Q1 — Exact Symbolic Differential Laws Without a Transcendental Dictionary (`FW1`/`FW2`):**
+  - On post-freeze unseen $\tanh(0.65\operatorname{atanh} x)$ ($H = 8$): **`9.63 × 10⁻⁷`** (`54×` better than NARX-5, `131×` better than EDMD-6, `5,413×` better than Koopman AE), extracting **`1/phi'(x) = 1.0001 - 0.9998*x^2`** and predicting the exact poles **`x = ±1.0001`** from data restricted to `[-0.65, 0.65]`.
+  - On post-freeze unseen $\sin(0.72\arcsin x)$ ($H = 8$): **`1.86 × 10⁻⁶`**, extracting **`1/phi'(x)^2 = 1.0001 - 0.9996*x^2`** and predicting branch points **`x = ±1.0003`**.
+- **Q2 — Multi-Chart Projective Atlas Across Poles (`FW3`):** Across $x = \pm 1$ on $f(x) = \frac{2x}{1-x^2}$ ($H = 4$), a single global chart (`6.623`, Bank 2), Koopman AE (`13.715`), and NARX-5 (`10⁶`) all break, while gluing two overlapping charts ($U_0: |x| \le 1$, $U_\infty: w = 1/x$) autonomously discovers the circle period **`P = 3.1421` (`4.59 × 10⁻⁴` error vs. $\pi$, zero hardcoded $\pi$)** and cuts test error **`2,004.8×`** to **`3.30 × 10⁻³`**.
+- **Q3 — Collective Multi-Organism Chart Composition (`FW4`):** Two organisms trained separately on `atanh` and `arctan` combine their Bank-1 charts with **`0` new remap steps**, collapsing error **`457.2×`** (`8 × 10⁻⁶`) on an unseen 2D coupled $32^\circ$ rotation and **`21,291.5×`** (`&lt; 10⁻⁶`) on unseen nested `atanh(arctan(x))`.
+- **Q4 — Vocabulary-Enabled Harder Discovery (`FW5`):** At identical `order = 6` capacity on double-pole $\operatorname{atanh}(0.82\ln(1+x))$, a naive empty-vocabulary organism fails (`1.54 × 10⁻²`, Bank 2), while an organism holding inherited Bank-1 $\ln(1+x)$ composes $\phi_{\text{outer}} \circ \phi_1$ to pass Bank 1 (**`1.38 × 10⁻³`, `11.16×` error cut**) and extracts the outer differential law `0.9918 - 0.6572*u^2`. Chaotic logistic $r = 3.7$ (`FW6`) abstains cleanly in Bank 2 (`K_eff = 0.0`).
+
+```sh
+python3 -m pytest -W error tests/test_logos_randomness_and_living_organism.py
+```
+
+---
+
+## 8. Living Biomimetic Synthesis: Holographic Memory, Morphogenesis &amp; Toroidal Heart (`#627`)
+
+Unifying OpenAI ATG's Appendix A (abelian code tensors &amp; Gaussian cuts) and Appendix B (scored exterior powers &amp; Euler–Fermi–Dirac logistic gates) directly into [`prime/observer/biomimetic_organism.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/observer/biomimetic_organism.py), PRIME integrates **holographic boundary memory**, **obstruction-driven morphogenesis**, **oscillatory heart regulation**, and **Plato's Key spectral intertwining** into one CPU-first organism (`science_sha256: 7b345800207a...`):
+
+- **4-Way Obstruction-Driven Morphogenesis (`FEEL · MOVE · REMAP`):** Separates **optimization failure** (`0` DOFs added, restarts inside same chart, `val_err: 9.43e-3 → 5.27e-6`), **coordinate singularity** (excursion `6.105` spawns overlapping projective chart $U_\infty$, `1` cocycle DOF), **insufficient capacity** (MDL ledger `+182.75 nats` justifies chart expansion, `35.2×` error cut to `4.55e-5`), and **genuine complexity obstruction** (chaotic logistic $r = 3.7$, `0` DOFs added, **Bank 2** abstention; unguarded expansion wastes `5.06×` FLOPs with `−6.86 nats` MDL loss).
+- **Appendix A &amp; 12-Port Holonomic Observer Sphere:** Verifies $r_{T_C}(S) = |\pi_S C||\pi_{S^c} C|/|C|$ and the 1D Gaussian cut formula (`0.48%` MC match) while **proving by explicit counterexample** (`qutrit_repetition_GHZ` &amp; `qutrit_bell_product`) that **flat Schmidt spectrum alone does NOT imply a perfect tensor or exact Ryu–Takayanagi cut equality** (`flat_schmidt_implies_perfect_tensor_or_rt = false`). Implements a `[12, 6, 7]_13` MDS spherical boundary code (`72` int ops, `12` bytes) with **100% exact 50% hemisphere erasure recovery**, **2 unknown-location port error correction**, `12/12` rotating-seam sweep at aperture `6`, and an exact Singleton wall at `≥ 7` erasures.
+- **Appendix B &amp; Toroidal Heart Coupling Regulator:** Verifies finite-$n$ exterior sectors ($0 \le n\ln(1+e^{-z}) - M_n \le 2\ln(n+1)$), Euler's $\pi u / \sinh(\pi u)$ product (`≤ 5.4e-5`), and Barndorff-Nielsen Fermi–Dirac tails; **falsifies** naive bounded-gate stability via an explicit counterexample ($g_t \in (0, 1)$ yet $\lambda_{\max}(W_{\text{sym}}) = 1.6 > \alpha = 0.5$ explodes to `7.97 × 10⁶`), proving contractive Lyapunov stability requires $\lambda_{\max}(W_{\text{sym}}) < \alpha$ with skew-symmetric gyroscopic exchange (`max ||M(g)||_2 = 0.9701 < 1`). Under matched compute budgets, the autonomous Toroidal Heart cuts semantic routing MSE **`15.21×`** vs. static dense (`0.9956` vs. `0.8036` cosine; `0.4225` round-robin; `0.3625` strain-greedy).
+- **Plato's Key &amp; Lazy Pretrained SSM Intertwining:** Exact unitary intertwining (`||R A_pre - A_torus R|| = 0.0`, `κ₂ = 1.0`, `2.5×` parameter compression, `48`-step break-even) auto-selects `3/4` mode pairs (`0.00379` err, `4.0×` step speedup), while auditing the non-normal Jordan wall (`κ₂ = 10⁶`, requiring orthogonal Schur decomposition).
+
+```sh
+python3 -m pytest -W error tests/test_biomimetic_organism.py
+```
+
+Explore both the **[Living Biomimetic Organism Atlas](/prime/atlases/prime_living_organism_atlas.html)** and the **[Moving Observer &amp; 2026 Evolution Atlas](/prime/atlases/prime_moving_observer_2026_atlas.html)**.

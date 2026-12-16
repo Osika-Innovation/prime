@@ -112,8 +112,8 @@ Auditing OpenAI Math Family 385 strictly across **five epistemic tiers** (separa
 
 - **Variational Gibbs/Shannon Dual & Cost Caveats:** $\operatorname{soft}_{W(S)}(a)$ equals $\max_{p \in \Delta_m} \bigl(\sum_j p_j a_j + W(S)\,H(p)\bigr)$ to **`0.0` duality gap** (`entropic_overhead = 1.3217` at `W = 1.5`, collapsing to `0.0` when co-located), while explicitly enforcing **`local_zero_tensor_cost_implies_zero_physical_cost = false`** and **`wire_upper_bound_is_universal_lower_bound = false`** (`PRIME_ATG_AXIOM_AUDIT`: lossy `S^15` Ward averaging is Bregman distortion, not an integral tensor restriction).
 - **Counted Smith Spectral Observer (`smith_spectral_profile`):** Distinguishes `diag(1, 3, 27)` (`L(1) = 0.7835`, Witt depth `3`) from `diag(1, 9, 9)` (`L(1) = 0.8979`, Witt depth `2`) despite identical $\det = 81$, $\mathrm{rank} = 3$, and $\mathrm{rank}_{\bmod 3} = 1$, AND distinguishes all three `det = 36` rank-2 diagonals while charging exact SNF (`snf_ops`) + factoring (`factor_ops`).
-- **True Quadratic Fontaine $A_{\mathrm{inf}}[1/p]/(\xi^2)$ Observer (`fontaine_ainf_quadratic_observer`):** Models distinct Archimedean conjugate magnitudes ($|\tau_1 x| \neq |\tau_2 x|$ on `1 + 2*sqrt(3)`), Kronecker split/inert/ramified local weights $n_v \in \{1/2, 1\}$, negative ramified second-layer values ($d_v = -\frac{1}{2}\log 3 = -0.5493 < 0$ on `sqrt(3)` missed by ordinary mod-$p^2$ carries), and restricts the tighter `-1.3753` bound strictly to totally real fields (`totally_real = true`), contrasting imaginary quadratic inputs (`sqrt(-5)`, `(1+sqrt(-7))/2`).
-- **Decisive Experiment & Reusable Bank-1 Skill:** On unimodular `M^9` (`Q = 40`), `route_adelic_information_cost_policy` achieves **`0.0` exact error** (vs. `0.03125` float drift), allocates exact Witt depths `3` vs. `2`, skips unnecessary SNF on benign single-shot `4×4` matrices (`28` ops vs. `109` SNF overhead), and compiles into a pure-stdlib Zone A capability (`adelic_smith_route`) inside `ShipOfTheseusRuntime` executing unseen matrices (`diag(1, 5, 25)`) at **`0` frontier tokens** (`tests/test_plato_adelic_economics.py`).
+- **Specialized Quadratic Fontaine Formulas (`fontaine_ainf_quadratic_observer`):** Models distinct Archimedean conjugate magnitudes ($|\tau_1 x| \neq |\tau_2 x|$ on `1 + 2*sqrt(3)`), Kronecker split/inert/ramified local weights $n_v \in \{1/2, 1\}$, negative ramified second-layer values ($d_v = -\frac{1}{2}\log 3 = -0.5493 < 0$ on `sqrt(3)`), and restricts the tighter `-1.3753` bound to totally real fields. **Provenance audit (§4.9):** This function evaluates specialized Section 1.1 closed-form formulas rather than constructing $A_{\mathrm{inf}}[1/p]/(\xi^2)$ directly, and §4.9 documents two defects caught by genuine Witt/implicit-differentiation checks.
+- **Decisive Experiment & Inherited Bank-1 Primitive (`INHERITED_SEED_PRIMITIVE`):** On unimodular `M^9` (`Q = 40`), `route_adelic_information_cost_policy` achieves **`0.0` exact error** (vs. `0.03125` float drift), allocates exact Witt depths `3` vs. `2`, skips unnecessary SNF on benign single-shot `4×4` matrices (`28` ops vs. `109` SNF overhead), and is registered explicitly via `register_seed_primitive` as an **`INHERITED_SEED_PRIMITIVE`** (`adelic_smith_route`, zero frontier tokens, `schema_key_hint_free = false` per **PROJECT FREE WILL `#615`** — not claimed as autonomous discovery) inside `ShipOfTheseusRuntime`, executing unseen matrices (`diag(1, 5, 25)`) cleanly (`tests/test_plato_adelic_economics.py`).
 
 ```sh
 python3 -m pytest -W error tests/test_plato_adelic_economics.py
@@ -121,7 +121,7 @@ python3 -m pytest -W error tests/test_plato_adelic_economics.py
 
 ---
 
-## 4.8 The Knot and the Mirror — Universal $M(t)$, Counterexample Audits & Frozen Discovery (`#616`)
+## 4.8 The Knot and the Mirror — Universal M(t), Counterexample Audits & Frozen Discovery (`#616`)
 
 Extending Project Plato across arithmetic geometry, topology, and **PROJECT FREE WILL** (`#615`), [`prime/plato/knot_and_mirror.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/knot_and_mirror.py) separates four distinct sources of apparent computational difficulty — **coordinate-removable defects**, **nontrivial yet tractable extensions**, **irreducible obstructions**, and **observer-alphabet discovery boundaries** — and audits three common mathematical overgeneralizations against constructive counterexamples:
 
@@ -141,6 +141,38 @@ Extending Project Plato across arithmetic geometry, topology, and **PROJECT FREE
 
 ```sh
 python3 -m pytest -W error tests/test_plato_knot_and_mirror.py
+```
+
+---
+
+## 4.9 Multiresolution Kernel Profile $K_p(k)$, Brutal Fontaine Audit & Frozen Observer Selection (`#618`)
+
+Compressing Family 385's continuous Smith spectral loss $L_{T,p}(\lambda)$ into its exact discrete $p$-adic generator inside [`prime/plato/kernel_observer.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/kernel_observer.py), and strictly separating inherited mathematical primitives from frozen-code autonomous discovery under **PROJECT FREE WILL**:
+
+- **Discrete Multiresolution Kernel Law & Exact Abel-Summation Bridge:** Defining
+  $$K_p(k) = \log_p \bigl|\ker(A \bmod p^k)\bigr| = \sum_{i=1}^{n} \min(k, e_i), \qquad \Delta K_p(k) = \#\{i : e_i \ge k\}, \qquad \Delta^2 K_p(k) = \#\{i : e_i = k\},$$
+  computed directly inside $\mathbb{Z}/p^k\mathbb{Z}$ (`kernel_profile_mod_pk`), exact Abel summation gives $Z_{A,p}(\lambda) = q - (1 - p^{-\lambda})\sum_{k \ge 1} p^{-\lambda(k-1)}\Delta\widetilde{K}_p(k)$ and $L_{A,p}(\lambda) = \log(q / Z_{A,p}(\lambda))$, matching `smith_spectral_profile` to **`< 1e-13`** across square (`diag(1,3,27)`, `diag(1,9,9)`) and rank-deficient rectangular matrices while recovering both the $\lambda \to 0^+$ valuation $v_p(\det A)$ and $\lambda \to \infty$ coarse defect $\Delta\widetilde{K}_p(1)$.
+- **Bit-Complexity, Coefficient Swell & Four Honest Insufficiency Controls:** On dense unimodular-scrambled $6 \times 6$ matrices, local $\mathbb{Z}/p^k\mathbb{Z}$ elimination caps intermediates at **`7` bits** (`2` bits for unimodular) vs. **`28` bits** (`21` bits unimodular) intermediate swell in global integer SNF, delivering **`5.61×`–`66.63×` bit-op speedups** and a **`14.33×` distinguishability-per-bit-op gain** separating `diag(1,1,1,3,9,81)` vs. `diag(1,1,1,9,9,27)` at $k = 2$. Simultaneously, four verified failure controls prove where cheaper $K_p(k)$ fails: (1) unprobed primes (`diag(1,5,25)` at $p=3$), (2) $k=1$ collisions, (3) rank-deficiency vs. deep torsion (`diag(1,3,0)` vs. `diag(1,3,3^8)`), and (4) unimodular archimedean height (`M^9`, $K_p=0$ everywhere yet $\kappa_2 > 10^9$).
+- **Independent Audit of `#612` Fontaine Implementation (`audit_fontaine_ainf_implementation`):** Explicitly records `legacy_612_genuinely_constructs_ainf_mod_xi2 = false` and verifies genuine algebraic derivations in truncated rings: Joyal's $\delta$-ring Leibniz identity $\delta_p(ab) = b^p \delta_p(a) + a^p \delta_p(b) + p\,\delta_p(a)\delta_p(b)$ holds exactly in $W_2(\mathbb{Z}_p)$, and catches **two concrete defects** in `#612`: (1) unramified unit congruences $x \equiv 1 \pmod{p^2}$ (`10 + 27 sqrt(5)` at $p=3$ has $v_3(\delta_3) = 1$, omitted completely by `#612`), and (2) wild ramification at $p = 2$ ($\sqrt{2}$ has implicit derivative valuation $v_2(\partial\sqrt{2}) = -3/2$, i.e. $d_2 = -1.0397$, whereas `#612` returned `-0.3466`).
+- **Frozen-Code Autonomous Observer Selection & `ShipOfTheseusRuntime` Law Discovery:** `FrozenAdaptiveObserverLearner` (source SHA-256 audited with **`0` domain leaks** and **`0` hardcoded thresholds**) learns an active branching policy via optimistic Bellman Q-learning on `600` training matrices, then **freezes** and evaluates on `80` held-out matrices: achieving **`100.0%` accuracy** at **`1,853.14` mean bit-ops** (`0` SNF escalations, `mean_utility = 0.9382` vs. `50% / -0.7647` for coarse $k=1$, `75% / +0.0633` for fixed depth $k=2$, and `100% / +0.8333` at `5,000.35` bit-ops for always-SNF), while honestly documenting silent failure on an OOD unprobed prime (`p = 7`). Separately, `ShipOfTheseusRuntime(strict_free_will_mode=True)` autonomously discovers (`AUTONOMOUS_BLIND_DISCOVERY`, **`0` frontier tokens**, `schema_key_hint_free = true`) the exact rational Abel-summation survival law $Z_{A,3}(1) = z_0 - \frac{2}{3}z_1 - \frac{2}{9}z_2 - \frac{2}{27}z_3$ from obfuscated `(z0..z3)` inputs with `4.44e-9` max unseen error (`tests/test_plato_kernel_observer.py`).
+
+```sh
+python3 -m pytest -W error tests/test_plato_kernel_observer.py
+```
+
+---
+
+## 4.10 Periodicity, Infinite Non-Repetition & The Return-Jet Law (`#620`)
+
+Connecting `Sigh-Mod9/UCM/Base9GeometricOrigin_v4 (5).lean`, Arnold Cat / Fibonacci arithmetic, $K_p(k)$ scale discovery, and Levin's homeostasis–remapping distinction inside [`prime/plato/return_jet_law.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/plato/return_jet_law.py):
+
+- **Exact Return-Jet Conservation Law (`M^{T_k} = I + p^k J_k`):** While $F = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ ($F^2 = A_{\mathrm{cat}}$) closes modulo $9$ at $F^{12} \equiv -I \pmod 9$ and $F^{24} \equiv I \pmod 9$, over $\mathbb{Z}$ it carries the exact first-order arithmetic jet $F^{12} = -I + 9B$ with $B = \begin{pmatrix} 10 & 16 \\ 16 & 26 \end{pmatrix} = A_{\mathrm{cat}} - 3A_{\mathrm{cat}}^2 + 3A_{\mathrm{cat}}^3 \equiv F^2 \pmod 3$, and $F^4 = -I + 3F^2$. By binomial lifting, $J_k \equiv F^2 \pmod 3$ with $\operatorname{tr}(J_k) \equiv 0 \pmod 3$ drives the geometric period tower `[8, 24, 72, 216]` at $p=3$ — and identically across non-base-9 primes `[20, 100, 500]` ($p=5$) and `[16, 112, 784]` ($p=7$). Across the Two Cats, reciprocal cancellation gives $B + B' = 9 B B' = 36I$, so $A_{\mathrm{cat}}^6 + A_{\mathrm{cat}}^{-6} = 322I \equiv -2I \pmod{81}$.
+- **Return-Defect Scale Discovery & Zero-Forgetting Expansion:** Reusing `#618`'s `multiresolution_kernel_tower`, $k_{\text{crack}}(M, T, p) = \min\{k \ge 1 : \Delta K_p(k;\, M^T - I) < d\} = 1 + v_p(M^T - I)$ identifies `k = 2` on $F^8$ ($p=3$) and $F^{20}$ ($p=5$), `k = 3` on $F^{24}$ ($p=3$), and skips `k = 2` directly to `k = 3` (`mod 27`) on a Wall–Sun–Sun / Wieferich mock $I + 9 A_{\mathrm{cat}}$. Canonical projection $\pi_{k+1 \to k}(x) = x \bmod p^k$ preserves **`100.0%`** (`0` mismatches) of the lower-scale periodic core while resolving the higher-scale return jet.
+- **Equal-Budget Exploration (`1D` vs. `2D`):** Under equal budgets ($N = 200$ in `1D`, $N = 120$ in `2D`), **1D Golden Angle** ($1/\varphi^2$) achieves `D_star = 0.0092` and Three-Distance `gap_ratio = 2.618`, outperforming `RATIONAL_7_24` (`0.048333`), `WELL_APPROX_NEAR_1_7` (`0.0121`), `VAN_DER_CORPUT_BASE2` (`0.011563`), and `RANDOM_PCG64` (`0.041786`). In **`2D`**, naive `(1/phi, 1/phi^2)` **collapses onto $x + y \equiv 1 \pmod 1$** (`D_star_2d = 0.256555`, diagonal integral error `1.0`), whereas **Roberts $R_2$ (plastic constant)** (`0.040034`, `0.000634`) and **`HALTON_2_3`** (`0.042271`, `0.001266`) preserve true 2D low discrepancy.
+- **PROJECT FREE WILL Check:** `ShipOfTheseusRuntime(strict_free_will_mode=True)` autonomously discovers (`AUTONOMOUS_BLIND_DISCOVERY`, `blind_hankel_kitamasa_order2`, **`0` frontier tokens**, `schema_key_hint_free = true`) the exact recurrence $y_m = 7 y_{m-1} - y_{m-2}$ from anonymous `(u0, u1)` prefixes of $F_{4m}$, predicting unseen steps $m \in \{6, 7, 8\}$ with `0` integer error (`tests/test_plato_return_jet_law.py`).
+
+```sh
+python3 -m pytest -W error tests/test_plato_return_jet_law.py
 ```
 
 ---

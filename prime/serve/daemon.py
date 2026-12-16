@@ -51,6 +51,8 @@ from prime.sandbox.sibling_foundry import SiblingFoundry
 from prime.ssm.cracked_seam_ssm import DualTorusCrackedSeamSSM, PRESET_VARIANTS
 from prime.theseus.free_will_discovery import get_prime_runtime_identity
 from prime.theseus.runtime import ShipOfTheseusRuntime, WorkflowKind
+from prime.viva.runtime import VivaLivingVoiceRuntime
+from prime.viva.server import dispatch_viva_get, dispatch_viva_post
 
 MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
 
@@ -124,6 +126,7 @@ class PrimeRuntimeContext:
         self.ssm = DualTorusCrackedSeamSSM(
             PRESET_VARIANTS["prime_dual_torus_cracked_seam"], input_dim=4
         )
+        self.viva = VivaLivingVoiceRuntime(state_dir=self.state_dir / "viva")
         # Seed canonical Bank-1 Moving Observer gene if empty so spawned siblings immediately inherit executable DNA
         with self.open_gene_store() as store:
             if len(store.load_bank1_genes()) == 0:
@@ -284,6 +287,22 @@ def create_prime_server(
                 )
                 return
 
+            if path == "/prime/telos/status":
+                with ctx.lock:
+                    theseus_snap = ctx.theseus.status_snapshot()
+                    pincer_snap = ctx.theseus.pincer.operator.status_snapshot()
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "schema": "prime.telos_status/1.0",
+                        "capabilities_count": len(theseus_snap.get("bank1_capabilities", [])),
+                        "quarantined_count": len(theseus_snap.get("bank2_quarantined", [])),
+                        "temporal_pincer": pincer_snap,
+                    },
+                )
+                return
+
             if path == "/prime/observatory/feed":
                 with ctx.lock, ctx.open_gene_store() as store, ctx.open_foundry() as foundry:
                     genes = [
@@ -322,6 +341,13 @@ def create_prime_server(
                     },
                 )
                 return
+
+            if path.startswith("/prime/viva/"):
+                with ctx.lock:
+                    v_res = dispatch_viva_get(ctx.viva, path)
+                if v_res is not None:
+                    self._send_json(v_res[0], v_res[1])
+                    return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
 
@@ -579,6 +605,13 @@ def create_prime_server(
                     },
                 )
                 return
+
+            if path.startswith("/prime/viva/"):
+                with ctx.lock:
+                    v_res = dispatch_viva_post(ctx.viva, path, payload)
+                if v_res is not None:
+                    self._send_json(v_res[0], v_res[1])
+                    return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
 

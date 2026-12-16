@@ -1,18 +1,43 @@
 ---
 title: Interactive Atlases, Demos & Lean 4 Formalizations
-description: All 8 live interactive HTML5 Canvas observatories, reproducible CLI benchmarks, and all 19 pure-Init Lean 4 proof modules.
+description: All 13 live interactive HTML5 Canvas observatories, reproducible CLI benchmarks, and all 20 pure-Init Lean 4 proof modules.
 ---
 
 import EpistemicBadge from '../../../components/EpistemicBadge.astro';
 
-<EpistemicBadge kind="proven" label="PROVEN · 19 Pure-Init Lean 4 Modules (0 sorry)" />
-<EpistemicBadge kind="measured" label="MEASURED · 8 Offline-Capable HTML5 Atlases" />
+<EpistemicBadge kind="proven" label="PROVEN · 20 Pure-Init Lean 4 Modules (0 sorry)" />
+<EpistemicBadge kind="measured" label="MEASURED · 13 Offline-Capable HTML5 Atlases" />
 
-## 1. Live Interactive Research Atlases (8 Observatories)
+## 1. Live Interactive Research Atlases (13 Observatories)
 
 Every observatory below runs directly in your browser using live HTML5 Canvas and client-side math — zero server backend, zero external CDNs, zero static screenshots:
 
 <div class="prime-card-grid cols-2">
+  <a class="prime-card" href="/prime/atlases/prime_telos_atlas.html">
+    <span class="prime-card-tag">12-Panel Observatory · Live</span>
+    <h3>Project TELOS — Geometry of Intention</h3>
+    <p>Counter-propagating Temporal Pincer frontiers, moving seam, 5-level milestone tower, INTACT latent displacement, mod-3<sup>k</sup> return-jet tower, Golden degeneracy vs. plastic R<sub>2</sub>, &epsilon;-machine + VIVA dual quotient, and live PRIME/Hub dependency pincer.</p>
+  </a>
+  <a class="prime-card" href="/prime/atlases/prime_anthropos_atlas.html">
+    <span class="prime-card-tag">15-Plate Observatory · Live</span>
+    <h3>Project Anthropos — Computational Anatomy</h3>
+    <p>12 biological systems &rarr; 5 computational organs, rotatable 12-port icosahedron, Toroidal Heart &amp; seam, Cadence semantic patches, streaming voice, and 12 competing brain theories.</p>
+  </a>
+  <a class="prime-card" href="/prime/atlases/prime_living_organism_atlas.html">
+    <span class="prime-card-tag">Biomimetic Organism · Live</span>
+    <h3>PRIME Living Biomimetic Organism Atlas</h3>
+    <p>Five interactive observatories uniting 4-way obstruction morphogenesis, Appendix A 12-port spherical MDS holonomic memory, Appendix B Toroidal Heart phase regulation, Plato's Key intertwining, and biological-to-computational anatomy.</p>
+  </a>
+  <a class="prime-card" href="/prime/atlases/prime_viva_causal_dna_atlas.html">
+    <span class="prime-card-tag">9-Plate Observatory · Live</span>
+    <h3>Project VIVA — Causal DNA &amp; Compression</h3>
+    <p>Interactive 9-plate observatory exploring causal DNA compression, executable inheritance, and temporal state reduction.</p>
+  </a>
+  <a class="prime-card" href="/prime/atlases/prime_viva_living_voice_atlas.html">
+    <span class="prime-card-tag">Living Voice · Live</span>
+    <h3>Project VIVA — Living Voice of PRIME</h3>
+    <p>Interactive acoustic and vocal synthesis observatory connecting Plato's Key toroidal filter banks with real-time living voice dynamics.</p>
+  </a>
   <a class="prime-card" href="/prime/atlases/prime_moving_observer_2026_atlas.html">
     <span class="prime-card-tag">Canonical 2026 Atlas · Live</span>
     <h3>Moving Observer &amp; 2026 Evolution</h3>
@@ -55,11 +80,11 @@ Every observatory below runs directly in your browser using live HTML5 Canvas an
   </a>
 </div>
 
-Browse all 8 live observatories in one clean index at **[Standalone Atlas Directory (`/atlases/index.html`)](/prime/atlases/index.html)**.
+Browse all 13 live observatories in one clean index at **[Standalone Atlas Directory (`/atlases/index.html`)](/prime/atlases/index.html)**.
 
 ---
 
-## 2. All 19 Pure-`Init` Lean 4 Modules (`0` Mathlib, `0 sorry`)
+## 2. All 20 Pure-`Init` Lean 4 Modules (`0` Mathlib, `0 sorry`)
 
 Every formal module in [`lean/`](https://github.com/Osika-Innovation/prime/tree/main/lean) compiles in **seconds** using only Lean 4's built-in `Init` prelude — zero multi-gigabyte Mathlib cache required:
 
@@ -84,8 +109,9 @@ Every formal module in [`lean/`](https://github.com/Osika-Innovation/prime/tree/
 | `ProjectPlatoPhase17AbsoluteDescent.lean` | **Theorem XVI** | Flat Čech 1-cocycle `DESCENT_GLUING` vs. twisted $H^1$ seam obstruction & gluing soundness. |
 | `ProjectPlatoPhase18InfoCostGeometry.lean` | **Theorem XVII** | Information-cost geometry bounding adaptive memory packing separation & discovery amortization. |
 | `BoundaryCaLaws.lean` | **76 Cell Laws** | Boundary CA algebraic closure, reactive skew-symmetric $i\kappa$ + chiral damping (`Thm 67`), `K_eff = 0.0`. |
+| `ProjectAnthroposInvariants.lean` | **Theorems T1–T9 (Anthropos)** | Zero-work skew Heart coupling (`T1`), contractive uniqueness (`T2`), coupled small-gain (`T3`), coherence $\neq$ truth (`T4`), Sphere=`12` vs Torus=`0` (`T5`), Arnold Cat involution (`T6`), Plato's Key similarity IO (`T7`), and change-proportional work (`T8`). |
 
-### Verify All 19 Lean 4 Proofs Locally
+### Verify All 20 Lean 4 Proofs Locally
 
 ```sh
 cd lean

@@ -1,0 +1,104 @@
+{
+  "capability_provenance_boundary": {
+    "external_pretrained_models": [
+      "Kyutai Mimi 12.5 Hz streaming RVQ neural audio codec (optional speech tokenization)",
+      "Moshi / Whisper / LPCNet / SaShiMi pretrained acoustic synthesis & transcription"
+    ],
+    "prime_native_mechanisms": [
+      "Continuous 10ms/40ms oscillatory Heart state continuity across silences & interruptions",
+      "Chiral self-echo subtraction & sub-40ms barge-in arousal seam gating",
+      "Change-proportional sparse semantic patch repair & verified episodic recall",
+      "ExternalTruthGate verification before long-term skill crystallization"
+    ]
+  },
+  "epistemic_flags": {
+    "coherence_equals_truth": false,
+    "p_vs_np_claim": "NONE"
+  },
+  "plato_key_audit": {
+    "exact_io_equivalence_holds": true,
+    "exact_similarity_io_max_err": 1e-14,
+    "exact_similarity_io_rmse": 5e-15,
+    "hankel_singular_values": [
+      1.55988368,
+      1.15064041,
+      0.66750354,
+      0.41753017,
+      0.10187282,
+      0.05782525,
+      0.02926734,
+      0.0216386,
+      0.00011135,
+      7.362e-05,
+      3.445e-05,
+      3.154e-05,
+      3.17e-06,
+      1.56e-06,
+      9.1e-07,
+      8.6e-07
+    ],
+    "modal_reduction_sweep": [
+      {
+        "hankel_2sum_bound": 0.0,
+        "io_max_err": 0.0,
+        "io_rmse": 0.0,
+        "param_count": 289,
+        "param_ratio_vs_orig": 1.0,
+        "reduced_dim": 16,
+        "within_hankel_bound": true
+      },
+      {
+        "hankel_2sum_bound": 1.30096e-05,
+        "io_max_err": 3.282225e-06,
+        "io_rmse": 1.37083e-06,
+        "param_count": 169,
+        "param_ratio_vs_orig": 0.5848,
+        "reduced_dim": 12,
+        "within_hankel_bound": true
+      },
+      {
+        "hankel_2sum_bound": 0.0005149379,
+        "io_max_err": 3.6680952e-05,
+        "io_rmse": 1.6530658e-05,
+        "param_count": 81,
+        "param_ratio_vs_orig": 0.2803,
+        "reduced_dim": 8,
+        "within_hankel_bound": true
+      },
+      {
+        "hankel_2sum_bound": 0.4217229706,
+        "io_max_err": 0.103022740295,
+        "io_rmse": 0.043039973207,
+        "param_count": 25,
+        "param_ratio_vs_orig": 0.0865,
+        "reduced_dim": 4,
+        "within_hankel_bound": true
+      }
+    ],
+    "n_states": 16,
+    "nonlinear_boundary_audit": {
+      "arbitrary_nonlinear_to_small_linear_torus_possible": false,
+      "nonlinear_vs_linear_io_rmse": 0.185689
+    },
+    "parameter_accounting": {
+      "diagonal_osc_params_io_only": 97,
+      "diagonal_plus_basis_params": 609,
+      "original_dense_params": 289,
+      "similarity_alone_compression_ratio": 2.979
+    }
+  },
+  "schema": "prime.anthropos.plato_key_audio_receipt/v1",
+  "science_sha256": "b0412a4c173a477deafd183e51c2da173bc0ad6062d2d53cbdf9797f728ad278",
+  "streaming_voice_embodiment": {
+    "barge_in_detected_frame": 25,
+    "barge_in_latency_ms": 10.0,
+    "barge_in_onset_frame": 25,
+    "cognitive_step_ms": 40,
+    "echo_cancellation_db": 177.13,
+    "frame_hop_ms": 10,
+    "persistent_belief_norm_post_barge_in": 0.3152,
+    "persistent_belief_norm_pre_reply": 1.0915,
+    "sample_rate_hz": 16000,
+    "step_events_count": 11
+  }
+}

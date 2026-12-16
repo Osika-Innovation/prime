@@ -1,0 +1,789 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "project_telos_receipt/1.0",
+  "science": {
+    "behavioral_return_jets": {
+      "coherence_separates_drift_from_noise": true,
+      "stochastic_noise": {
+        "arithmetic_trace_conservation_assumed": false,
+        "cycle_period_T": 8,
+        "defect_norm_cv": 0.363901,
+        "fft_estimated_period": 8.0,
+        "jet_direction_coherence": 0.096566,
+        "prime": 3,
+        "quantized_k_crack": 0,
+        "regime": "ACCIDENTAL_STOCHASTIC_NOISE",
+        "rms_return_defect": 0.205092
+      },
+      "structural_drift": {
+        "arithmetic_trace_conservation_assumed": false,
+        "cycle_period_T": 8,
+        "defect_norm_cv": 0.0,
+        "fft_estimated_period": 8.0,
+        "jet_direction_coherence": 1.0,
+        "prime": 3,
+        "quantized_k_crack": 1,
+        "regime": "STRUCTURAL_RECURRING_DRIFT",
+        "rms_return_defect": 0.251197
+      }
+    },
+    "dual_quotient_compression": {
+      "future_intact_action_law": {
+        "direct_zero_search_count": 10,
+        "eval_episodes": 10,
+        "guarded_verified_count": 0,
+        "invertible_direct_or_guarded_success": 10,
+        "irreversible_control_ambiguity_ratio": 1.5,
+        "irreversible_wall_detected": true,
+        "mean_verified_err": 0.045052
+      },
+      "past_epsilon_machine": {
+        "compression_ratio": 1.9426,
+        "epsilon_causal_states": 3,
+        "exact_history_reconstruction_rate": 0.0,
+        "future_behavior_beats_raw_history_recall": true,
+        "future_predictive_accuracy": 0.7243,
+        "raw_distinct_histories": 8,
+        "raw_history_bits": 3.0,
+        "statistical_complexity_C_mu_bits": 1.5443
+      },
+      "viva_session_coordinate": {
+        "compact_token_bytes": 330,
+        "exact_token_bytes": 364,
+        "incompressible_random_512B_compressed_bytes": 523,
+        "move_word_preserved": true,
+        "shannon_entropy_lower_bound_enforced": true,
+        "viva_phase_roundtrip_err": 0.0
+      }
+    },
+    "epistemic_guardrails": {
+      "coherence_equals_truth": false,
+      "p_vs_np_claim": "NONE",
+      "retrocausal_oracle_used": false,
+      "semantic_zero_forgetting_from_modular_projection_alone": false,
+      "uniform_coverage_equals_goal_progress": false,
+      "zero_gpu_workload": true
+    },
+    "prime_self_subject": {
+      "beats_majority_baseline": true,
+      "circular_self_report_prevented": true,
+      "heldout_action_accuracy": 1.0,
+      "majority_baseline_accuracy": 0.25,
+      "n_heldout_test": 12,
+      "n_train": 28,
+      "theseus_autonomous_skill_compiled": true,
+      "theseus_origin_class": "AUTONOMOUS_BLIND_DISCOVERY"
+    },
+    "schema": "prime.project_telos/1.0",
+    "seam_exploration_benchmark": {
+      "budget": 160,
+      "holonomy_defect_near_target": 0.007595,
+      "hybrid_wins_or_ties_best_goal_progress": true,
+      "naive_golden_misses_off_diagonal": true,
+      "pq_trapped_on_decoy": true,
+      "schedulers": {
+        "HYBRID_PLASTIC_RESIDUAL_SEAM": {
+          "best_goal_score": 0.996941,
+          "grid_coverage_16x16": 0.5977,
+          "hit_target": true,
+          "min_dist_to_target": 0.005088,
+          "redundant_revisits": 7,
+          "steps_to_target": 99
+        },
+        "NAIVE_GOLDEN_2D": {
+          "best_goal_score": 0.519917,
+          "grid_coverage_16x16": 0.0625,
+          "hit_target": false,
+          "min_dist_to_target": 0.098999,
+          "redundant_revisits": 144,
+          "steps_to_target": 160
+        },
+        "PLASTIC_R2_QUASI_PERIODIC": {
+          "best_goal_score": 0.996941,
+          "grid_coverage_16x16": 0.6172,
+          "hit_target": true,
+          "min_dist_to_target": 0.005088,
+          "redundant_revisits": 2,
+          "steps_to_target": 99
+        },
+        "PRIORITY_QUEUE_RESIDUAL": {
+          "best_goal_score": 0.517354,
+          "grid_coverage_16x16": 0.1758,
+          "hit_target": false,
+          "min_dist_to_target": 0.178885,
+          "redundant_revisits": 115,
+          "steps_to_target": 160
+        },
+        "RANDOM_EXPLORATION": {
+          "best_goal_score": 0.98384,
+          "grid_coverage_16x16": 0.5039,
+          "hit_target": true,
+          "min_dist_to_target": 0.011733,
+          "redundant_revisits": 31,
+          "steps_to_target": 139
+        }
+      }
+    },
+    "telos_7arm_laboratory": {
+      "arms": [
+        "A_FORWARD_ONLY",
+        "B_BACKWARD_ONLY",
+        "C_BIDIRECTIONAL_PINCER",
+        "D_MULTIRESOLUTION_PINCER",
+        "E_INTACT_PROPOSAL_VERIFIED",
+        "F_ADAPTIVE_SEAM_REMAP",
+        "G_CONVENTIONAL_CPM_DP"
+      ],
+      "results": {
+        "S1_DIAMOND_BOTTLENECK": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 22,
+            "peak_memory": 22,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 43,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 7,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 30,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 52,
+            "verification_ops": 22
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 3,
+            "peak_memory": 5,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 13,
+            "verification_ops": 3
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 30,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 22,
+            "peak_memory": 22,
+            "plan_cost": 4.0,
+            "remap_ops": 0,
+            "scenario": "S1_DIAMOND_BOTTLENECK",
+            "solved": true,
+            "total_ops": 87,
+            "verification_ops": 0
+          }
+        },
+        "S2_LINEAR_CHAIN_NO_PINCER_WIN": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 11,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 11,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 12,
+            "peak_memory": 12,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 33,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 12,
+            "peak_memory": 12,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 39,
+            "verification_ops": 6
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 5,
+            "peak_memory": 7,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 21,
+            "verification_ops": 5
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 12,
+            "peak_memory": 12,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 33,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 5.0,
+            "remap_ops": 0,
+            "scenario": "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+            "solved": true,
+            "total_ops": 23,
+            "verification_ops": 0
+          }
+        },
+        "S3_GOAL_SHIFT_MIDFLIGHT": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 11,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 7,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 22,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 28,
+            "verification_ops": 6
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 3,
+            "peak_memory": 5,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 13,
+            "verification_ops": 3
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 22,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S3_GOAL_SHIFT_MIDFLIGHT",
+            "solved": true,
+            "total_ops": 23,
+            "verification_ops": 0
+          }
+        },
+        "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 3,
+            "peak_memory": 3,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 8,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 3,
+            "peak_memory": 3,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 5,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 16,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 21,
+            "verification_ops": 5
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 2,
+            "peak_memory": 4,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 9,
+            "verification_ops": 2
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 16,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 5,
+            "peak_memory": 5,
+            "plan_cost": 3.5,
+            "remap_ops": 0,
+            "scenario": "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+            "solved": true,
+            "total_ops": 18,
+            "verification_ops": 0
+          }
+        },
+        "S5_CYCLIC_DEPENDENCY_OBSTRUCTION": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 1,
+            "peak_memory": 1,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 5,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 8,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 5,
+            "peak_memory": 5,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 18,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 5,
+            "peak_memory": 5,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 22,
+            "verification_ops": 4
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 1,
+            "peak_memory": 2,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 9,
+            "verification_ops": 1
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 11,
+            "peak_memory": 6,
+            "plan_cost": 2.5,
+            "remap_ops": 19,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": true,
+            "total_ops": 37,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 0.0,
+            "remap_ops": 0,
+            "scenario": "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+            "solved": false,
+            "total_ops": 8,
+            "verification_ops": 0
+          }
+        },
+        "S6_STOCHASTIC_DELAYS_IRREVERSIBLE": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 11,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 7,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 22,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 28,
+            "verification_ops": 6
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 3,
+            "peak_memory": 5,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 13,
+            "verification_ops": 3
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 22,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 6,
+            "peak_memory": 6,
+            "plan_cost": 3.3,
+            "remap_ops": 0,
+            "scenario": "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+            "solved": true,
+            "total_ops": 23,
+            "verification_ops": 0
+          }
+        },
+        "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 8,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 4,
+            "peak_memory": 5,
+            "plan_cost": 12.2,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 8,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 24,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 28,
+            "verification_ops": 4
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 3,
+            "peak_memory": 5,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 14,
+            "verification_ops": 3
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 24,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 4,
+            "peak_memory": 4,
+            "plan_cost": 4.7,
+            "remap_ops": 0,
+            "scenario": "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+            "solved": true,
+            "total_ops": 16,
+            "verification_ops": 0
+          }
+        },
+        "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT": {
+          "A_FORWARD_ONLY": {
+            "arm": "A_FORWARD_ONLY",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 10.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 17,
+            "verification_ops": 0
+          },
+          "B_BACKWARD_ONLY": {
+            "arm": "B_BACKWARD_ONLY",
+            "explored_states": 7,
+            "peak_memory": 7,
+            "plan_cost": 12.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 15,
+            "verification_ops": 0
+          },
+          "C_BIDIRECTIONAL_PINCER": {
+            "arm": "C_BIDIRECTIONAL_PINCER",
+            "explored_states": 14,
+            "peak_memory": 14,
+            "plan_cost": 12.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 46,
+            "verification_ops": 0
+          },
+          "D_MULTIRESOLUTION_PINCER": {
+            "arm": "D_MULTIRESOLUTION_PINCER",
+            "explored_states": 14,
+            "peak_memory": 14,
+            "plan_cost": 12.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 54,
+            "verification_ops": 8
+          },
+          "E_INTACT_PROPOSAL_VERIFIED": {
+            "arm": "E_INTACT_PROPOSAL_VERIFIED",
+            "explored_states": 4,
+            "peak_memory": 6,
+            "plan_cost": 12.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 23,
+            "verification_ops": 4
+          },
+          "F_ADAPTIVE_SEAM_REMAP": {
+            "arm": "F_ADAPTIVE_SEAM_REMAP",
+            "explored_states": 14,
+            "peak_memory": 14,
+            "plan_cost": 12.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 46,
+            "verification_ops": 0
+          },
+          "G_CONVENTIONAL_CPM_DP": {
+            "arm": "G_CONVENTIONAL_CPM_DP",
+            "explored_states": 8,
+            "peak_memory": 8,
+            "plan_cost": 10.5,
+            "remap_ops": 0,
+            "scenario": "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT",
+            "solved": true,
+            "total_ops": 33,
+            "verification_ops": 0
+          }
+        }
+      },
+      "s1_pincer_beats_forward_on_ops_and_states": true,
+      "s2_negative_control_no_pincer_speedup_on_chain": true,
+      "s5_adaptive_remap_resolves_cycle_where_static_fails": true,
+      "s8_frozen_roadmap_solved": true,
+      "scenarios": [
+        "S1_DIAMOND_BOTTLENECK",
+        "S2_LINEAR_CHAIN_NO_PINCER_WIN",
+        "S3_GOAL_SHIFT_MIDFLIGHT",
+        "S4_WRONG_ASSUMPTION_BLOCKED_PREREQ",
+        "S5_CYCLIC_DEPENDENCY_OBSTRUCTION",
+        "S6_STOCHASTIC_DELAYS_IRREVERSIBLE",
+        "S7_NEWLY_DISCOVERED_SKILL_SHORTCUT",
+        "S8_FROZEN_PRIME_ROADMAP_SNAPSHOT"
+      ]
+    }
+  },
+  "science_sha256": "dc025b1a608401747c0a55e878d17362d4e1a731b409f93d51659048d2ef75a5"
+}

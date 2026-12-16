@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT VIVA ADDENDUM — 9-Plate Causal DNA &amp; Temporal Compression Atlas</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --line: #e2e8f0; --sky: #0284c7; --emerald: #059669;
+      --amber: #d97706; --indigo: #4f46e5; --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 24%, #fffbeb 100%);
+      color: var(--ink); line-height: 1.48;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 26px 18px 64px; }
+    header {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem;
+      font-weight: 600; border: 1px solid var(--line); background: #f1f5f9;
+    }
+    .b-meas { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .b-conc { background: #eef2ff; border-color: #a5b4fc; color: #3730a3; }
+    .b-warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .chead h2 { margin: 0; font-size: 0.98rem; }
+    .cap { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    button {
+      cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+      border-radius: 7px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600;
+      font-family: ui-monospace, monospace;
+    }
+    button:hover { border-color: var(--sky); background: #f0f9ff; }
+    .btn-pri { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .btn-pri:hover { background: #4338ca; }
+    .mono {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+      padding: 7px 10px; font-family: ui-monospace, monospace; font-size: 0.74rem; margin-top: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 6px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: ui-monospace, monospace; font-size: 0.82em; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+    svg { width: 100%; max-height: 195px; display: block; }
+    footer { margin-top: 24px; text-align: center; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PROJECT VIVA ADDENDUM — 9-Plate Causal DNA &amp; Temporal Compression Atlas</h1>
+    <p class="sub">
+      Shalizi–Crutchfield Computational Mechanics (&epsilon;-machines, C<sub>&mu;</sub>, E), 100% Whirlpool Component Turnover Identity,
+      Group vs. Semigroup Dynamics, PAST/PRESENT/FUTURE Temporal Compression, and 5-Architecture + Incompressible Random Benchmarks.
+    </p>
+    <div class="badges">
+      <span class="badge b-meas">MEASURED_RUNTIME · SHA 1bab4f2bf28fab78</span>
+      <span class="badge b-meas">dual_run_identical = true · nulls = 0</span>
+      <span class="badge b-meas">Lean v4.29.1 &amp; v4.31.0 · 4/4 zero axioms []</span>
+      <span class="badge b-warn">p_vs_np_claim = NONE · coherence_equals_truth = false · retrocausality = false</span>
+    </div>
+  </header>
+
+  <!-- PLATES 1-3 -->
+  <section class="grid-3">
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 1 · Computational DNA Growing an Organism</h2><span class="badge b-conc">INTERACTIVE</span></div>
+        <p class="cap">Three executable rules — <code>DIFFERENTIATE</code> (split on obstruction), <code>PRESERVE</code> (provenance + causal merge), <code>REORGANIZE</code> (rewire topology) — grow geometry from 1 root state to 7 causal states.</p>
+        <svg id="p1Svg" viewBox="0 0 320 170"></svg>
+      </div>
+      <div>
+        <div class="controls">
+          <button id="p1Split" class="btn-pri">+ Split (Differentiate)</button>
+          <button id="p1Merge">- Quotient (Preserve)</button>
+          <button id="p1Reset">Reset</button>
+        </div>
+        <div class="mono" id="p1Info">Active states: 7 · Verified splits: +9, merges: -3</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 2 · Whirlpool Identity Under 100% Turnover</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap">Water particles turn over continuously (raw cosine drops <code>1.0 &rarr; 0.242</code>), while bisimulation keeps functional trajectory error at <code>0.0</code>. Bad-habit gate rejects high-coherence false equilibria.</p>
+        <svg id="p2Svg" viewBox="0 0 320 170"></svg>
+      </div>
+      <div>
+        <div class="controls">
+          <button id="p2Step">Turn Over 100% Substrate</button>
+          <button id="p2BadGate">Trigger ExternalTruthGate</button>
+        </div>
+        <div class="mono" id="p2Info">Turnover 100%: raw cosine 0.2420 · functional rel err 0.0000</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 3 · Relational Geometry Emergence</h2><span class="badge b-conc">CONCEPTUAL + RUNTIME</span></div>
+        <p class="cap">Relational affinities embed dynamically into PRIME's 12-port spherical boundary and 24-cell dual torus rather than hardcoding spatial grids upfront.</p>
+        <svg id="p3Svg" viewBox="0 0 320 170"></svg>
+      </div>
+      <div class="mono">Invertible group cycle edges: 8 · Irreversible quotient merges: 3</div>
+    </div>
+  </section>
+
+  <!-- PLATES 4-6 -->
+  <section class="grid-3">
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 4 · Histories &rarr; Causal Coordinate (&epsilon;-Machine)</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap">Histories sharing equivalent future distributions collapse to 7 causal states (<code>C_mu = 2.7551 b</code>, <code>E = 1.0442 b</code>, verifying <code>E &le; C_mu</code>). Uniform random noise stays unsplit at <code>E = 0.0 b</code>.</p>
+        <svg viewBox="0 0 320 165">
+          <g font-size="10" fill="#475569">
+            <rect x="12" y="18" width="84" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="54" y="34" text-anchor="middle">h₁: 0→1→2</text>
+            <rect x="12" y="54" width="84" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="54" y="70" text-anchor="middle">h₂: 1→2→0</text>
+            <rect x="12" y="90" width="84" height="24" rx="5" fill="#fffbeb" stroke="#fcd34d"/><text x="54" y="106" text-anchor="middle">h₃: 0→2→1 (shift)</text>
+            <rect x="12" y="126" width="84" height="24" rx="5" fill="#fef2f2" stroke="#fca5a5"/><text x="54" y="142" text-anchor="middle">rare_3 (pinned)</text>
+          </g>
+          <path d="M96,30 L175,48 M96,66 L175,48 M96,102 L175,92 M96,138 L175,134" stroke="#0284c7" stroke-width="1.8" fill="none"/>
+          <circle cx="198" cy="48" r="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="198" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">&sigma;_A</text>
+          <circle cx="198" cy="92" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="198" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">&sigma;_B</text>
+          <circle cx="198" cy="134" r="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><text x="198" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Pin</text>
+          <text x="270" y="52" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">232 B</text>
+          <text x="270" y="68" text-anchor="middle" font-size="9" fill="#475569">Coord + Pins</text>
+          <text x="270" y="104" text-anchor="middle" font-size="10" fill="#0284c7" font-weight="700">E=1.044 b</text>
+          <text x="270" y="118" text-anchor="middle" font-size="9" fill="#475569">C_mu=2.755 b</text>
+        </svg>
+      </div>
+      <div class="mono">Random control (240 steps): E = 0.0000 b · 130 B &ge; 60 B floor (no fake compression)</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 5 · Rubik Group vs. Irreversible Semigroup</h2><span class="badge b-conc">INTERACTIVE</span></div>
+        <p class="cap">Reversible coordinate re-orientations form a group (<code>ΔH = 0</code>), whereas causal merges and factual updates form an irreversible semigroup requiring an explicit provenance ledger.</p>
+        <svg id="p5Svg" viewBox="0 0 320 165"></svg>
+      </div>
+      <div>
+        <div class="controls">
+          <button data-rub="R">Rotate R</button>
+          <button data-rub="U">Rotate U</button>
+          <button id="p5Inv" class="btn-pri">Invert Group Word</button>
+        </div>
+        <div class="mono" id="p5Info">Group word (0) · Invertible exact return = 0.0000 rad</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 6 · Toroidal Latent Space &amp; Moving Seam</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap">Persistent dual-torus oscillators sustain context across silence while the selective seam updates only high-surprise patches.</p>
+        <svg viewBox="0 0 320 165">
+          <ellipse cx="160" cy="82" rx="110" ry="50" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="160" cy="82" rx="68" ry="26" fill="#ffffff" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="65" y="138" width="190" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="115" y="140" width="44" height="12" rx="3" fill="#f59e0b"/>
+          <text x="160" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">T¹² Continuous Basin</text>
+          <text x="160" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Active Moving Seam Window</text>
+        </svg>
+      </div>
+      <div class="mono">LIVE VIVA runtime: turn latency ~5.3 ms CPU · RSS ~88 MB · 0 GPU</div>
+    </div>
+  </section>
+
+  <!-- PLATES 7-9 -->
+  <section class="grid-3">
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 7 · PAST: Compressing History Into Laws</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap">Across 5 conversational sessions, repeated structures compile into 1 shared MDL macro (saving <code>3,912</code> bits) while GATE rejects greedy rare-fact deletion.</p>
+        <svg viewBox="0 0 320 160">
+          <line x1="35" y1="130" x2="295" y2="130" stroke="#94a3b8"/>
+          <line x1="35" y1="20" x2="35" y2="130" stroke="#94a3b8"/>
+          <polyline fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="2" points="45,105 105,82 165,58 225,40 285,26"/>
+          <polyline fill="none" stroke="#059669" stroke-width="2.5" points="45,112 105,94 165,78 225,64 285,54"/>
+          <text x="160" y="18" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">Saved 3,912 bits · 100% Rare Recall</text>
+          <text x="165" y="148" text-anchor="middle" font-size="9" fill="#475569">Sessions 1 &rarr; 5 (Pre-sleep dashed vs Post-GATE solid)</text>
+        </svg>
+      </div>
+      <div class="mono">Adversarial greedy drop (-2,832 b): rare retention 0% &rarr; ROLLED BACK</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 8 · FUTURE: Temporal Skill Compression</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap">Verified 5-hop option shortcut cuts path steps <code>56 &rarr; 24</code> AND real end-to-end ops <code>448 &rarr; 224</code> (<code>2.0&times;</code> including 12-op dispatch guard); 1-hop overhead wrapper (<code>-4 ops</code>) rejected.</p>
+        <svg viewBox="0 0 320 160">
+          <rect x="35" y="34" width="230" height="22" rx="4" fill="#cbd5e1"/><text x="42" y="49" font-size="10" font-weight="700" fill="#0f172a">Primitive Planner: 448 ops · 3.58 &mu;s</text>
+          <rect x="35" y="68" width="115" height="22" rx="4" fill="#059669"/><text x="41" y="83" font-size="10" font-weight="700" fill="#ffffff">Option: 224 ops</text><text x="156" y="83" font-size="10" font-weight="700" fill="#065f46">(2.0&times; net speedup)</text>
+          <rect x="35" y="102" width="140" height="22" rx="4" fill="#ffe4e6" stroke="#e11d48"/><text x="42" y="117" font-size="10" font-weight="700" fill="#9f1239">1-Hop Overhead Ctrl: -4 net ops (REJECTED)</text>
+        </svg>
+      </div>
+      <div class="mono">Strictly end-to-end op + dispatch accounting (no symbolic illusions)</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="chead"><h2>Plate 9 · PRESENT: Unified Tri-Temporal Loop</h2><span class="badge b-meas">MEASURED_RUNTIME</span></div>
+        <p class="cap"><code>PAST</code> consolidates laws &amp; provenance; <code>PRESENT</code> reconciles predictions at the active seam; <code>FUTURE</code> selects verified shortcuts. Strictly causal (zero retrocausality).</p>
+        <table>
+          <thead><tr><th>Architecture (240 steps)</th><th>Bytes</th><th>Future TV&darr;</th><th>Rare&uarr;</th></tr></thead>
+          <tbody>
+            <tr><td><strong>VIVA_CAUSAL_COORDINATE</strong></td><td><strong>232</strong></td><td><strong>0.2371</strong></td><td><strong>1.00</strong></td></tr>
+            <tr><td><code>RECURRENT_CHECKPOINT</code></td><td>3,872</td><td>0.3171</td><td>1.00</td></tr>
+            <tr><td><code>VECTOR_MEMORY_384D</code></td><td>31,714</td><td>0.4800</td><td>0.75</td></tr>
+            <tr><td><code>TRANSCRIPT_SUMMARY</code></td><td>58</td><td>0.6500</td><td>0.00</td></tr>
+            <tr><td><code>FIXED_STATE_BASELINE</code></td><td>35</td><td>0.6818</td><td>0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mono">All claims bounded &amp; dual-run sealed · SHA 1bab4f2bf28fab78</div>
+    </div>
+  </section>
+
+  <footer>
+    PROJECT VIVA ADDENDUM (#630) &middot; Speak Live in Kin: <code>http://127.0.0.1:8080/agents?tab=viva</code> &middot; Receipt: <code>holo/eml_native/viva/viva_addendum_receipt.json</code>
+  </footer>
+</div>
+
+<script>
+(() => {
+  // Plate 1 interactive organism growth
+  let p1Count = 7;
+  function renderP1() {
+    const svg = document.getElementById("p1Svg");
+    const cx = 160, cy = 85;
+    let out = `<circle cx="${cx}" cy="${cy}" r="16" fill="#0ea5e9" fill-opacity="0.2" stroke="#0284c7" stroke-width="2"/>`;
+    out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">&sigma;₀</text>`;
+    for (let i = 1; i < p1Count; i++) {
+      const a = ((i - 1) / Math.max(1, p1Count - 1)) * 2 * Math.PI - Math.PI / 2;
+      const x = cx + 105 * Math.cos(a), y = cy + 60 * Math.sin(a);
+      out += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#94a3b8" stroke-width="1.5"/>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${i % 2 ? '#e0f2fe' : '#fef3c7'}" stroke="${i % 2 ? '#0284c7' : '#d97706'}" stroke-width="1.6"/>`;
+      out += `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">&sigma;${i}</text>`;
+    }
+    svg.innerHTML = out;
+    document.getElementById("p1Info").textContent = `Active causal states: ${p1Count} (Rule 1 Splits − Rule 2 Quotients)`;
+  }
+  document.getElementById("p1Split").addEventListener("click", () => { p1Count = Math.min(12, p1Count + 1); renderP1(); });
+  document.getElementById("p1Merge").addEventListener("click", () => { p1Count = Math.max(2, p1Count - 1); renderP1(); });
+  document.getElementById("p1Reset").addEventListener("click", () => { p1Count = 7; renderP1(); });
+  renderP1();
+
+  // Plate 2 whirlpool substrate turnover animation
+  let p2Phase = 0;
+  let p2Bad = false;
+  function renderP2() {
+    const svg = document.getElementById("p2Svg");
+    const cx = 160, cy = 85;
+    let out = `<circle cx="${cx}" cy="${cy}" r="66" fill="${p2Bad ? '#fff1f2' : '#f0f9ff'}" stroke="${p2Bad ? '#e11d48' : '#0284c7'}" stroke-width="2" stroke-dasharray="5 3"/>`;
+    for (let k = 0; k < 12; k++) {
+      const a = p2Phase + (k / 12) * 2 * Math.PI;
+      const r = 24 + (k % 3) * 16;
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a) * 0.72;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${k % 2 ? '#0284c7' : '#f59e0b'}"/>`;
+    }
+    out += `<circle cx="${cx}" cy="${cy}" r="14" fill="#fff" stroke="${p2Bad ? '#e11d48' : '#059669'}" stroke-width="2"/>`;
+    out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">${p2Bad ? 'GATE!' : 'err=0'}</text>`;
+    svg.innerHTML = out;
+  }
+  document.getElementById("p2Step").addEventListener("click", () => {
+    p2Phase += 1.05;
+    p2Bad = false;
+    document.getElementById("p2Info").textContent = "Turnover 100%: raw cosine 0.2420 · functional rel err 0.0000 (Bisimulation invariant)";
+    renderP2();
+  });
+  document.getElementById("p2BadGate").addEventListener("click", () => {
+    p2Bad = true;
+    document.getElementById("p2Info").textContent = "False Habit Control: coherence r=0.99 YET external err=1.80 -> Gate Flagged!";
+    renderP2();
+  });
+  renderP2();
+
+  // Plate 3 & 5 simple SVG renders
+  (() => {
+    const svg = document.getElementById("p3Svg");
+    let out = `<circle cx="160" cy="85" r="68" fill="#f8fafc" stroke="#cbd5e1"/>`;
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * 2 * Math.PI;
+      pts.push([160 + 58 * Math.cos(a), 85 + 58 * Math.sin(a)]);
+    }
+    pts.forEach((p, i) => {
+      const q = pts[(i + 5) % 12];
+      out += `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#a5b4fc" stroke-width="1.2"/>`;
+      out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#4f46e5"/>`;
+    });
+    svg.innerHTML = out;
+  })();
+
+  let rubWord = [];
+  let rubAngle = 0;
+  function renderP5() {
+    const svg = document.getElementById("p5Svg");
+    svg.innerHTML = `
+      <rect x="65" y="25" width="90" height="90" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" transform="rotate(${rubAngle}, 110, 70)"/>
+      <text x="110" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Group T¹²</text>
+      <path d="M170,70 L215,70" stroke="#e11d48" stroke-width="2" marker-end="url(#arr)"/>
+      <circle cx="255" cy="70" r="28" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+      <text x="255" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Semigroup</text>
+      <text x="255" y="81" text-anchor="middle" font-size="9" fill="#9f1239">h₁,h₂ → σ</text>
+    `;
+    document.getElementById("p5Info").textContent = `Group word (${rubWord.length}): ${rubWord.length ? rubWord.join(" · ") : "identity"} · Offset ${rubAngle % 360}°`;
+  }
+  document.querySelectorAll("button[data-rub]").forEach((b) => {
+    b.addEventListener("click", () => {
+      rubWord.push(b.getAttribute("data-rub"));
+      rubAngle += b.getAttribute("data-rub") === "R" ? 30 : 45;
+      renderP5();
+    });
+  });
+  document.getElementById("p5Inv").addEventListener("click", () => {
+    rubWord = [];
+    rubAngle = 0;
+    renderP5();
+  });
+  renderP5();
+})();
+</script>
+</body>
+</html>

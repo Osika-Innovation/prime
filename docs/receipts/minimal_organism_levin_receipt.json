@@ -1,0 +1,237 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "minimal_organism_levin_receipt/1.0",
+  "science": {
+    "bioelectric_memory_ids": [
+      "bio_attr_1_ebff4a2b",
+      "bio_attr_2_d5d333da",
+      "bio_attr_3_0855c636",
+      "bio_attr_4_c0c84d20",
+      "bio_attr_5_79569d24"
+    ],
+    "bioelectric_pattern_memory_count": 5,
+    "epistemic_guardrails": {
+      "biological_inspiration_implies_complexity_breakthrough": false,
+      "coherence_equals_truth": false,
+      "free_will_zero_transcendental_leaks": true,
+      "p_vs_np_claim": "NONE",
+      "remapping_breaks_chaos_or_np_hardness": false,
+      "zero_gpu_workload": true
+    },
+    "free_will_organism_audit": {
+      "forbidden_tokens_found": [],
+      "organism_source_sha256": "2697b5d2c9d397c23053eadeb93681367dcfb550ae1b6b6a2f381c1f739eebb5",
+      "source_lines_audited": 453,
+      "zero_transcendental_or_domain_leaks": true
+    },
+    "prime_unification_map": {
+      "FEEL": "Three-Colour Observer [state, velocity, strain] + SADL Demand-Supply + Self-World Mirror discrepancy + Levin homeostatic stress",
+      "MOVE": "Moving Observer fast state navigation + INTACT-JEPA Temporal Pincer + Two-Cat skew-symmetric J saddle escape",
+      "REMAP": "Universal Geometry Compiler (E o T = Q o E) + transient near-criticality g_crit(sigma) + continuous algebraic diffeomorphism deformation",
+      "RETAIN_AND_GATE": "Ship of Theseus LOGOS DNA + Bioelectric Pattern Memory + independent held-out GATE (coherence_equals_truth = False)"
+    },
+    "worlds": {
+      "W1_linear_homeostasis_move_only": {
+        "bank": "BANK_1_CERTIFIED",
+        "crystallized": true,
+        "discovered_Q": [
+          [
+            0.85
+          ]
+        ],
+        "final_rel_strain": 0.0,
+        "k_eff": 1.0,
+        "mode": "MOVE_ONLY_HOMEOSTASIS",
+        "peak_criticality_gate": 0.314305,
+        "peak_stress": 0.0,
+        "recalled_memory_id": "bio_attr_1_ebff4a2b",
+        "remap_steps_taken": 0,
+        "sadl_k_exc": 1.0,
+        "sadl_k_tr": 0.999219,
+        "test_horizon_err": 0.0,
+        "val_horizon_err": 0.0
+      },
+      "W2_u9_rational_angle_doubling_invents_arctan": {
+        "autonomous_arctan_chart_fidelity_err": 7.963e-05,
+        "bank": "BANK_1_CERTIFIED",
+        "crystallized": true,
+        "discovered_Q": [
+          [
+            2.000167
+          ]
+        ],
+        "final_rel_strain": 1.0821e-05,
+        "k_eff": 1.0,
+        "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+        "peak_criticality_gate": 1.0,
+        "peak_stress": 0.035051,
+        "recalled_memory_id": "bio_attr_2_d5d333da",
+        "recovered_q_vs_true_2": 0.000167,
+        "remap_steps_taken": 12,
+        "sadl_k_exc": 1.0,
+        "sadl_k_tr": 0.999219,
+        "test_horizon_err": 0.0001190879,
+        "val_horizon_err": 8.91575e-05
+      },
+      "W3_shifted_power_invents_log1p": {
+        "autonomous_log1p_chart_fidelity_err": 0.00072726,
+        "bank": "BANK_1_CERTIFIED",
+        "crystallized": true,
+        "discovered_Q": [
+          [
+            0.700105
+          ]
+        ],
+        "final_rel_strain": 2.63825e-05,
+        "k_eff": 1.0,
+        "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+        "peak_criticality_gate": 1.0,
+        "peak_stress": 0.025563,
+        "recalled_memory_id": "bio_attr_3_0855c636",
+        "recovered_q_vs_true_0p7": 0.000105,
+        "remap_steps_taken": 80,
+        "sadl_k_exc": 0.954739,
+        "sadl_k_tr": 0.999219,
+        "test_horizon_err": 1.73596e-05,
+        "val_horizon_err": 1.75666e-05
+      },
+      "W4_hyperbolic_invents_asinh": {
+        "autonomous_asinh_chart_fidelity_err": 0.00045802,
+        "bank": "BANK_1_CERTIFIED",
+        "crystallized": true,
+        "discovered_Q": [
+          [
+            0.799961
+          ]
+        ],
+        "final_rel_strain": 5.3546e-06,
+        "k_eff": 1.0,
+        "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+        "peak_criticality_gate": 1.0,
+        "peak_stress": 0.008387,
+        "recalled_memory_id": "bio_attr_4_c0c84d20",
+        "recovered_q_vs_true_0p8": 3.9e-05,
+        "remap_steps_taken": 11,
+        "sadl_k_exc": 1.0,
+        "sadl_k_tr": 0.999219,
+        "test_horizon_err": 1.18193e-05,
+        "val_horizon_err": 1.15093e-05
+      },
+      "W5A_bioelectric_memory_recall_zero_remap": {
+        "bank": "BANK_1_CERTIFIED",
+        "crystallized": false,
+        "discovered_Q": [
+          [
+            2.000167
+          ]
+        ],
+        "final_rel_strain": 0.0,
+        "k_eff": 1.0,
+        "mode": "BIOELECTRIC_MEMORY_RECALL",
+        "peak_criticality_gate": 0.0,
+        "peak_stress": 0.0,
+        "recalled_memory_id": "bio_attr_2_d5d333da",
+        "remap_steps_taken": 0,
+        "test_horizon_err": 0.0001029083,
+        "val_horizon_err": 0.0001054864
+      },
+      "W5B_collective_cognitive_light_cone": {
+        "collective_error_reduction_factor": 80988.1,
+        "coupled_2cell_collective": {
+          "bank": "BANK_1_CERTIFIED",
+          "crystallized": true,
+          "discovered_Q": [
+            [
+              0.819153,
+              -0.573584
+            ],
+            [
+              0.573568,
+              0.819151
+            ]
+          ],
+          "final_rel_strain": 6.1131e-06,
+          "k_eff": 1.0,
+          "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+          "peak_criticality_gate": 1.0,
+          "peak_stress": 0.042989,
+          "recalled_memory_id": "bio_attr_5_79569d24",
+          "remap_steps_taken": 80,
+          "sadl_k_exc": 0.982359,
+          "sadl_k_tr": 0.999157,
+          "test_horizon_err": 5.8632e-06,
+          "val_horizon_err": 1.3449e-06
+        },
+        "isolated_cell_A": {
+          "bank": "BANK_2_WALL",
+          "crystallized": false,
+          "discovered_Q": [
+            [
+              0.712989
+            ]
+          ],
+          "final_rel_strain": 0.6118898907,
+          "k_eff": 0.0,
+          "mode": "BANK_2_ABSTENTION_WALL",
+          "peak_criticality_gate": 1.0,
+          "peak_stress": 0.611771,
+          "recalled_memory_id": "NONE",
+          "remap_steps_taken": 48,
+          "sadl_k_exc": 0.997279,
+          "sadl_k_tr": 0.82083,
+          "test_horizon_err": 0.2549428697,
+          "val_horizon_err": 0.2887161628
+        },
+        "isolated_cell_B": {
+          "bank": "BANK_2_WALL",
+          "crystallized": false,
+          "discovered_Q": [
+            [
+              0.851765
+            ]
+          ],
+          "final_rel_strain": 0.5568300432,
+          "k_eff": 0.0,
+          "mode": "BANK_2_ABSTENTION_WALL",
+          "peak_criticality_gate": 1.0,
+          "peak_stress": 0.559141,
+          "recalled_memory_id": "NONE",
+          "remap_steps_taken": 47,
+          "sadl_k_exc": 0.999053,
+          "sadl_k_tr": 0.857155,
+          "test_horizon_err": 0.4748494499,
+          "val_horizon_err": 0.2560986483
+        },
+        "light_cone_expansion_verified": true
+      },
+      "W6A_chaotic_logistic_r3p7_honest_abstention": {
+        "bank": "BANK_2_WALL",
+        "crystallized": false,
+        "discovered_Q": [
+          [
+            0.014201
+          ]
+        ],
+        "final_rel_strain": 0.9982239794,
+        "k_eff": 0.0,
+        "mode": "BANK_2_ABSTENTION_WALL",
+        "peak_criticality_gate": 1.0,
+        "peak_stress": 1.107003,
+        "recalled_memory_id": "NONE",
+        "remap_steps_taken": 48,
+        "sadl_k_exc": 0.881776,
+        "sadl_k_tr": 0.016289,
+        "test_horizon_err": 0.3501550337,
+        "val_horizon_err": 0.3175400171
+      },
+      "W6B_unstructured_mod65537_brent_wall": {
+        "bank": "BANK_2_WALL",
+        "brent_verdict": "REFUSED_UNSTRUCTURED_SQRT_P_WALL",
+        "k_eff": 0.0,
+        "shortcut_allowed": false
+      }
+    }
+  },
+  "science_sha256": "49fa61194524d5df35fd5384b24f43bd2a5d4cb485f3314254844b1a616895ac"
+}

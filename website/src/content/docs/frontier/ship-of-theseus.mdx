@@ -62,6 +62,14 @@ Inspired by the adaptive-resolution framing of bounded long-context memory (whil
 
 Evaluated across `600` turns (`24` recurring chatter patterns + `8` rare needles + `4` versioned updates) plus `120` low-power `QUIET` sensory ticks: Streaming and H2O heavy-hitter caches drop to **`0.0%`** rare-needle recall under chatter monopoly, whereas PRIME holds **`100.0%` overall / rare-needle / historical-update recall** in **`8,977` bytes resident RAM**, skips `24` quiet sensory spans (`96.67%` sensory episodic write compression, `recall = 1.0`), and supplies strictly bounded `<= 1,105`-char contexts compatible with local **`mlx_lm.server`**, **`llama.cpp`**, and **`Ollama`** endpoints via `/prime/memory/{remember,recall,status}`.
 
+### Three-Regime Dynamic-to-Static Memory Architecture (`arXiv:2612.15100v1`, `#624`)
+
+Auditing Yingchareonthawornchai &amp; Zuzic (2026), *"Constant-Time Dynamic Dictionaries Need Randomness"* (`arXiv:2612.15100v1`, Lean 4 verified chase-and-replay cell-probe bound $\Omega(N \log\log\log N)$ whenever headroom $\Phi = \log_w \min(N, 2^w/N) \to \infty$), separates PRIME's memory into **three explicit regimes** inside [`prime/theseus/adaptive_memory.py`](https://github.com/Osika-Innovation/prime/blob/main/prime/theseus/adaptive_memory.py) (`HybridFrontierStaticDictionary`):
+
+1. **Regime 1 — Periodic Deterministic Static Core:** `GridCellRNSAddressBook`, crystallized Bank-1 `LOGOS DNA`, and deterministic `FKS84` two-level perfect tables (`&lt;= 2` worst-case probes, `0` query randomness once static).
+2. **Regime 2 — Aperiodic Deterministic Exploration:** Golden-angle / Halton sequences for low-discrepancy coverage of static spaces — **explicitly NOT adversarial randomness** (white-box adaptive adversaries collapse golden-angle, chaotic logistic, and modular/RNS-2520 tables identically to `100%` bucket collision, `129.5` mean probes).
+3. **Regime 3 — Independent Randomized Adaptive Frontier:** Unfamiliar dynamic arrivals enter a secret 2-universal Carter–Wegman frontier (`2.18` mean / `3` max probes against the exact same adaptive adversary, closing a measured low-surprisal non-`k=v` flood drop in `AdaptiveResolutionMemory`), then crystallize into Regime 1 static FKS (`2.00` mean / `2` max probes across `2,560` queries, charging all `488` random bits, `512` FKS build ops, and `256` verification checks; `cell_probe_bound_transfers_to_p_vs_np = false`, `p_vs_np_claim = "NONE"`).
+
 ---
 
 ## 5. Learned Temporal Pincer (`INTACT`) & `SADL` Demand–Supply Geometry (`#605`)

@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRIME — The Living Biomimetic Organism Atlas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050811;
+      --panel: #0b1121;
+      --panel-2: #080d1a;
+      --border: rgba(229, 185, 103, 0.26);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --gold: #e5b967;
+      --gold-soft: #fae2af;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(28, 43, 84, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(88, 28, 135, 0.22) 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.62;
+    }
+    main { max-width: 1200px; margin: 0 auto; padding: 1.8rem 1.4rem 5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-family: var(--mono); font-size: 0.79rem; margin-bottom: 1.8rem;
+      padding-bottom: 0.85rem; border-bottom: 1px solid var(--border);
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 0.69rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 6px;
+      margin: 0 0.35rem 0.35rem 0;
+    }
+    .b-proven { background: rgba(52,211,153,0.14); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
+    .b-measured { background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+    .b-wall { background: rgba(251,113,133,0.14); color: var(--rose); border: 1px solid rgba(251,113,133,0.4); }
+    .b-gold { background: rgba(229,185,103,0.14); color: var(--gold); border: 1px solid rgba(229,185,103,0.42); }
+    h1 {
+      font-family: var(--serif); font-size: clamp(2rem, 4.1vw, 3.15rem); line-height: 1.1; margin: 0.4rem 0 0.85rem;
+      background: linear-gradient(112deg, #f8fafc 8%, var(--gold) 58%, var(--cyan) 98%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h2 { font-family: var(--serif); font-size: 1.52rem; color: var(--gold-soft); margin: 2.4rem 0 0.75rem; }
+    h3 { font-family: var(--serif); font-size: 1.12rem; color: #f8fafc; margin: 0 0 0.45rem; }
+    .lede { max-width: 82ch; color: #cbd5e1; font-size: 1.04rem; margin: 0 0 1.4rem; }
+    .panel {
+      background: linear-gradient(160deg, rgba(14,22,42,0.92), rgba(7,11,22,0.97));
+      border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; margin: 1.25rem 0;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.15rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; align-items: center; }
+    .btn {
+      background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.3); color: var(--ink);
+      font-family: var(--mono); font-size: 0.75rem; padding: 0.42rem 0.78rem; border-radius: 8px;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.active { border-color: var(--gold); background: rgba(229,185,103,0.18); color: var(--gold-soft); }
+    .btn.rose.active { border-color: var(--rose); background: rgba(251,113,133,0.2); color: #fecdd3; }
+    .btn.cyan.active { border-color: var(--cyan); background: rgba(56,189,248,0.18); color: #bae6fd; }
+    .btn.emerald.active { border-color: var(--emerald); background: rgba(52,211,153,0.18); color: #a7f3d0; }
+    label.slider-wrap {
+      display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--gold-soft);
+      background: rgba(15,23,42,0.72); padding: 0.35rem 0.7rem; border-radius: 8px; border: 1px solid var(--border-soft);
+    }
+    input[type="range"] { accent-color: var(--gold); cursor: pointer; }
+    canvas {
+      width: 100%; height: 355px; display: block; border-radius: 12px;
+      background: radial-gradient(circle at 50% 45%, #101b36 0%, #050811 82%);
+      border: 1px solid var(--border-soft);
+    }
+    .canvas-tall { height: 390px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.65rem; margin-top: 0.9rem;
+    }
+    .stat {
+      background: rgba(6, 10, 22, 0.85); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.65rem 0.8rem;
+      min-width: 0;
+    }
+    .stat small { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat strong { display: block; font-family: var(--mono); font-size: 0.94rem; line-height: 1.32; color: var(--gold-soft); margin-top: 0.18rem; overflow-wrap: anywhere; word-break: break-word; }
+    .stat strong.ok { color: var(--emerald); }
+    .stat strong.warn { color: var(--rose); }
+    .stat strong.cy { color: var(--cyan); }
+    .formula-box {
+      font-family: var(--mono); font-size: 0.79rem; color: #dbeafe; background: rgba(6,10,22,0.9);
+      border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; padding: 0.65rem 0.9rem; margin: 0.75rem 0;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 0.6rem; }
+    th, td { padding: 0.56rem 0.65rem; border-bottom: 1px solid rgba(148,163,184,0.14); text-align: left; }
+    th { font-family: var(--mono); font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num { font-family: var(--mono); }
+    tr.highlight td { background: rgba(52, 211, 153, 0.07); }
+    .anatomy-grid { display: grid; grid-template-columns: minmax(290px, 1.15fr) minmax(290px, 1fr); gap: 1.1rem; align-items: start; }
+    @media (max-width: 820px) { .anatomy-grid { grid-template-columns: 1fr; } }
+    .organ-card {
+      background: rgba(6, 10, 22, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem;
+    }
+    .organ-node { cursor: pointer; transition: opacity 0.15s; }
+    .organ-node:hover { opacity: 0.9; }
+    .footnote { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="topbar">
+    <div>
+      <a href="/prime/">&larr; PRIME Monograph</a> &middot;
+      <a href="/prime/demos/interactive-atlas/">All 13 Observatories</a> &middot;
+      <a href="/prime/frontier/moving-observer-organism/">Moving Observer &amp; Living Kernel</a>
+    </div>
+    <div>RECEIPT <code>7b345800</code> &middot; ZERO GPU &middot; FERN DUAL-BANK</div>
+  </nav>
+
+  <div>
+    <span class="badge b-proven">PROVEN · Appendix A &amp; B Identities</span>
+    <span class="badge b-measured">MEASURED · 5-Part CPU Organism Benchmark</span>
+    <span class="badge b-gold">BIOMIMETIC KERNEL · #627</span>
+    <span class="badge b-wall">FENCE · p_vs_np_claim = NONE</span>
+  </div>
+
+  <h1>The Living Biomimetic Organism Atlas</h1>
+  <p class="lede">
+    An interactive scientific instrument uniting <strong>Representational Morphogenesis</strong> (<code>FEEL &rarr; MOVE &rarr; REMAP</code>),
+    <strong>12-Port Holographic MDS Memory</strong> (OpenAI ATG Appendix A &amp; Karl Pribram's Holonomic Cortex),
+    <strong>Toroidal Heart Coupling Regulation</strong> (OpenAI ATG Appendix B Euler/Fermi&ndash;Dirac Logistic Law), and
+    <strong>Plato's Key Pretrained SSM Intertwining</strong>. Every curve, threshold, and warning below is wired to exact derivations and our dual-run CPU receipt (<code>docs/receipts/biomimetic_organism_receipt.json</code>).
+  </p>
+
+  <!-- =================================================================== -->
+  <!-- OBSERVATORY 1: LIVING LATENT SPACE & 4-WAY MORPHOGENESIS            -->
+  <!-- =================================================================== -->
+  <h2>I. Living Latent Space &amp; Obstruction-Driven Morphogenesis</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:#cbd5e1;font-size:0.93rem;">
+      Intelligence does not preallocate a static giant latent space — nor should it expand blindly on every error.
+      Toggle the four mathematical regimes below to see how PRIME's <strong>4-way obstruction classifier</strong> distinguishes
+      <em>removable poles</em>, <em>capacity deficits</em>, <em>optimization stalls</em>, and <em>genuine chaotic/topological obstructions</em> under explicit MDL cost accounting.
+    </p>
+    <div class="controls" id="morph-controls">
+      <button class="btn active" data-mode="pole">1. Coordinate Singularity (Poles x = &plusmn;1)</button>
+      <button class="btn cyan" data-mode="capacity">2. Capacity Deficit (Grow Mode / Vocab)</button>
+      <button class="btn emerald" data-mode="optfail">3. Optimization Stall (0 DOFs Added)</button>
+      <button class="btn rose" data-mode="chaos">4. Chaotic Obstruction (Bank-2 Abstain)</button>
+    </div>
+    <canvas id="morphCanvas" class="canvas-tall"></canvas>
+    <div class="stats" id="morphStats"></div>
+    <div class="formula-box" id="morphFormula"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- OBSERVATORY 2: 12-PORT HOLONOMIC SPHERE & APPENDIX A CUTS           -->
+  <!-- =================================================================== -->
+  <h2>II. 12-Port Observer Sphere, Holographic Erasures &amp; Tensor Cuts (Appendix A)</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:#cbd5e1;font-size:0.93rem;">
+      Abelian subgroup code tensors <code>T_C = &Sigma;_{c&isin;C} &otimes; e_{c_j}</code> always have <strong>flat Schmidt spectra</strong>
+      (<code>r(S) = |&pi;_S C||&pi;_{S^c} C| / |C|</code>), yet <strong>flat Schmidt spectrum alone does NOT imply a perfect tensor or exact Ryu&ndash;Takayanagi cut equality</strong>.
+      Click individual ports on the 3D icosahedron below (or sweep the moving seam!) to erase ports on our <code>[12, 6, 7]_13</code> MDS code and watch exact recovery hold through a full 50% hemisphere wipe before hitting the Singleton cut-capacity wall at 7 erasures.
+    </p>
+    <div class="grid-2">
+      <div>
+        <div class="controls">
+          <button class="btn active" id="btnErase0">0 Erased</button>
+          <button class="btn cyan" id="btnErase3">3 Erased</button>
+          <button class="btn emerald" id="btnErase6">6 Erased (50% Hemisphere)</button>
+          <button class="btn rose" id="btnErase7">7 Erased (Singleton Wall)</button>
+          <button class="btn" id="btnSeamSweep">Toggle Moving Seam Sweep</button>
+        </div>
+        <canvas id="sphereCanvas"></canvas>
+        <div class="stats" id="sphereStats"></div>
+      </div>
+      <div>
+        <div class="controls" id="code-controls">
+          <button class="btn active" data-code="mds">AME(4,3) Perfect MDS</button>
+          <button class="btn" data-code="rep">Repetition GHZ (Flat, Non-Perfect)</button>
+          <button class="btn" data-code="prod">Bell Product (Flat, Split=0)</button>
+          <button class="btn rose" data-code="skew">Non-Abelian Skewed</button>
+        </div>
+        <canvas id="schmidtCanvas"></canvas>
+        <div class="formula-box" id="codeFormula"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- OBSERVATORY 3: TOROIDAL HEART REGULATOR & APPENDIX B EULER LAW      -->
+  <!-- =================================================================== -->
+  <h2>III. Toroidal Heart Coupling Regulator &amp; Moving Seam (Appendix B)</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:#cbd5e1;font-size:0.93rem;">
+      Scored exterior powers (<code>&Lambda; K^n</code>) produce the exact <strong>Fermi&ndash;Dirac logistic tail</strong> <code>(1 + e^u)^-1</code>
+      via Euler's product <code>&Pi;_{j&ge;1}(1 + u^2/j^2)^-1 = &pi;u / sinh(&pi;u)</code>.
+      Here the <strong>Toroidal Heart</strong> (two counter-propagating streams <code>&theta;_+</code>, <code>&theta;_-</code> meeting at a moving seam)
+      acts strictly as an autonomous phase-selective regulator of three semantic brain lobes — achieving <strong>15.21&times; lower MSE</strong> than dense or non-oscillatory schedulers.
+      Toggle <em>Stability Audit</em> to confirm that <strong>bounded logistic gates do NOT automatically guarantee bounded recurrent dynamics</strong>!
+    </p>
+    <div class="controls">
+      <button class="btn emerald active" id="btnStableHeart">Lyapunov-Stable Contractive (&lambda;_max &lt; &alpha;)</button>
+      <button class="btn rose" id="btnUnstableGate">Bounded-Gate Explosion Counterexample (&lambda;_max &gt; &alpha;)</button>
+      <label class="slider-wrap">Semantic Strain: <input type="range" id="strainSlider" min="0" max="100" value="18"> <span id="strainVal">0.18</span></label>
+    </div>
+    <div class="grid-2">
+      <canvas id="heartCanvas" class="canvas-tall"></canvas>
+      <canvas id="eulerCanvas" class="canvas-tall"></canvas>
+    </div>
+    <div class="stats" id="heartStats"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- OBSERVATORY 4: PLATO'S KEY PRETRAINED SSM INTERTWINER               -->
+  <!-- =================================================================== -->
+  <h2>IV. Plato's Key: Pretrained SSM / Audio Toroidal Intertwiner</h2>
+  <div class="panel">
+    <p style="margin-top:0;color:#cbd5e1;font-size:0.93rem;">
+      Existing pretrained dense SSM/audio filter banks can be transformed into PRIME's counter-rotating toroidal oscillator basis
+      via exact modal/Schur intertwining (<code>R A_pre = A_torus R</code>, <code>err = 0.0</code>, <code>2.5&times;</code> parameter compression, <code>48</code>-step break-even).
+      Slide active toroidal pairs below to inspect lazy recursive spectral expansion — and note the explicit <strong>non-normal Jordan wall</strong> (<code>&kappa;_2 &approx; 10^6</code>) requiring orthogonal Schur blocks instead of naive diagonalization.
+    </p>
+    <div class="controls">
+      <label class="slider-wrap">Active Toroidal Pairs: <input type="range" id="modeSlider" min="1" max="4" step="1" value="3"> <span id="modeVal">3 / 4 pairs (6D)</span></label>
+      <span class="badge b-proven">Intertwiner ||R A - A_t R|| = 0.0</span>
+      <span class="badge b-wall">Jordan Wall: &kappa;_2 = 1.0 &times; 10^6 &rarr; Schur Required</span>
+    </div>
+    <canvas id="platoCanvas" style="height:260px;"></canvas>
+    <div class="stats" id="platoStats"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- OBSERVATORY 5: BIOLOGICAL-TO-COMPUTATIONAL ANATOMY & 5-ARM TABLE    -->
+  <!-- =================================================================== -->
+  <h2>V. Biological-to-Computational Organism Map &amp; 5-Arm CPU Benchmark</h2>
+  <div class="panel">
+    <div class="anatomy-grid">
+      <div>
+        <svg id="anatomySvg" viewBox="0 0 540 380" style="width:100%;height:auto;background:radial-gradient(circle at 50% 48%,#111d3a 0%,#060a16 80%);border-radius:12px;border:1px solid rgba(148,163,184,0.16);">
+          <!-- Outer 12-port observer boundary -->
+          <circle cx="270" cy="190" r="158" fill="none" stroke="rgba(229,185,103,0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <circle cx="270" cy="190" r="118" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.2"/>
+          <!-- Connecting pathways -->
+          <line x1="270" y1="74" x2="270" y2="146" stroke="rgba(229,185,103,0.55)" stroke-width="2"/>
+          <line x1="270" y1="234" x2="270" y2="306" stroke="rgba(52,211,153,0.55)" stroke-width="2"/>
+          <line x1="138" y1="190" x2="215" y2="190" stroke="rgba(56,189,248,0.55)" stroke-width="2"/>
+          <line x1="325" y1="190" x2="402" y2="190" stroke="rgba(167,139,250,0.55)" stroke-width="2"/>
+          <!-- Clickable anatomical organs (opaque base prevents grid/spoke bleed behind labels) -->
+          <g class="organ-node" data-organ="heart">
+            <ellipse cx="270" cy="190" rx="64" ry="40" fill="#0d1528" stroke="#e5b967" stroke-width="2.2"/>
+            <ellipse cx="270" cy="190" rx="64" ry="40" fill="rgba(229,185,103,0.14)"/>
+            <ellipse cx="270" cy="190" rx="22" ry="12" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.3"/>
+            <text x="270" y="187" text-anchor="middle" fill="#fae2af" font-size="11" font-family="Georgia,serif" font-weight="bold">Toroidal Heart</text>
+            <text x="270" y="201" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">Phase Regulator (App B)</text>
+          </g>
+          <g class="organ-node" data-organ="cortex">
+            <rect x="172" y="22" width="196" height="52" rx="12" fill="#0b1428" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="172" y="22" width="196" height="52" rx="12" fill="rgba(56,189,248,0.12)"/>
+            <text x="270" y="44" text-anchor="middle" fill="#bae6fd" font-size="11" font-family="Georgia,serif" font-weight="bold">12-Port Holonomic Cortex</text>
+            <text x="270" y="61" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">MDS [12,6,7]_13 + Pribram (App A)</text>
+          </g>
+          <g class="organ-node" data-organ="morph">
+            <rect x="20" y="158" width="120" height="64" rx="12" fill="#0a1624" stroke="#34d399" stroke-width="1.8"/>
+            <rect x="20" y="158" width="120" height="64" rx="12" fill="rgba(52,211,153,0.11)"/>
+            <text x="80" y="182" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-family="Georgia,serif" font-weight="bold">Morphogenesis</text>
+            <text x="80" y="197" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="monospace">FEEL·MOVE·REMAP</text>
+            <text x="80" y="210" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="monospace">4-Way Classifier</text>
+          </g>
+          <g class="organ-node" data-organ="seam">
+            <rect x="400" y="158" width="120" height="64" rx="12" fill="#101228" stroke="#a78bfa" stroke-width="1.8"/>
+            <rect x="400" y="158" width="120" height="64" rx="12" fill="rgba(167,139,250,0.12)"/>
+            <text x="460" y="182" text-anchor="middle" fill="#ddd6fe" font-size="10.5" font-family="Georgia,serif" font-weight="bold">Moving Seam</text>
+            <text x="460" y="197" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="monospace">Thalamic Gate</text>
+            <text x="460" y="210" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="monospace">CASTLE Lookahead</text>
+          </g>
+          <g class="organ-node" data-organ="frontier">
+            <rect x="155" y="304" width="230" height="54" rx="12" fill="#170f22" stroke="#fb7185" stroke-width="1.8"/>
+            <rect x="155" y="304" width="230" height="54" rx="12" fill="rgba(251,113,133,0.11)"/>
+            <text x="270" y="327" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-family="Georgia,serif" font-weight="bold">Randomized Frontier &rarr; Static FKS</text>
+            <text x="270" y="344" text-anchor="middle" fill="#cbd5e1" font-size="8.2" font-family="monospace">2612.15100 3-Regime Shield + Bank-1</text>
+          </g>
+        </svg>
+      </div>
+      <div class="organ-card" id="organDetail"></div>
+    </div>
+
+    <h3 style="margin-top:1.4rem;">Unified 5-Arm CPU-First Benchmark (Receipt <code>7b345800</code>)</h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Architecture Arm</th>
+            <th>Phase Routing Cosine</th>
+            <th>50% Hemisphere Erasure</th>
+            <th>Capacity Shift Val Err</th>
+            <th>Pole Atlas</th>
+            <th>Chaos Wasted DOFs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fixed-Dim RNN (Static Dense)</td>
+            <td class="num">0.8036</td>
+            <td class="num" style="color:var(--rose);">0.0%</td>
+            <td class="num">1.60e-3</td>
+            <td class="num" style="color:var(--rose);">No</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Ordinary Equilibrium (Round-Robin)</td>
+            <td class="num">0.4225</td>
+            <td class="num" style="color:var(--rose);">0.0%</td>
+            <td class="num">1.60e-3</td>
+            <td class="num" style="color:var(--rose);">No</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Non-Oscillatory Adaptive (Strain-Greedy)</td>
+            <td class="num">0.3625</td>
+            <td class="num" style="color:var(--rose);">0.0%</td>
+            <td class="num">4.55e-5</td>
+            <td class="num" style="color:var(--rose);">No</td>
+            <td class="num" style="color:var(--rose);">6 (Harmful!)</td>
+          </tr>
+          <tr>
+            <td>Unguarded Morphogenesis (Blind Order-10)</td>
+            <td class="num">0.3625</td>
+            <td class="num" style="color:var(--rose);">0.0%</td>
+            <td class="num" style="color:var(--rose);">0.3047 (Chaos Fail)</td>
+            <td class="num" style="color:var(--rose);">No</td>
+            <td class="num" style="color:var(--rose);">8 (5.06&times; FLOPs, &minus;6.86 nats)</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Unified Biomimetic PRIME Organism</strong></td>
+            <td class="num" style="color:var(--emerald);"><strong>0.9956 (15.21&times; MSE)</strong></td>
+            <td class="num" style="color:var(--emerald);"><strong>100.0% (+2-err corr)</strong></td>
+            <td class="num" style="color:var(--emerald);"><strong>4.55e-5 (MDL Gate)</strong></td>
+            <td class="num" style="color:var(--emerald);"><strong>Yes (P&approx;&pi;)</strong></td>
+            <td class="num" style="color:var(--emerald);"><strong>0 (Bank-2 Abstain)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="footnote">
+    FERN Dual-Bank Epistemic Contract: <code>p_vs_np_claim = "NONE"</code> &middot; <code>coherence_equals_truth = false</code> &middot;
+    <code>flat_schmidt_implies_perfect_tensor_or_rt = false</code> &middot; <code>bounded_logistic_gate_implies_bounded_dynamics = false</code> &middot;
+    <code>naive_diagonalization_works_on_non_normal_jordan = false</code> &middot; Verified offline via <code>pytest -W error tests/test_biomimetic_organism.py</code>.
+  </p>
+</main>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. Living Latent Space & 4-Way Obstruction Morphogenesis Canvas
+  // =========================================================================
+  const morphCanvas = document.getElementById("morphCanvas");
+  const mctx = morphCanvas.getContext("2d");
+  let morphMode = "pole";
+  let tAnim = 0;
+
+  const MORPH_DATA = {
+    pole: {
+      badge: "COORDINATE_SINGULARITY",
+      action: "Spawn U_inf (w = 1/x) & Glue Cocycle",
+      dofs: "+1 transition shift (c_shift = 1.5710)",
+      errBefore: "9.5039 (Single Chart Bank-2)",
+      errAfter: "3.30e-3 (2-Chart Atlas Bank-1, 2004.8x)",
+      bank: "BANK_1_CERTIFIED",
+      formula: "Pole at x = +/-1 breaks single global chart on R -> glue U_0 (|x|<=1) & U_inf (w=1/x) -> autonomously discovers circle period P = 3.1421 (4.59e-4 vs pi, 0 hardcoded pi)."
+    },
+    capacity: {
+      badge: "INSUFFICIENT_CAPACITY",
+      action: "MDL-Justified Chart / Mode Growth",
+      dofs: "+4 order DOFs (640 bits, +182.75 nats net MDL)",
+      errBefore: "1.60e-3 (Order-2 Tight Wall)",
+      errAfter: "4.55e-5 (Order-6 Bank-1, 35.2x)",
+      bank: "BANK_1_CERTIFIED",
+      formula: "Smooth monotone warp exceeds order-2 chart -> data_nats_saved = +199.41 > mdl_penalty = 16.66 -> net_mdl_gain = +182.75 nats justifies controlled morphogenesis."
+    },
+    optfail: {
+      badge: "OPTIMIZATION_FAILURE",
+      action: "Restart Optimizer Inside SAME Chart",
+      dofs: "0 DOFs Added (Unnecessary Expansion Prevented!)",
+      errBefore: "9.43e-3 (Stalled Init)",
+      errAfter: "5.27e-6 (Same Chart Bank-1)",
+      bank: "BANK_1_CERTIFIED",
+      formula: "Stalled LM step triggers high strain, but optimizer restart inside identical geometry clears held-out GATE -> 0 new dimensions allocated."
+    },
+    chaos: {
+      badge: "GENUINE TOPOLOGICAL / COMPLEXITY OBSTRUCTION",
+      action: "Abstain in Bank 2 (Refuse Expansion)",
+      dofs: "0 DOFs Added (Unguarded Expansion = -6.86 nats Loss!)",
+      errBefore: "0.4088 (Folded Chaos r = 3.7)",
+      errAfter: "0.3047 even at Order-10 (5.06x Wasted FLOPs)",
+      bank: "BANK_2_WALL",
+      formula: "Non-monotone folding (13 positive + 13 negative slope segments) cannot be unwound by any diffeomorphism -> MDL rejects expansion (-6.86 nats), clean Bank-2 abstention."
+    }
+  };
+
+  function updateMorphStats() {
+    const d = MORPH_DATA[morphMode];
+    const bankCls = d.bank === "BANK_1_CERTIFIED" ? "ok" : "warn";
+    document.getElementById("morphStats").innerHTML = `
+      <div class="stat"><small>4-Way Diagnosis</small><strong class="${bankCls}">${d.badge}</strong></div>
+      <div class="stat"><small>Organism Response</small><strong class="cy">${d.action}</strong></div>
+      <div class="stat"><small>Representational Cost</small><strong>${d.dofs}</strong></div>
+      <div class="stat"><small>Before &rarr; After GATE</small><strong class="${bankCls}">${d.errBefore} &rarr; ${d.errAfter}</strong></div>
+    `;
+    document.getElementById("morphFormula").textContent = d.formula;
+  }
+
+  document.querySelectorAll("#morph-controls .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#morph-controls .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      morphMode = btn.dataset.mode;
+      updateMorphStats();
+    });
+  });
+
+  function drawMorph(t) {
+    const W = morphCanvas.width = morphCanvas.clientWidth * devicePixelRatio;
+    const H = morphCanvas.height = morphCanvas.clientHeight * devicePixelRatio;
+    mctx.save();
+    mctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = morphCanvas.clientWidth, h = morphCanvas.clientHeight;
+    mctx.clearRect(0, 0, w, h);
+
+    // Subtle sacred coordinate grid
+    mctx.strokeStyle = "rgba(229,185,103,0.08)";
+    mctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 48) { mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, h); mctx.stroke(); }
+    for (let y = 32; y < h; y += 44) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); }
+
+    const cx = w * 0.34, cy = h * 0.52;
+    const rx = Math.min(w * 0.24, 150), ry = Math.min(h * 0.33, 120);
+
+    // Base Chart U_0 manifold ellipse
+    mctx.strokeStyle = "#38bdf8";
+    mctx.lineWidth = 2;
+    mctx.beginPath();
+    mctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    mctx.stroke();
+    mctx.fillStyle = "rgba(56,189,248,0.06)";
+    mctx.fill();
+    mctx.fillStyle = "#bae6fd";
+    mctx.font = "12px monospace";
+    mctx.fillText("Chart U_0 (Local Algebraic Diffeo)", cx - 98, cy - ry - 10);
+
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+
+    if (morphMode === "pole") {
+      // Glowing pole lines x = +/- 1
+      const px = cx + rx * 0.72;
+      mctx.strokeStyle = `rgba(251,113,133,${0.6 + 0.35 * pulse})`;
+      mctx.setLineDash([6, 5]);
+      mctx.lineWidth = 2.2;
+      mctx.beginPath(); mctx.moveTo(px, 28); mctx.lineTo(px, h - 28); mctx.stroke();
+      mctx.setLineDash([]);
+      mctx.fillStyle = "#fda4af";
+      mctx.fillText("Pole x = ±1", px - 32, 22);
+
+      // Spawned overlapping Chart U_inf (w = 1/x)
+      const cx2 = w * 0.67;
+      mctx.strokeStyle = "#e5b967";
+      mctx.lineWidth = 2.4;
+      mctx.beginPath();
+      mctx.ellipse(cx2, cy, rx * 0.92, ry * 0.92, 0, 0, Math.PI * 2);
+      mctx.stroke();
+      mctx.fillStyle = "rgba(229,185,103,0.09)";
+      mctx.fill();
+      mctx.fillStyle = "#fae2af";
+      mctx.fillText("Spawned Chart U_inf (w = 1/x)", cx2 - 92, cy - ry * 0.92 - 10);
+
+      // Overlap gluing cocycle arc
+      mctx.strokeStyle = "#34d399";
+      mctx.lineWidth = 2.5;
+      mctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const a = (i / 40) * Math.PI * 2;
+        const gx = (cx + cx2) * 0.5 + 34 * Math.cos(a + t);
+        const gy = cy + 62 * Math.sin(a + t);
+        if (i === 0) mctx.moveTo(gx, gy); else mctx.lineTo(gx, gy);
+      }
+      mctx.stroke();
+      mctx.fillStyle = "#6ee7b7";
+      mctx.fillText("Overlap Gluing: P = 2 c_shift = 3.1421 ≈ π", (cx + cx2) * 0.5 - 120, h - 20);
+
+      // Orbiting trajectory particle crossing pole smoothly
+      const ang = t * 1.1;
+      const ox = (cx + cx2) * 0.5 + (rx + 52) * Math.cos(ang);
+      const oy = cy + ry * 0.65 * Math.sin(ang);
+      mctx.fillStyle = "#ffffff";
+      mctx.beginPath(); mctx.arc(ox, oy, 5.5, 0, Math.PI * 2); mctx.fill();
+    } else if (morphMode === "capacity") {
+      // Emerging perpendicular latent dimension Z_new sprouting out of U_0!
+      const grow = 0.65 + 0.35 * Math.sin(t * 1.6);
+      const axX = cx + 185 * grow, axY = cy - 95 * grow;
+      mctx.strokeStyle = "#a78bfa";
+      mctx.lineWidth = 2.6;
+      mctx.beginPath(); mctx.moveTo(cx, cy); mctx.lineTo(axX, axY); mctx.stroke();
+      mctx.fillStyle = "#ddd6fe";
+      mctx.fillText("Emerged Spectral / Vocab Axis (MDL +182.7 nats)", axX - 80, axY - 12);
+
+      // Lifted smooth curve along the new dimension
+      mctx.strokeStyle = "#34d399";
+      mctx.lineWidth = 2.4;
+      mctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const s = -1 + 2 * (i / 60);
+        const px = cx + s * rx * 0.85 + 72 * grow * s * s;
+        const py = cy - 75 * grow * Math.tanh(1.6 * s) - 24 * grow * s * s;
+        if (i === 0) mctx.moveTo(px, py); else mctx.lineTo(px, py);
+      }
+      mctx.stroke();
+      mctx.fillStyle = "#a7f3d0";
+      mctx.fillText("Flattened Composite Chart: phi_outer(phi_1(x))", w * 0.52, h - 24);
+    } else if (morphMode === "optfail") {
+      // Spiral converging inside the SAME U_0 without growing new axes
+      mctx.strokeStyle = "#34d399";
+      mctx.lineWidth = 2.2;
+      mctx.beginPath();
+      for (let i = 0; i <= 75; i++) {
+        const u = i / 75;
+        const rad = (1 - u) * rx * 0.72;
+        const a = u * Math.PI * 5 + t * 0.7;
+        const px = cx + rad * Math.cos(a), py = cy + rad * 0.68 * Math.sin(a);
+        if (i === 0) mctx.moveTo(px, py); else mctx.lineTo(px, py);
+      }
+      mctx.stroke();
+      mctx.fillStyle = "#6ee7b7";
+      mctx.fillText("Optimizer Restart Inside Existing Chart -> 0 New DOFs Allocated", w * 0.48, cy);
+    } else {
+      // Folded logistic chaos attractor inside U_0 + RED Bank-2 Abstention Shield
+      mctx.strokeStyle = "#fb7185";
+      mctx.lineWidth = 2;
+      mctx.beginPath();
+      let x = 0.21;
+      for (let i = 0; i < 65; i++) {
+        const xn = 3.7 * x * (1 - x);
+        const px = cx - rx * 0.75 + x * rx * 1.5;
+        const py = cy + ry * 0.65 - xn * ry * 1.3;
+        if (i === 0) mctx.moveTo(px, py); else mctx.lineTo(px, py);
+        x = xn;
+      }
+      mctx.stroke();
+      mctx.strokeStyle = `rgba(251,113,133,${0.55 + 0.35 * pulse})`;
+      mctx.lineWidth = 2.5;
+      mctx.strokeRect(w * 0.54, cy - 46, w * 0.40, 92);
+      mctx.fillStyle = "#fecdd3";
+      mctx.font = "bold 12px monospace";
+      mctx.fillText("BANK-2 OBSTRUCTION SHIELD", w * 0.56, cy - 18);
+      mctx.font = "11px monospace";
+      mctx.fillText("Folding detected (13+ / 13- slopes)", w * 0.56, cy + 4);
+      mctx.fillText("MDL = -6.86 nats -> 0 Wasted DOFs", w * 0.56, cy + 24);
+    }
+    mctx.restore();
+  }
+
+  // =========================================================================
+  // 2. 12-Port Icosahedral Holonomic Sphere & Appendix A Schmidt Bars
+  // =========================================================================
+  const sphereCanvas = document.getElementById("sphereCanvas");
+  const sctx = sphereCanvas.getContext("2d");
+  const schmidtCanvas = document.getElementById("schmidtCanvas");
+  const cctx = schmidtCanvas.getContext("2d");
+
+  const PHI = 0.5 * (1 + Math.sqrt(5));
+  const ICO_VERTS = [
+    [0,1,PHI],[0,-1,PHI],[0,1,-PHI],[0,-1,-PHI],
+    [1,PHI,0],[-1,PHI,0],[1,-PHI,0],[-1,-PHI,0],
+    [PHI,0,1],[-PHI,0,1],[PHI,0,-1],[-PHI,0,-1]
+  ].map(v => {
+    const n = Math.hypot(v[0], v[1], v[2]);
+    return [v[0]/n, v[1]/n, v[2]/n];
+  });
+  const ICO_EDGES = [];
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+    const d = Math.hypot(ICO_VERTS[i][0]-ICO_VERTS[j][0], ICO_VERTS[i][1]-ICO_VERTS[j][1], ICO_VERTS[i][2]-ICO_VERTS[j][2]);
+    if (d < 1.15) ICO_EDGES.push([i, j]);
+  }
+
+  let erasedSet = new Set();
+  let seamSweep = false;
+  let projPorts = [];
+
+  function setErasedCount(k) {
+    seamSweep = false;
+    erasedSet = new Set();
+    for (let i = 0; i < k; i++) erasedSet.add(i);
+    updateSphereStats();
+  }
+  document.getElementById("btnErase0").onclick = () => setErasedCount(0);
+  document.getElementById("btnErase3").onclick = () => setErasedCount(3);
+  document.getElementById("btnErase6").onclick = () => setErasedCount(6);
+  document.getElementById("btnErase7").onclick = () => setErasedCount(7);
+  document.getElementById("btnSeamSweep").onclick = () => { seamSweep = !seamSweep; };
+
+  sphereCanvas.addEventListener("click", (e) => {
+    const rect = sphereCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    let best = -1, bestD = 22;
+    projPorts.forEach((p, i) => {
+      const d = Math.hypot(p.x - mx, p.y - my);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best >= 0) {
+      seamSweep = false;
+      if (erasedSet.has(best)) erasedSet.delete(best); else erasedSet.add(best);
+      updateSphereStats();
+    }
+  });
+
+  function updateSphereStats() {
+    const nEr = erasedSet.size;
+    const nSurv = 12 - nEr;
+    const ok = nSurv >= 6;
+    document.getElementById("sphereStats").innerHTML = `
+      <div class="stat"><small>Surviving Boundary Ports</small><strong class="${ok ? 'ok' : 'warn'}">${nSurv} / 12</strong></div>
+      <div class="stat"><small>MDS [12,6,7]_13 Recovery</small><strong class="${ok ? 'ok' : 'warn'}">${ok ? '100.0% EXACT' : 'SINGLETON WALL'}</strong></div>
+      <div class="stat"><small>Cut Capacity (q=13)</small><strong>${Math.min(nSurv, 6)} symbols (&le;6)</strong></div>
+    `;
+  }
+
+  function drawSphere(t) {
+    const W = sphereCanvas.width = sphereCanvas.clientWidth * devicePixelRatio;
+    const H = sphereCanvas.height = sphereCanvas.clientHeight * devicePixelRatio;
+    sctx.save(); sctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = sphereCanvas.clientWidth, h = sphereCanvas.clientHeight;
+    sctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.37;
+    const ay = t * 0.42, ax = 0.45 + 0.18 * Math.sin(t * 0.35);
+
+    if (seamSweep) {
+      const axis = [Math.cos(t * 0.9), Math.sin(t * 0.9), 0.25];
+      const dots = ICO_VERTS.map((v, i) => [v[0]*axis[0]+v[1]*axis[1]+v[2]*axis[2], i]).sort((a,b)=>a[0]-b[0]);
+      erasedSet = new Set(dots.slice(0, 6).map(x => x[1]));
+      updateSphereStats();
+    }
+
+    const ok = (12 - erasedSet.size) >= 6;
+    // Outer holographic halo
+    sctx.strokeStyle = ok ? "rgba(52,211,153,0.25)" : "rgba(251,113,133,0.35)";
+    sctx.lineWidth = 1.5;
+    sctx.beginPath(); sctx.arc(cx, cy, R * 1.07, 0, Math.PI * 2); sctx.stroke();
+
+    // Project 12 vertices
+    projPorts = ICO_VERTS.map(v => {
+      const x1 = v[0]*Math.cos(ay) + v[2]*Math.sin(ay);
+      const z1 = -v[0]*Math.sin(ay) + v[2]*Math.cos(ay);
+      const y2 = v[1]*Math.cos(ax) - z1*Math.sin(ax);
+      const z2 = v[1]*Math.sin(ax) + z1*Math.cos(ax);
+      return { x: cx + x1 * R, y: cy + y2 * R, z: z2 };
+    });
+
+    // Draw holographic interior bulk filaments connecting surviving ports
+    ICO_EDGES.forEach(([i, j]) => {
+      const a = projPorts[i], b = projPorts[j];
+      const bothAlive = !erasedSet.has(i) && !erasedSet.has(j);
+      sctx.strokeStyle = bothAlive ? "rgba(56,189,248,0.42)" : "rgba(251,113,133,0.16)";
+      sctx.lineWidth = bothAlive ? 1.5 : 1;
+      sctx.beginPath(); sctx.moveTo(a.x, a.y); sctx.lineTo(b.x, b.y); sctx.stroke();
+    });
+
+    // Central bulk state core
+    sctx.fillStyle = ok ? "rgba(52,211,153,0.22)" : "rgba(251,113,133,0.22)";
+    sctx.beginPath(); sctx.arc(cx, cy, 22, 0, Math.PI * 2); sctx.fill();
+    sctx.strokeStyle = ok ? "#34d399" : "#fb7185";
+    sctx.lineWidth = 2;
+    sctx.stroke();
+    sctx.fillStyle = "#f8fafc";
+    sctx.font = "bold 10px monospace";
+    sctx.textAlign = "center";
+    sctx.fillText(ok ? "BULK OK" : "LOST", cx, cy + 3);
+    sctx.textAlign = "left";
+
+    // Draw 12 ports sorted back-to-front
+    const order = projPorts.map((p, i) => [p.z, i]).sort((a,b) => a[0] - b[0]);
+    order.forEach(([, i]) => {
+      const p = projPorts[i];
+      const er = erasedSet.has(i);
+      const rad = 7 + (p.z + 1) * 2.5;
+      sctx.fillStyle = er ? "rgba(251,113,133,0.25)" : "#e5b967";
+      sctx.strokeStyle = er ? "#fb7185" : "#fff7ed";
+      sctx.lineWidth = 1.6;
+      sctx.beginPath(); sctx.arc(p.x, p.y, rad, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+      sctx.fillStyle = er ? "#fda4af" : "#050811";
+      sctx.font = "bold 9px monospace";
+      sctx.textAlign = "center";
+      sctx.fillText(er ? "X" : String(i), p.x, p.y + 3);
+      sctx.textAlign = "left";
+    });
+    sctx.fillStyle = "#94a3b8";
+    sctx.font = "11px monospace";
+    sctx.fillText("Click any port to erase/restore (Singleton limit = 6)", 12, h - 12);
+    sctx.restore();
+  }
+
+  // Appendix A Schmidt Spectrum Bar Visualizer
+  let activeCode = "mds";
+  const CODE_INFO = {
+    mds: {
+      title: "AME(4,3) MDS Perfect Tensor [[4,0,3]]_3 — FLAT + PERFECT",
+      schmidt: Array(9).fill(1/3),
+      s0: 3.170, s1: 3.170, s2: 3.170, maxCut: 3.170,
+      color: "#34d399",
+      formula: "2|2 cut rank r(01|23) = r(02|13) = r(03|12) = 9 = 3^2 (ALL 3 cuts saturated!). Flat Schmidt + MDS Singleton bound => genuine perfect tensor."
+    },
+    rep: {
+      title: "4-Qutrit Repetition / GHZ — FLAT, NOT PERFECT",
+      schmidt: [1/Math.sqrt(3), 1/Math.sqrt(3), 1/Math.sqrt(3), 0,0,0,0,0,0],
+      s0: 1.585, s1: 1.585, s2: 1.585, maxCut: 3.170,
+      color: "#e5b967",
+      formula: "Abelian subgroup code => EXACTLY flat Schmidt (S0=S1=S2=1.585 bits), YET r(01|23) = 3 < 9. Proves flat Schmidt alone != perfect tensor / RT!"
+    },
+    prod: {
+      title: "4-Qutrit Bell Product (0,1)x(2,3) — FLAT, SPLIT CUT = 0",
+      schmidt: [1.0, 0,0,0,0,0,0,0,0],
+      s0: 0.0, s1: 0.0, s2: 0.0, maxCut: 3.170,
+      color: "#38bdf8",
+      formula: "Abelian subgroup code => flat Schmidt on every cut, YET cut 01|23 has rank 1 (0.0 bits entanglement across split!). Fails perfection & RT."
+    },
+    skew: {
+      title: "Non-Abelian Skewed State — NON-FLAT (S0 > S1 > S2)",
+      schmidt: [Math.sqrt(0.70), Math.sqrt(0.20), Math.sqrt(0.10), 0,0,0,0,0,0],
+      s0: 1.585, s1: 1.157, s2: 0.889, maxCut: 3.170,
+      color: "#fb7185",
+      formula: "Unequal weights (0.70, 0.20, 0.10) break coset uniformity -> strict Renyi hierarchy S_0=1.585 > S_1=1.157 > S_2=0.889 bits."
+    }
+  };
+
+  function drawSchmidt() {
+    const d = CODE_INFO[activeCode];
+    const W = schmidtCanvas.width = schmidtCanvas.clientWidth * devicePixelRatio;
+    const H = schmidtCanvas.height = schmidtCanvas.clientHeight * devicePixelRatio;
+    cctx.save(); cctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = schmidtCanvas.clientWidth, h = schmidtCanvas.clientHeight;
+    cctx.clearRect(0, 0, w, h);
+
+    cctx.fillStyle = "#fae2af"; cctx.font = "bold 12px monospace";
+    cctx.fillText(d.title, 14, 24);
+
+    // 9 Schmidt coefficient bars (2|2 cut)
+    const bx0 = 26, by0 = h - 98, bw = (w - 52) / 9;
+    d.schmidt.forEach((sv, idx) => {
+      const bh = sv * 145;
+      cctx.fillStyle = sv > 0 ? d.color : "rgba(148,163,184,0.14)";
+      cctx.fillRect(bx0 + idx * bw + 4, by0 - bh, bw - 8, Math.max(3, bh));
+      cctx.fillStyle = "#94a3b8"; cctx.font = "10px monospace";
+      cctx.fillText(`σ${idx+1}`, bx0 + idx * bw + 8, by0 + 14);
+    });
+
+    // Renyi entropy comparison strip at bottom (compact layout prevents right-edge clip)
+    const stripY = h - 52;
+    cctx.fillStyle = "#cbd5e1"; cctx.font = "10.5px monospace";
+    cctx.fillText(`S_0=${d.s0.toFixed(3)} b  ·  S_1=${d.s1.toFixed(3)} b  ·  S_2=${d.s2.toFixed(3)} b  (Hartley · vN · Renyi-2)`, 14, stripY);
+    cctx.fillStyle = d.s1 >= d.maxCut - 0.01 ? "#34d399" : "#fda4af";
+    cctx.fillText(`Max 2|2 Cut Capacity: ${d.maxCut.toFixed(3)} b  [${d.s1 >= d.maxCut - 0.01 ? "SATURATED PERFECT" : "SUB-MAXIMAL"}]`, 14, stripY + 20);
+    cctx.restore();
+    document.getElementById("codeFormula").textContent = d.formula;
+  }
+
+  document.querySelectorAll("#code-controls .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#code-controls .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCode = btn.dataset.code;
+      drawSchmidt();
+    });
+  });
+
+  // =========================================================================
+  // 3. Toroidal Heart Coupling Regulator & Appendix B Euler/Fermi-Dirac Plot
+  // =========================================================================
+  const heartCanvas = document.getElementById("heartCanvas");
+  const hctx = heartCanvas.getContext("2d");
+  const eulerCanvas = document.getElementById("eulerCanvas");
+  const ectx = eulerCanvas.getContext("2d");
+
+  let stableHeart = true;
+  let strainVal = 0.18;
+  document.getElementById("btnStableHeart").onclick = () => {
+    stableHeart = true;
+    document.getElementById("btnStableHeart").classList.add("active");
+    document.getElementById("btnUnstableGate").classList.remove("active");
+    updateHeartStats();
+  };
+  document.getElementById("btnUnstableGate").onclick = () => {
+    stableHeart = false;
+    document.getElementById("btnUnstableGate").classList.add("active");
+    document.getElementById("btnStableHeart").classList.remove("active");
+    updateHeartStats();
+  };
+  document.getElementById("strainSlider").addEventListener("input", (e) => {
+    strainVal = Number(e.target.value) / 100.0;
+    document.getElementById("strainVal").textContent = strainVal.toFixed(2);
+    updateHeartStats();
+  });
+
+  function updateHeartStats() {
+    document.getElementById("heartStats").innerHTML = stableHeart ? `
+      <div class="stat"><small>Stability Certificate</small><strong class="ok">&lambda;_max(W_sym) &lt; &alpha; (||M|| = 0.970)</strong></div>
+      <div class="stat"><small>Routing Cosine vs Best Non-Osc</small><strong class="ok">0.9956 vs 0.8036 (15.21&times; MSE)</strong></div>
+      <div class="stat"><small>Seam Aperture (Strain ${strainVal.toFixed(2)})</small><strong class="cy">${strainVal > 0.55 ? 'WIDE EXPLORATION' : 'PHASE-SELECTIVE'}</strong></div>
+      <div class="stat"><small>Appendix B Euler Error (M=5000)</small><strong>1.9e-5 (&pi;u / sinh(&pi;u))</strong></div>
+    ` : `
+      <div class="stat"><small>Stability Audit</small><strong class="warn">EXPLODED (||h_30|| = 7.97 &times; 10^6)</strong></div>
+      <div class="stat"><small>Gate Bounds</small><strong>g_t &isin; (0, 1) STRICTLY BOUNDED</strong></div>
+      <div class="stat"><small>Root Cause</small><strong class="warn">&lambda;_max(W_sym) = 1.6 &gt; &alpha; = 0.5</strong></div>
+      <div class="stat"><small>Lesson</small><strong>Bounded Logistic Gate &ne; Bounded Dynamics</strong></div>
+    `;
+  }
+
+  function drawHeart(t) {
+    const W = heartCanvas.width = heartCanvas.clientWidth * devicePixelRatio;
+    const H = heartCanvas.height = heartCanvas.clientHeight * devicePixelRatio;
+    hctx.save(); hctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = heartCanvas.clientWidth, h = heartCanvas.clientHeight;
+    hctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.5;
+    const Rmaj = Math.min(w, h) * 0.22, Rmin = Rmaj * 0.42;
+
+    // 3D Torus wireframe
+    hctx.strokeStyle = stableHeart ? "rgba(229,185,103,0.18)" : "rgba(251,113,133,0.28)";
+    hctx.lineWidth = 1;
+    for (let i = 0; i < 18; i++) {
+      const u = (i / 18) * Math.PI * 2;
+      hctx.beginPath();
+      for (let j = 0; j <= 24; j++) {
+        const v = (j / 24) * Math.PI * 2;
+        const x = (Rmaj + Rmin * Math.cos(v)) * Math.cos(u);
+        const y = (Rmaj + Rmin * Math.cos(v)) * Math.sin(u) * 0.58 + Rmin * Math.sin(v) * 0.78;
+        if (j === 0) hctx.moveTo(cx + x, cy + y); else hctx.lineTo(cx + x, cy + y);
+      }
+      hctx.stroke();
+    }
+
+    // Two counter-propagating streams theta_+ (cyan) & theta_- (gold)
+    const thP = (t * 1.15) % (Math.PI * 2);
+    const thM = (-t * 0.72 + Math.PI * 4) % (Math.PI * 2);
+    const drawWave = (th, col, radOffset) => {
+      hctx.strokeStyle = col; hctx.lineWidth = 2.6;
+      hctx.beginPath();
+      for (let k = 0; k <= 20; k++) {
+        const a = th - k * 0.08 * (col === "#38bdf8" ? 1 : -1);
+        const x = (Rmaj + radOffset) * Math.cos(a);
+        const y = (Rmaj + radOffset) * Math.sin(a) * 0.62;
+        if (k === 0) hctx.moveTo(cx + x, cy + y); else hctx.lineTo(cx + x, cy + y);
+      }
+      hctx.stroke();
+    };
+    drawWave(thP, "#38bdf8", 8);
+    drawWave(thM, "#e5b967", -8);
+
+    // Moving Cracked Seam glowing node at thP
+    const sx = cx + Rmaj * Math.cos(thP), sy = cy + Rmaj * Math.sin(thP) * 0.62;
+    hctx.fillStyle = "#ffffff";
+    hctx.beginPath(); hctx.arc(sx, sy, 6 + 6 * strainVal, 0, Math.PI * 2); hctx.fill();
+
+    // 3 Orbital Semantic Brain Lobes coupled via Fermi-Dirac logistic gate
+    const lobeR = Math.min(w, h) * 0.40;
+    const thresh = Math.max(-0.2, 0.45 - 0.8 * strainVal);
+    for (let r = 0; r < 3; r++) {
+      const phi = (2 * Math.PI * r) / 3;
+      const lx = cx + lobeR * Math.cos(phi), ly = cy + lobeR * Math.sin(phi) * 0.78;
+      const align = Math.cos(thP - phi);
+      const g = 1.0 / (1.0 + Math.exp(-6.0 * (align - thresh)));
+      const rad = stableHeart ? (20 + 10 * g) : (20 + 18 * Math.abs(Math.sin(t * 4 + r)));
+
+      // Coupling beam from moving seam to semantic lobe
+      hctx.strokeStyle = stableHeart
+        ? `rgba(52,211,153,${0.12 + 0.85 * g})`
+        : `rgba(251,113,133,${0.35 + 0.6 * g})`;
+      hctx.lineWidth = 1.2 + 4.2 * g;
+      hctx.beginPath(); hctx.moveTo(sx, sy); hctx.lineTo(lx, ly); hctx.stroke();
+
+      hctx.fillStyle = stableHeart ? `rgba(15,23,42,0.92)` : `rgba(69,10,20,0.92)`;
+      hctx.strokeStyle = g > 0.5 ? (stableHeart ? "#34d399" : "#fb7185") : "rgba(148,163,184,0.4)";
+      hctx.lineWidth = 2;
+      hctx.beginPath(); hctx.arc(lx, ly, rad, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+      hctx.fillStyle = "#f8fafc"; hctx.font = "bold 10px monospace"; hctx.textAlign = "center";
+      hctx.fillText(`Lobe ${r+1}`, lx, ly - 2);
+      hctx.fillStyle = "#94a3b8"; hctx.font = "9px monospace";
+      hctx.fillText(`g=${g.toFixed(2)}`, lx, ly + 11);
+      hctx.textAlign = "left";
+    }
+    hctx.fillStyle = "#fae2af"; hctx.font = "bold 11px monospace";
+    hctx.fillText(stableHeart ? "TOROIDAL HEART -> PHASE-SELECTIVE SEMANTIC COUPLING" : "UNSTABLE COUNTEREXAMPLE: g in (0,1) YET NORM BLOWS UP", 14, 22);
+    hctx.restore();
+  }
+
+  function drawEulerPlot() {
+    const W = eulerCanvas.width = eulerCanvas.clientWidth * devicePixelRatio;
+    const H = eulerCanvas.height = eulerCanvas.clientHeight * devicePixelRatio;
+    ectx.save(); ectx.scale(devicePixelRatio, devicePixelRatio);
+    const w = eulerCanvas.clientWidth, h = eulerCanvas.clientHeight;
+    ectx.clearRect(0, 0, w, h);
+
+    ectx.fillStyle = "#fae2af"; ectx.font = "bold 12px monospace";
+    ectx.fillText("Appendix B: Scored Exterior Powers -> Fermi-Dirac & Euler Law", 14, 24);
+
+    const padL = 44, padR = 20, padT = 50, padB = 56;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    // Axes
+    ectx.strokeStyle = "rgba(148,163,184,0.35)"; ectx.lineWidth = 1;
+    ectx.beginPath(); ectx.moveTo(padL, padT); ectx.lineTo(padL, padT + ph); ectx.lineTo(padL + pw, padT + ph); ectx.stroke();
+
+    // Curve 1: Fermi-Dirac logistic tail 1 / (1 + e^u) for u in [-4, 4]
+    ectx.strokeStyle = "#38bdf8"; ectx.lineWidth = 2.5;
+    ectx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const u = -4 + 8 * (i / 100);
+      const y = 1 / (1 + Math.exp(u));
+      const px = padL + (i / 100) * pw, py = padT + ph * (1 - y);
+      if (i === 0) ectx.moveTo(px, py); else ectx.lineTo(px, py);
+    }
+    ectx.stroke();
+
+    // Curve 2: Euler characteristic function pi*u / sinh(pi*u) for u in [-4, 4]
+    ectx.strokeStyle = "#e5b967"; ectx.lineWidth = 2.5;
+    ectx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const u = -4 + 8 * (i / 100);
+      const y = Math.abs(u) < 1e-4 ? 1.0 : (Math.PI * u) / Math.sinh(Math.PI * u);
+      const px = padL + (i / 100) * pw, py = padT + ph * (1 - y);
+      if (i === 0) ectx.moveTo(px, py); else ectx.lineTo(px, py);
+    }
+    ectx.stroke();
+
+    // Legend in crisp top-right pill (clear of both high-left curves!)
+    const legW = Math.min(265, pw - 16), legH = 44;
+    const legX = padL + pw - legW - 4, legY = padT + 4;
+    ectx.fillStyle = "rgba(5, 8, 17, 0.90)";
+    ectx.strokeStyle = "rgba(229, 185, 103, 0.32)";
+    ectx.lineWidth = 1;
+    ectx.fillRect(legX, legY, legW, legH);
+    ectx.strokeRect(legX, legY, legW, legH);
+    ectx.fillStyle = "#38bdf8"; ectx.font = "10.5px monospace";
+    ectx.fillText("— Pr(Z·v > u) = 1/(1+e^u)  [Fermi-Dirac]", legX + 8, legY + 17);
+    ectx.fillStyle = "#e5b967";
+    ectx.fillText("— E[e^{iuZ·v}] = πu/sinh(πu) [Euler]", legX + 8, legY + 34);
+    ectx.fillStyle = "#94a3b8"; ectx.font = "10.5px monospace";
+    ectx.fillText("u = -4", padL, padT + ph + 17);
+    ectx.fillText("u = 0", padL + pw * 0.47, padT + ph + 17);
+    ectx.fillText("u = +4", padL + pw - 38, padT + ph + 17);
+    ectx.fillText("Euler_5000 err ≤ 5.4e-5  ·  rank-1 F(0) = ln 2 = 0.693147", padL, h - 12);
+    ectx.restore();
+  }
+
+  // =========================================================================
+  // 4. Plato's Key Pretrained Audio SSM Recursive Mode Expansion
+  // =========================================================================
+  const platoCanvas = document.getElementById("platoCanvas");
+  const pctx = platoCanvas.getContext("2d");
+  const SSM_MODES = [
+    { r: 0.96, w: 0.35, amp: 1.00, ph: 0.29 },
+    { r: 0.92, w: 0.78, amp: 0.47, ph: -0.28 },
+    { r: 0.85, w: 1.31, amp: 0.08, ph: 0.32 },
+    { r: 0.78, w: 2.05, amp: 0.01, ph: -0.46 }
+  ];
+  const PLATO_STATS = [
+    { dim: 2, err: "0.31438", flops: 12, speed: "12.0x" },
+    { dim: 4, err: "0.03941", flops: 24, speed: "6.0x" },
+    { dim: 6, err: "0.00379 (Lazy Selected!)", flops: 36, speed: "4.0x" },
+    { dim: 8, err: "0.00000 (Exact)", flops: 48, speed: "3.0x" }
+  ];
+  let activePairs = 3;
+
+  function drawPlato() {
+    const W = platoCanvas.width = platoCanvas.clientWidth * devicePixelRatio;
+    const H = platoCanvas.height = platoCanvas.clientHeight * devicePixelRatio;
+    pctx.save(); pctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = platoCanvas.clientWidth, h = platoCanvas.clientHeight;
+    pctx.clearRect(0, 0, w, h);
+
+    const evalWave = (nPairs, tStep) => {
+      let s = 0;
+      for (let k = 0; k < nPairs; k++) {
+        const m = SSM_MODES[k];
+        s += m.amp * Math.pow(m.r, tStep) * Math.cos(m.w * tStep + m.ph);
+      }
+      return s;
+    };
+
+    const padL = 32, padR = 20, cy = h * 0.52, scY = h * 0.27;
+    // True 8D pretrained impulse response
+    pctx.strokeStyle = "rgba(229,185,103,0.45)"; pctx.lineWidth = 3;
+    pctx.beginPath();
+    for (let t = 0; t < 48; t++) {
+      const px = padL + (t / 47) * (w - padL - padR), py = cy - evalWave(4, t) * scY;
+      if (t === 0) pctx.moveTo(px, py); else pctx.lineTo(px, py);
+    }
+    pctx.stroke();
+
+    // Intertwined lazy toroidal approximation
+    pctx.strokeStyle = "#34d399"; pctx.lineWidth = 2;
+    pctx.beginPath();
+    for (let t = 0; t < 48; t++) {
+      const px = padL + (t / 47) * (w - padL - padR), py = cy - evalWave(activePairs, t) * scY;
+      if (t === 0) pctx.moveTo(px, py); else pctx.lineTo(px, py);
+    }
+    pctx.stroke();
+
+    const pairLbl = activePairs === 1 ? "1 pair" : `${activePairs} pairs`;
+    const pLegW = Math.min(345, w - 32), pLegH = 44;
+    const pLegX = w - pLegW - 14, pLegY = 10;
+    pctx.fillStyle = "rgba(5, 8, 17, 0.90)";
+    pctx.strokeStyle = "rgba(229, 185, 103, 0.30)";
+    pctx.lineWidth = 1;
+    pctx.fillRect(pLegX, pLegY, pLegW, pLegH);
+    pctx.strokeRect(pLegX, pLegY, pLegW, pLegH);
+    pctx.fillStyle = "#fae2af"; pctx.font = "10.5px monospace";
+    pctx.fillText("— Dense Pretrained 8D Audio SSM (144 FLOPs/step)", pLegX + 10, pLegY + 17);
+    pctx.fillStyle = "#34d399";
+    pctx.fillText(`— Intertwined Toroidal Basis (${pairLbl} / ${activePairs*2}D)`, pLegX + 10, pLegY + 34);
+    pctx.restore();
+
+    const st = PLATO_STATS[activePairs - 1];
+    document.getElementById("modeVal").textContent = `${activePairs} / 4 ${activePairs === 1 ? "pair" : "pairs"} (${st.dim}D)`;
+    document.getElementById("platoStats").innerHTML = `
+      <div class="stat"><small>Impulse Rel. Error</small><strong class="${activePairs >= 3 ? 'ok' : 'warn'}">${st.err}</strong></div>
+      <div class="stat"><small>Step Runtime Speedup</small><strong class="cy">${st.speed} (${st.flops} vs 144 FLOPs)</strong></div>
+      <div class="stat"><small>Parameter Compression</small><strong>2.5&times; (2,048 vs 5,120 bits)</strong></div>
+      <div class="stat"><small>Transform Break-Even</small><strong>48 inference steps (&kappa;_2 = 1.0)</strong></div>
+    `;
+  }
+  document.getElementById("modeSlider").addEventListener("input", (e) => {
+    activePairs = Number(e.target.value);
+    drawPlato();
+  });
+
+  // =========================================================================
+  // 5. Interactive Biological-to-Computational Anatomy Inspector
+  // =========================================================================
+  const ORGANS = {
+    heart: {
+      title: "Toroidal Heart — Autonomous Oscillatory Coupling Regulator",
+      bio: "Cardiac & thalamic pacemakers synchronizing cortical phase windows without doing semantic reasoning themselves.",
+      code: "prime/observer/biomimetic_organism.py :: ToroidalHeartRegulator",
+      math: "Appendix B Euler/Fermi-Dirac logistic gate g(t) = 1/(1+e^-u) + dissipative stability lambda_max(W_sym) < alpha (||M|| = 0.970).",
+      result: "0.9956 routing cosine fidelity (15.21x lower MSE vs dense/non-oscillatory schedulers at matched gate budget).",
+      bank: "BANK-1 MEASURED + STABILITY PROOF"
+    },
+    cortex: {
+      title: "12-Port Holonomic Cortex — Distributed MDS Memory",
+      bio: "Karl Pribram's holonomic brain + 12-port spherical sensory observer where memories survive severe local lesions.",
+      code: "prime/observer/biomimetic_organism.py :: SphericalHolonomicMemory12Port + GridCellRNSAddressBook",
+      math: "Appendix A abelian subgroup code flat Schmidt spectrum + strict MDS [12, 6, 7]_13 Singleton saturation (d_min = 7).",
+      result: "100% exact bulk recovery across 50% hemisphere erasure (6/12 ports) + 2 unknown-location errors; exact Singleton wall at 7 erasures.",
+      bank: "BANK-1 EXACT + HONEST RT FENCE"
+    },
+    morph: {
+      title: "Representational Morphogenesis — FEEL · MOVE · REMAP",
+      bio: "Michael Levin's bioelectric anatomical homeostasis & multiscale cognitive light-cone expansion under error stress.",
+      code: "prime/observer/minimal_organism.py :: LivingMinimalOrganism + biomimetic_organism.py :: diagnose_obstruction",
+      math: "4-way obstruction taxonomy separating optimization failure (0 DOFs), removable poles (2-chart U_inf discovering P=3.1421), capacity deficit (+182.75 nats MDL), and chaos (Bank-2 abstain).",
+      result: "Invents exact symbolic ODEs (atanh, arcsin) & predicts poles +-1.000 without transcendentals; 0 wasted DOFs on chaos/bad init.",
+      bank: "BANK-1 FROZEN FREE WILL (3d24e37b)"
+    },
+    seam: {
+      title: "Moving Cracked Seam & CASTLE Retrospective Provenance",
+      bio: "Thalamic attentional gating + hippocampal retrospective memory re-indexing when new schemas emerge.",
+      code: "prime/observer/minimal_organism.py :: DualKeyLookaheadMemory + moving_observer.py :: FastSeamsMemory",
+      math: "Immutable SHA-256 causal records (K^C, V^C) + O(td) rank-1 lookahead U^t (CASTLE Eq. 13) with bounded -SiLU(s^U) falsification.",
+      result: "100% Precision@3 cross-regime law retrieval (75x fewer FLOPs than raw re-encoding), 0.0 future leakage, 0 raw mutations.",
+      bank: "BANK-1 VERIFIED (#623)"
+    },
+    frontier: {
+      title: "Three-Regime Shield — Randomized Frontier -> Static FKS Core",
+      bio: "Adaptive immune repertoire (randomized novelty capture) crystallizing into deterministic long-term immunological memory.",
+      code: "prime/theseus/adaptive_memory.py :: HybridFrontierStaticDictionary",
+      math: "arXiv:2612.15100v1 headroom Phi: secret 2-universal randomized frontier (2.18 mean probes vs adversary) -> FKS84 static core (<=2 worst-case probes).",
+      result: "Proves golden-angle & chaotic hashing collapse 100% under adaptive adversaries (129.5 probes) while randomized frontier holds O(1).",
+      bank: "BANK-1 VERIFIED (#624)"
+    }
+  };
+
+  function showOrgan(key) {
+    const o = ORGANS[key];
+    document.getElementById("organDetail").innerHTML = `
+      <span class="badge b-proven">${o.bank}</span>
+      <h3>${o.title}</h3>
+      <p style="font-size:0.88rem;color:#cbd5e1;margin:0.4rem 0;"><strong>Biological Parallel:</strong> ${o.bio}</p>
+      <p style="font-size:0.85rem;color:#bae6fd;margin:0.4rem 0;"><strong>Mathematics:</strong> ${o.math}</p>
+      <p style="font-size:0.86rem;color:#a7f3d0;margin:0.4rem 0;"><strong>Measured Result:</strong> ${o.result}</p>
+      <div class="formula-box" style="margin-bottom:0;font-size:0.74rem;">${o.code}</div>
+    `;
+  }
+  document.querySelectorAll(".organ-node").forEach(el => {
+    el.addEventListener("click", () => showOrgan(el.dataset.organ));
+  });
+
+  // Initialize & animate cleanly
+  updateMorphStats();
+  updateSphereStats();
+  updateHeartStats();
+  drawSchmidt();
+  drawEulerPlot();
+  drawPlato();
+  showOrgan("heart");
+
+  function tick() {
+    tAnim += 0.025;
+    drawMorph(tAnim);
+    drawSphere(tAnim);
+    drawHeart(tAnim);
+    requestAnimationFrame(tick);
+  }
+  tick();
+  window.addEventListener("resize", () => { drawSchmidt(); drawEulerPlot(); drawPlato(); });
+})();
+</script>
+</body>
+</html>

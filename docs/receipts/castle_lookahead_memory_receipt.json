@@ -1,0 +1,321 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "castle_lookahead_memory_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "castle_breaks_np_hardness": false,
+      "coherence_equals_truth": false,
+      "immutable_raw_provenance_preserved": true,
+      "p_vs_np_claim": "NONE",
+      "retrocausality_or_future_leakage": false,
+      "zero_gpu_workload": true
+    },
+    "five_arm_equal_budget_benchmark": {
+      "slice_1_short_lag_low_load": {
+        "arms": {
+          "castle_rank1_lookahead": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 50362,
+            "peak_memory_bytes": 17408,
+            "total_queries": 96
+          },
+          "castle_swl_sparse": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 16297,
+            "peak_memory_bytes": 17408,
+            "total_queries": 96
+          },
+          "full_retrospective_reencode": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 895067,
+            "peak_memory_bytes": 21760,
+            "total_queries": 96
+          },
+          "recurrent_wave_ssm_memory": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 28672,
+            "peak_memory_bytes": 10240,
+            "total_queries": 96
+          },
+          "static_retrieval": {
+            "accuracy": 0.0,
+            "hits": 0,
+            "mean_flops_per_episode": 8944,
+            "peak_memory_bytes": 8704,
+            "total_queries": 96
+          }
+        },
+        "castle_vs_full_reencode_exact_match_within_1e12": true,
+        "castle_vs_full_reencode_flop_speedup": 17.77,
+        "config": {
+          "cue_lag_range": [
+            2,
+            7
+          ],
+          "dim": 16,
+          "n_episodes": 24,
+          "n_pairs": 4,
+          "seq_len": 36,
+          "swl_window": 12
+        },
+        "equal_flop_budget_full_reencode_accuracy": 0.770833,
+        "ssm_vs_castle_memory_ratio": 0.5882
+      },
+      "slice_2_long_lag_low_load_beyond_swl": {
+        "arms": {
+          "castle_rank1_lookahead": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 183909,
+            "peak_memory_bytes": 35840,
+            "total_queries": 96
+          },
+          "castle_swl_sparse": {
+            "accuracy": 0.0,
+            "hits": 0,
+            "mean_flops_per_episode": 31110,
+            "peak_memory_bytes": 35840,
+            "total_queries": 96
+          },
+          "full_retrospective_reencode": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 7394289,
+            "peak_memory_bytes": 44800,
+            "total_queries": 96
+          },
+          "recurrent_wave_ssm_memory": {
+            "accuracy": 1.0,
+            "hits": 96,
+            "mean_flops_per_episode": 28672,
+            "peak_memory_bytes": 10240,
+            "total_queries": 96
+          },
+          "static_retrieval": {
+            "accuracy": 0.0,
+            "hits": 0,
+            "mean_flops_per_episode": 18291,
+            "peak_memory_bytes": 17920,
+            "total_queries": 96
+          }
+        },
+        "castle_vs_full_reencode_exact_match_within_1e12": true,
+        "castle_vs_full_reencode_flop_speedup": 40.21,
+        "config": {
+          "cue_lag_range": [
+            20,
+            44
+          ],
+          "dim": 16,
+          "n_episodes": 24,
+          "n_pairs": 4,
+          "seq_len": 72,
+          "swl_window": 12
+        },
+        "equal_flop_budget_full_reencode_accuracy": 0.0,
+        "ssm_vs_castle_memory_ratio": 0.2857
+      },
+      "slice_3_long_lag_high_load_beyond_ssm_rank": {
+        "arms": {
+          "castle_rank1_lookahead": {
+            "accuracy": 0.986979,
+            "hits": 379,
+            "mean_flops_per_episode": 617674,
+            "peak_memory_bytes": 54272,
+            "total_queries": 384
+          },
+          "castle_swl_sparse": {
+            "accuracy": 0.122396,
+            "hits": 47,
+            "mean_flops_per_episode": 273870,
+            "peak_memory_bytes": 54272,
+            "total_queries": 384
+          },
+          "full_retrospective_reencode": {
+            "accuracy": 0.986979,
+            "hits": 379,
+            "mean_flops_per_episode": 26039703,
+            "peak_memory_bytes": 67840,
+            "total_queries": 384
+          },
+          "recurrent_wave_ssm_memory": {
+            "accuracy": 0.5625,
+            "hits": 216,
+            "mean_flops_per_episode": 172032,
+            "peak_memory_bytes": 10240,
+            "total_queries": 384
+          },
+          "static_retrieval": {
+            "accuracy": 0.0,
+            "hits": 0,
+            "mean_flops_per_episode": 167031,
+            "peak_memory_bytes": 27136,
+            "total_queries": 384
+          }
+        },
+        "castle_vs_full_reencode_exact_match_within_1e12": true,
+        "castle_vs_full_reencode_flop_speedup": 42.16,
+        "config": {
+          "cue_lag_range": [
+            20,
+            56
+          ],
+          "dim": 16,
+          "n_episodes": 16,
+          "n_pairs": 24,
+          "seq_len": 120,
+          "swl_window": 12
+        },
+        "equal_flop_budget_full_reencode_accuracy": 0.0,
+        "ssm_vs_castle_memory_ratio": 0.1887
+      }
+    },
+    "free_will_audits": {
+      "dual_key_lookahead": {
+        "castle_source_sha256": "2834ceb85eafe44782b257b82d448176d5370961da0036de20bfb468c1d4d568",
+        "forbidden_domain_tokens_found": [],
+        "source_lines_audited": 409,
+        "zero_hardcoded_domain_laws": true
+      },
+      "minimal_organism": {
+        "forbidden_tokens_found": [],
+        "organism_source_sha256": "2697b5d2c9d397c23053eadeb93681367dcfb550ae1b6b6a2f381c1f739eebb5",
+        "source_lines_audited": 453,
+        "zero_transcendental_or_domain_leaks": true
+      }
+    },
+    "law_triggered_retrospective_reinterpretation": {
+      "archive_record_count": 12,
+      "autonomous_discovery_t13_w2": {
+        "bank": "BANK_1_CERTIFIED",
+        "distractor_and_chaos_suppressed": true,
+        "memory_id": "bio_attr_1_d5d333da",
+        "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+        "post_t13_w2_attention_mass": 0.999335,
+        "post_t13_w2_precision_at_3": 1.0,
+        "post_t13_w2_top3": [
+          "exp_01_w2_small",
+          "exp_07_w2_highneg",
+          "exp_03_w2_midpos"
+        ],
+        "residuals_by_record": {
+          "exp_01_w2_small": 1.5e-07,
+          "exp_02_lin_decoy_w2m": 0.01903119,
+          "exp_03_w2_midpos": 4.01e-06,
+          "exp_04_w3_neg": 32.12046149,
+          "exp_05_lin_decoy_w2h": 0.02390135,
+          "exp_06_chaos_log37": 11.68513054,
+          "exp_07_w2_highneg": 1.65e-06,
+          "exp_08_w3_mid": 5.37909661,
+          "exp_09_lin_decoy_w3p": 85.42181018,
+          "exp_10_cubic_wall": 0.5947376,
+          "exp_11_w3_pos": 65.56382449,
+          "exp_12_lin_neutral": 1.62677802
+        },
+        "w3_channel_zero_before_t14": true,
+        "w3_uniform_mass_before_t14": 0.25
+      },
+      "autonomous_discovery_t14_w3": {
+        "bank": "BANK_1_CERTIFIED",
+        "distractor_and_chaos_suppressed": true,
+        "memory_id": "bio_attr_2_0855c636",
+        "mode": "CRITICAL_REMAP_AND_CRYSTALLIZE",
+        "post_t14_w3_attention_mass": 0.999015,
+        "post_t14_w3_precision_at_3": 1.0,
+        "post_t14_w3_top3": [
+          "exp_08_w3_mid",
+          "exp_04_w3_neg",
+          "exp_11_w3_pos"
+        ],
+        "residuals_by_record": {
+          "exp_01_w2_small": 0.45074815,
+          "exp_02_lin_decoy_w2m": 3.44652364,
+          "exp_03_w2_midpos": 3.94596106,
+          "exp_04_w3_neg": 0.00053908,
+          "exp_05_lin_decoy_w2h": 29.98359373,
+          "exp_06_chaos_log37": 4.36876268,
+          "exp_07_w2_highneg": 43.69151472,
+          "exp_08_w3_mid": 0.00025633,
+          "exp_09_lin_decoy_w3p": 0.09990163,
+          "exp_10_cubic_wall": 0.17607334,
+          "exp_11_w3_pos": 0.00115991,
+          "exp_12_lin_neutral": 0.02868764
+        },
+        "w2_channel_drift_after_w3_zero": true
+      },
+      "compute_cost_comparison": {
+        "castle_rank1_moment_scan_flops": 3072,
+        "full_raw_trajectory_reencode_flops": 230400,
+        "scales_independently_of_raw_samples_N_s": true,
+        "speedup_at_n24_samples_per_record": 75.0
+      },
+      "pre_discovery_static_t12": {
+        "w2_precision_at_3": 0.6667,
+        "w2_top3": [
+          "exp_07_w2_highneg",
+          "exp_05_lin_decoy_w2h",
+          "exp_03_w2_midpos"
+        ],
+        "w3_precision_at_3": 0.6667,
+        "w3_top3": [
+          "exp_11_w3_pos",
+          "exp_09_lin_decoy_w3p",
+          "exp_08_w3_mid"
+        ]
+      },
+      "provenance_immutability_audit": {
+        "all_immutable_provenance_intact": true,
+        "mutated_count": 0,
+        "mutated_ids": [],
+        "total_records": 12
+      },
+      "reinterpretation_log_events": 2,
+      "samples_per_record": 24,
+      "universal_moment_dim": 120
+    },
+    "paper_reference": {
+      "arxiv_id": "arXiv:2509.07301v2",
+      "authors": "Weizhe Song, Yuxin Sun, Yufeng Yuan, Quanquan Gu",
+      "register_id": "R522",
+      "title": "CASTLE: Causal Attention with Lookahead Keys",
+      "verified_equations": [
+        "Eq. (3): U^t = sigmoid(Q^U_t (K^U_t)^T / sqrt(d) + M^U_t) V^U_t",
+        "Eq. (7): p_t = softmax(s^C_t - SiLU(s^U_t))  [SiLU >= -0.2785 prevents positive logit blowup]",
+        "Eq. (11)-(12): Theorem 1 parallel equivalence S^U = ((Q^C (V^U)^T / sqrt(d)) * M_tilde^C) G^T",
+        "Eq. (13): U^t_{1:t-1} = U^{t-1} + sigmoid(Q^U_{t-1} (k^U_t)^T / sqrt(d) + M^U_{:,t}) v^U_t, u^t_t = 0"
+      ]
+    },
+    "prime_unification_bridge": {
+      "INTACT_JEPA_TEMPORAL_PINCER": "Forward causal prediction meets backward-looking causal reinterpretation at step t inside [1, t] without ever peeking at > t.",
+      "LEVIN_FEEL_MOVE_REMAP": "REMAP's newly certified SmoothDiffeoChart projects onto universal algebraic Chebyshev moments Q^U to trigger ONE rank-one broadcast updating U^t across all earlier records without raw re-encoding.",
+      "MOVING_OBSERVER_AND_FASTSEAMS": "Exact CASTLE UQ-KV (O(td) RAM, exact arbitrary-lag selectivity) pairs cleanly with WaveSSMLookaheadMemory on FastSeamsMemory (O(d^2) constant RAM, exact below rank capacity d, honest superposition wall above d).",
+      "RETURN_JET_PERIODIC_VS_APERIODIC": "Immutable K^C + BioelectricAttractor preserve exact periodic/certified invariants (#620 Z/p^kZ homeostasis) while evolving U^t absorbs aperiodic novelty & late disambiguations.",
+      "SEMANTIC_GRAVITY_FIELDS": "Replaces lossy overwriting of old memory slots with immutable Bank-1 provenance (K^C, V^C, record_sha256) + dynamic -SiLU(s^U_t) re-weighting, preventing monopoly distortion without erasing history.",
+      "SHIP_OF_THESEUS_LOGOS_DNA": "Discovered Bank-1 laws are not merely stored passively: each crystallized gene actively re-indexes past episodic records via O(td) rank-one broadcast while keeping raw SHA-256 history untouched.",
+      "TWO_CATS": "Static causal keys K^C run forward (1 -> s) while lookahead keys U^t propagate backward reinterpretation strictly inside the causal cone [1, t] (t -> s) \u2014 the memory dual of reciprocal (A, A^-1) observability."
+    },
+    "strict_causality_zero_retrocausality_audit": {
+      "future_perturbation_sigma": 100.0,
+      "immutable_provenance_intact": true,
+      "parallel_prefix_bit_identical_zero_diff": true,
+      "pivot_step": 17,
+      "recurrent_prefix_bit_identical_zero_diff": true,
+      "retrocausality_or_future_leakage": false,
+      "suffix_responded_to_mutation": true
+    },
+    "theorem_1_equivalence_audit": {
+      "castle_swl_exact_match_within_1e12": true,
+      "castle_swl_max_abs_err_rounded_10": 0.0,
+      "dim": 8,
+      "full_castle_exact_match_within_1e12": true,
+      "full_castle_max_abs_err_rounded_10": 0.0,
+      "seq_len": 32
+    }
+  },
+  "science_sha256": "5e33783a5ce7f11ceb0eb455658fe1b15d69c7021722e225ca3c8f57c2631680"
+}

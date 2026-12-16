@@ -70,6 +70,12 @@
   ],
   "atlases": [
     {
+      "id": "anthropos-atlas",
+      "title": "Project Anthropos Observatory (15 Plates)",
+      "url": "atlases/prime_anthropos_atlas.html",
+      "description": "Interactive 15-plate observatory covering biological-to-computational anatomy, 12-port icosahedron, Toroidal Heart, Cadence semantic patches, streaming voice, and 12 competing brain theories."
+    },
+    {
       "id": "plato-atlas",
       "title": "Project Plato Research Atlas (Phases I–XII)",
       "url": "atlases/prime_plato_research_atlas.html",
@@ -110,6 +116,18 @@
       "title": "PRIME Adaptive Nervous System (NATIVE II)",
       "url": "atlases/prime_adaptive_nervous_system_atlas.html",
       "description": "One unified recurrent primitive unifying CIC-2, Toroidal BNC, ESN, and PRIME-URC with Theorem X O(log m) fast-forwarding and Apple M5 energy-aware routing."
+    },
+    {
+      "id": "living-biomimetic-organism",
+      "title": "PRIME Living Biomimetic Organism Atlas",
+      "url": "atlases/prime_living_organism_atlas.html",
+      "description": "Interactive 5-observatory atlas unifying 4-way obstruction morphogenesis, Appendix A 12-port spherical MDS holonomic memory, Appendix B Toroidal Heart phase regulation, Plato's Key intertwining, and biological-to-computational anatomy."
+    },
+    {
+      "id": "telos-atlas",
+      "title": "Project TELOS — Geometry of Intention Observatory (12 Panels)",
+      "url": "atlases/prime_telos_atlas.html",
+      "description": "12-panel interactive observatory covering Temporal Pincer frontiers, moving seam, 5-level milestone tower, INTACT action readout, return-jet tower, Golden degeneracy vs plastic R2, dual-quotient compression, and live Hub/KIN roadmap."
     }
   ]
 }

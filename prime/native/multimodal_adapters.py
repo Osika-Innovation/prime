@@ -314,8 +314,13 @@ def infer_coarse_presence_from_rf(raw: RawRFMeasurement, baseline_snr_db: float 
     )
 
 
-def inventory_local_sensors() -> Dict[str, Any]:
-    """Perform a non-intrusive, read-only inventory of attached & built-in sensory hardware."""
+def inventory_local_sensors(*, probe_webcam_hardware: bool = False) -> Dict[str, Any]:
+    """Perform a non-intrusive, read-only inventory of attached & built-in sensory hardware.
+
+    Webcam hardware (`cv2.VideoCapture(0)`) is NOT opened unless explicitly
+    requested (`probe_webcam_hardware=True` or `PRIME_ALLOW_WEBCAM=1`), so routine
+    tests and background checks never activate the camera LED.
+    """
     cw = MacBookCoreWLANAdapter()
     rf_sample = cw.read()
 
@@ -324,18 +329,19 @@ def inventory_local_sensors() -> Dict[str, Any]:
     usb_modems = sorted(str(p.name) for p in dev_dir.glob("cu.usbmodem*")) if dev_dir.exists() else []
     usb_serials = sorted(str(p.name) for p in dev_dir.glob("cu.usbserial*")) if dev_dir.exists() else []
 
-    # Probe webcam non-destructively without capturing/saving frames
+    allow_cam = bool(probe_webcam_hardware or os.environ.get("PRIME_ALLOW_WEBCAM") == "1")
     cam_avail = False
-    cam_backend = "unavailable"
-    try:
-        import cv2  # type: ignore
+    cam_backend = "opt_in_disabled_by_default"
+    if allow_cam:
+        try:
+            import cv2  # type: ignore
 
-        cap = cv2.VideoCapture(0)
-        cam_avail = bool(cap.isOpened())
-        cap.release()
-        cam_backend = "opencv_avfoundation" if cam_avail else "opencv_not_opened"
-    except Exception:
-        cam_backend = "opencv_not_installed"
+            cap = cv2.VideoCapture(0)
+            cam_avail = bool(cap.isOpened())
+            cap.release()
+            cam_backend = "opencv_avfoundation" if cam_avail else "opencv_not_opened"
+        except Exception:
+            cam_backend = "opencv_not_installed"
 
     return {
         "read_only_inventory": True,
@@ -352,6 +358,7 @@ def inventory_local_sensors() -> Dict[str, Any]:
         },
         "optical_webcam": {
             "available": cam_avail,
+            "hardware_probed": bool(allow_cam),
             "backend": cam_backend,
         },
         "usb_external_boards": {

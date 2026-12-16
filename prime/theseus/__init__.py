@@ -12,8 +12,13 @@ Closes the full recursive self-compiling loop inside ONE minimal runtime connect
 from prime.theseus.adaptive_memory import (
     AdaptiveMemoryConfig,
     AdaptiveResolutionMemory,
+    HybridFrontierStaticDictionary,
     SemanticPrototype,
+    StaticFKSCore,
     WorkingRecord,
+    compute_dictionary_headroom,
+    evaluate_logos_randomness_study,
+    run_logos_randomness_three_regimes_audit,
 )
 from prime.theseus.free_will_discovery import (
     GeneOriginClass,
@@ -60,8 +65,13 @@ __all__ = [
     "FullCostAccount",
     "GeneOriginClass",
     "GeneProvenance",
+    "HybridFrontierStaticDictionary",
+    "StaticFKSCore",
     "autonomous_blind_discover_or_compose",
+    "compute_dictionary_headroom",
+    "evaluate_logos_randomness_study",
     "get_prime_runtime_identity",
+    "run_logos_randomness_three_regimes_audit",
     "KinGoalActionPincer",
     "LiveHttpFrontierProvider",
     "MeasuredApiUsage",

@@ -1,0 +1,552 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_return_jet_law_receipt/1.0",
+  "science": {
+    "architecture_bridge": {
+      "FONTAINE_JETS_AND_WITT": {
+        "bridge": "J_k = (M^{T_k} - I)/p^k is the matrix Witt-teichmuller carry ghost across p^k -> p^{k+1}, generalizing F^12 = -I + 9B with B = F^2 mod 3.",
+        "status": "EXACT_IDENTITY"
+      },
+      "GOLDEN_EISENSTEIN_EXPLORATION": {
+        "bridge": "1D golden-angle rotation wins Three-Distance optimality against rational/random controls, while 2D naive (1/phi, 1/phi^2) fails diagonally and requires Q(rho_2) cubic or Halton exploration.",
+        "status": "EXACT_CORRESPONDENCE"
+      },
+      "HECKE_SATAKE_TWO_CATS": {
+        "bridge": "A_cat^6 + A_cat^{-6} cancels mod 9 jets via B + B' = 9 B B' = 36 I, concentrating reciprocal standing energy onto Tr(A^6) = 322 == -2 mod 81.",
+        "status": "EXACT_IDENTITY"
+      },
+      "LEVIN_HOMEOSTASIS_REMAPPING": {
+        "bridge": "Canonical projection pi_{k+1->k} preserves 100% of the periodic Z/p^kZ core (homeostasis) while expanding the chart to Z/p^{k+1}Z to resolve return jets (remapping).",
+        "status": "ENGINEERING_CORRESPONDENCE"
+      },
+      "MOVING_OBSERVER_AND_KP": {
+        "bridge": "k_crack(M,T,p) = min{k : Delta K_p(k; M^T - I) < d} = 1 + v_p(M^T - I) converts return defects directly into adaptive scale discovery.",
+        "status": "EXACT_CORRESPONDENCE"
+      }
+    },
+    "epistemic_guardrails": {
+      "coherence_equals_truth": false,
+      "mod9_is_uniquely_fundamental": false,
+      "naive_2d_golden_beats_halton": false,
+      "p_vs_np_claim": "NONE",
+      "zero_gpu_workload": true
+    },
+    "equal_budget_exploration": {
+      "budget_1d": 200,
+      "budget_2d": 120,
+      "golden_1d_beats_rational_and_random": true,
+      "naive_2d_golden_collapses_on_x_plus_y_eq_1": true,
+      "r2_plastic_and_halton_win_2d": true,
+      "results_1d": {
+        "GOLDEN_ANGLE": {
+          "D_star_1d": 0.0092,
+          "gap_ratio": 2.618,
+          "max_gap": 0.008131,
+          "quad_err": 0.003491
+        },
+        "RANDOM_PCG64": {
+          "D_star_1d": 0.041786,
+          "gap_ratio": 2183.5318,
+          "max_gap": 0.027091,
+          "quad_err": 0.052128
+        },
+        "RATIONAL_7_24": {
+          "D_star_1d": 0.048333,
+          "gap_ratio": 1000000000.0,
+          "max_gap": 0.041667,
+          "quad_err": 0.007576
+        },
+        "SILVER_SQRT2": {
+          "D_star_1d": 0.008413,
+          "gap_ratio": 3.4142,
+          "max_gap": 0.007143,
+          "quad_err": 0.001524
+        },
+        "VAN_DER_CORPUT_BASE2": {
+          "D_star_1d": 0.011563,
+          "gap_ratio": 3.0,
+          "max_gap": 0.011719,
+          "quad_err": 0.001545
+        },
+        "WELL_APPROX_NEAR_1_7": {
+          "D_star_1d": 0.0121,
+          "gap_ratio": 2.0044,
+          "max_gap": 0.009921,
+          "quad_err": 0.000867
+        }
+      },
+      "results_2d": {
+        "HALTON_2_3": {
+          "D_star_2d": 0.042271,
+          "diagonal_test_quad_err": 0.001266
+        },
+        "INDEPENDENT_SQRT2_SQRT3": {
+          "D_star_2d": 0.04779,
+          "diagonal_test_quad_err": 0.010804
+        },
+        "NAIVE_2D_GOLDEN_COLLINEAR": {
+          "D_star_2d": 0.256555,
+          "diagonal_test_quad_err": 1.0
+        },
+        "RANDOM_PCG64": {
+          "D_star_2d": 0.112003,
+          "diagonal_test_quad_err": 0.075997
+        },
+        "RATIONAL_7_24_PAIR": {
+          "D_star_2d": 0.125,
+          "diagonal_test_quad_err": 0.0
+        },
+        "ROBERTS_R2_PLASTIC": {
+          "D_star_2d": 0.040034,
+          "diagonal_test_quad_err": 0.000634
+        }
+      }
+    },
+    "fibonacci_arnold_jet_law": {
+      "exact_identities": {
+        "B_equals_F2_mod3": true,
+        "B_matrix": [
+          [
+            10,
+            16
+          ],
+          [
+            16,
+            26
+          ]
+        ],
+        "F12_equals_negI_plus_9B_exact": true,
+        "F12_mod9_equals_negI": true,
+        "F24_mod9_equals_I": true,
+        "F2_equals_Arnold_Cat": true,
+        "F4_equals_negI_plus_3F2": true,
+        "J2_24_equals_F2_mod3": true,
+        "J2_matrix": [
+          [
+            3184,
+            5152
+          ],
+          [
+            5152,
+            8336
+          ]
+        ]
+      },
+      "prime_towers": {
+        "p3": {
+          "F2_mod_p": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "all_jets_constant_mod_p": true,
+          "all_traces_zero_mod_p": true,
+          "base_mod_p": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "geometric_period_tower": [
+            8,
+            24,
+            72,
+            216
+          ],
+          "levels": [
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 1,
+              "matches_level1_jet_mod_p": false,
+              "modulus": 3,
+              "period_T_k": 8,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 2,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 9,
+              "period_T_k": 24,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 3,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 27,
+              "period_T_k": 72,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 4,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 81,
+              "period_T_k": 216,
+              "trace_J_k_mod_p": 0
+            }
+          ],
+          "prime": 3
+        },
+        "p5": {
+          "F2_mod_p": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "all_jets_constant_mod_p": true,
+          "all_traces_zero_mod_p": true,
+          "base_mod_p": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "geometric_period_tower": [
+            20,
+            100,
+            500
+          ],
+          "levels": [
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 1,
+              "matches_level1_jet_mod_p": false,
+              "modulus": 5,
+              "period_T_k": 20,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 2,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 25,
+              "period_T_k": 100,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 3,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 125,
+              "period_T_k": 500,
+              "trace_J_k_mod_p": 0
+            }
+          ],
+          "prime": 5
+        },
+        "p7": {
+          "F2_mod_p": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "all_jets_constant_mod_p": true,
+          "all_traces_zero_mod_p": true,
+          "base_mod_p": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "geometric_period_tower": [
+            16,
+            112,
+            784
+          ],
+          "levels": [
+            {
+              "J_k_mod_p": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 1,
+              "matches_level1_jet_mod_p": false,
+              "modulus": 7,
+              "period_T_k": 16,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 2,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 49,
+              "period_T_k": 112,
+              "trace_J_k_mod_p": 0
+            },
+            {
+              "J_k_mod_p": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "exact_divisible_by_p_k": true,
+              "jet_nonzero_mod_p": true,
+              "k": 3,
+              "matches_level1_jet_mod_p": true,
+              "modulus": 343,
+              "period_T_k": 784,
+              "trace_J_k_mod_p": 0
+            }
+          ],
+          "prime": 7
+        }
+      },
+      "reciprocal_two_cats_cancellation": {
+        "B_plus_Bprime_equals_9BBprime_equals_36I": true,
+        "B_prime": [
+          [
+            26,
+            -16
+          ],
+          [
+            -16,
+            10
+          ]
+        ],
+        "cat6_plus_cat_neg6": [
+          [
+            322,
+            0
+          ],
+          [
+            0,
+            322
+          ]
+        ],
+        "mod81_annihilation": true
+      },
+      "ucm_lean_audit": {
+        "lines_audited": 877,
+        "missing_from_ucm_lean": [
+          "Exact return-jet law F^12 = -I + 9B with B = F^2 mod 3 coupling periodic loop to p-adic expansion",
+          "Generality beyond base 9: identical trace-zero return-jet towers hold at p=5 (T=20,100,500) and p=7 (T=16,112,784)"
+        ],
+        "rigorously_proven_in_lean": [
+          "ZMod 9 stationaryAxis {0,3,6} vs activeCircuit {1,2,4,5,7,8}",
+          "vortex_doubling_orbit 2^(k+6)=2^k & prime_firewall_and_triangle p>3 -> {1,4,7}",
+          "pisano_24_and_opposite_halves (fibMod9(k+24)=fibMod9 k, k+(k+12)=0)",
+          "goldenRatio^2 = goldenRatio + 1 & 1/phi + 1/phi^2 = 1",
+          "phase_locked_eclipse_and_speciation at 10^-(d+1) decimal strata"
+        ],
+        "source_path": "Base9GeometricOrigin_v4 (5).lean"
+      }
+    },
+    "free_will_autonomous_discovery": {
+      "discovered_and_promoted": true,
+      "discovery_engine": "prime.free_will:blind_hankel_kitamasa_order2",
+      "frontier_tokens_charged": 0,
+      "origin_class": "AUTONOMOUS_BLIND_DISCOVERY",
+      "schema_key_hint_free": true,
+      "supplied_probe_classification": "INHERITED_SEED_PRIMITIVE",
+      "unseen_steps_6_to_8_exact": true
+    },
+    "scale_discovery_and_core_expansion": {
+      "canonical_projection_mismatches": 0,
+      "crack_scales": {
+        "F20_p5": {
+          "delta_k_sequence": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact_1_plus_vp_defect": 2,
+          "formula_matches": true,
+          "k_crack_discovered": 2,
+          "modulus_cracked": 25,
+          "period_T": 20,
+          "prime": 5
+        },
+        "F24_p3": {
+          "delta_k_sequence": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact_1_plus_vp_defect": 3,
+          "formula_matches": true,
+          "k_crack_discovered": 3,
+          "modulus_cracked": 27,
+          "period_T": 24,
+          "prime": 3
+        },
+        "F8_p3": {
+          "delta_k_sequence": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact_1_plus_vp_defect": 2,
+          "formula_matches": true,
+          "k_crack_discovered": 2,
+          "modulus_cracked": 9,
+          "period_T": 8,
+          "prime": 3
+        },
+        "wieferich_skip_p3": {
+          "delta_k_sequence": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact_1_plus_vp_defect": 3,
+          "formula_matches": true,
+          "k_crack_discovered": 3,
+          "modulus_cracked": 27,
+          "period_T": 1,
+          "prime": 3
+        }
+      },
+      "orbit_periods_observed": {
+        "mod_27": 72,
+        "mod_3": 8,
+        "mod_9": 24
+      },
+      "zero_forgetting_core_preserved": true
+    },
+    "schema": "prime.plato_return_jet_law/1.0"
+  },
+  "science_sha256": "8f1d3335b7d8a849387d7c046ee519ff11663dd0ac376f6931d59a69063164df"
+}

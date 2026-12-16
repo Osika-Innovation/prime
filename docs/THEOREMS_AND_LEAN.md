@@ -25,6 +25,7 @@ Every formal theorem is paired with an executable Python counterpart in `prime/p
 | `ProjectPlatoPhase11Interstellar.lean` | **Theorem IX** | Coordinate vs. intrinsic hardness: distinguishes removable coordinate singularities (Kruskal-type bad chart choices cured by `compile_observed_system`) from intrinsic curvature/rank invariants that relocate cost into precision or pole count. |
 | `ProjectPlatoPhase12Compiler.lean` | **Theorem X** | Universal Geometry Compiler soundness & `C-INT1` obstruction certification: constructive sector decomposition (`Abelian / Periodic / Nilpotent / Hyperbolic / Incompressible`) with machine-checked abstention on indistinguishable regular expanders. |
 | `BoundaryCaLaws.lean` | **76 Theorems (Cell Laws)** | Boundary CA algebraic closure, reactive skew-symmetric `i*kappa` + chiral `+/- i*Omega_sr` damping (`Thm 67`), odd boundary symmetry, and `K_eff = 0.0` quarantine invariants. |
+| `ProjectAnthroposInvariants.lean` | **Theorems T1–T9 (Anthropos)** | Skew-symmetric zero work (`T1`), contractive patch uniqueness (`T2`), coupled Heart–Mind small-gain margin (`T3`), coherence $\neq$ truth (`T4`), Euler Sphere=`12` vs Torus=`0` defect law (`T5`), Arnold Cat involution (`T6`), Plato's Key similarity IO equivalence (`T7`), and change-proportional work bound (`T8`). |
 
 ---
 

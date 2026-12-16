@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT TELOS — The Geometry of Intention (12-Panel Observatory)</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: #0f1624;
+      --line: rgba(229, 185, 103, 0.24);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f5c96b;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #131b2e 0%, var(--bg) 55%);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 72px; }
+    header {
+      background: linear-gradient(135deg, rgba(20, 29, 48, 0.95), rgba(10, 14, 24, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; letter-spacing: -0.02em; color: var(--gold); }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.96rem; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      padding: 12px 16px; border-radius: 12px;
+      background: rgba(15, 22, 36, 0.85); border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 22px;
+    }
+    .controls label { font-size: 0.84rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .controls input[type="range"] { accent-color: var(--gold); }
+    .controls select, .controls button {
+      background: #172236; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h2 { margin: 0; font-size: 1.02rem; color: var(--ink); }
+    .badge {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+    .b-verified { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .b-measured { background: rgba(56, 189, 248, 0.16); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .b-sim { background: rgba(245, 201, 107, 0.16); color: var(--gold); border: 1px solid rgba(245, 201, 107, 0.4); }
+    .b-concept { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.4); }
+    canvas { width: 100%; height: 220px; border-radius: 10px; background: #090e18; border: 1px solid rgba(148, 163, 184, 0.14); }
+    .meta { font-size: 0.80rem; color: var(--muted); margin: 0; }
+    .kv { font-family: ui-monospace, Menlo, monospace; font-size: 0.76rem; color: #cbd5e1; background: rgba(7, 10, 18, 0.7); padding: 8px 10px; border-radius: 8px; }
+    .top-nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .top-nav a { color: var(--gold); text-decoration: none; font-size: 0.84rem; font-family: ui-monospace, Menlo, monospace; }
+    .top-nav a:hover { color: var(--sky); text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-nav">
+      <a href="/prime/">&larr; PRIME Home</a> &middot;
+      <a href="/prime/frontier/project-telos/">Project TELOS Chapter</a> &middot;
+      <a href="/prime/atlases/index.html">All Atlases</a>
+    </div>
+    <h1>PROJECT TELOS — The Geometry of Intention</h1>
+    <p class="sub">12-Panel Interactive Observatory unifying Temporal Pincer Reachability–Viability, Return Jets, Plastic-R<sub>2</sub> Winding, INTACT + &epsilon;-Machine Dual-Quotient Compression, and Live KIN/Hub Milestones.</p>
+    <div class="kv">
+      Sealed Dual-Run SHA-256: ad98a5e2...8dbe &middot; 24/24 pytest -W error &middot; 631 Hub Tasks (564 Done · 287 Pending Review · 63 Todo) &middot; p_vs_np_claim = NONE · retrocausal_oracle = false
+    </div>
+  </header>
+
+  <div class="controls">
+    <button id="playBtn">Pause Animation</button>
+    <label>Seam Progress <input id="seamSlider" type="range" min="10" max="90" value="52" /><span id="seamVal">52%</span></label>
+    <label>Modulus Tower k <input id="jetSlider" type="range" min="1" max="4" value="2" /><span id="jetVal">k=2 (mod 9, T=24)</span></label>
+    <label>Exploration Budget N <input id="expSlider" type="range" min="30" max="200" value="140" /><span id="expVal">N=140</span></label>
+    <label>Hierarchy Scale <select id="lvlSelect"><option value="0">VISION</option><option value="1">CAPABILITIES</option><option value="2" selected>MILESTONES</option><option value="3">COMPONENTS</option><option value="4">ACTIONS</option></select></label>
+  </div>
+
+  <div class="grid">
+    <!-- Panel 1 -->
+    <section class="card">
+      <div class="card-head"><h2>1. Counter-Propagating Temporal Frontiers</h2><span class="badge b-measured">MEASURED · S1–S8</span></div>
+      <canvas id="c1" width="420" height="220"></canvas>
+      <p class="meta">Causal Forward reachability R<sup>+</sup>(s<sub>0</sub>) meets Backward viability cone V<sup>&minus;</sup>(G), pruning dead branches.</p>
+    </section>
+
+    <!-- Panel 2 -->
+    <section class="card">
+      <div class="card-head"><h2>2. The Moving Meeting Seam</h2><span class="badge b-sim">SIMULATION · LIVE</span></div>
+      <canvas id="c2" width="420" height="220"></canvas>
+      <p class="meta">Dynamic bottleneck aperture isolating highest-value intersection milestones inside R<sup>+</sup> &cap; V<sup>&minus;</sup>.</p>
+    </section>
+
+    <!-- Panel 3 -->
+    <section class="card">
+      <div class="card-head"><h2>3. Multiresolution Goal Hierarchy</h2><span class="badge b-verified">FORMAL · LAX TOWER</span></div>
+      <canvas id="c3" width="420" height="220"></canvas>
+      <p class="meta">5-tier projection &pi;<sub>k+1&rarr;k</sub> separating plan refinement from invalidation, missing skills, obstructions &amp; goal shifts.</p>
+    </section>
+
+    <!-- Panel 4 -->
+    <section class="card">
+      <div class="card-head"><h2>4. INTACT Latent Displacement &amp; Action Readout</h2><span class="badge b-measured">MEASURED · 10/10 DIRECT</span></div>
+      <canvas id="c4" width="420" height="220"></canvas>
+      <p class="meta">Shared 4-slot action law G<sub>&eta;</sub> maps m<sub>goal</sub> = sg(z<sub>g</sub>) &minus; z<sub>t</sub> to verified plans (err 0.0451; wall on collapse).</p>
+    </section>
+
+    <!-- Panel 5 -->
+    <section class="card">
+      <div class="card-head"><h2>5. Return-Jet Tower F<sup>T<sub>k</sub></sup> = I + 3<sup>k</sup> J<sub>k</sub></h2><span class="badge b-verified">EXACT · Z &amp; F<sub>3</sub></span></div>
+      <canvas id="c5" width="420" height="220"></canvas>
+      <p class="meta">F<sup>12</sup> = &minus;I + 9B (B&equiv;F<sup>2</sup> mod 3) &amp; Two-Cats B+B&prime;=36I preserve mod-3<sup>k</sup> orbits while cracking higher jets.</p>
+    </section>
+
+    <!-- Panel 6 -->
+    <section class="card">
+      <div class="card-head"><h2>6. 2D Golden Degeneracy vs. Plastic R<sub>2</sub></h2><span class="badge b-measured">MEASURED · N=120/160</span></div>
+      <canvas id="c6" width="420" height="220"></canvas>
+      <p class="meta">Naive (1/&phi;, 1/&phi;<sup>2</sup>) collapses onto x+y=1 (D*=0.2566); Roberts R<sub>2</sub> covers off-diagonal basin (D*=0.0400, score 0.9969).</p>
+    </section>
+
+    <!-- Panel 7 -->
+    <section class="card">
+      <div class="card-head"><h2>7. 7-Arm Lab &amp; Evolving Dependency Graph</h2><span class="badge b-measured">MEASURED · 7 ARMS &times; 8</span></div>
+      <canvas id="c7" width="420" height="220"></canvas>
+      <p class="meta">Bidirectional Pincer cuts S1 ops &amp; states vs. Forward; S2 chains confirm zero free lunch; Arm F solves S5 cycles.</p>
+    </section>
+
+    <!-- Panel 8 -->
+    <section class="card">
+      <div class="card-head"><h2>8. Adaptive Attractor Landscape (FEEL &rarr; MOVE &rarr; REMAP)</h2><span class="badge b-sim">SIMULATION · #619</span></div>
+      <canvas id="c8" width="420" height="220"></canvas>
+      <p class="meta">High return-jet drift &rho;<sub>jet</sub>=1.0 triggers smooth chart remapping; stochastic noise (&rho;<sub>jet</sub>=0.097) stays homeostatic.</p>
+    </section>
+
+    <!-- Panel 9 -->
+    <section class="card">
+      <div class="card-head"><h2>9. Dual-Quotient Session Compression</h2><span class="badge b-measured">MEASURED · SHANNON SAFE</span></div>
+      <canvas id="c9" width="420" height="220"></canvas>
+      <p class="meta">&epsilon;-machine Past (8 histories &rarr; 3 states, C<sub>&mu;</sub>=1.5443 bits) + VIVA 330 B coord + 523 B zlib incompressible wall.</p>
+    </section>
+
+    <!-- Panel 10 -->
+    <section class="card">
+      <div class="card-head"><h2>10. Emergence of Compiled Skills</h2><span class="badge b-measured">MEASURED · 0 TOKENS</span></div>
+      <canvas id="c10" width="420" height="220"></canvas>
+      <p class="meta">Ship of Theseus (strict Free Will) discovers unknown recurrence/cost laws once &rarr; executes forever at 0 frontier tokens.</p>
+    </section>
+
+    <!-- Panel 11 -->
+    <section class="card">
+      <div class="card-head"><h2>11. Obstruction-Driven Geometry Growth</h2><span class="badge b-concept">FRAMEWORK + AUDIT</span></div>
+      <canvas id="c11" width="420" height="220"></canvas>
+      <p class="meta">SADL excitation/transmission deficit, Wieferich k=2 skip, or H<sup>1</sup> cycle triggers targeted dimensional/chart growth.</p>
+    </section>
+
+    <!-- Panel 12 -->
+    <section class="card">
+      <div class="card-head"><h2>12. Live PRIME &amp; KIN Developmental Map</h2><span class="badge b-measured">LIVE HUB · DRY-RUN</span></div>
+      <canvas id="c12" width="420" height="220"></canvas>
+      <p class="meta">564 Done &rarr; 287 Peer-Review Seam &rarr; KIN_ONE_TOOL_SYNC &rarr; LOCAL_MLX_LOOP_CLOSE &rarr; REV_F2; regime shift 60.6% vs 65.9%.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const playBtn = document.getElementById('playBtn');
+  const seamSlider = document.getElementById('seamSlider');
+  const seamVal = document.getElementById('seamVal');
+  const jetSlider = document.getElementById('jetSlider');
+  const jetVal = document.getElementById('jetVal');
+  const expSlider = document.getElementById('expSlider');
+  const expVal = document.getElementById('expVal');
+  const lvlSelect = document.getElementById('lvlSelect');
+
+  let running = true;
+  let t = 0;
+
+  playBtn.onclick = () => {
+    running = !running;
+    playBtn.textContent = running ? 'Pause Animation' : 'Play Animation';
+  };
+  seamSlider.oninput = () => { seamVal.textContent = seamSlider.value + '%'; };
+  jetSlider.oninput = () => {
+    const k = Number(jetSlider.value);
+    const periods = [8, 24, 72, 216];
+    const mods = [3, 9, 27, 81];
+    jetVal.textContent = `k=${k} (mod ${mods[k-1]}, T=${periods[k-1]})`;
+  };
+  expSlider.oninput = () => { expVal.textContent = 'N=' + expSlider.value; };
+
+  function ctx(id) {
+    const c = document.getElementById(id);
+    return [c.getContext('2d'), c.width, c.height];
+  }
+
+  function label(g, txt, x, y, col = '#cbd5e1', align = 'left') {
+    g.fillStyle = col;
+    g.font = '11px ui-monospace, Menlo, monospace';
+    g.textAlign = align;
+    g.fillText(txt, x, y);
+  }
+
+  function draw() {
+    const seamPct = Number(seamSlider.value) / 100;
+    const seamX = 40 + 340 * seamPct;
+    const kJet = Number(jetSlider.value);
+    const nPts = Number(expSlider.value);
+    const activeLvl = Number(lvlSelect.value);
+
+    // 1. Counter-propagating frontiers
+    {
+      const [g, w, h] = ctx('c1');
+      g.clearRect(0, 0, w, h);
+      const fwdGrad = g.createLinearGradient(30, 0, seamX + 35, 0);
+      fwdGrad.addColorStop(0, 'rgba(52,211,153,0.45)');
+      fwdGrad.addColorStop(1, 'rgba(52,211,153,0.03)');
+      g.fillStyle = fwdGrad;
+      g.beginPath(); g.moveTo(35, h/2); g.lineTo(seamX + 25, 28); g.lineTo(seamX + 25, h - 28); g.closePath(); g.fill();
+
+      const bwdGrad = g.createLinearGradient(w - 30, 0, seamX - 35, 0);
+      bwdGrad.addColorStop(0, 'rgba(56,189,248,0.45)');
+      bwdGrad.addColorStop(1, 'rgba(56,189,248,0.03)');
+      g.fillStyle = bwdGrad;
+      g.beginPath(); g.moveTo(w - 35, h/2); g.lineTo(seamX - 25, 36); g.lineTo(seamX - 25, h - 36); g.closePath(); g.fill();
+
+      g.strokeStyle = '#f5c96b'; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(seamX, 20); g.lineTo(seamX, h - 20); g.stroke();
+      g.fillStyle = '#34d399'; g.beginPath(); g.arc(35, h/2, 8, 0, 7); g.fill();
+      g.fillStyle = '#38bdf8'; g.beginPath(); g.arc(w - 35, h/2, 8, 0, 7); g.fill();
+      label(g, 'R+(s0)', 20, 22, '#34d399');
+      label(g, 'V-(G)', w - 58, 22, '#38bdf8');
+      label(g, 'SEAM', seamX, 14, '#f5c96b', 'center');
+    }
+
+    // 2. Moving Meeting Seam
+    {
+      const [g, w, h] = ctx('c2');
+      g.clearRect(0, 0, w, h);
+      const cy = h / 2 + 22 * Math.sin(t * 0.04);
+      for (let i = 0; i < 10; i++) {
+        const x = 42 + i * 36;
+        const dist = Math.abs(x - seamX);
+        const onSeam = dist < 44;
+        g.fillStyle = onSeam ? '#f5c96b' : 'rgba(148,163,184,0.28)';
+        g.beginPath();
+        g.arc(x, h/2 + Math.sin(i * 1.1 + t * 0.02) * 38, onSeam ? 9 : 5, 0, 7);
+        g.fill();
+      }
+      g.strokeStyle = 'rgba(245,201,107,0.85)'; g.lineWidth = 2;
+      g.strokeRect(seamX - 42, 24, 84, h - 48);
+      label(g, `Active Aperture (${Math.round(seamPct*100)}%)`, seamX, 16, '#f5c96b', 'center');
+      label(g, `y_seam=${cy.toFixed(1)}`, 14, h - 10, '#94a3b8');
+    }
+
+    // 3. Multiresolution Goal Hierarchy
+    {
+      const [g, w, h] = ctx('c3');
+      g.clearRect(0, 0, w, h);
+      const names = ['VISION', 'CAPABILITIES', 'MILESTONES', 'COMPONENTS', 'ACTIONS'];
+      names.forEach((nm, i) => {
+        const y = 22 + i * 38;
+        const bw = 120 + i * 48;
+        const bx = (w - bw) / 2;
+        const active = i === activeLvl;
+        g.fillStyle = active ? 'rgba(245,201,107,0.26)' : 'rgba(56,189,248,0.10)';
+        g.strokeStyle = active ? '#f5c96b' : 'rgba(56,189,248,0.35)';
+        g.lineWidth = active ? 2 : 1;
+        g.fillRect(bx, y, bw, 28); g.strokeRect(bx, y, bw, 28);
+        label(g, `${nm}`, w/2, y + 18, active ? '#f5c96b' : '#cbd5e1', 'center');
+      });
+    }
+
+    // 4. INTACT Latent Displacement & Action Readout
+    {
+      const [g, w, h] = ctx('c4');
+      g.clearRect(0, 0, w, h);
+      const zx = 65, zy = 148, gx = 325, gy = 62;
+      g.strokeStyle = '#38bdf8'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(zx, zy); g.lineTo(gx, gy); g.stroke();
+      const ix = zx + (gx - zx) * (0.5 + 0.35 * Math.sin(t * 0.03));
+      const iy = zy + (gy - zy) * (0.5 + 0.35 * Math.sin(t * 0.03));
+      g.fillStyle = '#34d399'; g.beginPath(); g.arc(zx, zy, 7, 0, 7); g.fill();
+      g.fillStyle = '#f5c96b'; g.beginPath(); g.arc(gx, gy, 7, 0, 7); g.fill();
+      g.fillStyle = '#fb7185'; g.beginPath(); g.arc(ix, iy, 6, 0, 7); g.fill();
+      label(g, 'z_t', zx - 18, zy + 20, '#34d399');
+      label(g, 'sg(z_g)', gx - 16, gy - 12, '#f5c96b');
+      label(g, 'm_goal = sg(z_g) - z_t', 180, 134, '#38bdf8', 'center');
+      label(g, 'Direct verified: 10/10 (err 0.0451) | Collapse wall detected', 14, h - 12, '#94a3b8');
+    }
+
+    // 5. Return-Jet Tower
+    {
+      const [g, w, h] = ctx('c5');
+      g.clearRect(0, 0, w, h);
+      const periods = [8, 24, 72, 216];
+      const mods = [3, 9, 27, 81];
+      for (let i = 0; i < 4; i++) {
+        const y = 32 + i * 42;
+        const barW = 45 + i * 68;
+        const sel = (i + 1) === kJet;
+        g.fillStyle = sel ? 'rgba(52,211,153,0.35)' : 'rgba(148,163,184,0.14)';
+        g.strokeStyle = sel ? '#34d399' : 'rgba(148,163,184,0.35)';
+        g.fillRect(88, y, barW, 24); g.strokeRect(88, y, barW, 24);
+        label(g, `k=${i+1} (3^${i+1}=${mods[i]})`, 14, y + 16, sel ? '#34d399' : '#94a3b8');
+        label(g, `T=${periods[i]} | J_${i+1}==F^2 (mod 3)`, 96 + barW, y + 16, sel ? '#f5c96b' : '#cbd5e1');
+      }
+      label(g, 'Two Cats: B + B\' = 36 I => A^6 + A^{-6} = 322 I == -2I (mod 81)', 14, h - 10, '#38bdf8');
+    }
+
+    // 6. 2D Golden Degeneracy vs Plastic R2
+    {
+      const [g, w, h] = ctx('c6');
+      g.clearRect(0, 0, w, h);
+      const half = w / 2;
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const g1 = 1 / (phi * phi), g2 = 1 / phi;
+      const rho2 = 1.324717957244746;
+      const p1 = 1 / rho2, p2 = 1 / (rho2 * rho2);
+
+      // Left: Naive 2D Golden (locks on x+y=1)
+      g.strokeStyle = 'rgba(251,113,133,0.35)'; g.strokeRect(14, 24, half - 28, h - 54);
+      for (let i = 1; i <= nPts; i++) {
+        const px = 14 + ((i * g1) % 1) * (half - 28);
+        const py = (h - 30) - ((i * g2) % 1) * (h - 54);
+        g.fillStyle = '#fb7185'; g.fillRect(px, py, 2.5, 2.5);
+      }
+      label(g, 'Naive 2D Golden D*=0.257', 14, 16, '#fb7185');
+
+      // Right: Roberts Plastic R2 + off-diagonal target circle
+      g.strokeStyle = 'rgba(52,211,153,0.35)'; g.strokeRect(half + 14, 24, half - 28, h - 54);
+      const tx = half + 14 + 0.73 * (half - 28), ty = (h - 30) - 0.41 * (h - 54);
+      g.strokeStyle = '#f5c96b'; g.beginPath(); g.arc(tx, ty, 10, 0, 7); g.stroke();
+      for (let i = 1; i <= nPts; i++) {
+        const px = half + 14 + ((i * p1) % 1) * (half - 28);
+        const py = (h - 30) - ((i * p2) % 1) * (h - 54);
+        g.fillStyle = '#34d399'; g.fillRect(px, py, 2.5, 2.5);
+      }
+      label(g, 'Roberts R2 D*=0.040', half + 14, 16, '#34d399');
+    }
+
+    // 7. 7-Arm Lab Ops Comparison
+    {
+      const [g, w, h] = ctx('c7');
+      g.clearRect(0, 0, w, h);
+      const arms = [
+        ['A Fwd (S1)', 43, '#94a3b8', '43 ops'],
+        ['C Pincer (S1)', 30, '#34d399', '30 ops'],
+        ['E INTACT (S1)', 13, '#38bdf8', '13 ops'],
+        ['F Remap (S5)', 37, '#f5c96b', '37 ops OK'],
+        ['G CPM (S1)', 87, '#fb7185', '87 ops'],
+      ];
+      arms.forEach(([nm, v, col, txt], idx) => {
+        const y = 26 + idx * 34;
+        g.fillStyle = col; g.fillRect(145, y, v * 2.2, 18);
+        label(g, nm, 12, y + 13, col);
+        label(g, txt, 152 + v * 2.2, y + 13, '#cbd5e1');
+      });
+    }
+
+    // 8. Adaptive Attractor Landscape
+    {
+      const [g, w, h] = ctx('c8');
+      g.clearRect(0, 0, w, h);
+      g.strokeStyle = '#38bdf8'; g.lineWidth = 2; g.beginPath();
+      for (let x = 20; x < w - 20; x++) {
+        const u = (x - w / 2) / 110;
+        const barrier = 1.0 + 0.55 * Math.cos(t * 0.04);
+        const pot = 0.45 * (u * u * u * u - 1.7 * u * u * barrier);
+        const py = 128 + pot * 46;
+        if (x === 20) g.moveTo(x, py); else g.lineTo(x, py);
+      }
+      g.stroke();
+      const bx = w/2 + Math.sin(t * 0.05) * 78;
+      g.fillStyle = '#f5c96b'; g.beginPath(); g.arc(bx, 112, 7, 0, 7); g.fill();
+      label(g, 'rho_jet=1.0 -> REMAP escape | rho_jet=0.097 -> stay homeostatic', 14, 22, '#cbd5e1');
+    }
+
+    // 9. Causal-State Session Compression
+    {
+      const [g, w, h] = ctx('c9');
+      g.clearRect(0, 0, w, h);
+      const bars = [
+        ['Raw Hist (8)', 3.0, '#94a3b8'],
+        ['eps-Machine (3)', 1.5443, '#34d399'],
+        ['VIVA Compact', 0.9, '#38bdf8'],
+        ['512B Rand zlib', 4.08, '#fb7185'],
+      ];
+      bars.forEach(([nm, b, col], i) => {
+        const y = 30 + i * 40;
+        const bw = b * 55;
+        g.fillStyle = col; g.fillRect(145, y, bw, 20);
+        label(g, nm, 12, y + 14, col);
+        label(g, `${b} bits/norm`, 152 + bw, y + 14, '#cbd5e1');
+      });
+    }
+
+    // 10. Emergence of Compiled Skills
+    {
+      const [g, w, h] = ctx('c10');
+      g.clearRect(0, 0, w, h);
+      const stages = ['Ep 1-4\nFrontier', 'Ep 5\nBlind Discov.', 'Zone A\nGATE Pass', 'Bank-1\n0 Tokens'];
+      stages.forEach((st, i) => {
+        const x = 32 + i * 95;
+        const ok = i >= 1;
+        g.fillStyle = i === 3 ? 'rgba(52,211,153,0.28)' : 'rgba(56,189,248,0.12)';
+        g.strokeStyle = i === 3 ? '#34d399' : '#38bdf8';
+        g.fillRect(x, 66, 78, 72); g.strokeRect(x, 66, 78, 72);
+        const lines = st.split('\n');
+        label(g, lines[0], x + 39, 98, '#f1f5f9', 'center');
+        label(g, lines[1], x + 39, 118, ok ? '#34d399' : '#f5c96b', 'center');
+        if (i < 3) label(g, '->', x + 86, 106, '#f5c96b', 'center');
+      });
+    }
+
+    // 11. Obstruction-Driven Geometry Growth
+    {
+      const [g, w, h] = ctx('c11');
+      g.clearRect(0, 0, w, h);
+      g.strokeStyle = '#fb7185'; g.lineWidth = 2; g.beginPath(); g.arc(110, 110, 44, 0, 7); g.stroke();
+      label(g, 'H^1 Cycle /', 110, 105, '#fb7185', 'center');
+      label(g, 'SADL k < q', 110, 121, '#fb7185', 'center');
+      label(g, '== Remap / Extend ==>', 215, 112, '#f5c96b', 'center');
+      g.strokeStyle = '#34d399'; g.strokeRect(290, 66, 98, 88);
+      label(g, 'Expanded', 339, 106, '#34d399', 'center');
+      label(g, 'Chart Z/3^k', 339, 124, '#34d399', 'center');
+    }
+
+    // 12. Live PRIME & KIN Developmental Map
+    {
+      const [g, w, h] = ctx('c12');
+      g.clearRect(0, 0, w, h);
+      const nodes = [
+        ['Rung1 (564)', 58, 56, '#34d399'],
+        ['PeerRev (287)', 170, 56, '#fb7185'],
+        ['KinToolSync', 170, 152, '#f5c96b'],
+        ['LocalMLX Loop', 295, 104, '#38bdf8'],
+        ['RevF2 Twin', 376, 104, '#a78bfa'],
+      ];
+      g.strokeStyle = 'rgba(148,163,184,0.45)'; g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(58, 56); g.lineTo(170, 56); g.lineTo(295, 104);
+      g.moveTo(58, 56); g.lineTo(170, 152); g.lineTo(295, 104); g.lineTo(376, 104);
+      g.stroke();
+      nodes.forEach(([nm, nx, ny, col]) => {
+        g.fillStyle = col; g.beginPath(); g.arc(nx, ny, 9, 0, 7); g.fill();
+        label(g, nm, nx, ny + 22, col, 'center');
+      });
+    }
+
+    if (running) t++;
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

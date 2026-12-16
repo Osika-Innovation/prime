@@ -1,0 +1,679 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'home-organism-3d' } = Astro.props;
+---
+<section class="po3d-shell not-content" data-prime-organism-3d={id}>
+  <div class="po3d-top">
+    <div>
+      <div class="po3d-eyebrow">INTERACTIVE 3D OBSERVER &middot; DRAG TO ORBIT &middot; 5 LIVING ORGANS</div>
+      <h2 class="po3d-title">Meet PRIME &mdash; Built Like an Awakened Observer</h2>
+    </div>
+    <div class="po3d-toolbar">
+      <button type="button" class="po3d-tbtn" data-action="explode" aria-pressed="false">Exploded View</button>
+      <button type="button" class="po3d-tbtn" data-action="reset">Reset Camera</button>
+      <button type="button" class="po3d-tbtn" data-action="pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+
+  <div class="po3d-scenarios" role="group" aria-label="Live organism scenarios">
+    <button type="button" class="po3d-sbtn active" data-scene="normal">1. Calm Stillness</button>
+    <button type="button" class="po3d-sbtn" data-scene="change">2. Noticing Change</button>
+    <button type="button" class="po3d-sbtn" data-scene="blackout">3. Eyes Closed</button>
+    <button type="button" class="po3d-sbtn po3d-sbtn-warn" data-scene="illusion">4. See Through Illusion</button>
+    <button type="button" class="po3d-sbtn po3d-sbtn-good" data-scene="skill">5. Thinking &rarr; Knowing</button>
+  </div>
+
+  <div class="po3d-stage-wrap">
+    <canvas class="po3d-canvas" aria-label="Interactive 3D model of the 5-organ PRIME artificial organism"></canvas>
+    <div class="po3d-hint">Drag to rotate 3D view &middot; Toggle <strong>Exploded View</strong> to look inside all 5 organs</div>
+  </div>
+
+  <div class="po3d-story" data-story>
+    <strong>1. Calm Stillness:</strong> Just like sitting quietly in a room, the inner <em>Toroidal Heart</em> keeps a steady rhythm while ~80% of the outer mind rests calmly &mdash; awake, present, and wasting almost zero energy.
+  </div>
+
+  <div class="po3d-organs" role="group" aria-label="Highlight an organ">
+    <button type="button" class="po3d-obtn active" data-organ="all">All 5 Organs</button>
+    <button type="button" class="po3d-obtn" data-organ="observer"><span class="dot dot-cyan"></span>12-Port Senses</button>
+    <button type="button" class="po3d-obtn" data-organ="cortex"><span class="dot dot-emerald"></span>Mental Map</button>
+    <button type="button" class="po3d-obtn" data-organ="seam"><span class="dot dot-gold"></span>Attention Seam</button>
+    <button type="button" class="po3d-obtn" data-organ="heart"><span class="dot dot-violet"></span>Toroidal Heart</button>
+    <button type="button" class="po3d-obtn" data-organ="gate"><span class="dot dot-crimson"></span>Truth Gate</button>
+  </div>
+
+  <div class="po3d-organ-note" data-organ-note>
+    <strong>How you work as an observer:</strong> Your senses wrap around you, your heart keeps steady inner time, your spotlight of attention wakes only what changed, your mental map grows when you truly learn, and honest reality checks keep illusions from becoming false beliefs.
+  </div>
+
+  <div class="po3d-telemetry">
+    <div class="po3d-stat"><span>Active Mind</span><strong data-stat="awake">~20% awake</strong></div>
+    <div class="po3d-stat"><span>Inner Rhythm</span><strong data-stat="heart">Calm Beat</strong></div>
+    <div class="po3d-stat"><span>Truth Check</span><strong data-stat="gate">Clear</strong></div>
+    <div class="po3d-stat"><span>Thinking &rarr; Knowing</span><strong data-stat="tokens">Quiet &middot; Ready</strong></div>
+  </div>
+</section>
+
+<style>
+  .po3d-shell {
+    background: linear-gradient(165deg, #0b1224 0%, #050811 100%);
+    border: 1px solid rgba(229, 185, 103, 0.34);
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem 1.2rem;
+    margin: 0.9rem 0 1.35rem;
+    color: #e2e8f0;
+    box-shadow: 0 20px 50px rgba(3, 7, 18, 0.42);
+  }
+  .po3d-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .po3d-eyebrow {
+    font-family: var(--sl-font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.08em;
+    color: #e5b967;
+    text-transform: uppercase;
+  }
+  .po3d-title {
+    margin: 0.15rem 0 0 !important;
+    font-family: Georgia, 'Iowan Old Style', serif;
+    font-size: 1.28rem;
+    color: #f8fafc !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .po3d-toolbar,
+  .po3d-scenarios,
+  .po3d-organs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    align-items: center;
+  }
+  .po3d-scenarios {
+    margin-bottom: 0.72rem;
+  }
+  .po3d-tbtn,
+  .po3d-sbtn,
+  .po3d-obtn {
+    margin-top: 0 !important;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+    font-family: var(--sl-font-mono);
+    font-size: 0.73rem;
+    padding: 0.34rem 0.68rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+  .po3d-tbtn:hover,
+  .po3d-sbtn:hover,
+  .po3d-obtn:hover {
+    border-color: #38bdf8;
+    color: #f8fafc;
+  }
+  .po3d-tbtn.active,
+  .po3d-sbtn.active,
+  .po3d-obtn.active {
+    background: rgba(229, 185, 103, 0.18);
+    border-color: #e5b967;
+    color: #fae2af;
+  }
+  .po3d-sbtn-warn.active {
+    background: rgba(251, 113, 133, 0.18);
+    border-color: #fb7185;
+    color: #fecdd3;
+  }
+  .po3d-sbtn-good.active {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+  .po3d-stage-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: radial-gradient(circle at 50% 45%, #111d3a 0%, #050811 82%);
+  }
+  .po3d-canvas {
+    width: 100%;
+    height: 390px;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  .po3d-canvas:active {
+    cursor: grabbing;
+  }
+  .po3d-hint {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.69rem;
+    color: rgba(226, 232, 240, 0.78);
+    background: rgba(5, 8, 17, 0.68);
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .po3d-story {
+    margin: 0.78rem 0 0.7rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(15, 23, 42, 0.72);
+    border-left: 3px solid #e5b967;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.91rem;
+    line-height: 1.52;
+    color: #e2e8f0;
+  }
+  .po3d-organs {
+    margin-bottom: 0.6rem;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .dot-cyan { background: #38bdf8; }
+  .dot-emerald { background: #34d399; }
+  .dot-gold { background: #e5b967; }
+  .dot-violet { background: #a78bfa; }
+  .dot-crimson { background: #fb7185; }
+  .po3d-organ-note {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin-bottom: 0.78rem;
+  }
+  .po3d-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  @media (max-width: 720px) {
+    .po3d-telemetry {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .po3d-canvas {
+      height: 340px;
+    }
+  }
+  .po3d-stat {
+    margin-top: 0 !important;
+    background: rgba(10, 16, 32, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 9px;
+    padding: 0.45rem 0.68rem;
+    font-family: var(--sl-font-mono);
+  }
+  .po3d-stat span {
+    display: block;
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .po3d-stat strong {
+    font-size: 0.86rem;
+    color: #f8fafc;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-prime-organism-3d]').forEach((root) => {
+    const canvas = root.querySelector('canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const storyEl = root.querySelector('[data-story]');
+    const organNoteEl = root.querySelector('[data-organ-note]');
+    const statAwake = root.querySelector('[data-stat="awake"]');
+    const statHeart = root.querySelector('[data-stat="heart"]');
+    const statGate = root.querySelector('[data-stat="gate"]');
+    const statTokens = root.querySelector('[data-stat="tokens"]');
+    const pauseBtn = root.querySelector('[data-action="pause"]');
+    const explodeBtn = root.querySelector('[data-action="explode"]');
+
+    const SCENES = {
+      normal: {
+        story: '<strong>1. Calm Stillness:</strong> Just like sitting quietly in a room, the inner <em>Toroidal Heart</em> keeps a steady rhythm while ~80% of the outer mind rests calmly &mdash; awake, present, and wasting almost zero energy.',
+        awake: '~20% awake',
+        heart: 'Calm Beat',
+        gate: 'Clear',
+        tokens: 'Quiet &middot; Ready'
+      },
+      change: {
+        story: '<strong>2. Noticing Change:</strong> Imagine a bird flying past your window. You don&rsquo;t recalculate the whole room &mdash; the golden <em>Attention Seam</em> glides over and wakes <em>only</em> the patch that changed (1.55&times; vs 16.2&times; work).',
+        awake: '31% (Local Patch)',
+        heart: 'Alert Pulse',
+        gate: 'Verified',
+        tokens: 'Focused Attention'
+      },
+      blackout: {
+        story: '<strong>3. Eyes Closed:</strong> Close your eyes and count to five &mdash; the world doesn&rsquo;t vanish. Even when all 12 outer sensory ports go dark, the counter-rotating <em>Heart</em> keeps time and memory alive (and holographic MDS coding stays 100% intact even with 6 of 12 ports lost).',
+        awake: 'Carried by Heart',
+        heart: 'Unbroken Time',
+        gate: 'Standby',
+        tokens: 'Zero Dropouts'
+      },
+      illusion: {
+        story: '<strong>4. See Through Illusion:</strong> A mirage or smooth lie can feel completely harmonious inside your head (internal strain &approx; 0). The top <em>Truth Gate</em> flashes crimson and blocks it &mdash; because <em>feeling sure</em> is not the same as <em>being right</em> (50/50 illusions caught).',
+        awake: '100% (Quarantined)',
+        heart: 'Strain Alarm',
+        gate: 'ILLUSION CAUGHT',
+        tokens: 'Bank-2 Sealed'
+      },
+      skill: {
+        story: '<strong>5. Thinking &rarr; Knowing:</strong> Remember learning to ride a bike? At first every wobble takes hard thinking. Once reality verifies the pattern, it locks into the emerald Skill Crown (Bank 1) &mdash; turning effortful search into calm, instant <strong>knowing</strong> (54 &rarr; 0 cloud tokens).',
+        awake: 'Direct Knowing',
+        heart: 'Steady Lock',
+        gate: 'Proven &amp; Kept',
+        tokens: '0 Cloud Tokens'
+      }
+    };
+
+    const ORGAN_NOTES = {
+      all: '<strong>How you work as an observer:</strong> Your senses wrap around you, your heart keeps steady inner time, your spotlight of attention wakes only what changed, your mental map grows when you truly learn, and honest reality checks keep illusions from becoming false beliefs.',
+      observer: '<strong>12-Port Senses (Your Eyes, Ears &amp; Skin):</strong> Twelve evenly spaced sensory ports wrap PRIME in 360&deg;. Holographic <code>[12,6,7]</code> coding keeps the full picture intact even if half the ports (6 of 12) go blind.',
+      cortex: '<strong>Mental Map / Semantic Cortex (Your Worldview):</strong> Connected patches of belief that repair small surprises locally &mdash; and reshape or grow new coordinate charts only when a deeper truth demands it.',
+      seam: '<strong>Attention Seam (Your Spotlight of Presence):</strong> A golden moving gateway connecting outer reality to only the thoughts experiencing genuine surprise, while letting new insights re-index old memories without rewriting history.',
+      heart: '<strong>Toroidal Heart (Your Heartbeat &amp; Inner Clock):</strong> Two counter-rotating wave streams that keep time flowing through silence and open gentle phase windows so the right thoughts meet cleanly (15.2&times; lower error).',
+      gate: '<strong>External Truth Gate (Your Radical Honesty):</strong> An independent reality check sitting outside the mind &mdash; proving real understanding into <strong>Bank 1</strong> (knowing) and humbly sealing illusions or impossible traps in <strong>Bank 2</strong>.'
+    };
+
+    // Build exact 12 icosahedron vertices on unit sphere
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const rawIco = [
+      [0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI],
+      [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0],
+      [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]
+    ];
+    const icoPts = rawIco.map((v) => {
+      const n = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / n, v[1] / n, v[2] / n];
+    });
+    const icoEdges = [];
+    for (let i = 0; i < icoPts.length; i++) {
+      for (let j = i + 1; j < icoPts.length; j++) {
+        const d = Math.hypot(icoPts[i][0] - icoPts[j][0], icoPts[i][1] - icoPts[j][1], icoPts[i][2] - icoPts[j][2]);
+        if (d < 1.15) icoEdges.push([i, j]);
+      }
+    }
+
+    // 16 Semantic Cortex patch nodes in two tilted orbital rings
+    const cortexPts = [];
+    for (let i = 0; i < 16; i++) {
+      const ang = (i / 16) * Math.PI * 2;
+      const tilt = (i % 2 === 0 ? 0.24 : -0.24);
+      cortexPts.push([Math.cos(ang), Math.sin(ang) * Math.sin(tilt), Math.sin(ang) * Math.cos(tilt)]);
+    }
+
+    let scene = 'normal';
+    let focusOrgan = 'all';
+    let exploded = false;
+    let explodeMix = 0;
+    let yaw = 0.55;
+    let pitch = 0.34;
+    let dragActive = false;
+    let lastX = 0;
+    let lastY = 0;
+    let simTime = 0;
+    let lastFrameTs = performance.now();
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = Boolean(prefersReduced);
+
+    function syncPause() {
+      if (!pauseBtn) return;
+      pauseBtn.textContent = paused ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.classList.toggle('active', paused);
+    }
+    syncPause();
+
+    function applySceneUI() {
+      const sc = SCENES[scene];
+      if (storyEl) storyEl.innerHTML = sc.story;
+      if (statAwake) statAwake.innerHTML = sc.awake;
+      if (statHeart) statHeart.innerHTML = sc.heart;
+      if (statGate) statGate.innerHTML = sc.gate;
+      if (statTokens) statTokens.innerHTML = sc.tokens;
+    }
+    applySceneUI();
+
+    root.querySelectorAll('[data-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('[data-scene]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        scene = btn.getAttribute('data-scene') || 'normal';
+        applySceneUI();
+      });
+    });
+
+    root.querySelectorAll('[data-organ]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('[data-organ]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        focusOrgan = btn.getAttribute('data-organ') || 'all';
+        if (organNoteEl) organNoteEl.innerHTML = ORGAN_NOTES[focusOrgan] || ORGAN_NOTES.all;
+      });
+    });
+
+    if (explodeBtn) {
+      explodeBtn.addEventListener('click', () => {
+        exploded = !exploded;
+        explodeBtn.classList.toggle('active', exploded);
+        explodeBtn.setAttribute('aria-pressed', exploded ? 'true' : 'false');
+      });
+    }
+    root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+      yaw = 0.55;
+      pitch = 0.34;
+    });
+    pauseBtn?.addEventListener('click', () => {
+      paused = !paused;
+      syncPause();
+    });
+
+    // Pointer orbit controls
+    canvas.addEventListener('pointerdown', (e) => {
+      dragActive = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragActive) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      yaw += dx * 0.008;
+      pitch = Math.max(-1.15, Math.min(1.15, pitch + dy * 0.008));
+    });
+    const endDrag = () => { dragActive = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    // Responsive HiDPI sizing
+    let cssW = 860;
+    let cssH = 390;
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      cssW = Math.max(280, Math.round(rect.width || 860));
+      cssH = cssW < 560 ? 340 : 390;
+      canvas.style.height = `${cssH}px`;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => resize()).observe(canvas);
+    }
+
+    function project3D(x, y, z, scale) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const dist = 4.4;
+      const persp = dist / Math.max(1.4, dist - z2);
+      return {
+        sx: cssW * 0.5 + x1 * scale * persp,
+        sy: cssH * 0.52 + y2 * scale * persp,
+        z: z2,
+        p: persp
+      };
+    }
+
+    function organAlpha(name) {
+      return focusOrgan === 'all' || focusOrgan === name ? 1.0 : 0.22;
+    }
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastFrameTs) / 1000.0);
+      lastFrameTs = now;
+      if (!paused) {
+        simTime += dt;
+        if (!dragActive) yaw += dt * 0.22;
+      }
+      explodeMix += ((exploded ? 1.0 : 0.0) - explodeMix) * 0.12;
+
+      ctx.clearRect(0, 0, cssW, cssH);
+      const baseScale = Math.min(cssW, cssH) * 0.29;
+      const scale = baseScale * (1.0 - 0.17 * explodeMix);
+      const yGate = -0.22 - 0.62 * explodeMix;
+      const yObs = 0.0 - 0.22 * explodeMix;
+      const yCortex = 0.0 + 0.18 * explodeMix;
+      const ySeam = 0.0 + 0.56 * explodeMix;
+      const yHeart = 0.0 + 0.95 * explodeMix;
+
+      const drawList = [];
+
+      // 1. Toroidal Heart (3D parametric torus + counter-rotating waves)
+      const aHeart = organAlpha('heart');
+      const R_t = 0.44, r_t = 0.14;
+      const uSteps = 22, vSteps = 10;
+      for (let i = 0; i < uSteps; i++) {
+        const u = (i / uSteps) * Math.PI * 2;
+        for (let j = 0; j < vSteps; j++) {
+          const v = (j / vSteps) * Math.PI * 2;
+          const x = (R_t + r_t * Math.cos(v)) * Math.cos(u);
+          const z = (R_t + r_t * Math.cos(v)) * Math.sin(u);
+          const y = r_t * Math.sin(v) + yHeart;
+          const pr = project3D(x, y, z, scale);
+          const wavePlus = 0.5 + 0.5 * Math.sin(u * 2 - simTime * 3.4 + v);
+          const waveMinus = 0.5 + 0.5 * Math.sin(u * 2 + simTime * 3.1 - v);
+          const isPlus = wavePlus >= waveMinus;
+          drawList.push({
+            z: pr.z,
+            draw: () => {
+              ctx.fillStyle = isPlus
+                ? `rgba(56, 189, 248, ${(0.28 + 0.55 * wavePlus) * aHeart})`
+                : `rgba(167, 139, 250, ${(0.28 + 0.55 * waveMinus) * aHeart})`;
+              ctx.beginPath();
+              ctx.arc(pr.sx, pr.sy, (2.2 + 1.8 * Math.max(wavePlus, waveMinus)) * pr.p, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+      }
+
+      // 2. Semantic Cortex (16 belief patch nodes)
+      const aCortex = organAlpha('cortex');
+      const activePatchSet = new Set(
+        scene === 'change' ? [2, 3, 4, 10] :
+        scene === 'illusion' ? Array.from({ length: 16 }, (_, i) => i) :
+        scene === 'skill' ? [0, 4, 8, 12] : [2, 3, 11]
+      );
+      const cortexProj = cortexPts.map((pt, idx) => {
+        const rad = 0.72;
+        return { idx, pr: project3D(pt[0] * rad, pt[1] * rad + yCortex, pt[2] * rad, scale) };
+      });
+      for (let i = 0; i < 16; i++) {
+        const a = cortexProj[i];
+        const b = cortexProj[(i + 1) % 16];
+        const c = cortexProj[(i + 8) % 16];
+        drawList.push({
+          z: (a.pr.z + b.pr.z) * 0.5 - 0.05,
+          draw: () => {
+            ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * aCortex})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(b.pr.sx, b.pr.sy); ctx.stroke();
+            if (i < 8) {
+              ctx.strokeStyle = `rgba(167, 139, 250, ${0.15 * aCortex})`;
+              ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(c.pr.sx, c.pr.sy); ctx.stroke();
+            }
+          }
+        });
+        const awake = activePatchSet.has(i);
+        drawList.push({
+          z: a.pr.z,
+          draw: () => {
+            let fill = `rgba(100, 116, 139, ${0.42 * aCortex})`;
+            let rad = 3.8 * a.pr.p;
+            if (awake) {
+              fill = scene === 'illusion'
+                ? `rgba(251, 113, 133, ${0.92 * aCortex})`
+                : (scene === 'skill'
+                  ? `rgba(52, 211, 153, ${0.95 * aCortex})`
+                  : `rgba(52, 211, 153, ${0.88 * aCortex})`);
+              rad = (5.4 + 1.1 * Math.sin(simTime * 4 + i)) * a.pr.p;
+            }
+            ctx.fillStyle = fill;
+            ctx.beginPath(); ctx.arc(a.pr.sx, a.pr.sy, rad, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+      }
+
+      // 3. Moving Seam (Golden selective aperture orbiting & connecting active port to patch)
+      const aSeam = organAlpha('seam');
+      const seamAngle = scene === 'change' ? 0.95 : (simTime * 0.85);
+      const seamPts = [];
+      for (let k = 0; k < 20; k++) {
+        const a = seamAngle + (k / 20) * Math.PI * 1.1 - 0.55;
+        const sr = 0.88;
+        seamPts.push(project3D(sr * Math.cos(a), 0.14 * Math.sin(a * 2) + ySeam, sr * Math.sin(a), scale));
+      }
+      drawList.push({
+        z: 0.2,
+        draw: () => {
+          ctx.strokeStyle = `rgba(229, 185, 103, ${(scene === 'blackout' ? 0.32 : 0.92) * aSeam})`;
+          ctx.lineWidth = 3.0;
+          ctx.beginPath();
+          seamPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.stroke();
+          const head = seamPts[Math.floor(seamPts.length / 2)];
+          ctx.fillStyle = `rgba(250, 226, 175, ${0.95 * aSeam})`;
+          ctx.beginPath(); ctx.arc(head.sx, head.sy, 6.2 * head.p, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      // 4. Outer 12-Port Observer Sphere (Icosahedron)
+      const aObs = organAlpha('observer');
+      const obsR = 1.12;
+      const obsProj = icoPts.map((pt, idx) => ({
+        idx,
+        pr: project3D(pt[0] * obsR, pt[1] * obsR + yObs, pt[2] * obsR, scale)
+      }));
+      icoEdges.forEach(([i, j]) => {
+        const p1 = obsProj[i].pr, p2 = obsProj[j].pr;
+        drawList.push({
+          z: (p1.z + p2.z) * 0.5 - 0.08,
+          draw: () => {
+            ctx.strokeStyle = scene === 'blackout'
+              ? `rgba(71, 85, 105, ${0.22 * aObs})`
+              : `rgba(56, 189, 248, ${0.24 * aObs})`;
+            ctx.lineWidth = 1.0;
+            ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+          }
+        });
+      });
+      obsProj.forEach((o) => {
+        const hit = (scene === 'change' && (o.idx === 0 || o.idx === 8)) || (scene !== 'blackout' && o.idx === Math.floor(simTime * 1.5) % 12);
+        drawList.push({
+          z: o.pr.z,
+          draw: () => {
+            const col = scene === 'blackout'
+              ? `rgba(100, 116, 139, ${0.45 * aObs})`
+              : (hit ? `rgba(229, 185, 103, ${0.98 * aObs})` : `rgba(56, 189, 248, ${0.85 * aObs})`);
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(o.pr.sx, o.pr.sy, (hit ? 6.5 : 4.5) * o.pr.p, 0, Math.PI * 2); ctx.fill();
+            if (hit && scene !== 'blackout') {
+              ctx.strokeStyle = `rgba(229, 185, 103, ${0.55 * aObs})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(o.pr.sx, o.pr.sy, (9.5 + 3 * Math.sin(simTime * 6)) * o.pr.p, 0, Math.PI * 2); ctx.stroke();
+            }
+          }
+        });
+      });
+
+      // 5. External Truth GATE & Skill Crown (Floating above organism)
+      const aGate = organAlpha('gate');
+      const gateY = -1.32 + yGate;
+      const gateCenter = project3D(0, gateY, 0, scale);
+      const gateRing = [];
+      for (let k = 0; k <= 24; k++) {
+        const a = (k / 24) * Math.PI * 2;
+        gateRing.push(project3D(0.56 * Math.cos(a), gateY, 0.56 * Math.sin(a), scale));
+      }
+      drawList.push({
+        z: gateCenter.z + 0.1,
+        draw: () => {
+          const isIllusion = scene === 'illusion';
+          const isSkill = scene === 'skill';
+          ctx.strokeStyle = isIllusion
+            ? `rgba(251, 113, 133, ${0.95 * aGate})`
+            : (isSkill ? `rgba(52, 211, 153, ${0.95 * aGate})` : `rgba(229, 185, 103, ${0.72 * aGate})`);
+          ctx.lineWidth = isIllusion || isSkill ? 2.6 : 1.7;
+          ctx.beginPath();
+          gateRing.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.stroke();
+          if (isSkill) {
+            for (let c = 0; c < 4; c++) {
+              const ca = simTime * 0.7 + (c * Math.PI) / 2;
+              const cp = project3D(0.42 * Math.cos(ca), gateY - 0.08, 0.42 * Math.sin(ca), scale);
+              ctx.fillStyle = `rgba(52, 211, 153, ${aGate})`;
+              ctx.beginPath(); ctx.arc(cp.sx, cp.sy, 5 * cp.p, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+          ctx.fillStyle = isIllusion ? `rgba(254, 205, 211, ${aGate})` : `rgba(226, 232, 240, ${0.9 * aGate})`;
+          ctx.font = 'bold 11px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(
+            isIllusion ? 'TRUTH GATE: ILLUSION CAUGHT' : (isSkill ? 'BANK 1 KNOWING (0 TOKENS)' : 'EXTERNAL TRUTH GATE'),
+            gateCenter.sx,
+            gateCenter.sy - 18
+          );
+        }
+      });
+
+      // Depth-sort and render all primitives
+      drawList.sort((a, b) => a.z - b.z).forEach((item) => item.draw());
+
+      // Exploded view layer labels on right margin
+      if (explodeMix > 0.25) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, explodeMix);
+        ctx.font = 'bold 11px monospace';
+        ctx.textAlign = 'right';
+        const lx = cssW - 16;
+        [
+          ['Truth Gate', project3D(0, gateY, 0, scale).sy, '#fb7185'],
+          ['12-Port Senses', project3D(0, yObs, 0, scale).sy, '#38bdf8'],
+          ['Mental Map', project3D(0, yCortex, 0, scale).sy, '#34d399'],
+          ['Attention Seam', project3D(0, ySeam, 0, scale).sy, '#e5b967'],
+          ['Toroidal Heart', project3D(0, yHeart, 0, scale).sy, '#a78bfa']
+        ].forEach(([lbl, ly, col]) => {
+          ctx.fillStyle = col;
+          ctx.fillText(lbl, lx, ly + 4);
+        });
+        ctx.restore();
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  });
+</script>

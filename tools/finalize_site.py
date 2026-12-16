@@ -22,6 +22,26 @@ OUT_DIR = ROOT / "_site"
 CATALOG_PATH = ROOT / "site" / "catalog.json"
 
 ATLAS_METADATA: dict[str, tuple[str, str]] = {
+    "prime_living_organism_atlas.html": (
+        "PRIME Living Biomimetic Organism Atlas",
+        "Interactive 5-observatory atlas unifying 4-way obstruction morphogenesis (FEEL→MOVE→REMAP), Appendix A 12-port spherical MDS holonomic memory, Appendix B Toroidal Heart coupling regulation, Plato's Key intertwining, and biological-to-computational anatomy.",
+    ),
+    "prime_telos_atlas.html": (
+        "PROJECT TELOS — Geometry of Intention Observatory (12 Panels)",
+        "12-panel interactive observatory covering counter-propagating Temporal Pincer frontiers, moving seam, 5-level milestone hierarchy, INTACT displacement, Arnold/Fibonacci mod-3^k return-jet tower, Golden degeneracy vs Roberts R2, epsilon-machine + VIVA dual quotient, 7-arm laboratory, and live KIN/Hub pincer map.",
+    ),
+    "prime_anthropos_atlas.html": (
+        "PROJECT ANTHROPOS — The Computational Anatomy of PRIME (15-Plate Observatory)",
+        "15-plate interactive observatory uniting 12 biological systems, 12-port icosahedral observer, Toroidal Heart, clean-room Cadence semantic patches, Plato's Key voice, 6-arm CPU lab, and 12 competing brain theories.",
+    ),
+    "prime_viva_causal_dna_atlas.html": (
+        "PROJECT VIVA — 9-Plate Causal DNA & Temporal Compression Atlas",
+        "Interactive 9-plate observatory exploring causal DNA compression, executable inheritance, and temporal state reduction.",
+    ),
+    "prime_viva_living_voice_atlas.html": (
+        "PROJECT VIVA — Living Voice of PRIME Observatory",
+        "Interactive acoustic & vocal synthesis observatory connecting Plato's Key toroidal filter banks with real-time living voice dynamics.",
+    ),
     "prime_moving_observer_2026_atlas.html": (
         "PRIME Genesis — The Moving Observer & 2026 Evolution Atlas",
         "Interactive 2026 provenance timeline, live two-clock Moving Observer & 5/7 topology growth simulator, SIMD-32 compaction heatmap, and verified 8-arm shootout.",
@@ -106,6 +126,18 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "description": "Two-clock non-freezing dual-torus wave SSM, FastSeams O(1) recall, tied-feedback EqProp + 5/7 growth, SIMD-32 compaction, and chiral voice-vs-echo.",
     },
     {
+        "title": "Project TELOS — The Geometry of Intention",
+        "url": "/prime/frontier/project-telos/",
+        "group": "Architectural Frontier",
+        "description": "Temporal Pincer reachability/viability/seam, 5-level milestone hierarchy, INTACT + epsilon-machine + VIVA dual quotient, behavioral return jets, 7-arm lab & live KIN pincer.",
+    },
+    {
+        "title": "Project Anthropos — The Computational Anatomy of PRIME",
+        "url": "/prime/frontier/project-anthropos/",
+        "group": "Architectural Frontier",
+        "description": "Heart-Mind-Observer artificial organism, clean-room Cadence v0.110.1 integration, 9 Pure-Init Lean 4 proofs, 6-arm CPU lab receipts, and 15-plate observatory.",
+    },
+    {
         "title": "Ultimate JEPA & Neuromorphic SSMs",
         "url": "/prime/frontier/jepa-neuromorphic-ssm/",
         "group": "Architectural Frontier",
@@ -121,7 +153,7 @@ STARLIGHT_PAGES: list[dict[str, str]] = [
         "title": "Interactive Atlases, Demos & Lean 4",
         "url": "/prime/demos/interactive-atlas/",
         "group": "Observatory & Proofs",
-        "description": "All 8 preserved live HTML5 Interactive Atlases, all 19 Pure-Init Lean 4 proof modules (0 Mathlib, 0 sorry), and reproducible CLI commands.",
+        "description": "All 13 preserved live HTML5 Interactive Atlases, all 20 Pure-Init Lean 4 proof modules (0 Mathlib, 0 sorry), and reproducible CLI commands.",
     },
     {
         "title": "Quickstart, Runtime Contracts & Roadmap",
@@ -138,25 +170,26 @@ def _extract_html_title(fp: Path) -> str:
     return html.unescape(m.group(1)).strip() if m else fp.stem.replace("_", " ").title()
 
 
-_FLOATING_ATLAS_NAV = """
+_FLOATING_ATLAS_NAV_TEMPLATE = """
 <style id="prime-atlas-return-style">
 .prime-atlas-return-bar{position:fixed;top:12px;right:14px;z-index:99999;display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(7,10,18,0.88);backdrop-filter:blur(8px);border:1px solid rgba(229,185,103,0.42);font:600 12px/1 ui-monospace,Menlo,monospace;box-shadow:0 6px 20px rgba(0,0,0,0.45)}
 .prime-atlas-return-bar a{color:#fae2af;text-decoration:none}
 .prime-atlas-return-bar a:hover{color:#38bdf8;text-decoration:underline}
 .prime-atlas-return-bar span{color:rgba(148,163,184,0.6)}
 </style>
-<nav class="prime-atlas-return-bar" aria-label="PRIME Navigation"><a href="/prime/">&larr; PRIME</a><span>&middot;</span><a href="/prime/atlases/index.html">All 8 Atlases</a></nav>
+<nav class="prime-atlas-return-bar" aria-label="PRIME Navigation"><a href="/prime/">&larr; PRIME</a><span>&middot;</span><a href="/prime/atlases/index.html">All __COUNT__ Atlases</a></nav>
 """
 
 
-def _sync_atlas_html(src: Path, dst: Path) -> None:
+def _sync_atlas_html(src: Path, dst: Path, atlas_count: int) -> None:
     """Copy standalone HTML5 atlas into `_site/atlases/`, ensuring favicon and `/prime/` return nav."""
     raw = src.read_text(encoding="utf-8", errors="ignore")
     if 'rel="icon"' not in raw and "rel='icon'" not in raw and "</head>" in raw:
         raw = raw.replace("</head>", '  <link rel="icon" type="image/svg+xml" href="/prime/favicon.svg">\n</head>', 1)
     has_back_link = ('href="/prime/"' in raw) or ("href='/prime/'" in raw) or ('href="../index.html"' in raw)
     if not has_back_link and "</body>" in raw:
-        raw = raw.replace("</body>", f"{_FLOATING_ATLAS_NAV}\n</body>", 1)
+        nav_html = _FLOATING_ATLAS_NAV_TEMPLATE.replace("__COUNT__", str(atlas_count))
+        raw = raw.replace("</body>", f"{nav_html}\n</body>", 1)
     dst.write_text(raw, encoding="utf-8")
 
 
@@ -170,10 +203,11 @@ def main() -> int:
     out_atlases = OUT_DIR / "atlases"
     out_atlases.mkdir(parents=True, exist_ok=True)
 
+    atlas_sources = sorted(SITE_ATLASES.glob("*.html"))
     atlas_entries: list[dict[str, str]] = []
-    for src in sorted(SITE_ATLASES.glob("*.html")):
+    for src in atlas_sources:
         dst = out_atlases / src.name
-        _sync_atlas_html(src, dst)
+        _sync_atlas_html(src, dst, len(atlas_sources))
         title, desc = ATLAS_METADATA.get(
             src.name,
             (_extract_html_title(src), "Interactive HTML5 observatory preserved live from the PRIME research archive."),

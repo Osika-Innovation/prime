@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT VIVA — Living Voice of PRIME Observatory</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --sky: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 28%, #fffbeb 100%);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; border: 1px solid var(--line); background: #f1f5f9;
+    }
+    .b-meas { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .b-conc { background: #eef2ff; border-color: #a5b4fc; color: #3730a3; }
+    .b-warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .card h2 { margin: 0; font-size: 1.05rem; }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-val { font-size: 1.45rem; font-weight: 700; margin-top: 2px; }
+    .sky { color: var(--sky); } .emerald { color: var(--emerald); }
+    .amber { color: var(--amber); } .indigo { color: var(--indigo); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82em; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    button {
+      cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.8rem; font-weight: 600;
+      font-family: ui-monospace, monospace;
+    }
+    button:hover { border-color: var(--sky); background: #f0f9ff; }
+    .btn-primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .btn-primary:hover { background: #4338ca; }
+    .mono-box {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 0.78rem;
+      word-break: break-all;
+    }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PROJECT VIVA — Living Voice of PRIME Observatory</h1>
+    <p class="sub">
+      Continuous Kin &harr; PRIME local CPU voice loop, 6-layer session geometry, reversible FERN/GATE continual learning,
+      Plato's Key 12-port oscillator projection, and #626 second-order chiral duplex separation.
+    </p>
+    <div class="badges">
+      <span class="badge b-meas">MEASURED_RUNTIME · SHA bd1a678790ce8e54</span>
+      <span class="badge b-meas">dual_run_identical = true · nulls = 0</span>
+      <span class="badge b-meas">Lean v4.29.1 &amp; v4.31.0 · 4/4 zero axioms []</span>
+      <span class="badge b-warn">p_vs_np_claim = NONE · coherence_equals_truth = false</span>
+    </div>
+  </header>
+
+  <section class="grid-4">
+    <div class="card">
+      <div class="card-head"><span class="metric-label">Compact Coordinate Ratio</span><span class="badge b-meas">MEASURED</span></div>
+      <div class="metric-val indigo">6.265&times; (769 B)</div>
+      <div class="metric-label">Exact mode: 4.646&times; (1,037 B vs 4,818 B raw JSON)</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="metric-label">Cumulative MDL Saved (5 Sessions)</span><span class="badge b-meas">MEASURED</span></div>
+      <div class="metric-val emerald">3,912 bits</div>
+      <div class="metric-label">1 shared macro reused · 100% rare-event recall</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="metric-label">Plato 12-Port Audio SSM</span><span class="badge b-meas">MEASURED</span></div>
+      <div class="metric-val sky">7.811&times; / 31.243&times;</div>
+      <div class="metric-label">fp64 / fp16 vs dense 16D · IO error 1.535e-5</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="metric-label">#626 Chiral Echo Suppression</span><span class="badge b-meas">MEASURED</span></div>
+      <div class="metric-val amber">27.712 dB</div>
+      <div class="metric-label">AUROC 1.000 vs Energy-VAD 0.500 (LMS 22.035 dB)</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Interactive Rubik &harr; T¹² Session-Coordinate Explorer</h2>
+        <span class="badge b-conc">CONCEPTUAL_ILLUSTRATION</span>
+      </div>
+      <p class="sub" style="font-size:0.84rem; margin-bottom:8px;">
+        Apply exact invertible generators <code>g ∈ {R, U, F, R⁻¹, U⁻¹, F⁻¹}</code> rotating PRIME's 12 icosahedral ports on T¹²,
+        then invert the exact word in O(|w|) moves to return to phase error 0.000000 rad.
+      </p>
+      <svg id="torusSvg" viewBox="0 0 280 240" width="280" height="240" aria-label="12-Port T^12 Observer"></svg>
+      <div class="controls">
+        <button data-mv="R">R</button>
+        <button data-mv="U">U</button>
+        <button data-mv="F">F</button>
+        <button data-mv="R_inv">R⁻¹</button>
+        <button data-mv="U_inv">U⁻¹</button>
+        <button data-mv="F_inv">F⁻¹</button>
+        <button id="btnInvert" class="btn-primary">INVERT WORD</button>
+        <button id="btnReset">RESET</button>
+      </div>
+      <div class="mono-box" id="moveReadout">Word (0): origin T¹² · RMSE vs origin: 0.000000 rad</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>6-Layer Session Restoration Benchmarks</h2>
+        <span class="badge b-meas">MEASURED_RUNTIME</span>
+      </div>
+      <p class="sub" style="font-size:0.84rem; margin-bottom:6px;">
+        Lower-bound audit verified: 64 B incompressible random secret expands to <code>334 B</code> (Shannon floor <code>218.35 B</code>) &mdash; never cheats entropy.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Representation</th><th>Bytes</th><th>Ratio</th><th>Phase RMSE</th><th>Fact Recall</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>VIVA_SESSION_COORDINATE_COMPACT</code></td><td>769</td><td>6.265&times;</td><td>0.0083 rad</td><td>0.667 (anchors)</td></tr>
+          <tr><td><code>VIVA_SESSION_COORDINATE_EXACT</code></td><td>1,037</td><td>4.646&times;</td><td>0.0011 rad</td><td><strong>1.000 (exact)</strong></td></tr>
+          <tr><td><code>RAW_STATE_JSON</code></td><td>4,818</td><td>1.000&times;</td><td>0.0000 rad</td><td>1.000</td></tr>
+          <tr><td><code>FULL_CHECKPOINT_NPZ</code></td><td>30,376</td><td>0.159&times;</td><td>0.0000 rad</td><td>1.000</td></tr>
+          <tr><td><code>VECTOR_MEMORY_STORE (384D)</code></td><td>50,511</td><td>0.095&times;</td><td>3.1416 rad</td><td>0.850</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2>5-Session Continual Learning &amp; Adversarial GATE</h2>
+        <span class="badge b-meas">MEASURED_RUNTIME</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Session</th><th>Facts</th><th>Macros</th><th>MDL Pre &rarr; Post</th><th>Cumulative Saved</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>3</td><td>1</td><td>4,336 &rarr; 3,600 b</td><td>736 b</td><td>0.75</td></tr>
+          <tr><td>2</td><td>5</td><td>1</td><td>7,096 &rarr; 5,832 b</td><td>2,000 b</td><td><strong>1.00</strong></td></tr>
+          <tr><td>3</td><td>7</td><td>1</td><td>9,344 &rarr; 8,712 b</td><td>2,632 b</td><td><strong>1.00</strong></td></tr>
+          <tr><td>4</td><td>8</td><td>1</td><td>10,224 &rarr; 9,584 b</td><td>3,272 b</td><td><strong>1.00</strong></td></tr>
+          <tr><td>5 + Adv GATE</td><td>9</td><td>1</td><td>10,800 &rarr; 10,160 b</td><td><strong>3,912 b</strong></td><td><strong>1.00</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="font-size:0.82rem; margin-top:10px; margin-bottom:0;">
+        Adversarial control (<code>PRUNE_RARE_ADVERSARIAL</code> dropping rare exceptions to cut -2,832 b) recorded
+        <code>rare_event_retention = 0.0</code>, was automatically <strong>rejected &amp; rolled back</strong>, preserving 100% recall.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Provenance Boundary &amp; #626 Audio Duplex</h2>
+        <span class="badge b-meas">MEASURED_RUNTIME</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Audio Duplex Method (96 frames)</th><th>AUROC</th><th>Echo Suppression</th><th>CPU / frame</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>CHIRAL_SECOND_ORDER_626</strong> (<code>Cov(Lz)+L¹/²</code>)</td><td><strong>1.000</strong></td><td><strong>27.712 dB</strong></td><td>~207 &mu;s</td></tr>
+          <tr><td><code>FIRST_ORDER_COVARIANCE_LMS</code></td><td>1.000</td><td>22.035 dB</td><td>~56 &mu;s</td></tr>
+          <tr><td><code>FFT_SPECTRAL_SUBTRACTION</code></td><td>1.000</td><td>19.805 dB</td><td>~28 &mu;s</td></tr>
+          <tr><td><code>ENERGY_VAD_ONLY</code></td><td>0.500</td><td>0.000 dB</td><td>~3 &mu;s</td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="font-size:0.8rem; margin-top:10px; margin-bottom:0;">
+        <strong>Provenance:</strong> <code>(A)</code> Whisper/say local CPU weights; <code>(B)</code> <code>AnthroposOrganism</code> &amp; <code>AdaptiveResolutionMemory</code>;
+        <code>(C)</code> #626 chiral duplex, T¹² session coordinate, MDL GATE; <code>(D)</code> zero-weight neural audio codec remains hypothetical.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    PROJECT VIVA (Hub #629) &middot; Open Live Voice in Kin at <code>http://127.0.0.1:8080/agents?tab=viva</code> &middot; Receipt: <code>holo/eml_native/viva/viva_receipt.json</code>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const PERMS = {
+    R: [[3,1,2,7,4,5,6,11,8,9,10,0], 1],
+    U: [[0,4,5,3,2,6,1,7,8,9,10,11], 2],
+    F: [[0,1,8,9,4,5,2,3,6,7,10,11], 3],
+  };
+  const INV = { R: "R_inv", R_inv: "R", U: "U_inv", U_inv: "U", F: "F_inv", F_inv: "F" };
+  function invPerm(p) { const out = new Array(p.length); p.forEach((t, i) => { out[t] = i; }); return out; }
+  const MOVES = {
+    R: PERMS.R, R_inv: [invPerm(PERMS.R[0]), -1],
+    U: PERMS.U, U_inv: [invPerm(PERMS.U[0]), -2],
+    F: PERMS.F, F_inv: [invPerm(PERMS.F[0]), -3],
+  };
+
+  const origin = Array.from({ length: 12 }, (_, i) => (i * 0.42) % (2 * Math.PI));
+  let phases = [...origin];
+  let word = [];
+
+  function stepMove(arr, mv) {
+    const [perm, twist] = MOVES[mv];
+    const delta = (2 * Math.PI * twist) / 64;
+    const nxt = new Array(12).fill(0);
+    perm.forEach((dst, i) => {
+      nxt[dst] = ((arr[i] + delta) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    });
+    return nxt;
+  }
+
+  function render() {
+    const svg = document.getElementById("torusSvg");
+    const cx = 140, cy = 120, r = 86;
+    let html = `<circle cx="${cx}" cy="${cy}" r="94" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>`;
+    html += `<ellipse cx="${cx}" cy="${cy}" rx="74" ry="38" fill="none" stroke="#0284c7" stroke-width="2" stroke-opacity="0.4" transform="rotate(${(phases[0]*180)/Math.PI},${cx},${cy})"/>`;
+    html += `<ellipse cx="${cx}" cy="${cy}" rx="74" ry="38" fill="none" stroke="#d97706" stroke-width="2" stroke-opacity="0.4" transform="rotate(${-(phases[1]*180)/Math.PI+60},${cx},${cy})"/>`;
+    phases.forEach((ph, i) => {
+      const a = (i / 12) * 2 * Math.PI - Math.PI / 2;
+      const x = cx + r * Math.cos(a + 0.16 * Math.sin(ph));
+      const y = cy + r * Math.sin(a + 0.16 * Math.sin(ph));
+      const hue = Math.round((ph / (2 * Math.PI)) * 320);
+      html += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="2 2"/>`;
+      html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="hsl(${hue}, 78%, 48%)" stroke="#0f172a" stroke-width="1"/>`;
+    });
+    html += `<circle cx="${cx}" cy="${cy}" r="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>`;
+    html += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">T¹²</text>`;
+    svg.innerHTML = html;
+
+    const rmse = Math.sqrt(phases.reduce((acc, v, i) => acc + (v - origin[i]) ** 2, 0) / 12);
+    document.getElementById("moveReadout").textContent =
+      `Word (${word.length}): ${word.length ? word.join(" · ") : "origin T¹²"} · RMSE vs origin: ${rmse.toFixed(6)} rad`;
+  }
+
+  document.querySelectorAll("button[data-mv]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mv = btn.getAttribute("data-mv");
+      phases = stepMove(phases, mv);
+      word.push(mv);
+      render();
+    });
+  });
+  document.getElementById("btnInvert").addEventListener("click", () => {
+    for (let i = word.length - 1; i >= 0; i--) {
+      phases = stepMove(phases, INV[word[i]]);
+    }
+    word = [];
+    render();
+  });
+  document.getElementById("btnReset").addEventListener("click", () => {
+    phases = [...origin];
+    word = [];
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

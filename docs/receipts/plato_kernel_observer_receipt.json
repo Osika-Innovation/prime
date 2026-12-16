@@ -1,0 +1,389 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "plato_kernel_observer_receipt/1.0",
+  "science": {
+    "abel_summation_bridge": {
+      "diag_1_3_27": {
+        "abel_identity_exact_lt_1e12": true,
+        "adaptive_stop_k": 4,
+        "coarse_limit_match": true,
+        "delta_k_torsion": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "det_limit_match": true,
+        "exact_p_primary_factor_recovery": true,
+        "large_lambda_coarse_limit_recovered": 2.0,
+        "max_abel_vs_snf_err": 4.9960036108132044e-15,
+        "per_scale": {
+          "0.25": {
+            "L_from_Abel_K_p": 0.31082468740494,
+            "L_from_SNF": 0.31082468740494,
+            "Z_from_Abel": 2.19852702330242,
+            "abs_err": 3.7192471324942744e-15,
+            "additive_defect_L_tilde": 0.80147297669758
+          },
+          "1.0": {
+            "L_from_Abel_K_p": 0.78353124202821,
+            "L_from_SNF": 0.78353124202821,
+            "Z_from_Abel": 1.37037037037037,
+            "abs_err": 4.440892098500626e-15,
+            "additive_defect_L_tilde": 1.62962962962963
+          },
+          "2.0": {
+            "L_from_Abel_K_p": 0.99201796656135,
+            "L_from_SNF": 0.99201796656135,
+            "Z_from_Abel": 1.11248285322359,
+            "abs_err": 4.9960036108132044e-15,
+            "additive_defect_L_tilde": 1.88751714677641
+          },
+          "6.0": {
+            "L_from_Abel_K_p": 1.09724148395669,
+            "L_from_SNF": 1.09724148395669,
+            "Z_from_Abel": 1.00137174469366,
+            "abs_err": 1.9984014443252818e-15,
+            "additive_defect_L_tilde": 1.99862825530634
+          }
+        },
+        "prime": 3,
+        "rank_q": 3,
+        "small_lambda_det_valuation_recovered": 3.999995,
+        "smith_factors": [
+          1,
+          3,
+          27
+        ],
+        "true_delta_k1": 2,
+        "true_det_vp": 4
+      },
+      "diag_1_9_9": {
+        "abel_identity_exact_lt_1e12": true,
+        "adaptive_stop_k": 3,
+        "coarse_limit_match": true,
+        "delta_k_torsion": [
+          2,
+          2,
+          0
+        ],
+        "det_limit_match": true,
+        "exact_p_primary_factor_recovery": true,
+        "large_lambda_coarse_limit_recovered": 2.0,
+        "max_abel_vs_snf_err": 4.6629367034256575e-15,
+        "per_scale": {
+          "0.25": {
+            "L_from_Abel_K_p": 0.33096053607735,
+            "L_from_SNF": 0.33096053607735,
+            "Z_from_Abel": 2.15470053837925,
+            "abs_err": 2.1094237467877974e-15,
+            "additive_defect_L_tilde": 0.84529946162075
+          },
+          "1.0": {
+            "L_from_Abel_K_p": 0.89794159320596,
+            "L_from_SNF": 0.89794159320596,
+            "Z_from_Abel": 1.22222222222222,
+            "abs_err": 1.6653345369377348e-15,
+            "additive_defect_L_tilde": 1.77777777777778
+          },
+          "2.0": {
+            "L_from_Abel_K_p": 1.07422083554395,
+            "L_from_SNF": 1.07422083554395,
+            "Z_from_Abel": 1.02469135802469,
+            "abs_err": 4.440892098500626e-16,
+            "additive_defect_L_tilde": 1.97530864197531
+          },
+          "6.0": {
+            "L_from_Abel_K_p": 1.09860852532234,
+            "L_from_SNF": 1.09860852532234,
+            "Z_from_Abel": 1.00000376335285,
+            "abs_err": 4.6629367034256575e-15,
+            "additive_defect_L_tilde": 1.99999623664715
+          }
+        },
+        "prime": 3,
+        "rank_q": 3,
+        "small_lambda_det_valuation_recovered": 3.999996,
+        "smith_factors": [
+          1,
+          9,
+          9
+        ],
+        "true_delta_k1": 2,
+        "true_det_vp": 4
+      },
+      "rect_rank2_nullity2": {
+        "abel_identity_exact_lt_1e12": true,
+        "adaptive_stop_k": 3,
+        "coarse_limit_match": true,
+        "delta_k_torsion": [
+          2,
+          1,
+          0
+        ],
+        "det_limit_match": true,
+        "exact_p_primary_factor_recovery": true,
+        "large_lambda_coarse_limit_recovered": 2.0,
+        "max_abel_vs_snf_err": 5.5067062021407764e-14,
+        "per_scale": {
+          "0.25": {
+            "L_from_Abel_K_p": 0.4025798084605,
+            "L_from_SNF": 0.4025798084605,
+            "Z_from_Abel": 1.33718595484122,
+            "abs_err": 4.440892098500626e-16,
+            "additive_defect_L_tilde": 0.66281404515878
+          },
+          "1.0": {
+            "L_from_Abel_K_p": 1.50407739677627,
+            "L_from_SNF": 1.50407739677627,
+            "Z_from_Abel": 0.44444444444444,
+            "abs_err": 4.218847493575595e-15,
+            "additive_defect_L_tilde": 1.55555555555556
+          },
+          "2.0": {
+            "L_from_Abel_K_p": 2.78501124223834,
+            "L_from_SNF": 2.78501124223834,
+            "Z_from_Abel": 0.12345679012346,
+            "abs_err": 1.7763568394002505e-15,
+            "additive_defect_L_tilde": 1.87654320987654
+          },
+          "6.0": {
+            "L_from_Abel_K_p": 7.28345011043488,
+            "L_from_SNF": 7.28345011043483,
+            "Z_from_Abel": 0.00137362378891,
+            "abs_err": 5.5067062021407764e-14,
+            "additive_defect_L_tilde": 1.99862637621109
+          }
+        },
+        "prime": 3,
+        "rank_q": 2,
+        "small_lambda_det_valuation_recovered": 2.999997,
+        "smith_factors": [
+          3,
+          9
+        ],
+        "true_delta_k1": 2,
+        "true_det_vp": 3
+      }
+    },
+    "architecture_bridge": {
+      "FONTAINE_DERIVATIVE": {
+        "correspondence": "Second-layer arithmetic height probes ramified & unit-congruence sensitivity beyond coarse p-adic valuation, but #612 reproduced specialized quadratic formulas rather than constructing A_inf/(xi^2).",
+        "status": "PARTIAL_WITH_PROVEN_GAP"
+      },
+      "INVISIBLE_THIRD": {
+        "correspondence": "Unprobed primes and archimedean height sit orthogonal to any fixed prime p's kernel tower; paired orthogonal probes resolve prime blind spots yet still require archimedean norm bounds.",
+        "status": "EXACT_MATHEMATICAL_ANALOGY"
+      },
+      "MOVING_OBSERVER": {
+        "correspondence": "Coarse-to-fine k=1->2->3... wakeup; Delta K_p(k) > nullity is exact torsion residual forcing aperture deepening, while Delta K_p(k*) == nullity is a sound stopping certificate.",
+        "status": "EXACT_CORRESPONDENCE_MOD_P_POW_K"
+      },
+      "SADL": {
+        "correspondence": "K_p(k) is localized torsion demand and Delta^2 K_p(k) measures layerwise bit-supply required modulo p^k before spending full integer SNF bit-ops.",
+        "status": "ENGINEERING_CORRESPONDENCE"
+      },
+      "SEMANTIC_GRAVITY": {
+        "correspondence": "Uncompressed high-torsion/ill-conditioned matrices exert high reconstruction precision cost unless lifted to exact modular/unimodular coordinates.",
+        "status": "CONCEPTUAL_ANALOGY"
+      },
+      "THOUGHT_ECONOMICS": {
+        "correspondence": "Online reward = accuracy - cost_weight * bit_ops prices each scale step (Kondo/Delight bit-gate), beating always-coarse on accuracy and always-SNF on compute utility.",
+        "status": "ENGINEERING_CORRESPONDENCE"
+      }
+    },
+    "bit_complexity_and_swell": {
+      "scrambled_6x6_torsion": {
+        "adaptive_stop_k": 4,
+        "bit_op_speedup": 5.6092,
+        "mod_pk_bit_ops": 10900,
+        "mod_pk_max_intermediate_bits": 7,
+        "recovered_p3_factors": [
+          1,
+          1,
+          3,
+          9,
+          27,
+          27
+        ],
+        "smith_factors": [
+          1,
+          1,
+          3,
+          9,
+          27,
+          27
+        ],
+        "snf_bit_ops": 61140,
+        "snf_max_intermediate_bits": 28
+      },
+      "scrambled_6x6_unimodular": {
+        "adaptive_stop_k": 1,
+        "bit_op_speedup": 66.6325,
+        "mod_pk_bit_ops": 468,
+        "mod_pk_max_intermediate_bits": 2,
+        "snf_bit_ops": 31184,
+        "snf_max_intermediate_bits": 21
+      },
+      "scrambled_pair_separation_per_bit_op": {
+        "K_3_at_k1_collides": true,
+        "adaptive_k2_bit_ops": 3738,
+        "distinguishability_per_bit_op_gain": 14.3307,
+        "full_snf_bit_ops": 53568,
+        "separated_at_k2": true
+      }
+    },
+    "epistemic_guardrails": {
+      "coherence_equals_truth": false,
+      "fontaine_612_reproduced_formulas_only": true,
+      "p_vs_np_claim": "NONE",
+      "schema_keyed_snf_excluded_from_autonomous_discovery": true,
+      "zero_gpu_workload": true
+    },
+    "fontaine_brutal_audit": {
+      "defects_caught_by_genuine_algebraic_check": {
+        "defect_1_unramified_unit_congruence_x10_p3": {
+          "legacy_612_missed_p3_entirely": true,
+          "test_element": "10 + 27*sqrt(5) at p=3 (v_3(x)=0, but 10 == 1 mod 3^2)",
+          "true_vp_partial_via_W2": 1
+        },
+        "defect_2_wild_ramification_sqrt2_at_p2": {
+          "abs_error_in_legacy_612": 0.69314718,
+          "defect_proven": true,
+          "legacy_612_d_v": -0.34657359,
+          "true_implicit_diff_d_v": -1.03972077
+        }
+      },
+      "genuine_truncated_algebraic_derivations": {
+        "all_joyal_leibniz_exact": true,
+        "ramified_implicit_diff_p2": {
+          "derived_d_v": -1.03972077,
+          "derived_vp_partial_sqrt_p": -1.5,
+          "minimal_poly": "X^2 - 2",
+          "p": 2,
+          "p_prime_t_valuation": 1.5,
+          "wild_ramification_p2": true
+        },
+        "ramified_implicit_diff_p3": {
+          "derived_d_v": -0.54930614,
+          "derived_vp_partial_sqrt_p": -0.5,
+          "minimal_poly": "X^2 - 3",
+          "p": 3,
+          "p_prime_t_valuation": 0.5,
+          "wild_ramification_p2": false
+        },
+        "unramified_W2_joyal_leibniz_checks": [
+          {
+            "a": 4,
+            "b": 7,
+            "exact_joyal_leibniz_holds": true,
+            "p": 3
+          },
+          {
+            "a": 3,
+            "b": 11,
+            "exact_joyal_leibniz_holds": true,
+            "p": 5
+          },
+          {
+            "a": 2,
+            "b": 19,
+            "exact_joyal_leibniz_holds": true,
+            "p": 7
+          }
+        ]
+      },
+      "honest_assessment": "PRIME #612's `fontaine_ainf_quadratic_observer` did NOT construct A_inf[1/p]/(xi^2), compatible p-power root towers O_{C_p}^flat, or explicit Witt lifts; it evaluated specialized closed-form Section 1.1 valuation formulas keyed by (v_p(x), Legendre(D,p)).",
+      "legacy_612_genuinely_constructs_ainf_mod_xi2": false,
+      "legacy_612_reproduces_specialized_valuation_formulas": true,
+      "remaining_gap_to_full_perfectoid_ainf": "Arbitrary algebraic points of degree >= 3 and deep wild ramification require full compatible p-power sequences (x, x^{1/p}, x^{1/p^2}, ...) in W(O_{C_p}^flat)/(xi^2), not merely W_2(Z_p) Fermat quotients or quadratic polynomial implicit differentiation.",
+      "schema": "prime.fontaine_ainf_audit/1.0"
+    },
+    "frozen_autonomous_discovery": {
+      "cleanliness": {
+        "class_name": "FrozenAdaptiveObserverLearner",
+        "clean_zero_domain_leaks": true,
+        "forbidden_domain_leaks": [],
+        "line_count": 146,
+        "source_sha256": "23ca5adfbed3c446ffe4e224e6d71a598c78b45e184872c5634954438c5fce99"
+      },
+      "held_out_benchmark": {
+        "arms": {
+          "ALWAYS_COARSE_K1": {
+            "accuracy": 0.5,
+            "arm": "ALWAYS_COARSE_K1",
+            "mean_bit_ops": 441.4,
+            "mean_utility": -0.764713
+          },
+          "ALWAYS_FULL_SNF": {
+            "accuracy": 1.0,
+            "arm": "ALWAYS_FULL_SNF",
+            "mean_bit_ops": 5000.35,
+            "mean_utility": 0.833322
+          },
+          "FIXED_DEEP_K3_P3": {
+            "accuracy": 0.75,
+            "arm": "FIXED_DEEP_K3_P3",
+            "mean_bit_ops": 1850.3,
+            "mean_utility": 0.063323
+          },
+          "PRIME_FROZEN_ADAPTIVE_LEARNER": {
+            "accuracy": 1.0,
+            "arm": "PRIME_FROZEN_ADAPTIVE_LEARNER",
+            "frozen": true,
+            "mean_bit_ops": 1853.14,
+            "mean_utility": 0.938229,
+            "q_states_learned": 24,
+            "snf_escalations": 0
+          }
+        },
+        "cost_weight": 0.05,
+        "learner_beats_all_static_on_utility": true,
+        "learner_beats_coarse_on_accuracy": true,
+        "learner_beats_snf_on_bit_ops": true,
+        "n_test_episodes": 80,
+        "n_train_episodes": 600,
+        "ood_unseen_prime_stress": {
+          "frozen_learner_pred": 0,
+          "note": "Honest negative boundary: frozen {p=3,p=5} observer fails silently on unprobed prime p=7.",
+          "ood_matrix": "scrambled_6x6_diag(1,1,1,1,1,7)",
+          "ood_unprobed_p7_missed": true,
+          "true_has_nontrivial_torsion": 1
+        }
+      },
+      "theseus_strict_free_will_abel_law": {
+        "discovered_and_promoted": true,
+        "discovery_engine": "prime.free_will:blind_exact_rational_polynomial_nnz4",
+        "frontier_tokens_charged": 0,
+        "origin_class": "AUTONOMOUS_BLIND_DISCOVERY",
+        "schema_key_hint_free": true,
+        "unseen_max_err": 4.444e-09
+      }
+    },
+    "insufficiency_controls": {
+      "I1_unprobed_prime_blind_spot": {
+        "collision_at_p3_k1": true,
+        "insufficiency_proven": true,
+        "resolved_at_p5_k2": true
+      },
+      "I2_coarse_depth1_blind_spot": {
+        "collision_at_p3_k1": true,
+        "insufficiency_proven": true,
+        "resolved_at_p3_k2": true
+      },
+      "I3_rank_deficiency_vs_deep_torsion": {
+        "collision_up_to_k3": true,
+        "insufficiency_proven": true,
+        "resolved_only_with_exact_rank_or_k9": true
+      },
+      "I4_archimedean_height_blind_spot": {
+        "K_p_zero_at_p2_and_p3": true,
+        "cond_2_float": 85526616097.5,
+        "insufficiency_proven": true
+      }
+    },
+    "schema": "prime.plato_kernel_observer/1.0"
+  },
+  "science_sha256": "5ea22470481976fd51a3def94e67155582cf9c0b77a496c181cf900d05d0e717"
+}

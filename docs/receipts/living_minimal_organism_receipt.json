@@ -1,0 +1,203 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "living_minimal_organism_receipt/1.0",
+  "science": {
+    "FW0_invertibility_and_branch_audit": {
+      "arctan_branch_jump_at_x_1p333_equals_minus_pi_err": 0.0,
+      "arctan_conjugacy_exact_inside_unit_ball_err": 0.0,
+      "certified_image_interval": [
+        -0.775224,
+        0.775224
+      ],
+      "certified_input_domain": [
+        -0.65,
+        0.65
+      ],
+      "current_clipping_floor_slope": 0.033296,
+      "global_R_conjugacy_false_across_poles": true,
+      "max_newton_roundtrip_err": 0.0,
+      "max_slope_on_domain": 1.730734,
+      "min_slope_on_domain": 1.0,
+      "positive_derivative_implies_surjectivity_onto_R": false,
+      "strictly_monotone_local_diffeomorphism": true,
+      "unclipped_pos_slope_finite_asymptote_demo": 1.748
+    },
+    "FW1_post_freeze_atanh_and_Q1_symbolic_ode": {
+      "baselines": {
+        "edmd_koopman6_err": 0.000126,
+        "fixed_symbolic_regression": {
+          "best_library_basis": "cubic: x + 0.5*x^3",
+          "test_horizon_err": 8.7e-05
+        },
+        "koopman_autoencoder_1712_1904": {
+          "encoder_decoder_recon_drift": 0.002554,
+          "test_horizon_err": 0.005215
+        },
+        "narx_poly5_err": 5.2e-05
+      },
+      "extracted_symbolic_ode": {
+        "certified": true,
+        "formula": "1/phi'(x) = 1.0001 - 0.9998*x^2",
+        "poly_coeffs": [
+          1.00005,
+          0.0,
+          -0.99978
+        ],
+        "power_k": 1,
+        "predicted_real_singularities": [
+          -1.0001,
+          1.0001
+        ],
+        "slope_rel_rmse": 2.8e-05
+      },
+      "organism_Q": 0.65001,
+      "organism_bank": "BANK_1_CERTIFIED",
+      "organism_test_horizon_err": 9.634e-07
+    },
+    "FW2_post_freeze_arcsin_and_Q1_symbolic_ode": {
+      "baselines": {
+        "edmd_koopman6_err": 0.000147,
+        "fixed_symbolic_regression": {
+          "best_library_basis": "cubic: x + 0.5*x^3",
+          "test_horizon_err": 0.007055
+        },
+        "koopman_autoencoder_1712_1904": {
+          "encoder_decoder_recon_drift": 0.017391,
+          "test_horizon_err": 0.005876
+        },
+        "narx_poly5_err": 9.5e-05
+      },
+      "extracted_symbolic_ode": {
+        "certified": true,
+        "formula": "1/phi'(x)^2 = 1.0001 - 0.9996*x^2",
+        "poly_coeffs": [
+          1.00014,
+          0.0,
+          -0.99956
+        ],
+        "power_k": 2,
+        "predicted_real_singularities": [
+          -1.0003,
+          1.0003
+        ],
+        "slope_rel_rmse": 7.5e-05
+      },
+      "organism_Q": 0.72001,
+      "organism_bank": "BANK_1_CERTIFIED",
+      "organism_test_horizon_err": 1.8649e-06
+    },
+    "FW3_Q2_projective_two_chart_atlas_across_poles": {
+      "atlas_test_horizon_err": 0.003303,
+      "bank": "BANK_1_CERTIFIED",
+      "baselines_across_poles": {
+        "koopman_autoencoder_err": 13.715224,
+        "narx_poly5_err": 1000000.9854
+      },
+      "discovered_circle_period": 3.142052,
+      "discovered_half_period_shift": 1.571026,
+      "error_reduction_vs_single_chart": 2004.8,
+      "period_error_vs_pi": 0.000459,
+      "single_chart_bank": "BANK_2_WALL",
+      "single_chart_test_err": 6.6230166622
+    },
+    "FW4_Q3_collective_two_organism_composition": {
+      "nested_1d_functional_composition": {
+        "bank": "BANK_1_CERTIFIED",
+        "collective_test_err": 0.0,
+        "collective_val_err": 1e-06,
+        "discovered_Q": 0.75,
+        "error_reduction_vs_best_solo": 21291.5,
+        "new_remap_steps_needed": 0,
+        "selected_composition_order": "B_then_A",
+        "solo_org_a_test_err": 0.012742,
+        "solo_org_b_test_err": 0.010036
+      },
+      "product_2d_collective": {
+        "bank": "BANK_1_CERTIFIED",
+        "collective_test_err": 8e-06,
+        "collective_val_err": 4e-06,
+        "discovered_Q": [
+          [
+            0.84805,
+            -0.52988
+          ],
+          [
+            0.52996,
+            0.84805
+          ]
+        ],
+        "error_reduction_vs_best_solo": 457.2,
+        "new_remap_steps_needed": 0,
+        "solo_org_a_test_err": 0.003569,
+        "solo_org_b_test_err": 0.009429
+      }
+    },
+    "FW5_Q4_vocabulary_enabled_harder_discovery": {
+      "chart_order_budget": 6,
+      "experienced_vocab_stage1_base": {
+        "bank": "BANK_1_CERTIFIED",
+        "test_err": 0.0010368367
+      },
+      "experienced_vocab_stage2_composed": {
+        "bank": "BANK_1_CERTIFIED",
+        "composed_test_err": 0.001379,
+        "direct_test_err": 0.0153812771,
+        "error_reduction_vs_naive": 11.16,
+        "mode": "VOCABULARY_COMPOSED_DISCOVERY",
+        "outer_symbolic_ode": {
+          "certified": false,
+          "formula": "1/phi'(x) = 0.9918 - 0.6572*x^2",
+          "poly_coeffs": [
+            0.99181,
+            0.0,
+            -0.65724
+          ],
+          "power_k": 1,
+          "predicted_real_singularities": [
+            -1.2284,
+            1.2284
+          ],
+          "slope_rel_rmse": 0.018553
+        }
+      },
+      "naive_empty_vocab": {
+        "bank": "BANK_2_WALL",
+        "test_err": 0.0153812771
+      }
+    },
+    "FW6_chaotic_logistic_honest_bank2_wall": {
+      "koopman_autoencoder_test_err": 0.340287,
+      "organism_bank": "BANK_2_WALL",
+      "organism_k_eff": 0.0,
+      "organism_test_err": 0.3734541388
+    },
+    "castle_retrospective_bridge_on_post_freeze_atanh": {
+      "exact_atanh_siblings_linked_zero_false_positives": true,
+      "matched_ids": [
+        "early_atanh_small",
+        "early_atanh_curved"
+      ],
+      "provenance_mutated_count": 0
+    },
+    "epistemic_guardrails": {
+      "arctan_conjugacy_global_across_poles": false,
+      "coherence_equals_truth": false,
+      "organism_replaces_high_dim_pde_koopman_ae": false,
+      "p_vs_np_claim": "NONE",
+      "positive_derivative_implies_surjectivity": false,
+      "zero_gpu_workload": true
+    },
+    "free_will_freeze_audit": {
+      "forbidden_tokens_found": [],
+      "living_organism_source_sha256": "3d24e37b04d52ce66faeadb2a0237319df58ea5c28353f7daa2f8b7907b286d4",
+      "source_lines_audited": 1003,
+      "zero_transcendental_or_domain_leaks": true
+    },
+    "koopman_references": {
+      "R524": "Lusch, Kutz & Brunton (arXiv:1712.09707) \u2014 Deep Koopman Autoencoder",
+      "R525": "Champion, Lusch, Kutz & Brunton (arXiv:1904.02107) \u2014 SINDy Autoencoder"
+    }
+  },
+  "science_sha256": "42d33df70a0d104d47bd193f8373ffa58fc1c077c65c00f7e4bdb408ce253306"
+}

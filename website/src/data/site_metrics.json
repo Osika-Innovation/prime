@@ -1,7 +1,8 @@
 {
-  "lean_module_count": 19,
+  "lean_module_count": 20,
   "lean_modules": [
     "BoundaryCaLaws.lean",
+    "ProjectAnthroposInvariants.lean",
     "ProjectPlatoFoundations.lean",
     "ProjectPlatoPhase10IcosianE8.lean",
     "ProjectPlatoPhase11Interstellar.lean",
@@ -21,8 +22,8 @@
     "ProjectPlatoPhase8MissingHandoff.lean",
     "ProjectPlatoPhase9Discoverability.lean"
   ],
-  "atlas_count": 8,
-  "monograph_page_count": 12,
+  "atlas_count": 13,
+  "monograph_page_count": 14,
   "p_vs_np_claim": "NONE",
   "coherence_equals_truth": false
 }

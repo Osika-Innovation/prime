@@ -1,0 +1,495 @@
+{
+  "dual_run_bit_identical": true,
+  "json_null_count": 0,
+  "schema": "biomimetic_organism_receipt/1.0",
+  "science": {
+    "epistemic_guardrails": {
+      "blind_expansion_improves_chaos_or_bad_init": false,
+      "bounded_logistic_gate_implies_bounded_dynamics": false,
+      "coherence_equals_truth": false,
+      "flat_schmidt_implies_perfect_tensor_or_rt": false,
+      "naive_diagonalization_works_on_non_normal_jordan": false,
+      "p_vs_np_claim": "NONE",
+      "zero_gpu_workload": true
+    },
+    "part_A_representational_morphogenesis": {
+      "case_1_optimization_failure_zero_expansion": {
+        "bank": "BANK_1_CERTIFIED",
+        "diagnosis": "OPTIMIZATION_FAILURE",
+        "dofs_added": 0,
+        "initial_val_err": 0.0094282252,
+        "recommended_action": "RESTART_OPTIMIZER_ZERO_EXPANSION",
+        "repaired_val_err": 5.2661e-06
+      },
+      "case_2_coordinate_singularity_multi_chart": {
+        "bank": "REQUIRES_MULTI_CHART_ATLAS",
+        "diagnosis": "COORDINATE_SINGULARITY",
+        "dofs_added": 1,
+        "excursion_ratio": 6.105,
+        "initial_val_err": 9.5039190753,
+        "recommended_action": "SPAWN_OVERLAPPING_PROJECTIVE_CHART_U_INF"
+      },
+      "case_3_insufficient_capacity_mdl_expansion": {
+        "bank": "BANK_1_CERTIFIED",
+        "diagnosis": "INSUFFICIENT_CAPACITY",
+        "dofs_added": 4,
+        "initial_val_err": 0.0016000858,
+        "mdl_cost_ledger": {
+          "added_dofs": 1,
+          "compute_overhead_ratio": 5.351,
+          "current_dim": 1,
+          "data_nats_saved": 199.4104,
+          "delta_parameters": 10,
+          "lm_step_flops_after": 20088,
+          "lm_step_flops_before": 3754,
+          "mdl_justifies_expansion": true,
+          "mdl_penalty_nats": 16.661,
+          "minimum_parameter_bits_added": 640,
+          "net_mdl_gain_nats": 182.7494,
+          "new_dim": 2
+        },
+        "recommended_action": "EXPAND_CHART_ORDER_OR_VOCAB_COMPOSITION",
+        "repaired_val_err": 4.54636e-05
+      },
+      "case_4_chaotic_obstruction_bank2_abstention": {
+        "bank": "BANK_2_WALL",
+        "diagnosis": "GENUINE_TOPOLOGICAL_OR_COMPLEXITY_OBSTRUCTION",
+        "dofs_added": 0,
+        "initial_val_err": 0.4087744402,
+        "negative_steps": 13,
+        "positive_steps": 13,
+        "recommended_action": "ABSTAIN_BANK_2_ZERO_EXPANSION"
+      },
+      "unguarded_expansion_on_chaos_harmful_ablation": {
+        "bank": "BANK_2_WALL",
+        "compute_overhead_ratio_wasted": 5.059,
+        "mdl_rejected_expansion": true,
+        "net_mdl_gain_nats": -6.8636,
+        "val_err_despite_extra_dofs": 0.304661637
+      }
+    },
+    "part_B_holographic_memory_and_appendix_A": {
+      "appendix_a_verification": {
+        "appendix_a_abelian_codes": {
+          "flat_non_perfect_product": {
+            "code_name": "qutrit_bell_product_non_perfect",
+            "code_size": 9,
+            "cuts": {
+              "01|23": {
+                "entropy_bits": 0.0,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": false,
+                "rank": 1
+              },
+              "02|13": {
+                "entropy_bits": 3.169925,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": true,
+                "rank": 9
+              },
+              "03|12": {
+                "entropy_bits": 3.169925,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": true,
+                "rank": 9
+              },
+              "0|123": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "1|023": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "2|013": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "3|012": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              }
+            },
+            "flat_schmidt_spectrum": true,
+            "formula_matches_svd_all_cuts": true,
+            "gaussian_cut_exact_1d": 3.169925,
+            "gaussian_cut_mc_1d": 3.1546,
+            "gaussian_cut_rel_err": 0.0048,
+            "is_perfect_tensor_mds_saturated": false,
+            "local_dim_q": 3,
+            "max_schmidt_spread": 0.0,
+            "n_legs": 4
+          },
+          "flat_non_perfect_repetition": {
+            "code_name": "qutrit_repetition_GHZ_non_perfect",
+            "code_size": 3,
+            "cuts": {
+              "01|23": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": false,
+                "rank": 3
+              },
+              "02|13": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": false,
+                "rank": 3
+              },
+              "03|12": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": false,
+                "rank": 3
+              },
+              "0|123": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "1|023": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "2|013": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "3|012": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              }
+            },
+            "flat_schmidt_spectrum": true,
+            "formula_matches_svd_all_cuts": true,
+            "gaussian_cut_exact_1d": 4.754888,
+            "gaussian_cut_mc_1d": 4.7319,
+            "gaussian_cut_rel_err": 0.0048,
+            "is_perfect_tensor_mds_saturated": false,
+            "local_dim_q": 3,
+            "max_schmidt_spread": 0.0,
+            "n_legs": 4
+          },
+          "non_abelian_skewed_control": {
+            "S0_hartley": 1.584963,
+            "S1_von_neumann": 1.15678,
+            "S2_renyi2": 0.888969,
+            "flat_schmidt_spectrum": false,
+            "strict_renyi_hierarchy_S0_gt_S1_gt_S2": true
+          },
+          "perfect_mds_4_qutrit": {
+            "code_name": "AME_4_3_MDS_perfect_tensor",
+            "code_size": 9,
+            "cuts": {
+              "01|23": {
+                "entropy_bits": 3.169925,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": true,
+                "rank": 9
+              },
+              "02|13": {
+                "entropy_bits": 3.169925,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": true,
+                "rank": 9
+              },
+              "03|12": {
+                "entropy_bits": 3.169925,
+                "max_possible_rank": 9,
+                "maximal_cut_saturated": true,
+                "rank": 9
+              },
+              "0|123": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "1|023": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "2|013": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              },
+              "3|012": {
+                "entropy_bits": 1.584963,
+                "max_possible_rank": 3,
+                "maximal_cut_saturated": true,
+                "rank": 3
+              }
+            },
+            "flat_schmidt_spectrum": true,
+            "formula_matches_svd_all_cuts": true,
+            "gaussian_cut_exact_1d": 6.33985,
+            "gaussian_cut_mc_1d": 6.3091,
+            "gaussian_cut_rel_err": 0.0048,
+            "is_perfect_tensor_mds_saturated": true,
+            "local_dim_q": 3,
+            "max_schmidt_spread": 0.0,
+            "n_legs": 4
+          }
+        },
+        "exact_conditions_for_perfect_tensor_and_rt": [
+          "1. Flat Schmidt spectrum (guaranteed for every abelian subgroup code C <= prod A_j by coset block uniformity).",
+          "2. Maximal cut saturation / MDS Singleton bound (d_min = n/2 + 1, so r(S) = q^min(|S|, n-|S|) on EVERY bipartition \u2014 fails for repetition/GHZ and product codes).",
+          "3. Isometric bulk-to-boundary greedy push-through on negatively-curved / non-overlapping minimal-cut tensor graphs for exact Ryu-Takayanagi area equality S(A) = |gamma_A| log q."
+        ],
+        "flat_schmidt_implies_perfect_tensor": false,
+        "flat_schmidt_implies_ryu_takayanagi": false
+      },
+      "spherical_12port_mds_12_6_7_q13": {
+        "encode_integer_ops": 72,
+        "erasure_recovery_curve": {
+          "erase_0_of_12": {
+            "exact_match": true,
+            "recoverable": true,
+            "surviving_ports": 12
+          },
+          "erase_3_of_12": {
+            "exact_match": true,
+            "recoverable": true,
+            "surviving_ports": 9
+          },
+          "erase_6_of_12": {
+            "exact_match": true,
+            "recoverable": true,
+            "surviving_ports": 6
+          },
+          "erase_7_of_12": {
+            "exact_match": false,
+            "recoverable": false,
+            "surviving_ports": 5
+          }
+        },
+        "moving_seam_aperture_5_singleton_wall": {
+          "aperture_ports": 5,
+          "full_sweep_preserved": false,
+          "orientations_recovered_exact": 0,
+          "seam_orientations_tested": 12
+        },
+        "moving_seam_aperture_6_exact": {
+          "aperture_ports": 6,
+          "full_sweep_preserved": true,
+          "orientations_recovered_exact": 12,
+          "seam_orientations_tested": 12
+        },
+        "pribram_holonomic_bridge": "Distributed MDS boundary code gives exact 50% hemisphere partial reconstruction + spectral phase superposition on S^2, while strictly respecting the Singleton cut-capacity wall at >=7 erasures.",
+        "storage_bytes_12_ports": 12,
+        "unknown_2port_corruption_recovery": {
+          "corrected": true,
+          "errors_detected": 2,
+          "exact_message_recovered": true
+        }
+      }
+    },
+    "part_C_toroidal_heart_and_appendix_B": {
+      "appendix_b_verification": {
+        "all_finite_n_bounds_satisfied": true,
+        "euler_product_and_barndorff_nielsen_mc": {
+          "u_0.5": {
+            "euler_abs_err": 3.4e-05,
+            "euler_product_5000": 0.682604,
+            "exact_fermi_dirac_tail": 0.3775,
+            "exact_pi_u_over_sinh": 0.682569,
+            "mc_characteristic_fn": 0.6767,
+            "mc_tail_pr_gt_u": 0.3757
+          },
+          "u_1.0": {
+            "euler_abs_err": 5.4e-05,
+            "euler_product_5000": 0.272083,
+            "exact_fermi_dirac_tail": 0.2689,
+            "exact_pi_u_over_sinh": 0.272029,
+            "mc_characteristic_fn": 0.2792,
+            "mc_tail_pr_gt_u": 0.2667
+          },
+          "u_2.0": {
+            "euler_abs_err": 1.9e-05,
+            "euler_product_5000": 0.023486,
+            "exact_fermi_dirac_tail": 0.1192,
+            "exact_pi_u_over_sinh": 0.023467,
+            "mc_characteristic_fn": 0.0404,
+            "mc_tail_pr_gt_u": 0.1259
+          }
+        },
+        "fermi_dirac_derivative_max_err": 0.0,
+        "rank1_finite_n_convergence": {
+          "z_+0.0": {
+            "exact_ln_1_plus_exp_mz": 0.693147,
+            "finite_n200_Mn_over_n": 0.678766,
+            "gap_nF_minus_Mn": 2.8762,
+            "upper_bound_2_ln_n1": 10.60661,
+            "within_theorem_bound": true
+          },
+          "z_+0.7": {
+            "exact_ln_1_plus_exp_mz": 0.403186,
+            "finite_n200_Mn_over_n": 0.389104,
+            "gap_nF_minus_Mn": 2.816478,
+            "upper_bound_2_ln_n1": 10.60661,
+            "within_theorem_bound": true
+          },
+          "z_+2.0": {
+            "exact_ln_1_plus_exp_mz": 0.126928,
+            "finite_n200_Mn_over_n": 0.114697,
+            "gap_nF_minus_Mn": 2.446277,
+            "upper_bound_2_ln_n1": 10.60661,
+            "within_theorem_bound": true
+          },
+          "z_-1.0": {
+            "exact_ln_1_plus_exp_mz": 1.313262,
+            "finite_n200_Mn_over_n": 1.29947,
+            "gap_nF_minus_Mn": 2.758342,
+            "upper_bound_2_ln_n1": 10.60661,
+            "within_theorem_bound": true
+          }
+        },
+        "rank1_unit_segment_exact_ln2": 0.693147,
+        "rank2_matroid_greedy_example_F": 2.8454
+      },
+      "bounded_gate_stability_audit": {
+        "bounded_logistic_gate_implies_bounded_dynamics": false,
+        "counterexample_alpha": 0.5,
+        "counterexample_exploded": true,
+        "counterexample_gate_bounds": [
+          0.0,
+          1.0
+        ],
+        "counterexample_lambda_max_W_sym": 1.6,
+        "counterexample_norm_after_30_steps": 7971208.76,
+        "stable_condition": "lambda_max(W_sym) < alpha AND ||(1 - alpha*g)I + g*W||_2 < 1 for all g in (0, g_max]",
+        "stable_final_norm": 0.0,
+        "stable_lyapunov_monotone_decay": true,
+        "stable_max_operator_norm_across_g": 0.970101
+      },
+      "heart_beats_all_non_oscillatory_schedulers": true,
+      "mse_reduction_vs_best_non_oscillatory": 15.21,
+      "oscillatory_vs_non_oscillatory_routing_benchmark": {
+        "non_oscillatory_round_robin": {
+          "mean_cosine_fidelity": 0.4225,
+          "min_region_cosine": 0.2433,
+          "semantic_mse": 0.29136,
+          "total_gate_budget": 81.0
+        },
+        "non_oscillatory_strain_greedy": {
+          "mean_cosine_fidelity": 0.3625,
+          "min_region_cosine": 0.1381,
+          "semantic_mse": 0.357009,
+          "total_gate_budget": 81.0
+        },
+        "static_dense_all_on": {
+          "mean_cosine_fidelity": 0.8036,
+          "min_region_cosine": 0.673,
+          "semantic_mse": 0.105293,
+          "total_gate_budget": 94.5
+        },
+        "toroidal_heart_regulator": {
+          "mean_cosine_fidelity": 0.9956,
+          "min_region_cosine": 0.9918,
+          "semantic_mse": 0.006921,
+          "total_gate_budget": 91.85
+        }
+      }
+    },
+    "part_D_platos_key_pretrained_ssm_intertwiner": {
+      "breakeven_inference_steps": 48,
+      "exact_intertwiner_err_RA_minus_AtR": 0.0,
+      "intertwiner_condition_number_kappa2": 1.0,
+      "lazy_blocks_selected_at_tol": 3,
+      "lazy_dim_selected": 6,
+      "lazy_recursive_expansion_curve": [
+        {
+          "active_dim": 2,
+          "active_torus_blocks": 1,
+          "impulse_rel_err": 0.31437562,
+          "speedup_vs_dense_step": 12.0,
+          "step_flops": 12
+        },
+        {
+          "active_dim": 4,
+          "active_torus_blocks": 2,
+          "impulse_rel_err": 0.03941271,
+          "speedup_vs_dense_step": 6.0,
+          "step_flops": 24
+        },
+        {
+          "active_dim": 6,
+          "active_torus_blocks": 3,
+          "impulse_rel_err": 0.00378723,
+          "speedup_vs_dense_step": 4.0,
+          "step_flops": 36
+        },
+        {
+          "active_dim": 8,
+          "active_torus_blocks": 4,
+          "impulse_rel_err": 0.0,
+          "speedup_vs_dense_step": 3.0,
+          "step_flops": 48
+        }
+      ],
+      "non_normal_jordan_wall_audit": {
+        "perturbed_jordan_cond_kappa2": 1000000.1,
+        "requires_orthogonal_schur_not_naive_diag": true
+      },
+      "one_time_transform_flops": 5120,
+      "parameter_bits_original": 5120,
+      "parameter_bits_toroidal_full": 2048,
+      "parameter_compression_ratio": 2.5,
+      "precision_guard_bits_needed": 0.0,
+      "pretrained_dim": 8
+    },
+    "part_E_unified_organism_5arm_summary": {
+      "fixed_dim_rnn": {
+        "adversarial_chaos_wasted_dofs": 0,
+        "capacity_shift_val_err": 0.0016000858,
+        "handles_pole_singularity": false,
+        "hemisphere_50pct_erasure_recovery": 0.0,
+        "phase_routing_cosine": 0.8036
+      },
+      "non_oscillatory_adaptive_scheduler": {
+        "adversarial_chaos_wasted_dofs": 6,
+        "capacity_shift_val_err": 4.54636e-05,
+        "handles_pole_singularity": false,
+        "hemisphere_50pct_erasure_recovery": 0.0,
+        "phase_routing_cosine": 0.3625
+      },
+      "ordinary_equilibrium_cadence": {
+        "adversarial_chaos_wasted_dofs": 0,
+        "capacity_shift_val_err": 0.0016000858,
+        "handles_pole_singularity": false,
+        "hemisphere_50pct_erasure_recovery": 0.0,
+        "phase_routing_cosine": 0.4225
+      },
+      "unified_biomimetic_prime_organism": {
+        "adversarial_chaos_wasted_dofs": 0,
+        "adversarial_opt_fail_wasted_dofs": 0,
+        "capacity_shift_val_err": 4.54636e-05,
+        "continual_task_a_retention_err": 0.005918,
+        "handles_pole_singularity_via_multi_chart": true,
+        "hemisphere_50pct_erasure_recovery": 1.0,
+        "phase_routing_cosine": 0.9956,
+        "unknown_2port_error_correction_exact": true
+      }
+    }
+  },
+  "science_sha256": "7b345800207a8415106c1b5b66cd4364f13e269f5512942ab01e78742acf4124"
+}

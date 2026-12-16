@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROJECT ANTHROPOS — The Computational Anatomy of PRIME (15-Plate Observatory)</title>
+  <link rel="icon" type="image/svg+xml" href="/prime/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #040710;
+      --bg-2: #0a1020;
+      --panel: #0c1324;
+      --card: rgba(14, 21, 40, 0.88);
+      --border: rgba(229, 185, 103, 0.25);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --gold: #e5b967;
+      --gold-hi: #fae2af;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --crimson: #fb7185;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 0%, rgba(167,139,250,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 50% at 85% 8%, rgba(56,189,248,0.10) 0%, transparent 55%),
+        radial-gradient(circle at 50% 40%, #091022 0%, var(--bg) 72%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.58;
+    }
+    .shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+    @media (max-width: 1060px) { .shell { grid-template-columns: 1fr; } .rail { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); } }
+    .rail {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 1.25rem 1rem 2rem;
+      background: rgba(6, 10, 20, 0.94);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .rail-brand {
+      font-family: var(--serif); font-size: 1.08rem; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--gold-hi); margin: 0 0 0.25rem;
+    }
+    .rail-sub { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .rail-links { display: flex; flex-direction: column; gap: 0.22rem; margin-bottom: 1rem; }
+    .rail-links a {
+      display: flex; align-items: baseline; gap: 0.45rem;
+      padding: 0.34rem 0.55rem; border-radius: 7px; text-decoration: none;
+      color: var(--muted); font-size: 0.79rem; border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .rail-links a:hover, .rail-links a.active {
+      color: var(--gold-hi); background: rgba(229,185,103,0.10); border-color: rgba(229,185,103,0.28);
+    }
+    .rail-links a span { font-family: var(--mono); font-size: 0.68rem; color: var(--cyan); min-width: 1.45rem; }
+    .main { padding: 1.8rem 2rem 5rem; max-width: 1180px; }
+    @media (max-width: 720px) { .main { padding: 1.2rem 1rem 4rem; } }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-bottom: 0.9rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.78rem;
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar a:hover { color: var(--cyan); text-decoration: underline; }
+    h1 {
+      font-family: var(--serif); font-size: clamp(2.05rem, 3.8vw, 3.15rem); line-height: 1.1; margin: 0.25rem 0 0.75rem;
+      background: linear-gradient(115deg, #f8fafc 8%, var(--gold-hi) 52%, var(--cyan) 80%, var(--violet) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede { max-width: 78ch; color: #cbd5e1; font-size: 1.03rem; margin: 0 0 1.4rem; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.75rem; margin: 1.1rem 0 2rem; }
+    .kpi {
+      background: linear-gradient(155deg, rgba(16,24,46,0.92), rgba(7,11,22,0.96));
+      border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 0.95rem;
+    }
+    .kpi .val { font-family: var(--mono); font-size: 1.22rem; font-weight: 700; color: var(--gold-hi); }
+    .kpi .lbl { font-size: 0.77rem; color: var(--muted); margin-top: 0.15rem; }
+    .plate {
+      background: linear-gradient(165deg, rgba(13,20,38,0.94), rgba(6,10,20,0.98));
+      border: 1px solid var(--border); border-radius: 18px; padding: 1.35rem 1.4rem;
+      margin: 0 0 1.75rem; box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+    }
+    .plate-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .plate-num { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+    .plate h2 { font-family: var(--serif); font-size: 1.42rem; color: #f8fafc; margin: 0.15rem 0 0.2rem; }
+    .plate-sub { font-size: 0.92rem; color: #cbd5e1; margin: 0 0 0.85rem; max-width: 82ch; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 0.67rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 0.18rem 0.5rem; border-radius: 6px;
+    }
+    .b-measured { background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.40); }
+    .b-proven { background: rgba(52,211,153,0.14); color: var(--emerald); border: 1px solid rgba(52,211,153,0.40); }
+    .b-concept { background: rgba(167,139,250,0.14); color: var(--violet); border: 1px solid rgba(167,139,250,0.40); }
+    .b-doc { background: rgba(229,185,103,0.14); color: var(--gold-hi); border: 1px solid rgba(229,185,103,0.40); }
+    .b-neg { background: rgba(251,113,133,0.14); color: var(--crimson); border: 1px solid rgba(251,113,133,0.40); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.85rem; }
+    .btn {
+      background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.30); color: var(--ink);
+      font-family: var(--mono); font-size: 0.74rem; padding: 0.38rem 0.72rem; border-radius: 8px; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.active { border-color: var(--gold); background: rgba(229,185,103,0.18); color: var(--gold-hi); }
+    .btn.crimson { border-color: rgba(251,113,133,0.55); color: #fda4af; }
+    label.ctrl { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+    input[type="range"] { accent-color: var(--gold); width: 112px; }
+    canvas.obs-canvas {
+      width: 100%; height: 340px; display: block; border-radius: 12px;
+      background: radial-gradient(circle at 50% 45%, #0d1730 0%, #040710 85%);
+      border: 1px solid var(--border-soft);
+    }
+    canvas.tall { height: 390px; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.85rem; }
+    .stat {
+      background: rgba(11,17,33,0.85); border: 1px solid var(--border-soft); border-radius: 9px;
+      padding: 0.5rem 0.72rem; font-family: var(--mono);
+    }
+    .stat span { display: block; font-size: 0.64rem; color: var(--muted); text-transform: uppercase; }
+    .stat strong { font-size: 0.94rem; color: #f8fafc; }
+    .provenance-bar {
+      margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(148,163,184,0.12);
+      font-family: var(--mono); font-size: 0.71rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .bio-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+    .bio-item {
+      text-align: left; background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 8px; padding: 0.45rem 0.6rem; color: var(--ink); font-size: 0.76rem; cursor: pointer;
+    }
+    .bio-item.active { border-color: var(--gold); background: rgba(229,185,103,0.15); color: var(--gold-hi); }
+    .detail-box {
+      background: rgba(6,10,20,0.86); border: 1px solid var(--border); border-radius: 11px;
+      padding: 0.85rem 1rem; font-size: 0.84rem;
+    }
+    .detail-box h4 { margin: 0 0 0.35rem; font-family: var(--serif); color: var(--gold-hi); font-size: 1rem; }
+    .theory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.65rem; }
+    .theory-card {
+      background: rgba(11,17,33,0.86); border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 0.72rem 0.85rem; font-size: 0.8rem;
+    }
+    .theory-card h4 { margin: 0.25rem 0; font-family: var(--serif); color: #f8fafc; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">PROJECT ANTHROPOS</div>
+    <div class="rail-sub">Computational Anatomy of PRIME · 15 Plates</div>
+    <div class="controls" style="margin-bottom:0.85rem;">
+      <button id="global-pause-btn" class="btn" type="button">Pause Motion</button>
+      <a class="btn" href="/prime/frontier/project-anthropos/" style="text-decoration:none;">Monograph &rarr;</a>
+    </div>
+    <nav class="rail-links" id="rail-nav">
+      <a href="#plate-01"><span>01</span> Complete Organism</a>
+      <a href="#plate-02"><span>02</span> 12-Port Observer Sphere</a>
+      <a href="#plate-03"><span>03</span> Toroidal Heart &amp; Seam</a>
+      <a href="#plate-04"><span>04</span> Heart–Brain Loop</a>
+      <a href="#plate-05"><span>05</span> Semantic Patch Cortex</a>
+      <a href="#plate-06"><span>06</span> Thought Trajectory</a>
+      <a href="#plate-07"><span>07</span> SSM Bank &amp; Plato's Key</a>
+      <a href="#plate-08"><span>08</span> Attention Stream</a>
+      <a href="#plate-09"><span>09</span> Sphere vs. Torus 5/7</a>
+      <a href="#plate-10"><span>10</span> Golden Winding &amp; Cat</a>
+      <a href="#plate-11"><span>11</span> Sleep Consolidation</a>
+      <a href="#plate-12"><span>12</span> Listening Voice Organism</a>
+      <a href="#plate-13"><span>13</span> Multiscale Rhythms</a>
+      <a href="#plate-14"><span>14</span> Resource Dashboard</a>
+      <a href="#plate-15"><span>15</span> Brain Theories Atlas</a>
+    </nav>
+    <div class="detail-box" style="font-size:0.74rem; line-height:1.45;">
+      <strong>Epistemic Contract</strong><br>
+      <code>p_vs_np_claim = NONE</code><br>
+      <code>coherence_equals_truth = false</code><br>
+      Receipts pinned to SHA-256 digests in <code>docs/receipts/anthropos_*.json</code>.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div><a href="/prime/">&larr; PRIME Home</a> &middot; <a href="/prime/frontier/project-anthropos/">Anthropos Monograph</a> &middot; <a href="/prime/atlases/index.html">All 9 Atlases</a></div>
+      <div><code>Pure-Init Lean 4: 9/9 Thms</code> &middot; <code>CPU Receipts Verified</code></div>
+    </div>
+
+    <div class="badges">
+      <span class="badge b-proven">PROVEN &middot; Lean 4 (T1&ndash;T9)</span>
+      <span class="badge b-measured">MEASURED &middot; 6-Arm CPU Lab</span>
+      <span class="badge b-doc">CLEAN-ROOM CADENCE AUDIT</span>
+    </div>
+    <h1>PROJECT ANTHROPOS<br>The Computational Anatomy of PRIME</h1>
+    <p class="lede">
+      From disembodied weights to a continuously operating artificial organism. Every plate below pairs esoteric geometric precision with verified code, pure-<code>Init</code> Lean 4 theorems, and reproducible CPU measurements &mdash; including explicit negative results where coherence deceives or equilibrium decay loses blackout phase.
+    </p>
+
+    <div class="hero-kpis">
+      <div class="kpi"><div class="val">1.555&times; vs 16.22&times;</div><div class="lbl">Patch updates as world grows 16&times; (<code>K=8&rarr;128</code>, Arm D vs Arm B)</div></div>
+      <div class="kpi"><div class="val">50/50 Caught</div><div class="lbl">Silent false equilibria blocked by <code>GATE</code> (ECE <code>0.50 &rarr; 0.025</code>)</div></div>
+      <div class="kpi"><div class="val">1.000 &middot; 5-Design</div><div class="lbl">12 icosahedral ports tight frame (vs <code>octa_6</code> rank 5/8)</div></div>
+      <div class="kpi"><div class="val">10.0 ms Barge-In</div><div class="lbl">Streaming voice interrupt + <code>1e-14</code> Plato's Key LTI match</div></div>
+    </div>
+
+    <!-- PLATE 01 -->
+    <section class="plate" id="plate-01">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 01 &middot; Biological-to-Computational Atlas</div>
+          <h2>The Complete Artificial Organism (12 Human Systems &rarr; 5 Minimal Organs)</h2>
+        </div>
+        <div class="badges"><span class="badge b-concept">CONCEPTUAL SYNTHESIS</span><span class="badge b-doc">prime/anthropos/core.py</span></div>
+      </div>
+      <p class="plate-sub">Select any of the 12 biological structures to inspect its computational problem, characteristic timescale, interfaces, and minimal mathematical abstraction inside PRIME's 5-organ organism.</p>
+      <div class="grid-2">
+        <div>
+          <div class="bio-list" id="bio-grid"></div>
+          <div id="bio-detail" class="detail-box" style="margin-top:0.75rem;"></div>
+        </div>
+        <canvas id="c-p01" class="obs-canvas tall"></canvas>
+      </div>
+      <div class="provenance-bar">
+        <span>Code: <code>prime/anthropos/core.py</code></span>
+        <span>Treatise: <code>docs/PROJECT_ANTHROPOS_TREATISE.md &sect;2</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 02 -->
+    <section class="plate" id="plate-02">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 02 &middot; Derived Boundary Geometry</div>
+          <h2>Twelve-Port Icosahedral Observer Sphere (Interactive 3D &amp; t-Design Audit)</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; geometry_lab.py</span><span class="badge b-proven">PROVEN &middot; T5 Sphere=12</span></div>
+      </div>
+      <p class="plate-sub">Drag or click ports to inject boundary pulses. Toggle port geometries below to inspect measured tight-frame condition number, spherical t-design degree, and 3D dipole+quadrupole rank.</p>
+      <div class="controls" id="p02-ctrls">
+        <button class="btn active" data-geom="icosahedron_12_12">Icosahedron (12)</button>
+        <button class="btn" data-geom="octahedron_6_6">Octahedron (6)</button>
+        <button class="btn" data-geom="cube_8_8">Cube (8)</button>
+        <button class="btn" data-geom="fibonacci_sphere_12">Fibonacci (12)</button>
+        <button class="btn" data-geom="equatorial_ring_12">Equatorial Ring (12)</button>
+        <button class="btn" data-geom="dodecahedron_20_20">Dodecahedron (20)</button>
+      </div>
+      <canvas id="c-p02" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p02-stats"></div>
+      <div class="provenance-bar">
+        <span>Receipt: <code>anthropos_geometry_receipt.json</code> (sha256 <code>4d611a54...</code>)</span>
+        <span>Lean 4: <code>T5b_sphere_has_twelve_defects</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 03 -->
+    <section class="plate" id="plate-03">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 03 &middot; Autonomic Wave Core</div>
+          <h2>Toroidal Heart: Counter-Rotating Fields (&psi;<sub>+</sub>, &psi;<sub>&minus;</sub>) &amp; Adaptive Seam</h2>
+        </div>
+        <div class="badges"><span class="badge b-proven">PROVEN &middot; T1 Zero-Work J</span><span class="badge b-measured">MEASURED &middot; ToroidalHeart</span></div>
+      </div>
+      <p class="plate-sub">Cyan (&psi;<sub>+</sub>) and violet (&psi;<sub>&minus;</sub>) waves counter-rotate on golden-angle oscillators coupled via passive skew-symmetric J = &minus;J<sup>T</sup> (zero net work). The gold moving seam opens strictly where boundary surprise or internal strain spikes.</p>
+      <div class="controls">
+        <label class="ctrl">Surprise Drive <input id="p03-surprise" type="range" min="0" max="100" value="35"></label>
+        <label class="ctrl">Coupling &kappa; <input id="p03-kappa" type="range" min="0" max="100" value="40"></label>
+        <label class="ctrl">Damping d<sub>h</sub> <input id="p03-damp" type="range" min="2" max="30" value="6"></label>
+        <button id="p03-pulse" class="btn">Inject Novelty Spike</button>
+      </div>
+      <canvas id="c-p03" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p03-stats"></div>
+      <div class="provenance-bar">
+        <span>Lean 4: <code>T1a_skew_symmetric_2d_zero_work</code>, <code>T3_coupled_heart_mind_small_gain_contraction</code></span>
+        <span>Code: <code>ToroidalHeart</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 04 -->
+    <section class="plate" id="plate-04">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 04 &middot; Coupled Autonomic-Cognitive Control</div>
+          <h2>Heart&ndash;Brain Communication Loop: Live Strain, Arousal &amp; Compute Allocation</h2>
+        </div>
+        <div class="badges"><span class="badge b-proven">PROVEN &middot; T3 Small-Gain</span><span class="badge b-measured">MEASURED &middot; exp8 (2,000 steps)</span></div>
+      </div>
+      <p class="plate-sub">Visualizes bidirectional traffic: afferent surprise/strain ascends to the Toroidal Heart; efferent arousal and phase-weighted vigilance govern active cortex patch allocation within certified small-gain bounds (<code>0.0088 &lt; 0.0213</code>).</p>
+      <div class="controls">
+        <button class="btn active" data-loop="routine">Routine Stream</button>
+        <button class="btn" data-loop="blackout">30% Sensory Blackout</button>
+        <button class="btn crimson" data-loop="reversal">Regime Reversal</button>
+      </div>
+      <canvas id="c-p04" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p04-stats"></div>
+      <div class="provenance-bar">
+        <span>Receipt: <code>exp8_prolonged_2000_step_stability</code> (<code>0</code> NaN, <code>q_mind = 0.644404</code>)</span>
+        <span>Honest note: Pure wave Arm C beats Arm D on blackout (<code>0.373</code> vs <code>0.480</code>)</span>
+      </div>
+    </section>
+
+    <!-- PLATE 05 -->
+    <section class="plate" id="plate-05">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 05 &middot; Semantic World Model &amp; GATE</div>
+          <h2>Semantic Cortex as Equilibrium Patches: Local Repair vs. False Equilibria</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; exp1 &amp; exp5</span><span class="badge b-proven">PROVEN &middot; T2, T4, T8</span></div>
+      </div>
+      <p class="plate-sub">Click patches on the ring-chord graph to inject localized novelty (rippling only to 1-hop overlap neighbors) or trigger a self-consistent adversarial sign-flip demonstrating why internal coherence <code>strain &rarr; 0</code> still requires <code>ExternalTruthGate</code>.</p>
+      <div class="controls">
+        <button id="p05-local" class="btn active" type="button">Inject Local Change (2 patches)</button>
+        <button id="p05-deceive" class="btn crimson" type="button">Inject False Equilibrium</button>
+        <button id="p05-reset" class="btn" type="button">Reset Cortex</button>
+      </div>
+      <canvas id="c-p05" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p05-stats"></div>
+      <div class="provenance-bar">
+        <span>Receipt: <code>exp5</code> (<code>50/50</code> caught, ECE <code>0.50 &rarr; 0.025</code>) &middot; <code>exp1</code> (<code>1.555&times;</code> vs <code>16.22&times;</code>)</span>
+        <span>Lean 4: <code>T4_coherence_not_equal_truth</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 06 -->
+    <section class="plate" id="plate-06">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 06 &middot; Mathematical Anatomy of Thought</div>
+          <h2>Thought as a Trajectory Through Latent State Space (With Ungrounded Imagination Audit)</h2>
+        </div>
+        <div class="badges"><span class="badge b-concept">ANATOMY OF THOUGHT</span><span class="badge b-neg">NEG-4 &middot; exp6 Honest Audit</span></div>
+      </div>
+      <p class="plate-sub">Separates persistent state (blue orbit), settling thought trajectory (gold), counterfactual imagination branches (violet), and GATE boundary fence. Toggle between aligned forward model and unaligned random weights (<code>exp6: -0.0843</code>).</p>
+      <div class="controls">
+        <button class="btn active" data-imag="aligned">Aligned Transition W (Grounded)</button>
+        <button class="btn crimson" data-imag="unaligned">Unaligned Random W (NEG-4)</button>
+      </div>
+      <canvas id="c-p06" class="obs-canvas"></canvas>
+      <div class="provenance-bar">
+        <span>Receipt: <code>exp6_counterfactual_planning</code> (greedy <code>0.36182</code> vs unaligned <code>0.44612</code>)</span>
+        <span>Treatise: <code>&sect;4.2 Mathematical Anatomy of Thought</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 07 -->
+    <section class="plate" id="plate-07">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 07 &middot; Oscillator Bank &amp; Spectral Equivalence</div>
+          <h2>Live SSM Oscillator Bank &amp; Plato's Key Modal Audit</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; voice_plato_lab.py</span><span class="badge b-proven">PROVEN &middot; T7 Similarity IO</span></div>
+      </div>
+      <p class="plate-sub">Inspect the 8 conjugate formant pairs (<code>N=16</code> states): phase wheels, damping envelopes, Hankel singular values, and exact similarity transform vs. balanced truncation vs. the nonlinear wall.</p>
+      <div class="controls">
+        <button class="btn active" data-plato="exact">Exact Similarity (N=16, err 1e-14)</button>
+        <button class="btn" data-plato="hankel8">Hankel Truncated (r=8, err 3.67e-5)</button>
+        <button class="btn" data-plato="hankel4">Hankel Truncated (r=4, err 0.103)</button>
+        <button class="btn crimson" data-plato="nonlinear">Nonlinear Gate Wall (rmse 0.186)</button>
+      </div>
+      <canvas id="c-p07" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p07-stats"></div>
+      <div class="provenance-bar">
+        <span>Receipt: <code>anthropos_plato_key_audio_receipt.json</code> (sha256 <code>b0412a4c...</code>)</span>
+        <span>Lean 4: <code>T7b_plato_key_similarity_io_equivalence</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 08 -->
+    <section class="plate" id="plate-08">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 08 &middot; Global Workspace &amp; Coherence Routing</div>
+          <h2>Emergence of a Coherent Attention Stream from Parallel Unconscious Processes</h2>
+        </div>
+        <div class="badges"><span class="badge b-concept">GWT &times; CTC &times; MOVING SEAM</span><span class="badge b-measured">MEASURED &middot; 79.4% Duty at K=16</span></div>
+      </div>
+      <p class="plate-sub">Twelve background oscillator/patch streams run continuously in parallel (bottom). Only events crossing MovingSeam vigilance + Čech cocycle disagreement ignite into the sequential attention stream (gold ribbon above).</p>
+      <div class="controls">
+        <label class="ctrl">Vigilance Threshold &tau;<sub>v</sub> <input id="p08-vig" type="range" min="15" max="90" value="48"></label>
+      </div>
+      <canvas id="c-p08" class="obs-canvas"></canvas>
+      <div class="provenance-bar">
+        <span>Architecture: <code>MovingSeamGate</code> + <code>TopologicalObserver Layer 3</code></span>
+        <span>Attention = selective coupling bottleneck, not dense K&times;K attention</span>
+      </div>
+    </section>
+
+    <!-- PLATE 09 -->
+    <section class="plate" id="plate-09">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 09 &middot; Topological Defect Calculus</div>
+          <h2>Spherical Goldberg Pentagons (12 Fixed) vs. Toroidal Hex Lattice (Mobile 5/7 Pairs)</h2>
+        </div>
+        <div class="badges"><span class="badge b-proven">PROVEN &middot; T5a&ndash;T5c</span><span class="badge b-measured">MEASURED &middot; tiling_euler_defects</span></div>
+      </div>
+      <p class="plate-sub">Left: spherical topology (&chi;=2) forces sum of curvature defects = 12 (12 pentagons). Right: toroidal topology (&chi;=0) forces sum = 0, so Stone&ndash;Wales defects nucleate and glide as zero-charge 5/7 dipoles. Click the torus grid to nucleate a 5/7 dipole.</p>
+      <div class="controls">
+        <button id="p09-nucleate" class="btn" type="button">Nucleate 5/7 Dipole</button>
+        <button id="p09-clear" class="btn" type="button">Reset Lattice</button>
+      </div>
+      <canvas id="c-p09" class="obs-canvas"></canvas>
+      <div class="provenance-bar">
+        <span>Lean 4: <code>T5b_sphere_has_twelve_defects</code> (=12), <code>T5c_torus_has_zero_net_defect</code> (=0)</span>
+        <span>Receipt: <code>GP(1..4,0)</code> &amp; <code>T2 4x4..8x8</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 10 -->
+    <section class="plate" id="plate-10">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 10 &middot; Irrational Winding &amp; Reciprocal Hyperbolicity</div>
+          <h2>Golden-Ratio Winding &amp; Arnold Cat Reciprocal Involution Laboratory</h2>
+        </div>
+        <div class="badges"><span class="badge b-proven">PROVEN &middot; T6 Arnold Cat</span><span class="badge b-measured">MEASURED &middot; winding_and_cat</span></div>
+      </div>
+      <p class="plate-sub">Compare quasi-periodic torus winding under &phi;<sup>&minus;1</sup> vs rational slopes (left), and step the discrete Arnold Cat map A and its exact reciprocal involution J A J = A<sup>&minus;1</sup> on (Z/NZ)<sup>2</sup> (right).</p>
+      <div class="controls">
+        <button class="btn active" data-wind="phi">&phi;<sup>&minus;1</sup> (cond 1.66)</button>
+        <button class="btn" data-wind="fib">13/21 Fibonacci</button>
+        <button class="btn" data-wind="rat">1/3 Rational (singular)</button>
+        <button id="p10-step" class="btn" type="button">Step Cat A</button>
+        <button id="p10-inv" class="btn" type="button">Apply J A J</button>
+      </div>
+      <canvas id="c-p10" class="obs-canvas"></canvas>
+      <div class="provenance-bar">
+        <span>Lean 4: <code>T6_arnold_cat_unimodular_and_involution</code> (det=1, J&sup2;=I, JAJ=A<sup>&minus;1</sup>)</span>
+        <span>Honest caveat: Finite-T DFT grid has cond=1.0; &phi;<sup>&minus;1</sup> avoids rational lock for open horizons</span>
+      </div>
+    </section>
+
+    <!-- PLATE 11 -->
+    <section class="plate" id="plate-11">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 11 &middot; Offline Grounded Consolidation</div>
+          <h2>Sleep, Grounded Replay &amp; Synaptic Consolidation</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; exp4 &amp; exp7</span><span class="badge b-doc">Feynman Gate Replay</span></div>
+      </div>
+      <p class="plate-sub">Toggle Wake, NREM Grounded Replay, and Synaptic Renormalization. Only GATE-verified episodic records replay into slow cortex weights (`+0.0146` recovery vs `0.0` ungrounded), preventing nightmare drift.</p>
+      <div class="controls">
+        <button class="btn active" data-sleep="wake">Wake (Episodic Capture)</button>
+        <button class="btn" data-sleep="nrem">NREM Grounded SWR Replay</button>
+        <button class="btn" data-sleep="downscale">Unverified Downscaling</button>
+      </div>
+      <canvas id="c-p11" class="obs-canvas"></canvas>
+      <div class="provenance-bar">
+        <span>Receipt: <code>exp4_and_7_memory_and_sleep</code> (<code>0.28941 &rarr; 0.27481</code> after sleep)</span>
+        <span>Rule: Never train slow weights on unverified hallucinated dreams</span>
+      </div>
+    </section>
+
+    <!-- PLATE 12 -->
+    <section class="plate" id="plate-12">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 12 &middot; Flagship Spoken Embodiment</div>
+          <h2>Continuously Listening, Interruptible Voice Organism (10 ms / 40 ms)</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; 10.0 ms Barge-In</span><span class="badge b-doc">177.13 dB Echo Subtraction</span></div>
+      </div>
+      <p class="plate-sub">Visualizes live 16 kHz audio entering 12 log-mel ports, chiral self-echo cancellation while speaking, semantic patch repair, and sub-40 ms barge-in interruption preserving persistent belief state. Click <strong>Trigger Barge-In</strong> mid-speech.</p>
+      <div class="controls">
+        <button id="p12-barge" class="btn crimson" type="button">Trigger Barge-In Speech</button>
+        <button id="p12-speak" class="btn active" type="button">Organism Speaking Mode</button>
+      </div>
+      <canvas id="c-p12" class="obs-canvas"></canvas>
+      <div class="stats-row" id="p12-stats"></div>
+      <div class="provenance-bar">
+        <span>Receipt: <code>streaming_voice_embodiment</code> (10.0 ms detect, 177.13 dB echo cancel)</span>
+        <span>Clear Split: External Codec (Mimi/Moshi) vs PRIME Continuity/Seam/GATE</span>
+      </div>
+    </section>
+
+    <!-- PLATE 13 -->
+    <section class="plate" id="plate-13">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 13 &middot; Temporal Architecture</div>
+          <h2>Multiscale Timeline of Biological &amp; Computational Rhythms (100 &mu;s &rarr; Days)</h2>
+        </div>
+        <div class="badges"><span class="badge b-doc">Three Shells &times; Four Clocks</span><span class="badge b-concept">TIMESCALE ATLAS</span></div>
+      </div>
+      <p class="plate-sub">Click any band across 9 orders of magnitude in time to compare human neurobiology against PRIME's Three Shells and Cadence's three state lifetimes.</p>
+      <canvas id="c-p13" class="obs-canvas"></canvas>
+      <div id="p13-detail" class="detail-box" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <!-- PLATE 14 -->
+    <section class="plate" id="plate-14">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 14 &middot; Reproducible CPU Laboratory Telemetry</div>
+          <h2>Live Energy &amp; Computational-Resource Dashboard (Measured Arms A&ndash;F)</h2>
+        </div>
+        <div class="badges"><span class="badge b-measured">MEASURED &middot; 5 Held-Out Seeds</span><span class="badge b-neg">Includes NEG-1..4</span></div>
+      </div>
+      <p class="plate-sub">All charts below render directly from the frozen JSON receipt (<code>anthropos_benchmark_receipt.json</code>). Switch views between Change-Proportional Scaling (<code>K=8..128</code>), Blackout vs Overall RMSE, and False-Equilibrium Calibration.</p>
+      <div class="controls" id="p14-ctrls">
+        <button class="btn active" data-dash="scaling">exp1: Update Scaling (K=8..128)</button>
+        <button class="btn" data-dash="rmse">exp2/3: Overall vs Blackout RMSE</button>
+        <button class="btn" data-dash="cpu">exp2/3: CPU ms/step &amp; Awake Duty</button>
+        <button class="btn" data-dash="gate">exp5: False-Eq Rate &amp; ECE</button>
+      </div>
+      <canvas id="c-p14" class="obs-canvas tall"></canvas>
+      <div class="provenance-bar">
+        <span>Receipt SHA-256: <code>53ce923d499a0208823654b0d778c57abab45b8376bd7fa499e43cd174080df3</code></span>
+        <span>Reproduce: <code>python3 -W error -m prime.anthropos.bench_laboratory</code></span>
+      </div>
+    </section>
+
+    <!-- PLATE 15 -->
+    <section class="plate" id="plate-15">
+      <div class="plate-head">
+        <div>
+          <div class="plate-num">Plate 15 &middot; Epistemic Atlas of Cognition</div>
+          <h2>Comparative Atlas of 12 Competing Brain Theories &amp; Engineering Implications</h2>
+        </div>
+        <div class="badges"><span class="badge b-doc">EPISTEMIC HYGIENE</span><span class="badge b-concept">12 STEELMANNED THEORIES</span></div>
+      </div>
+      <p class="plate-sub">Filter theories by epistemic tier. Speculative physics is cleanly separated from established biology and engineering mechanisms tested in PRIME.</p>
+      <div class="controls" id="p15-ctrls">
+        <button class="btn active" data-tier="ALL">All 12 Theories</button>
+        <button class="btn" data-tier="ESTABLISHED_BIOLOGY">Established Biology</button>
+        <button class="btn" data-tier="DISPUTED_INTERPRETATION">Disputed Interpretation</button>
+        <button class="btn" data-tier="SPECULATIVE_PHYSICS">Speculative Physics</button>
+        <button class="btn" data-tier="ENGINEERING_MECHANISM">PRIME Engineering</button>
+      </div>
+      <div class="theory-grid" id="p15-grid"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // Frozen Measured Receipt Data (Direct from docs/receipts/anthropos_*.json)
+  // =========================================================================
+  const GEOM_DATA = {
+    "icosahedron_12_12": { n_ports: 12, frame_cond: 1.0, obs_rank_of_8: 8, obs_cond: 1.8257, t_design_order: 5, min_sep_deg: 63.43, covering_radius_deg: 36.31 },
+    "octahedron_6_6": { n_ports: 6, frame_cond: 1.0, obs_rank_of_8: 5, obs_cond: 1e12, t_design_order: 3, min_sep_deg: 90.0, covering_radius_deg: 52.77 },
+    "cube_8_8": { n_ports: 8, frame_cond: 1.0, obs_rank_of_8: 6, obs_cond: 1e12, t_design_order: 3, min_sep_deg: 70.53, covering_radius_deg: 50.79 },
+    "fibonacci_sphere_12": { n_ports: 12, frame_cond: 1.0644, obs_rank_of_8: 8, obs_cond: 2.1992, t_design_order: 0, min_sep_deg: 52.92, covering_radius_deg: 41.23 },
+    "equatorial_ring_12": { n_ports: 12, frame_cond: 1e12, obs_rank_of_8: 5, obs_cond: 1e12, t_design_order: 1, min_sep_deg: 30.0, covering_radius_deg: 85.12 },
+    "dodecahedron_20_20": { n_ports: 20, frame_cond: 1.0, obs_rank_of_8: 8, obs_cond: 1.8257, t_design_order: 5, min_sep_deg: 41.81, covering_radius_deg: 34.99 }
+  };
+
+  const BENCH_DATA = {
+    exp1: {
+      Ks: [8, 16, 32, 64, 128],
+      A_conventional_ssm: [32.0, 64.0, 128.0, 256.0, 512.0],
+      B_cadence_equilibrium: [80.52, 167.12, 335.68, 656.0, 1306.24],
+      D_anthropos_heart_mind: [60.86, 65.21, 69.42, 77.07, 94.66],
+      E_conventional_scheduler: [80.52, 156.875, 179.245, 161.365, 187.545]
+    },
+    arms: [
+      { id: "A · Conv SSM", overall: 0.27753, blackout: 0.40006, cpu: 0.0548, awake: 1.000 },
+      { id: "B · Cadence Eq", overall: 0.23888, blackout: 0.46234, cpu: 6.3553, awake: 1.000 },
+      { id: "C · Dual Torus", overall: 0.24890, blackout: 0.37298, cpu: 0.0725, awake: 1.000 },
+      { id: "D · Anthropos", overall: 0.24796, blackout: 0.48020, cpu: 5.1489, awake: 0.794 },
+      { id: "E · EMA Sched", overall: 0.24439, blackout: 0.47317, cpu: 4.7303, awake: 0.814 },
+      { id: "F1 · Octa-6", overall: 0.24855, blackout: 0.48127, cpu: 4.9554, awake: 0.793 },
+      { id: "F2 · Rand Mask", overall: 0.24067, blackout: 0.45959, cpu: 4.9568, awake: 0.250 }
+    ],
+    exp5: { false_eq_nogate: 0.50, false_eq_gate: 0.00, ece_nogate: 0.50, ece_gate: 0.025 }
+  };
+
+  const PLATO_MODES = {
+    exact: { label: "Exact Similarity (N=16)", params: 97, err: 1e-14, bound: 0.0, freqs: [280, 725, 1170, 1615, 2060, 2505, 2950, 3400], radii: [0.96, 0.934, 0.909, 0.883, 0.857, 0.831, 0.806, 0.78] },
+    hankel8: { label: "Hankel Truncated (r=8)", params: 81, err: 3.668e-5, bound: 5.149e-4, freqs: [280, 725, 1170, 1615], radii: [0.96, 0.934, 0.909, 0.883] },
+    hankel4: { label: "Hankel Truncated (r=4)", params: 25, err: 0.10302, bound: 0.42172, freqs: [280, 725], radii: [0.96, 0.934] },
+    nonlinear: { label: "Nonlinear Gated Wall", params: 289, err: 0.185689, bound: NaN, freqs: [280, 725, 1170, 1615, 2060, 2505, 2950, 3400], radii: [0.96, 0.934, 0.909, 0.883, 0.857, 0.831, 0.806, 0.78] }
+  };
+
+  // =========================================================================
+  // Shared Canvas HiDPI & Animation State
+  // =========================================================================
+  let paused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pauseBtn = document.getElementById("global-pause-btn");
+  function syncPauseBtn() { pauseBtn.textContent = paused ? "Resume Motion" : "Pause Motion"; }
+  syncPauseBtn();
+  pauseBtn.addEventListener("click", () => { paused = !paused; syncPauseBtn(); });
+
+  function prepCanvas(id) {
+    const c = document.getElementById(id);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const rect = c.getBoundingClientRect();
+    const w = Math.max(320, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height));
+    if (c.width !== w * dpr || c.height !== h * dpr) {
+      c.width = w * dpr;
+      c.height = h * dpr;
+    }
+    const ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // PLATE 01: 12 Biological Structures -> 5 Computational Organs
+  // =========================================================================
+  const BIO_SYSTEMS = [
+    { name: "1. Heart & ICNS", timescale: "0.2–1.5 s", organ: "ToroidalHeart", problem: "Autonomous temporal continuity & metabolic pacing without cortical micromanagement.", math: "Counter-rotating (psi_+, psi_-) with passive skew J = -J^T (T1) & ISS damping d_h." },
+    { name: "2. Vagus Nerve & ANS", timescale: "10 ms–10 s", organ: "ToroidalHeart + Interoception", problem: "Low-bandwidth bidirectional status (~80% afferent) regulating readiness vs rest.", math: "Scalar arousal + surprise log-ratio + want shortfall." },
+    { name: "3. Brainstem & RAS", timescale: "1–50 ms / min", organ: "Arousal + Tier-3 Interlocks", problem: "Global state switches (sleep/routine/aroused) & inviolable reflex limits.", math: "Threshold gate routine/aroused + non-overridable hardware safety bounds." },
+    { name: "4. Thalamus & Loops", timescale: "5–40 ms", organ: "MovingSeamGate", problem: "Dynamic routing & attentional spotlight without dense all-to-all compute.", math: "Vigilance-gated active subset A_t with O(c(D+1)) work bound (T8)." },
+    { name: "5. Cerebral Cortex", timescale: "20–200 ms / hrs", organ: "EquilibriumSemanticCortex", problem: "Parallel constraint satisfaction over world beliefs via reciprocal local repair.", math: "Contractive patch relaxation q_m < 1 (T2) + slow 2-phase learning." },
+    { name: "6. Hippocampus & Grid", timescale: "100–250 ms", organ: "Episodic Store + RNS", problem: "Rapid one-shot binding without overwriting slow cortex + modular spatial index.", math: "Surprise-weighted episodic records + multi-modulus toroidal RNS codes." },
+    { name: "7. Basal Ganglia", timescale: "50–500 ms", organ: "Actor-Critic & SADL", problem: "Action disinhibition & delayed credit assignment.", math: "Centred 3-factor TD dopamine error + SADL demand-supply monitor." },
+    { name: "8. Cerebellum", timescale: "5–50 ms", organ: "Forward Model & Echo Canceller", problem: "Fast feedforward sensory prediction canceling self-generated motion/voice echo.", math: "F_phi predictor + chiral self-echo subtraction (177.13 dB)." },
+    { name: "9. Glia & Neuromodulators", timescale: "sec–hours", organ: "Myelination Shield & Pruning", problem: "Protect consolidated knowledge and broadcast global plasticity gain.", math: "Shield 1/(1 + lambda * I_p) + dormant synapse pruning." },
+    { name: "10. Sensory & Motor NS", timescale: "1–20 ms", organ: "TwelvePortObserver", problem: "Band-limited isotropic transduction at body boundary.", math: "12-port icosahedral tight frame (cond=1.0, 5-design) + log-mel filterbank." },
+    { name: "11. Sleep & Consolidation", timescale: "min–hours", organ: "sleep_consolidate()", problem: "Transfer verified episodes to cortex while preventing nightmare drift.", math: "Replay GATE-verified records only; downscale unverified traces." },
+    { name: "12. Interoception & Allostasis", timescale: "100 ms–hrs", organ: "Small-Gain & ExternalTruthGate", problem: "Anticipate failure margins before breakdown; separate internal coherence from truth.", math: "gamma_hm*gamma_mh < (1-d_h)(1-q_m) (T3) & ExternalTruthGate (T4)." }
+  ];
+  let selBio = 0;
+  const bioGrid = document.getElementById("bio-grid");
+  const bioDetail = document.getElementById("bio-detail");
+  function renderBioUI() {
+    bioGrid.innerHTML = "";
+    BIO_SYSTEMS.forEach((b, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bio-item" + (idx === selBio ? " active" : "");
+      btn.textContent = b.name;
+      btn.addEventListener("click", () => { selBio = idx; renderBioUI(); });
+      bioGrid.appendChild(btn);
+    });
+    const cur = BIO_SYSTEMS[selBio];
+    bioDetail.innerHTML = `<h4>${cur.name} &rarr; <code>${cur.organ}</code></h4>
+      <div><strong>Timescale:</strong> <code>${cur.timescale}</code></div>
+      <div style="margin-top:0.25rem;"><strong>Problem:</strong> ${cur.problem}</div>
+      <div style="margin-top:0.25rem;"><strong>Minimal Math:</strong> ${cur.math}</div>`;
+  }
+  renderBioUI();
+
+  function drawPlate01(t) {
+    const { ctx, w, h } = prepCanvas("c-p01");
+    ctx.clearRect(0, 0, w, h);
+    const cur = BIO_SYSTEMS[selBio];
+    const organs = [
+      { label: "TwelvePortObserver", sub: "Boundary S^2 (12 ports)", y: 0.16, col: "#38bdf8", key: "TwelvePortObserver" },
+      { label: "ToroidalHeart", sub: "Oscillatory Clock & Arousal", y: 0.34, col: "#a78bfa", key: "ToroidalHeart" },
+      { label: "MovingSeamGate", sub: "Thalamic Selective Spotlight", y: 0.52, col: "#e5b967", key: "MovingSeamGate" },
+      { label: "EquilibriumSemanticCortex", sub: "Contractive Patches + Sleep", y: 0.70, col: "#34d399", key: "EquilibriumSemanticCortex" },
+      { label: "ExternalTruthGate", sub: "Non-Circular Verifier (T4)", y: 0.88, col: "#fb7185", key: "ExternalTruthGate" }
+    ];
+    // Sacred anatomical vitruvian mandala on left
+    const cx = w * 0.25, cy = h * 0.50, r = Math.min(w * 0.18, h * 0.36);
+    ctx.strokeStyle = "rgba(229,185,103,0.35)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeRect(cx - r * 0.78, cy - r * 0.78, r * 1.56, r * 1.56);
+    // Heart & brain glow
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+    ctx.fillStyle = `rgba(167,139,250,${0.25 + 0.25 * pulse})`;
+    ctx.beginPath(); ctx.arc(cx, cy - r * 0.45, r * 0.24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(229,185,103,${0.28 + 0.35 * pulse})`;
+    ctx.beginPath(); ctx.arc(cx, cy + r * 0.02, r * 0.18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(56,189,248,0.45)";
+    ctx.beginPath(); ctx.moveTo(cx, cy - r * 0.25); ctx.lineTo(cx, cy + r * 0.55); ctx.stroke();
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "11px monospace"; ctx.textAlign = "center";
+    ctx.fillText("BIOLOGICAL ANATOMY", cx, h - 14);
+
+    // Computational organs on right
+    const rx = w * 0.68, bw = Math.min(230, w * 0.42), bh = 44;
+    organs.forEach((o, idx) => {
+      const oy = h * o.y;
+      const isMatch = cur.organ.includes(o.key) || (selBio === 5 && idx === 3) || (selBio === 6 && idx === 3) || (selBio === 7 && idx === 0) || (selBio === 8 && idx === 3) || (selBio === 10 && idx === 3);
+      ctx.fillStyle = isMatch ? "rgba(229,185,103,0.18)" : "rgba(15,23,42,0.85)";
+      ctx.strokeStyle = isMatch ? "#e5b967" : o.col;
+      ctx.lineWidth = isMatch ? 2.2 : 1.1;
+      ctx.beginPath(); ctx.roundRect(rx - bw / 2, oy - bh / 2, bw, bh, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+      ctx.fillText(o.label, rx, oy - 3);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10.5px sans-serif";
+      ctx.fillText(o.sub, rx, oy + 13);
+
+      // Connection arc from anatomical center
+      ctx.strokeStyle = isMatch ? "rgba(229,185,103,0.85)" : "rgba(148,163,184,0.18)";
+      ctx.lineWidth = isMatch ? 1.8 : 1;
+      ctx.beginPath();
+      ctx.moveTo(cx + r * 0.22, cy - r * 0.35 + idx * r * 0.16);
+      ctx.quadraticCurveTo(w * 0.44, oy, rx - bw / 2, oy);
+      ctx.stroke();
+    });
+  }
+
+  // =========================================================================
+  // PLATE 02: 12-Port Observer Sphere (3D Rotatable)
+  // =========================================================================
+  let activeGeom = "icosahedron_12_12";
+  let p02Yaw = 0.4, p02Pitch = 0.3;
+  let p02PulseIdx = 0;
+  document.querySelectorAll("#p02-ctrls button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#p02-ctrls button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeGeom = btn.dataset.geom;
+      updateP02Stats();
+    });
+  });
+  function getPorts(kind) {
+    const phi = (1 + Math.sqrt(5)) / 2;
+    if (kind === "icosahedron_12_12") {
+      const raw = [[0,1,phi],[0,-1,phi],[0,1,-phi],[0,-1,-phi],[1,phi,0],[-1,phi,0],[1,-phi,0],[-1,-phi,0],[phi,0,1],[-phi,0,1],[phi,0,-1],[-phi,0,-1]];
+      return raw.map(v => { const n = Math.hypot(...v); return v.map(x => x / n); });
+    }
+    if (kind === "octahedron_6_6") return [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    if (kind === "cube_8_8") {
+      const s = 1 / Math.sqrt(3), pts = [];
+      for (const a of [-s,s]) for (const b of [-s,s]) for (const c of [-s,s]) pts.push([a,b,c]);
+      return pts;
+    }
+    if (kind === "equatorial_ring_12") {
+      return Array.from({length: 12}, (_, i) => [Math.cos(i * Math.PI / 6), 0, Math.sin(i * Math.PI / 6)]);
+    }
+    if (kind === "dodecahedron_20_20") {
+      const inv = 1 / phi, pts = [];
+      for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]) pts.push([a,b,c]);
+      for (const a of [-1,1]) for (const b of [-1,1]) {
+        pts.push([0, a*inv, b*phi], [a*inv, b*phi, 0], [a*phi, 0, b*inv]);
+      }
+      return pts.map(v => { const n = Math.hypot(...v); return v.map(x => x / n); });
+    }
+    // fibonacci 12
+    const ga = Math.PI * (3 - Math.sqrt(5));
+    return Array.from({length: 12}, (_, i) => {
+      const y = 1 - (2 * (i + 0.5)) / 12, r = Math.sqrt(Math.max(0, 1 - y * y)), th = ga * i;
+      return [Math.cos(th) * r, y, Math.sin(th) * r];
+    });
+  }
+  function updateP02Stats() {
+    const m = GEOM_DATA[activeGeom];
+    document.getElementById("p02-stats").innerHTML = `
+      <div class="stat"><span>Ports</span><strong>${m.n_ports}</strong></div>
+      <div class="stat"><span>Frame Cond &kappa;</span><strong>${m.frame_cond > 1e6 ? "INF (singular)" : m.frame_cond.toFixed(4)}</strong></div>
+      <div class="stat"><span>t-Design Order</span><strong>${m.t_design_order}</strong></div>
+      <div class="stat"><span>3D Obs Rank / 8</span><strong>${m.obs_rank_of_8} / 8</strong></div>
+      <div class="stat"><span>Obs Cond &kappa;</span><strong>${m.obs_cond > 1e6 ? "INF (blind modes)" : m.obs_cond.toFixed(4)}</strong></div>
+      <div class="stat"><span>Covering Radius</span><strong>${m.covering_radius_deg}&deg;</strong></div>`;
+  }
+  updateP02Stats();
+  const c02 = document.getElementById("c-p02");
+  c02.addEventListener("click", () => { p02PulseIdx = (p02PulseIdx + 1) % 20; });
+
+  function drawPlate02(t) {
+    const { ctx, w, h } = prepCanvas("c-p02");
+    ctx.clearRect(0, 0, w, h);
+    const pts = getPorts(activeGeom);
+    const yaw = p02Yaw + (paused ? 0 : t * 0.42);
+    const pitch = p02Pitch + 0.15 * Math.sin(t * 0.5);
+    const cx = w * 0.5, cy = h * 0.5, rad = Math.min(w, h) * 0.36;
+    // Sphere wireframe rings
+    ctx.strokeStyle = "rgba(56,189,248,0.16)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+    const proj = pts.map((p, idx) => {
+      const x1 = p[0] * Math.cos(yaw) - p[2] * Math.sin(yaw);
+      const z1 = p[0] * Math.sin(yaw) + p[2] * Math.cos(yaw);
+      const y2 = p[1] * Math.cos(pitch) - z1 * Math.sin(pitch);
+      const z2 = p[1] * Math.sin(pitch) + z1 * Math.cos(pitch);
+      return { x: cx + x1 * rad, y: cy + y2 * rad, z: z2, idx };
+    });
+    // Edges between near neighbors
+    ctx.strokeStyle = "rgba(229,185,103,0.22)";
+    for (let i = 0; i < proj.length; i++) {
+      for (let j = i + 1; j < proj.length; j++) {
+        const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1], pts[i][2]-pts[j][2]);
+        if (d < 1.25) {
+          ctx.beginPath(); ctx.moveTo(proj[i].x, proj[i].y); ctx.lineTo(proj[j].x, proj[j].y); ctx.stroke();
+        }
+      }
+    }
+    proj.sort((a, b) => a.z - b.z).forEach(pt => {
+      const active = (pt.idx === p02PulseIdx % pts.length);
+      const depthAlpha = 0.45 + 0.55 * ((pt.z + 1) * 0.5);
+      const rr = active ? 9.5 : (4.8 + 2.5 * ((pt.z + 1) * 0.5));
+      ctx.fillStyle = active ? "#e5b967" : (pt.z >= 0 ? `rgba(56,189,248,${depthAlpha})` : `rgba(167,139,250,${depthAlpha})`);
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, rr, 0, Math.PI * 2); ctx.fill();
+      if (active) {
+        ctx.strokeStyle = "rgba(229,185,103,0.7)";
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, rr + 6 + 3 * Math.sin(t * 5), 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+    ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace"; ctx.textAlign = "left";
+    ctx.fillText(`Geometry: ${activeGeom} (click canvas to pulse port)`, 16, 22);
+  }
+
+  // =========================================================================
+  // PLATE 03: Toroidal Heart Counter-Rotating Waves & Moving Seam
+  // =========================================================================
+  let p03Spike = 0;
+  document.getElementById("p03-pulse").addEventListener("click", () => { p03Spike = 1.0; });
+  function drawPlate03(t) {
+    const { ctx, w, h } = prepCanvas("c-p03");
+    ctx.clearRect(0, 0, w, h);
+    const surp = Number(document.getElementById("p03-surprise").value) / 100.0;
+    const kap = Number(document.getElementById("p03-kappa").value) / 100.0;
+    const damp = Number(document.getElementById("p03-damp").value) / 100.0;
+    p03Spike *= 0.94;
+    const effSurp = Math.min(1.0, surp + p03Spike);
+    const cx = w * 0.5, cy = h * 0.5;
+    const R = Math.min(w, h) * 0.29, rTube = R * 0.36;
+    const M = 12;
+    const seamAngle = (t * (0.9 + 1.8 * effSurp)) % (Math.PI * 2);
+    const aperture = 0.32 + 0.95 * effSurp;
+
+    // Draw torus rings
+    ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R + rTube, (R + rTube) * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, R - rTube, (R - rTube) * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+
+    let sumCos = 0, sumSin = 0, energy = 0;
+    for (let k = 0; k < M; k++) {
+      const phi = (k / M) * Math.PI * 2;
+      const w_k = 0.5 + 0.8 * ((k * 0.6180339887) % 1.0);
+      const aCo = (1.0 - damp) * (0.55 + 0.35 * effSurp);
+      const thCo = phi + t * w_k * 1.4;
+      const thCtr = phi - t * w_k * 1.4 + kap * Math.sin(thCo);
+      sumCos += Math.cos(thCo); sumSin += Math.sin(thCo);
+      energy += aCo * aCo;
+
+      const xCo = cx + (R + rTube * Math.cos(thCo)) * Math.cos(phi);
+      const yCo = cy + (R + rTube * Math.cos(thCo)) * Math.sin(phi) * 0.55 + rTube * Math.sin(thCo) * 0.4;
+      const xCtr = cx + (R - rTube * 0.7 * Math.cos(thCtr)) * Math.cos(phi);
+      const yCtr = cy + (R - rTube * 0.7 * Math.cos(thCtr)) * Math.sin(phi) * 0.55 - rTube * 0.4 * Math.sin(thCtr);
+
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(xCo, yCo, 5.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#a78bfa"; ctx.beginPath(); ctx.arc(xCtr, yCtr, 4.4, 0, Math.PI * 2); ctx.fill();
+
+      // Moving seam golden arc
+      let dAng = Math.atan2(Math.sin(phi - seamAngle), Math.cos(phi - seamAngle));
+      if (Math.abs(dAng) < aperture) {
+        ctx.strokeStyle = "rgba(229,185,103,0.85)"; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.moveTo(xCo, yCo); ctx.lineTo(xCtr, yCtr); ctx.stroke();
+      }
+    }
+    // Seam spotlight marker
+    const sx = cx + R * Math.cos(seamAngle), sy = cy + R * Math.sin(seamAngle) * 0.55;
+    ctx.strokeStyle = "#e5b967"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(sx, sy, 14 + 14 * effSurp, 0, Math.PI * 2); ctx.stroke();
+
+    const rK = Math.hypot(sumCos, sumSin) / M;
+    document.getElementById("p03-stats").innerHTML = `
+      <div class="stat"><span>Kuramoto Order r<sub>K</sub></span><strong>${rK.toFixed(3)}</strong></div>
+      <div class="stat"><span>Seam Aperture</span><strong>${(aperture / Math.PI * 100).toFixed(1)}%</strong></div>
+      <div class="stat"><span>Osc Energy</span><strong>${energy.toFixed(3)}</strong></div>
+      <div class="stat"><span>Skew J Work (T1)</span><strong>0.0000 (Exact)</strong></div>`;
+  }
+
+  // =========================================================================
+  // PLATE 04: Heart-Brain Loop
+  // =========================================================================
+  let loopRegime = "routine";
+  document.querySelectorAll("[data-loop]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-loop]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      loopRegime = btn.dataset.loop;
+    });
+  });
+  function drawPlate04(t) {
+    const { ctx, w, h } = prepCanvas("c-p04");
+    ctx.clearRect(0, 0, w, h);
+    const arousal = loopRegime === "routine" ? 0.22 : (loopRegime === "blackout" ? 0.64 : 0.92);
+    const duty = loopRegime === "routine" ? 0.24 : (loopRegime === "blackout" ? 0.58 : 0.94);
+    const leftX = w * 0.23, rightX = w * 0.77, cy = h * 0.5;
+
+    ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2;
+    ctx.fillStyle = "rgba(167,139,250,0.14)";
+    ctx.beginPath(); ctx.roundRect(leftX - 105, cy - 58, 210, 116, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+    ctx.fillText("TOROIDAL HEART", leftX, cy - 18);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "11px sans-serif";
+    ctx.fillText("d_h = 0.06 · Arousal = " + arousal.toFixed(2), leftX, cy + 5);
+    ctx.fillText("Small-Gain LHS = 0.0088", leftX, cy + 25);
+
+    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2;
+    ctx.fillStyle = "rgba(52,211,153,0.14)";
+    ctx.beginPath(); ctx.roundRect(rightX - 105, cy - 58, 210, 116, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px monospace";
+    ctx.fillText("SEMANTIC CORTEX", rightX, cy - 18);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "11px sans-serif";
+    ctx.fillText("q_mind = 0.6444 < 1.0", rightX, cy + 5);
+    ctx.fillText("Wake Duty = " + (duty * 100).toFixed(0) + "%", rightX, cy + 25);
+
+    // Top efferent arc + bottom afferent arc with animated packets
+    ctx.strokeStyle = "rgba(229,185,103,0.75)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(leftX + 105, cy - 26); ctx.quadraticCurveTo(w * 0.5, cy - 118, rightX - 105, cy - 26); ctx.stroke();
+    ctx.strokeStyle = "rgba(56,189,248,0.75)";
+    ctx.beginPath(); ctx.moveTo(rightX - 105, cy + 26); ctx.quadraticCurveTo(w * 0.5, cy + 118, leftX + 105, cy + 26); ctx.stroke();
+
+    const u = (t * (0.45 + 0.6 * arousal)) % 1.0;
+    const bx1 = (1-u)*(1-u)*(leftX+105) + 2*(1-u)*u*(w*0.5) + u*u*(rightX-105);
+    const by1 = (1-u)*(1-u)*(cy-26) + 2*(1-u)*u*(cy-118) + u*u*(cy-26);
+    ctx.fillStyle = "#e5b967"; ctx.beginPath(); ctx.arc(bx1, by1, 6, 0, Math.PI * 2); ctx.fill();
+
+    const bx2 = (1-u)*(1-u)*(rightX-105) + 2*(1-u)*u*(w*0.5) + u*u*(leftX+105);
+    const by2 = (1-u)*(1-u)*(cy+26) + 2*(1-u)*u*(cy+118) + u*u*(cy+26);
+    ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(bx2, by2, 6, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#e5b967"; ctx.font = "11px monospace";
+    ctx.fillText("Efferent: Vigilance & Compute Budget", w * 0.5, cy - 86);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("Afferent (~80% Vagal): Innovation & Overlap Strain", w * 0.5, cy + 96);
+
+    document.getElementById("p04-stats").innerHTML = `
+      <div class="stat"><span>Regime</span><strong>${loopRegime.toUpperCase()}</strong></div>
+      <div class="stat"><span>Arousal Level</span><strong>${arousal.toFixed(2)}</strong></div>
+      <div class="stat"><span>Active Cortex Duty</span><strong>${(duty * 100).toFixed(0)}%</strong></div>
+      <div class="stat"><span>Coupled Margin (T3)</span><strong>0.0213 &gt; 0.0088</strong></div>`;
+  }
+
+  // =========================================================================
+  // PLATE 05: Semantic Cortex Equilibrium Patches & False Equilibria
+  // =========================================================================
+  let p05Mode = "local";
+  let p05Active = [2, 3, 1, 4, 10];
+  document.getElementById("p05-local").addEventListener("click", () => {
+    p05Mode = "local"; p05Active = [2, 3, 1, 4, 10]; updateP05Stats();
+  });
+  document.getElementById("p05-deceive").addEventListener("click", () => {
+    p05Mode = "deceive"; p05Active = Array.from({length: 16}, (_, i) => i); updateP05Stats();
+  });
+  document.getElementById("p05-reset").addEventListener("click", () => {
+    p05Mode = "calm"; p05Active = []; updateP05Stats();
+  });
+  function updateP05Stats() {
+    const awake = p05Active.length;
+    const strain = p05Mode === "deceive" ? "0.0002 (COHERENT!)" : (p05Mode === "local" ? "0.018 -> 0.000" : "0.0000");
+    const gate = p05Mode === "deceive" ? "REJECTED (False Eq!)" : "VERIFIED";
+    document.getElementById("p05-stats").innerHTML = `
+      <div class="stat"><span>Awake Patches / 16</span><strong>${awake} / 16</strong></div>
+      <div class="stat"><span>Internal Overlap Strain</span><strong>${strain}</strong></div>
+      <div class="stat"><span>ExternalTruthGate</span><strong>${gate}</strong></div>
+      <div class="stat"><span>exp5 Caught Rate</span><strong>50 / 50 (100%)</strong></div>`;
+  }
+  updateP05Stats();
+
+  function drawPlate05(t) {
+    const { ctx, w, h } = prepCanvas("c-p05");
+    ctx.clearRect(0, 0, w, h);
+    const K = 16, cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.35;
+    const pts = Array.from({length: K}, (_, i) => {
+      const a = (i / K) * Math.PI * 2 - Math.PI / 2;
+      return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), i };
+    });
+    // Ring + chord edges
+    for (let i = 0; i < K; i++) {
+      const j1 = (i + 1) % K, j2 = (i + 8) % K;
+      ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j1].x, pts[j1].y); ctx.stroke();
+      if (i < 8) {
+        ctx.strokeStyle = "rgba(167,139,250,0.16)";
+        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j2].x, pts[j2].y); ctx.stroke();
+      }
+    }
+    pts.forEach(p => {
+      const isWake = p05Active.includes(p.i);
+      let col = "rgba(100,116,139,0.5)";
+      if (isWake) col = p05Mode === "deceive" ? "#fb7185" : (p.i === 2 || p.i === 3 ? "#e5b967" : "#38bdf8");
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, isWake ? 11 + 2 * Math.sin(t * 4) : 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#040710"; ctx.font = "bold 9.5px monospace"; ctx.textAlign = "center";
+      ctx.fillText(String(p.i), p.x, p.y + 3.5);
+    });
+    ctx.fillStyle = p05Mode === "deceive" ? "#fda4af" : "#bae6fd";
+    ctx.font = "12px monospace"; ctx.textAlign = "center";
+    ctx.fillText(
+      p05Mode === "deceive"
+        ? "FALSE EQUILIBRIUM: All 16 patches mutually coherent (strain ~ 0) yet sign-inverted vs TRUTH!"
+        : (p05Mode === "local" ? "SELECTIVE REPAIR: 2 changed patches + 1-hop neighbors wake; 11 quiet patches sleep" : "ALL PATCHES SETTLED"),
+      cx, 24
+    );
+  }
+
+  // =========================================================================
+  // PLATE 06: Thought as Trajectory in Latent Space
+  // =========================================================================
+  let imagMode = "aligned";
+  document.querySelectorAll("[data-imag]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-imag]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      imagMode = btn.dataset.imag;
+    });
+  });
+  function drawPlate06(t) {
+    const { ctx, w, h } = prepCanvas("c-p06");
+    ctx.clearRect(0, 0, w, h);
+    // Attractor basins
+    const b1 = { x: w * 0.28, y: h * 0.56 }, b2 = { x: w * 0.72, y: h * 0.38 }, falseB = { x: w * 0.74, y: h * 0.76 };
+    [[b1, "rgba(56,189,248,0.16)", "Persistent Attractor A"], [b2, "rgba(52,211,153,0.18)", "Verified Goal Basin B"], [falseB, "rgba(251,113,133,0.14)", "False Equilibrium Trap"]].forEach(([b, col, lbl]) => {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(b.x, b.y, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "11px monospace"; ctx.textAlign = "center";
+      ctx.fillText(lbl, b.x, b.y + 72);
+    });
+    // Thought trajectory
+    ctx.strokeStyle = "#e5b967"; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 40; s++) {
+      const u = s / 40;
+      const px = (1-u)*b1.x + u*b2.x + 38*Math.sin(u*Math.PI*2);
+      const py = (1-u)*b1.y + u*b2.y - 52*Math.sin(u*Math.PI);
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Counterfactual branches
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = imagMode === "aligned" ? "#a78bfa" : "#fb7185";
+    ctx.beginPath(); ctx.moveTo(w * 0.45, h * 0.34);
+    if (imagMode === "aligned") ctx.lineTo(b2.x, b2.y); else ctx.lineTo(falseB.x, falseB.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const u = (t * 0.35) % 1.0;
+    const mx = (1-u)*b1.x + u*b2.x + 38*Math.sin(u*Math.PI*2);
+    const my = (1-u)*b1.y + u*b2.y - 52*Math.sin(u*Math.PI);
+    ctx.fillStyle = "#fae2af"; ctx.beginPath(); ctx.arc(mx, my, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace"; ctx.textAlign = "left";
+    ctx.fillText(imagMode === "aligned" ? "Aligned W: Imagination converges to Verified Goal Basin B" : "Unaligned W (NEG-4): Imagination drifts toward False Basin (-0.0843 penalty)", 16, 22);
+  }
+
+  // =========================================================================
+  // PLATE 07: Live SSM Oscillator Bank & Plato's Key
+  // =========================================================================
+  let platoMode = "exact";
+  document.querySelectorAll("[data-plato]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-plato]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      platoMode = btn.dataset.plato;
+      updateP07Stats();
+    });
+  });
+  function updateP07Stats() {
+    const pm = PLATO_MODES[platoMode];
+    document.getElementById("p07-stats").innerHTML = `
+      <div class="stat"><span>Mode</span><strong>${pm.label}</strong></div>
+      <div class="stat"><span>Stored Params</span><strong>${pm.params}</strong></div>
+      <div class="stat"><span>Measured IO Max Err</span><strong>${pm.err.toExponential(2)}</strong></div>
+      <div class="stat"><span>2*sum Hankel Bound</span><strong>${isNaN(pm.bound) ? "N/A (Nonlinear)" : pm.bound.toExponential(2)}</strong></div>`;
+  }
+  updateP07Stats();
+
+  function drawPlate07(t) {
+    const { ctx, w, h } = prepCanvas("c-p07");
+    ctx.clearRect(0, 0, w, h);
+    const pm = PLATO_MODES[platoMode];
+    const nModes = pm.freqs.length;
+    const cols = Math.min(4, nModes);
+    const cellW = (w - 40) / 4;
+    for (let i = 0; i < nModes; i++) {
+      const col = i % 4, row = Math.floor(i / 4);
+      const cx = 20 + cellW * (col + 0.5), cy = 72 + row * 105, rr = 28;
+      ctx.strokeStyle = "rgba(56,189,248,0.3)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      const ang = t * (1.2 + i * 0.55);
+      const amp = pm.radii[i];
+      ctx.strokeStyle = platoMode === "nonlinear" ? "#fb7185" : "#e5b967"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rr * amp * Math.cos(ang), cy + rr * amp * Math.sin(ang)); ctx.stroke();
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cx + rr * amp * Math.cos(ang), cy + rr * amp * Math.sin(ang), 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "10.5px monospace"; ctx.textAlign = "center";
+      ctx.fillText(`${pm.freqs[i]} Hz (r=${amp})`, cx, cy + rr + 16);
+    }
+    // Waveform trace at bottom
+    ctx.strokeStyle = platoMode === "nonlinear" ? "#fb7185" : "#34d399"; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let x = 24; x < w - 24; x += 3) {
+      const u = (x - 24) / (w - 48);
+      let y = 0;
+      for (let i = 0; i < nModes; i++) y += (pm.radii[i] / nModes) * Math.sin(2 * Math.PI * (2 + i * 1.3) * u - t * (1 + i * 0.4));
+      if (platoMode === "nonlinear") y = Math.tanh(y * 2.2);
+      const py = h - 42 + y * 24;
+      if (x === 24) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+  }
+
+  // =========================================================================
+  // PLATE 08: Coherent Attention Stream from Parallel Unconscious Processes
+  // =========================================================================
+  function drawPlate08(t) {
+    const { ctx, w, h } = prepCanvas("c-p08");
+    ctx.clearRect(0, 0, w, h);
+    const vig = Number(document.getElementById("p08-vig").value) / 100.0;
+    const laneTop = 96, laneH = (h - laneTop - 22) / 12;
+    ctx.fillStyle = "rgba(229,185,103,0.09)";
+    ctx.fillRect(24, 18, w - 48, 56);
+    ctx.strokeStyle = "#e5b967"; ctx.strokeRect(24, 18, w - 48, 56);
+    ctx.fillStyle = "#fae2af"; ctx.font = "bold 11.5px monospace"; ctx.textAlign = "left";
+    ctx.fillText("COHERENT ATTENTION STREAM (Moving Seam Broadcast)", 34, 37);
+
+    let winner = 0, bestVal = -1;
+    for (let m = 0; m < 12; m++) {
+      const y0 = laneTop + m * laneH + laneH * 0.5;
+      const val = 0.5 + 0.5 * Math.sin(t * (1.1 + 0.27 * m) + m * 1.9) * Math.cos(t * 0.31 + m);
+      if (val > bestVal) { bestVal = val; winner = m; }
+      const ignited = val >= vig;
+      ctx.strokeStyle = ignited ? "#38bdf8" : "rgba(148,163,184,0.22)";
+      ctx.lineWidth = ignited ? 2.2 : 1;
+      ctx.beginPath(); ctx.moveTo(24, y0);
+      for (let x = 24; x < w - 24; x += 12) {
+        const u = (x - 24) / (w - 48);
+        ctx.lineTo(x, y0 + 5 * Math.sin(u * 16 - t * (2 + m * 0.25)) * (ignited ? 1.5 : 0.6));
+      }
+      ctx.stroke();
+      ctx.fillStyle = ignited ? "#e5b967" : "#64748b";
+      ctx.font = "10px monospace";
+      ctx.fillText(`P${m}`, 6, y0 + 3);
+    }
+    ctx.fillStyle = "#38bdf8"; ctx.font = "12px monospace";
+    ctx.fillText(`Current Spotlight: Patch P${winner} (salience ${bestVal.toFixed(2)} vs threshold ${vig.toFixed(2)})`, 34, 58);
+  }
+
+  // =========================================================================
+  // PLATE 09: Spherical Pentagons (12) vs Toroidal 5/7 Pairs (0 net)
+  // =========================================================================
+  let defectPairs = 1;
+  document.getElementById("p09-nucleate").addEventListener("click", () => { defectPairs = Math.min(3, defectPairs + 1); });
+  document.getElementById("p09-clear").addEventListener("click", () => { defectPairs = 0; });
+  document.getElementById("c-p09").addEventListener("click", () => { defectPairs = (defectPairs + 1) % 4; });
+  function drawPlate09(t) {
+    const { ctx, w, h } = prepCanvas("c-p09");
+    ctx.clearRect(0, 0, w, h);
+    // Left: Goldberg sphere representation
+    const lx = w * 0.26, ly = h * 0.52, lr = Math.min(w * 0.18, h * 0.34);
+    ctx.strokeStyle = "rgba(56,189,248,0.4)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + t * 0.25;
+      const rr = (i % 2 === 0 ? 0.48 : 0.82) * lr;
+      const px = lx + rr * Math.cos(a), py = ly + rr * Math.sin(a);
+      ctx.fillStyle = "#e5b967";
+      ctx.beginPath();
+      for (let k = 0; k < 5; k++) {
+        const ka = k * Math.PI * 2 / 5 + a;
+        const vx = px + 8 * Math.cos(ka), vy = py + 8 * Math.sin(ka);
+        if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = "#fae2af"; ctx.font = "bold 11.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText("SPHERE (chi=2): 12 Pentagons Fixed", lx, 24);
+
+    // Right: Torus periodic hex lattice + mobile 5/7 pairs
+    const rx0 = w * 0.54, rw = w * 0.42, ry0 = 52, rh = h - 84;
+    ctx.strokeStyle = "rgba(167,139,250,0.28)"; ctx.strokeRect(rx0, ry0, rw, rh);
+    const cols = 6, rows = 4, dx = rw / (cols + 0.5), dy = rh / (rows + 0.5);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = rx0 + (c + 0.5 + (r % 2) * 0.45) * dx * 0.96, cy = ry0 + (r + 0.65) * dy * 0.94;
+        let sides = 6, fill = "rgba(56,189,248,0.16)", stroke = "rgba(56,189,248,0.5)";
+        if (defectPairs > 0 && r === 1 && c < defectPairs) { sides = 5; fill = "rgba(229,185,103,0.32)"; stroke = "#e5b967"; }
+        if (defectPairs > 0 && r === 2 && c < defectPairs) { sides = 7; fill = "rgba(251,113,133,0.32)"; stroke = "#fb7185"; }
+        ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let k = 0; k < sides; k++) {
+          const ka = k * Math.PI * 2 / sides;
+          const vx = cx + 13 * Math.cos(ka), vy = cy + 13 * Math.sin(ka);
+          if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = "#c4b5fd"; ctx.fillText(`TORUS (chi=0): ${defectPairs}x (5,7) Pairs -> Net Defect = 0`, rx0 + rw * 0.5, 24);
+  }
+
+  // =========================================================================
+  // PLATE 10: Golden Winding & Arnold Cat Map Lab
+  // =========================================================================
+  let windPreset = "phi";
+  let catPts = Array.from({length: 16}, (_, i) => [ (i % 4) + 1, Math.floor(i / 4) + 1 ]);
+  document.querySelectorAll("[data-wind]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-wind]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      windPreset = btn.dataset.wind;
+    });
+  });
+  document.getElementById("p10-step").addEventListener("click", () => {
+    catPts = catPts.map(([x, y]) => [(2 * x + y) % 13, (x + y) % 13]);
+  });
+  document.getElementById("p10-inv").addEventListener("click", () => {
+    // Apply J A J = A^-1
+    catPts = catPts.map(([x, y]) => [(x - y + 130) % 13, (-x + 2 * y + 130) % 13]);
+  });
+  function drawPlate10(t) {
+    const { ctx, w, h } = prepCanvas("c-p10");
+    ctx.clearRect(0, 0, w, h);
+    // Left: [0,1)^2 torus winding
+    const x0 = 36, y0 = 46, sz = Math.min(w * 0.36, h - 76);
+    ctx.strokeStyle = "rgba(56,189,248,0.4)"; ctx.strokeRect(x0, y0, sz, sz);
+    const slope = windPreset === "phi" ? 0.6180339887 : (windPreset === "fib" ? 13/21 : 1/3);
+    ctx.fillStyle = "#e5b967";
+    for (let k = 0; k < 96; k++) {
+      const u = (k * 0.23 + t * 0.05) % 1.0;
+      const v = (k * slope + t * 0.05 * slope) % 1.0;
+      ctx.beginPath(); ctx.arc(x0 + u * sz, y0 + v * sz, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "11px monospace"; ctx.textAlign = "left";
+    ctx.fillText(`Winding slope = ${slope.toFixed(4)}`, x0, y0 - 12);
+
+    // Right: Arnold Cat (Z/13Z)^2 lattice
+    const cx0 = w * 0.56, csz = sz;
+    ctx.strokeStyle = "rgba(167,139,250,0.4)"; ctx.strokeRect(cx0, y0, csz, csz);
+    ctx.fillStyle = "#34d399";
+    catPts.forEach(([x, y]) => {
+      ctx.beginPath(); ctx.arc(cx0 + ((x + 0.5) / 13) * csz, y0 + ((y + 0.5) / 13) * csz, 4.5, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText("Arnold Cat on (Z/13Z)^2: Step A or J A J = A^-1", cx0, y0 - 12);
+  }
+
+  // =========================================================================
+  // PLATE 11: Sleep Consolidation
+  // =========================================================================
+  let sleepMode = "wake";
+  document.querySelectorAll("[data-sleep]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-sleep]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      sleepMode = btn.dataset.sleep;
+    });
+  });
+  function drawPlate11(t) {
+    const { ctx, w, h } = prepCanvas("c-p11");
+    ctx.clearRect(0, 0, w, h);
+    const hipX = w * 0.25, corX = w * 0.75, cy = h * 0.52;
+    ctx.strokeStyle = "#38bdf8"; ctx.strokeRect(hipX - 95, cy - 60, 190, 120);
+    ctx.strokeStyle = "#34d399"; ctx.strokeRect(corX - 95, cy - 60, 190, 120);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+    ctx.fillText("EPISODIC BUFFER", hipX, cy - 34);
+    ctx.fillText("SLOW CORTEX WEIGHTS", corX, cy - 34);
+    for (let i = 0; i < 4; i++) {
+      const yy = cy - 10 + i * 18;
+      ctx.fillStyle = i < 3 ? "#34d399" : "#fb7185";
+      ctx.fillRect(hipX - 75, yy, 150, 9);
+      if (sleepMode === "nrem" && i < 3) {
+        const u = (t * 0.9 + i * 0.2) % 1.0;
+        ctx.fillStyle = "#e5b967";
+        ctx.beginPath(); ctx.arc(hipX + 95 + u * (corX - hipX - 190), yy + 4, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "11px monospace";
+    ctx.fillText(
+      sleepMode === "wake" ? "WAKE: Recording high-surprise verified episodes (green) & flagging unverified (crimson)" :
+      (sleepMode === "nrem" ? "NREM GROUNDED REPLAY: Verified records consolidate (+0.0146 Task A recovery)" : "UNVERIFIED DOWNSCALE: Unverified dream noise suppressed (Feynman Gate)"),
+      w * 0.5, 24
+    );
+  }
+
+  // =========================================================================
+  // PLATE 12: Continuous Listening Voice Organism
+  // =========================================================================
+  let voiceSpeaking = true, bargeTimer = 0;
+  document.getElementById("p12-barge").addEventListener("click", () => { voiceSpeaking = false; bargeTimer = 1.0; updateP12Stats(); });
+  document.getElementById("p12-speak").addEventListener("click", () => { voiceSpeaking = true; updateP12Stats(); });
+  function updateP12Stats() {
+    document.getElementById("p12-stats").innerHTML = `
+      <div class="stat"><span>State</span><strong>${voiceSpeaking ? "SPEAKING + LISTENING" : "BARGE-IN INTERRUPTED"}</strong></div>
+      <div class="stat"><span>Measured Barge Latency</span><strong>10.0 ms (&le; 40 ms)</strong></div>
+      <div class="stat"><span>Self-Echo Attenuation</span><strong>177.13 dB</strong></div>
+      <div class="stat"><span>Persistent Belief Norm</span><strong>${voiceSpeaking ? "1.0915" : "0.3152 (retained)"}</strong></div>`;
+  }
+  updateP12Stats();
+
+  function drawPlate12(t) {
+    const { ctx, w, h } = prepCanvas("c-p12");
+    ctx.clearRect(0, 0, w, h);
+    bargeTimer *= 0.95;
+    // Incoming acoustic wave
+    ctx.strokeStyle = voiceSpeaking ? "#a78bfa" : "#fb7185"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 24; x < w * 0.45; x += 4) {
+      const u = (x - 24) / (w * 0.45);
+      const amp = voiceSpeaking ? 18 : 34;
+      const py = h * 0.45 + amp * Math.sin(u * 24 - t * 6) * Math.cos(u * 5);
+      if (x === 24) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+    // 12 log-mel bands
+    for (let b = 0; b < 12; b++) {
+      const val = 0.25 + 0.7 * Math.abs(Math.sin(t * 2.2 + b * 0.7));
+      ctx.fillStyle = b < 6 ? "#38bdf8" : "#e5b967";
+      ctx.fillRect(w * 0.50 + b * 14, h * 0.72 - val * 110, 9, val * 110);
+    }
+    // Persistent Heart + Cortex block
+    ctx.strokeStyle = "#34d399"; ctx.strokeRect(w * 0.72, h * 0.22, w * 0.24, h * 0.52);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText("PRIME PERSISTENT", w * 0.84, h * 0.38);
+    ctx.fillText("HEART + CORTEX", w * 0.84, h * 0.46);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace";
+    ctx.fillText("External: Mimi/Moshi", w * 0.84, h * 0.58);
+    ctx.fillText("PRIME: Seam + Echo + GATE", w * 0.84, h * 0.65);
+  }
+
+  // =========================================================================
+  // PLATE 13: Multiscale Timeline
+  // =========================================================================
+  const RHYTHMS = [
+    { label: "Hardware & Reflexes (100 us–5 ms)", bio: "Action potentials, cochlear tuning, spinal stretch reflex", prime: "Shell 0 / RP2350B hardware interlocks & chiral audio subtraction" },
+    { label: "Gamma & Seam Switching (10–40 ms)", bio: "40 Hz cortical gamma, thalamic burst/tonic switch", prime: "10 ms audio hop / 40 ms MovingSeamGate step & Cadence Speech frame" },
+    { label: "Theta & Hippocampal Binding (100–300 ms)", bio: "4–8 Hz theta sequences, saccade cycle, respiration", prime: "ToroidalHeart counter-rotating phase cycle & local patch settling" },
+    { label: "Autonomic & Allostatic Loops (1–60 s)", bio: "Heart-rate variability (HRV), vagal baroreflex, working focus", prime: "Endogenous arousal, ActorCritic TD horizon & CBF safety planner" },
+    { label: "Sleep & Structural Consolidation (min–days)", bio: "NREM SWR replay, synaptic renormalization, myelin plasticity", prime: "Grounded sleep replay, myelination shield, Bank-1 ExecutableGene promotion" }
+  ];
+  let selRhythm = 1;
+  document.getElementById("c-p13").addEventListener("click", (ev) => {
+    const rect = ev.target.getBoundingClientRect();
+    const frac = (ev.clientX - rect.left) / rect.width;
+    selRhythm = Math.max(0, Math.min(4, Math.floor(frac * 5)));
+    renderP13Detail();
+  });
+  function renderP13Detail() {
+    const r = RHYTHMS[selRhythm];
+    document.getElementById("p13-detail").innerHTML = `<h4>${r.label}</h4>
+      <div><strong>Biology:</strong> ${r.bio}</div>
+      <div><strong>PRIME / Cadence:</strong> ${r.prime}</div>`;
+  }
+  renderP13Detail();
+  function drawPlate13(t) {
+    const { ctx, w, h } = prepCanvas("c-p13");
+    ctx.clearRect(0, 0, w, h);
+    const cols = ["#38bdf8", "#e5b967", "#a78bfa", "#34d399", "#fb7185"];
+    const bw = (w - 60) / 5;
+    RHYTHMS.forEach((r, idx) => {
+      const x = 30 + idx * bw, active = idx === selRhythm;
+      ctx.fillStyle = active ? "rgba(229,185,103,0.16)" : "rgba(15,23,42,0.75)";
+      ctx.strokeStyle = active ? "#e5b967" : cols[idx];
+      ctx.lineWidth = active ? 2.2 : 1;
+      ctx.beginPath(); ctx.roundRect(x + 4, 34, bw - 8, h - 68, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+      ctx.fillText(r.label.split("(")[0].trim(), x + bw / 2, 62);
+      ctx.fillStyle = cols[idx]; ctx.font = "10.5px monospace";
+      ctx.fillText("(" + r.label.split("(")[1], x + bw / 2, 80);
+      // Oscillating wave inside band
+      ctx.strokeStyle = cols[idx]; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      const freq = 14 / Math.pow(1.9, idx);
+      for (let px = x + 14; px < x + bw - 14; px += 4) {
+        const py = h * 0.62 + 28 * Math.sin((px - x) * 0.08 * freq - t * freq * 0.6);
+        if (px === x + 14) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    });
+  }
+
+  // =========================================================================
+  // PLATE 14: Live Resource & Benchmark Dashboard (Measured Data!)
+  // =========================================================================
+  let dashView = "scaling";
+  document.querySelectorAll("#p14-ctrls button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#p14-ctrls button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      dashView = btn.dataset.dash;
+    });
+  });
+  function drawPlate14() {
+    const { ctx, w, h } = prepCanvas("c-p14");
+    ctx.clearRect(0, 0, w, h);
+    const padL = 68, padR = 32, padT = 48, padB = 54;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+    if (dashView === "scaling") {
+      const maxU = 1350;
+      const series = [
+        ["B · Cadence Eq (Full Settle)", BENCH_DATA.exp1.B_cadence_equilibrium, "#fb7185"],
+        ["A · Conv Real SSM", BENCH_DATA.exp1.A_conventional_ssm, "#94a3b8"],
+        ["E · EMA Scheduler", BENCH_DATA.exp1.E_conventional_scheduler, "#38bdf8"],
+        ["D · Anthropos Heart-Mind (1.555x)", BENCH_DATA.exp1.D_anthropos_heart_mind, "#34d399"]
+      ];
+      BENCH_DATA.exp1.Ks.forEach((k, idx) => {
+        const x = padL + (idx / 4) * pw;
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace"; ctx.textAlign = "center";
+        ctx.fillText(`K=${k}`, x, padT + ph + 20);
+      });
+      series.forEach(([name, vals, col], sIdx) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        vals.forEach((v, idx) => {
+          const x = padL + (idx / 4) * pw, y = padT + ph - (v / maxU) * ph;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        vals.forEach((v, idx) => {
+          const x = padL + (idx / 4) * pw, y = padT + ph - (v / maxU) * ph;
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = col; ctx.font = "bold 11px monospace"; ctx.textAlign = "left";
+        ctx.fillText(`${name}: ${vals[4].toFixed(1)}`, padL + 16, padT + 18 + sIdx * 18);
+      });
+    } else if (dashView === "rmse" || dashView === "cpu") {
+      const arms = BENCH_DATA.arms;
+      const bw = pw / arms.length;
+      arms.forEach((a, idx) => {
+        const x = padL + idx * bw + 12, barW = Math.max(14, (bw - 26) / 2);
+        if (dashView === "rmse") {
+          const h1 = (a.overall / 0.55) * ph, h2 = (a.blackout / 0.55) * ph;
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(x, padT + ph - h1, barW, h1);
+          ctx.fillStyle = "#a78bfa"; ctx.fillRect(x + barW + 4, padT + ph - h2, barW, h2);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+          ctx.fillText(a.overall.toFixed(3), x + barW / 2, padT + ph - h1 - 5);
+          ctx.fillText(a.blackout.toFixed(3), x + barW * 1.5 + 4, padT + ph - h2 - 5);
+        } else {
+          const h1 = (a.cpu / 6.8) * ph, h2 = a.awake * ph;
+          ctx.fillStyle = "#e5b967"; ctx.fillRect(x, padT + ph - h1, barW, h1);
+          ctx.fillStyle = "#34d399"; ctx.fillRect(x + barW + 4, padT + ph - h2, barW, h2);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+          ctx.fillText(a.cpu.toFixed(2) + "ms", x + barW / 2, padT + ph - h1 - 5);
+          ctx.fillText((a.awake * 100).toFixed(0) + "%", x + barW * 1.5 + 4, padT + ph - h2 - 5);
+        }
+        ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+        ctx.fillText(a.id, x + barW + 2, padT + ph + 18);
+      });
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "11px monospace"; ctx.textAlign = "left";
+      ctx.fillText(dashView === "rmse" ? "Cyan = Overall RMSE | Violet = 30% Blackout RMSE (Arm C wins blackout!)" : "Gold = CPU ms/step | Emerald = Awake Patch Fraction", padL + 10, padT + 14);
+    } else {
+      const bars = [
+        ["False Eq Rate (No GATE)", BENCH_DATA.exp5.false_eq_nogate, "#fb7185"],
+        ["False Eq Rate (With GATE)", BENCH_DATA.exp5.false_eq_gate, "#34d399"],
+        ["Calibration ECE (No GATE)", BENCH_DATA.exp5.ece_nogate, "#e5b967"],
+        ["Calibration ECE (With GATE)", BENCH_DATA.exp5.ece_gate, "#38bdf8"]
+      ];
+      const bw = pw / 4;
+      bars.forEach(([lbl, val, col], i) => {
+        const x = padL + i * bw + 28, bh = (val / 0.6) * ph;
+        ctx.fillStyle = col; ctx.fillRect(x, padT + ph - bh, bw - 56, bh);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+        ctx.fillText(val.toFixed(3), x + (bw - 56) / 2, padT + ph - bh - 8);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "10.5px monospace";
+        ctx.fillText(lbl, x + (bw - 56) / 2, padT + ph + 20);
+      });
+    }
+  }
+
+  // =========================================================================
+  // PLATE 15: Comparative Atlas of 12 Theories
+  // =========================================================================
+  const THEORIES = [
+    { name: "1. Pribram Holonomic Brain", tier: "ENGINEERING_MECHANISM", text: "Distributed phase-amplitude spectral representations; engineering basis for DualTorus & holo-eq/0.2." },
+    { name: "2. Freeman Nonlinear Neurodynamics", tier: "ESTABLISHED_BIOLOGY", text: "EEG phase cones & itinerant attractor switching; inspires Two-Cat saddle escape." },
+    { name: "3. Bohm Implicate Order", tier: "SPECULATIVE_PHYSICS", text: "Philosophical inspiration only; translated strictly as exact operator intertwining E o T = Q o E." },
+    { name: "4. Buzsaki Oscillatory Brain", tier: "ESTABLISHED_BIOLOGY", text: "Nested rhythms & SWR replay; grounded sleep replay (+0.0146) supported." },
+    { name: "5. Fries Comm Through Coherence", tier: "ESTABLISHED_BIOLOGY", text: "Phase-gated routing; MovingSeam cuts K=128 updates 1.555x vs 16.223x full settle." },
+    { name: "6. Friston Active Inference", tier: "DISPUTED_INTERPRETATION", text: "Predictive error minimization; falsified as sole truth criterion in exp5 (50/100 false equilibria)." },
+    { name: "7. Grossberg Adaptive Resonance", tier: "ENGINEERING_MECHANISM", text: "Vigilance reset & stability-plasticity shield; directly used in MovingSeamGate." },
+    { name: "8. Global Workspace & RPT", tier: "DISPUTED_INTERPRETATION", text: "Parallel specialists + narrow conflict broadcast; mirrors Cech obstruction workspace." },
+    { name: "9. McFadden / Pockett EM Field", tier: "SPECULATIVE_PHYSICS", text: "Speculative physical field substrate; abstracted strictly as O(1) broadcast arousal scalar." },
+    { name: "10. Penrose–Hameroff Orch-OR", tier: "SPECULATIVE_PHYSICS", text: "Unverified microtubule quantum hypothesis; zero quantum-mind claims in PRIME (Bank-2 abstention instead)." },
+    { name: "11. Levin Bioelectricity", tier: "ESTABLISHED_BIOLOGY", text: "Gap-junction pattern memory & error-driven remapping (minimal_organism & patch cortex)." },
+    { name: "12. Grid Cells & Topological CAN", tier: "ESTABLISHED_BIOLOGY", text: "Ring/torus attractors & modular RNS addressing (< 9 KB compact memory)." }
+  ];
+  let selTier = "ALL";
+  function renderTheories() {
+    const grid = document.getElementById("p15-grid");
+    grid.innerHTML = "";
+    THEORIES.filter(th => selTier === "ALL" || th.tier === selTier).forEach(th => {
+      const div = document.createElement("div");
+      div.className = "theory-card";
+      const cls = th.tier === "ESTABLISHED_BIOLOGY" ? "b-proven" : (th.tier === "SPECULATIVE_PHYSICS" ? "b-neg" : (th.tier === "DISPUTED_INTERPRETATION" ? "b-concept" : "b-measured"));
+      div.innerHTML = `<span class="badge ${cls}">${th.tier.replace("_", " ")}</span><h4>${th.name}</h4><div style="color:#cbd5e1;">${th.text}</div>`;
+      grid.appendChild(div);
+    });
+  }
+  document.querySelectorAll("#p15-ctrls button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#p15-ctrls button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selTier = btn.dataset.tier;
+      renderTheories();
+    });
+  });
+  renderTheories();
+
+  // =========================================================================
+  // Master Animation Loop
+  // =========================================================================
+  let simTime = 0, lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000.0);
+    lastTs = now;
+    if (!paused) simTime += dt;
+
+    drawPlate01(simTime);
+    drawPlate02(simTime);
+    drawPlate03(simTime);
+    drawPlate04(simTime);
+    drawPlate05(simTime);
+    drawPlate06(simTime);
+    drawPlate07(simTime);
+    drawPlate08(simTime);
+    drawPlate09(simTime);
+    drawPlate10(simTime);
+    drawPlate11(simTime);
+    drawPlate12(simTime);
+    drawPlate13(simTime);
+    drawPlate14();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

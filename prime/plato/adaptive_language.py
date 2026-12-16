@@ -1661,12 +1661,14 @@ def fontaine_ainf_quadratic_observer(
     rad_d: int,
     den: int = 1,
 ) -> Dict[str, Any]:
-    """True quadratic Fontaine A_inf[1/p]/(xi^2) two-layer observer for x = (a + b sqrt(D)) / den.
+    """Specialized Section 1.1 quadratic valuation observer for x = (a + b sqrt(D)) / den.
 
-    Handles both totally real (D > 0) and imaginary quadratic (D < 0) fields, true distinct
-    Archimedean conjugate magnitudes |tau_1 x| != |tau_2 x|, Kronecker split/inert/ramified
-    local weights n_v in {0.5, 1.0}, asymmetric Newton-polygon valuations at split primes,
-    and negative second-layer differents d_v = -0.5 log p at ramified places.
+    PROVENANCE AUDIT NOTE (PROJECT PLATO / FREE WILL): This function evaluates the
+    closed-form Section 1.1 quadratic valuation & Kronecker split/inert/ramified
+    height formulas; it does NOT construct full A_inf[1/p]/(xi^2) or compatible
+    p-power root towers O_{C_p}^flat. See `prime.plato.audit_fontaine_ainf_implementation`
+    for genuine W_2(Z_p) Fermat-quotient derivations, ramified implicit differentiation,
+    and two documented defects (x = 1 + p^2 unit congruences and wild p = 2 ramification).
     """
     if b == 0 or den <= 0 or rad_d in (0, 1):
         raise ValueError("Require b != 0, den > 0, square-free rad_d not in {0, 1}")
